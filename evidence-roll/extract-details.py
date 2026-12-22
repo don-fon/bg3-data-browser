@@ -60,34 +60,61 @@ def collect(data_dir, scan=False):
             record["superseded"] = True
 
     fields = {path: LOCALIZED.findall(record["code"]) for path, record in records.items()}
+    item_files = ("/Armor.txt", "/Weapon.txt", "/Object.txt")
     item_paths = {
         path for path in records
-        if not fields[path] and any(tag in path for tag in ("/Armor.txt", "/Weapon.txt", "/Object.txt"))
+        if not fields[path] and any(tag in path for tag in item_files)
     }
     links = {}
     skill_links = {}
-    if item_paths:
-        templates = runpy.run_path(str(Path(__file__).with_name("root-templates.py")))["templates"]
-        item_ids = {path.rsplit(" › ", 1)[-1] for path in item_paths}
-        item_text = {entry: set() for entry in item_ids}
-        template_files = {}
-        for package in packages:
-            for virtual, content in read_package(package, lambda name: "/RootTemplates/" in name and name.endswith(".lsf")):
-                template_files[virtual] = (package.name, content)
+    templates_by_uuid = {}
+    template_files = {}
+    for package in packages:
+        for virtual, content in read_package(package, lambda name: "/RootTemplates/" in name and name.endswith(".lsf")):
+            template_files[virtual] = (package.name, content)
+    if template_files:
+        parse_templates = runpy.run_path(str(Path(__file__).with_name("root-templates.py")))["parse"]
         for virtual, (package, content) in template_files.items():
-            status_links = []
-            attached_skills = []
-            for stats, field, handle in templates(content, status_links, attached_skills):
-                if stats in item_text:
-                    item_text[stats].add((field, handle, f"{package} › {virtual}"))
-            for stats, uuid, status, offset in status_links:
-                links.setdefault(stats, []).append({"uuid": uuid, "status": status, "offset": offset,
-                                                 "path": f"{package} › {virtual}"})
-            for stats, uuid, skill, offset in attached_skills:
-                skill_links.setdefault(stats, []).append({"uuid": uuid, "skill": skill, "offset": offset,
-                                                       "path": f"{package} › {virtual}"})
-        for path in item_paths:
-            fields[path] = sorted(item_text[path.rsplit(" › ", 1)[-1]], key=lambda row: (row[0] != "DisplayName", row[1], row[2]))
+            for template in parse_templates(content):
+                template["origin"] = f"{package} › {virtual}"
+                templates_by_uuid[template["uuid"]] = template
+    item_uuid = {}
+    for path, record in records.items():
+        if record.get("superseded") or not any(tag in path for tag in item_files):
+            continue
+        match = re.search(r'(?m)^data "RootTemplate" "([0-9a-f-]{36})"', record["code"])
+        if match:
+            item_uuid[path.rsplit(" › ", 1)[-1]] = match.group(1)
+
+    def inherited(template, field):
+        seen = set()
+        while template and template["uuid"] not in seen:
+            seen.add(template["uuid"])
+            if field in template["fields"]:
+                return template["fields"][field], template["origin"]
+            template = templates_by_uuid.get(template.get("parent"))
+        return None
+
+    item_ids = {path.rsplit(" › ", 1)[-1] for path in item_paths}
+    item_text = {entry: set() for entry in item_ids}
+    for item, uuid in item_uuid.items():
+        template = templates_by_uuid.get(uuid)
+        if not template:
+            continue
+        for field in ("DisplayName", "Description"):
+            found = inherited(template, field)
+            if not found:
+                continue
+            value, origin = found
+            handle = re.search(rb"h[a-f0-9g]{36}", value)
+            if handle and item in item_text:
+                item_text[item].add((field, handle[0].decode(), origin))
+        for status, offset in template["statuses"]:
+            links.setdefault(item, []).append({"uuid": uuid, "status": status, "offset": offset, "path": template["origin"]})
+        for skill, offset in template["skills"]:
+            skill_links.setdefault(item, []).append({"uuid": uuid, "skill": skill, "offset": offset, "path": template["origin"]})
+    for path in item_paths:
+        fields[path] = sorted(item_text[path.rsplit(" › ", 1)[-1]], key=lambda row: (row[0] != "DisplayName", row[1], row[2]))
     handles = {handle for references in fields.values() for _, handle, *_ in references}
     texts = {}
     chinese = data_dir / "Localization/Chinese/Chinese.pak"

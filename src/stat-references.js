@@ -38,7 +38,7 @@ export function descriptionEntries(entries, ids) {
 }
 
 const functorFields =
-  /^(?:SpellSuccess|SpellProperties|SpellFail|Properties|Boosts|DefaultBoosts|BoostsOnEquip(?:Main|Off)Hand|StatsFunctors|OnApplyFunctors|OnRemoveFunctors|TickFunctors|AuraStatuses)$/;
+  /^(?:SpellSuccess|SpellProperties|SpellFail|Properties|Success|Failure|Boosts|DefaultBoosts|BoostsOnEquip(?:Main|Off)Hand|WeaponFunctors|StatsFunctors|OnApplyFunctors|OnRemoveFunctors|OnApplySuccess|OnApplyFail|OnTickSuccess|OnTickFail|TickFunctors|ToggleOnFunctors|ToggleOffFunctors|OriginSpellSuccess|OriginSpellFail|OriginSpellProperties|ThrowableSpellSuccess|ThrowableSpellProperties|AuraStatuses)$/;
 const listFields =
   /^(?:Passives(?:OnEquip|MainHand|OffHand)?|StatusOnEquip|ContainerSpells)$/;
 const hit =

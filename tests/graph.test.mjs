@@ -147,6 +147,46 @@ test("Crimson Mischief passive 7 and weapon 1d4 are separate abilities", () => {
   assert.deepEqual(placement(true, "Crimson_Mischief"), []);
 });
 
+test("root template texts resolve by UUID and inherit parent templates", () => {
+  const texts = (id) => {
+    const [, record] = Object.entries(details.records).find(([path]) =>
+      path.endsWith(" › " + id),
+    );
+    return Object.fromEntries(
+      (record.texts ?? [])
+        .filter((row) => row.field === "DisplayName" || row.field === "Description")
+        .map((row) => [row.field, [row.text, row.template]]),
+    );
+  };
+  assert.equal(texts("MAG_TheClover_Scimitar").DisplayName[0], "苜蓿");
+  assert.equal(texts("MAG_Surgeon_Bonesaw").DisplayName[0], "骨锯");
+  assert.match(
+    texts("MAG_Surgeon_Bonesaw").DisplayName[1],
+    /SharedDev\/RootTemplates\/_merged\.lsf$/,
+  );
+  assert.equal(texts("MAG_JusticiarArmor_Gloves").DisplayName[0], "暗夜法官手套");
+  assert.equal(texts("ARM_Robe_Body_1").DisplayName[0], "简易长袍");
+  assert.equal(texts("WPN_Dagger_Shar").DisplayName[0], "匕首");
+});
+
+test("extended functor fields feed trace provider steps", () => {
+  for (const mode of ["standard", "honour"]) {
+    const steps = details.traces[mode]["batch:MAG_FIRE_HEAT_CONVERGENCE"];
+    assert.ok(
+      steps.some(
+        (step) =>
+          step.stage === "provider" &&
+          step.fields.some(
+            (field) =>
+              field.field === "ToggleOnFunctors" &&
+              field.target === "MAG_FIRE_HEAT_CONVERGENCE",
+          ),
+      ),
+      mode,
+    );
+  }
+});
+
 const pageUrl = new URL("../../bg3-damage-riders.html", import.meta.url).href;
 const contexts = ["weapon", "unarmed", "throw"];
 test("variant localized groups use their own TooltipDamageList and DescriptionParams", () => {

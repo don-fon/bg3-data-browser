@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import details from "../src/entry-details.json" with { type: "json" };
 import sources from "../src/sources.json" with { type: "json" };
 import { entryId, isHonour, createStats } from "../src/stats-store.js";
@@ -368,3 +369,42 @@ test("bidirectional PAK links reach the Dwarven Thrower item from Throw_Throw wi
     );
   }
 });
+
+const fullRecords = new URL("../.stats-cache/records.json", import.meta.url);
+test(
+  "extended functor fields expose weapon and throwable grants",
+  { skip: !existsSync(fullRecords) },
+  () => {
+  const store = createStats(JSON.parse(readFileSync(fullRecords, "utf8")));
+  for (const honour of [false, true]) {
+    const index = referenceIndex(store, honour);
+    const grants = (from, field) =>
+      index
+        .referencesOf(from)
+        .outgoing.filter((edge) => edge.kind === "grant" && edge.field === field)
+        .map((edge) => edge.to);
+    assert.ok(
+      grants("MAG_BG_OfTheBanshee_Bow", "WeaponFunctors").includes("FRIGHTENED"),
+    );
+    assert.ok(
+      grants("MAG_Bonded_Baneful_Shortsword", "WeaponFunctors").includes("BANE"),
+    );
+    for (const sword of [
+      "FOR_IncompleteMasterwork_SussurGreatsword",
+      "FOR_IncompleteMasterwork_SussurDagger",
+      "FOR_IncompleteMasterwork_SussurSickle",
+    ])
+      assert.ok(grants(sword, "WeaponFunctors").includes("SILENCED"), sword);
+    assert.ok(
+      grants("Throw_Throw", "ThrowableSpellSuccess").includes(
+        "PRONE_AFTER_THROW",
+      ),
+    );
+    assert.ok(
+      grants("Throw_Telekinesis", "ThrowableSpellProperties").includes(
+        "TELEKINESIS_TECHNICAL",
+      ),
+    );
+  }
+  },
+);

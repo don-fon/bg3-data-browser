@@ -9758,6 +9758,233 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_Heat_Convergence_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "ToggleOnFunctors",
+              "line": 1525,
+              "target": "MAG_FIRE_HEAT_CONVERGENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_HEAT",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 5783,
+              "target": "MAG_Fire_Heat_Convergence_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnFireDamage_Gloves_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 1475,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 1484,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnInflictBurning_Boots_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 1501,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnWeaponDamage_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 2718,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_Fire_SelfImmolation",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 669,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_Heat_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_Fire_HeatOnFireDamage_Gloves_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MAG_Automaton_FireballShot_Recreate",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 1938,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 9786,
+              "target": "MAG_Legendary_Chromatic_Heat_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_TheChromatic_FireAttunement",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 3047,
+              "target": "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_TheChromatic_ChromaticAttunement",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "ContainerSpells",
+              "line": 3025,
+              "target": "Shout_MAG_TheChromatic_FireAttunement"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnFireDamage_Gloves",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 478,
+              "target": "MAG_Fire_HeatOnFireDamage_Gloves_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnTakingFireDamage_Amulet",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 498,
+              "target": "MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnInflictBurning_Boots",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 518,
+              "target": "MAG_Fire_HeatOnInflictBurning_Boots_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Fire_HeatOnWeaponDamage_Battleaxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 847,
+              "target": "MAG_Fire_HeatOnWeaponDamage_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WATCHER_Human_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 1114,
+              "target": "MAG_Fire_HeatOnWeaponDamage_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_SelfImmolation_Ring",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 490,
+              "target": "Shout_MAG_Fire_SelfImmolation"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheChromatic_Staff",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 988,
+              "target": "Shout_MAG_TheChromatic_ChromaticAttunement"
+            }
+          ],
+          "templates": []
         }
       ],
       "batch:MAG_WYRM_UndeadBane_GreatAxe_Passive": [
@@ -28572,6 +28799,244 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_Heat_Convergence_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "ToggleOnFunctors",
+              "line": 1525,
+              "target": "MAG_FIRE_HEAT_CONVERGENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_HEAT",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 5783,
+              "target": "MAG_Fire_Heat_Convergence_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnFireDamage_Gloves_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 1475,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 1484,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnInflictBurning_Boots_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 1501,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnWeaponDamage_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 2718,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_Fire_SelfImmolation",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 669,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_Heat_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_Fire_HeatOnFireDamage_Gloves_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MAG_Automaton_FireballShot_Recreate",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 1938,
+              "target": "MAG_FIRE_HEAT"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 9786,
+              "target": "MAG_Legendary_Chromatic_Heat_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_TheChromatic_FireAttunement",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 3047,
+              "target": "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_TheChromatic_ChromaticAttunement",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "ContainerSpells",
+              "line": 3025,
+              "target": "Shout_MAG_TheChromatic_FireAttunement"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnFireDamage_Gloves",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 478,
+              "target": "MAG_Fire_HeatOnFireDamage_Gloves_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnTakingFireDamage_Amulet",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 498,
+              "target": "MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnInflictBurning_Boots",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 518,
+              "target": "MAG_Fire_HeatOnInflictBurning_Boots_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Fire_HeatOnWeaponDamage_Battleaxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 847,
+              "target": "MAG_Fire_HeatOnWeaponDamage_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Fire_HeatOnWeaponDamage_Battleaxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_Fire_HeatOnWeaponDamage_Battleaxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WATCHER_Human_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 1114,
+              "target": "MAG_Fire_HeatOnWeaponDamage_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_SelfImmolation_Ring",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 490,
+              "target": "Shout_MAG_Fire_SelfImmolation"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheChromatic_Staff",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 988,
+              "target": "Shout_MAG_TheChromatic_ChromaticAttunement"
+            }
+          ],
+          "templates": []
         }
       ],
       "batch:MAG_WYRM_UndeadBane_GreatAxe_Passive": [
@@ -41877,12 +42342,6 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "hc9d38183g9de7g42c5ga1a1ge1a43683aa8f",
-          "text": "衣物",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "he775db24g6620g4a87gade9geef6c82dbd55",
           "text": "这件精心制造的长袍可以为你遮风挡雨。不过，它没办法对抗刀剑的戳刺。",
@@ -41893,12 +42352,38 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Robe_Body_1": {
       "code": "new entry \"ARM_Robe_Body_1\"\r\ntype \"Armor\"\r\nusing \"ARM_Robe_Body\"\r\ndata \"RootTemplate\" \"7ec40cde-4d96-4352-b93e-cdcab6383337\"\r\ndata \"ArmorClass\" \"10\"\r\ndata \"ValueLevel\" \"5\"\r\ndata \"ValueUUID\" \"4024ce6c-f02d-4d7c-8033-869ada06ef82\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"AC(1)\"",
       "line": 221,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h092c1109gdf31g42abga589gba29cb4be22b",
+          "text": "简易长袍",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h2b0fbc60gcf68g4bfcg9178gc409ce411637",
+          "text": "这件精巧制作的长袍既舒适又优雅。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Robe_Body_2": {
       "code": "new entry \"ARM_Robe_Body_2\"\r\ntype \"Armor\"\r\nusing \"ARM_Robe_Body\"\r\ndata \"RootTemplate\" \"467cca20-42bb-45cd-8eac-6ed49bbc2707\"\r\ndata \"ArmorClass\" \"10\"\r\ndata \"ValueLevel\" \"5\"\r\ndata \"ValueUUID\" \"f0307da3-feb7-40b0-bd62-18eea9167021\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"Boosts\" \"AC(2)\"",
       "line": 232,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h2fabdc52g640dg4b5fga59agb8d2d4d33646",
+          "text": "长袍",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "he775db24g6620g4a87gade9geef6c82dbd55",
+          "text": "这件精心制造的长袍可以为你遮风挡雨。不过，它没办法对抗刀剑的戳刺。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Cloth_Body_2": {
       "code": "new entry \"ARM_Cloth_Body_2\"\r\ntype \"Armor\"\r\nusing \"ARM_Robe_Body_2\"\r\ndata \"RootTemplate\" \"0f2e59b9-c244-4e3c-836e-4f1e7b755b12\"\r\ndata \"PassivesOnEquip\" \"ARM_MartialArtsLethality_2_Passive\"",
@@ -41939,18 +42424,6 @@
           "handle": "h2f1726afg3b86g4eb5g9751ga892fb4b0db9",
           "text": "半身甲 +1",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h8b9336a1ga079g4878g8d84g233d308e4613",
-          "text": "半身甲 +1",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h8bf0bdb5ge0adg4b45g8203g6912b983d664",
-          "text": "这件护甲的衬垫上缝着纹章符文，能为所有装备者献上保护的礼物。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
@@ -42016,18 +42489,6 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h7cbdce87g4363g4ff3g91bfg05e5b4b7ff2d",
-          "text": "金属手套",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h9ee0de95g1979g4ef5g9910gc6d4e2b4dd7e",
-          "text": "这双铁手套由锤制的纤薄钢铁制成，对于任何战士来说都是一笔不错的投资。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "he2062615g3114g4d02g8874gf42ee943246f",
           "text": "这双铁手套由锤制的纤薄钢铁制成，对于任何战士来说都是一笔不错的投资。",
@@ -42046,40 +42507,10 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "hba735506g9188g4c57gab70ga88fa6f85ad8",
-          "text": "耐色石暴君铁手套",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hc5ea94ecg5b07g4c7bgb1e2g9beff809cf65",
-          "text": "皮手套",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h1e6bc4dfgf842g4601gb414g85200c99fc03",
-          "text": "这些柔软的手套兼具灵活性和保护性。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h24b04323gd226g45a5gbc6ag4d079b7231f1",
           "text": "这些柔软的手套兼具灵活性和保护性。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h8a7254e3g99feg4c7agbef4geda5afc4df25",
-          "text": "戈塔什的威严铁手",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd4ef6692gd3f9g4d02ga219g960e056130cc",
-          "text": "经过处理的兽皮镶嵌在手套内部，为恶劣的气候提供了一些保护，不过也就仅此而已。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -42097,12 +42528,6 @@
       "code": "new entry \"ARM_Boots_Leather\"\r\ntype \"Armor\"\r\nusing \"_Foot\"\r\ndata \"RootTemplate\" \"969bab00-b269-46a5-a7e9-dd4887814719\"\r\ndata \"ValueLevel\" \"1\"\r\ndata \"ArmorType\" \"Leather\"",
       "line": 739,
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h2d58ca15gb8efg455fgacefg0443a7bd74a4",
-          "text": "灵吸怪皮靴",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "hb6225389g5245g4fcbg879egda127c83b5d1",
@@ -42153,7 +42578,20 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Hat_Rich": {
       "code": "new entry \"ARM_Hat_Rich\"\r\ntype \"Armor\"\r\nusing \"ARM_Hat\"\r\ndata \"RootTemplate\" \"4d2e0931-3a01-4759-834b-8ae36749daab\"",
       "line": 869,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h4e625300g5142g4cf4gba19gcbce386bd60a",
+          "text": "过时的帽子",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h1da04ce3gdf1ag4001g9bf4g37544cd6440f",
+          "text": "从这顶帽子的审美来看，这应该是个衣着过时、而且还养了很多只猫的冒险者。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Hat_Wizard_A": {
       "code": "new entry \"ARM_Hat_Wizard_A\"\r\ntype \"Armor\"\r\nusing \"ARM_Hat_Rich\"\r\ndata \"RootTemplate\" \"07ad0e9f-7fb4-418f-a1ef-06b431c252be\"",
@@ -42197,110 +42635,14 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h04642693g2768g4b68g884bg553d23cc21ca",
-          "text": "黄金纹章盔",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h319c9c1dgc0fag484bgb08agfcb5ea53ce93",
-          "text": "守望者头盔",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "h3ccc05d8gcdcdg427ag8f7dg445dd9b22c30",
           "text": "头盔",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h872e162agc7a0g477dga46bg24a2af7afdae",
-          "text": "焰拳头盔",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h980496a0gf032g46a7gac30g0576a7284fda",
-          "text": "卡尔萨斯王冠 ",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd4d573efgf7c4g4241g8b19ga5bf0380d5ba",
-          "text": "异星翼盔",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hdfe142e0gb461g4d3fga6d3g7a15fd5f646a",
-          "text": "焰拳头盔",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he25665e9g1ec1g480fga8bfgc9e7161c936c",
-          "text": "守望者头盔",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfcf0dccdg6787g4ae1ga605ged76b9bb1b74",
-          "text": "焰拳头盔",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h0d2b1b1bg6e5eg4d70gb6ccg054d7481e0fb",
-          "text": "朴实无华却又令人生畏，这顶头盔表达了焰拳激起的寂静无声的崇高，以及同等程度的悄无声息的恐惧。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h0f6fde4eg0ba0g4718g9ceag4a53e734232c",
           "text": "这个头盔里的衬垫早就已经磨损了。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h352e4638gd117g4503gacd6gd461d4b58a33",
-          "text": "这顶头盔的设计总结了执法者所处地位的残暴暗杀。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h41552332g87d1g4b75ga6c4g89f24d01969d",
-          "text": "朴实无华却又令人生畏，这顶头盔表达了焰拳激起的寂静无声的崇高，以及同等程度的悄无声息的恐惧。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h56c747c1g90c3g4210gbd07ga4233257af43",
-          "text": "这个头盔里的衬垫早就已经磨损了。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h638c910cgfbb8g488bgbdecg2d1ee38dff80",
-          "text": "这个曾经精致的头盔被时光和使用磨损了，感觉就像过去的一个幽灵。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hb6e378d6g1efdg446dgafd3g43218a656a56",
-          "text": "这个头盔里的衬垫早就已经磨损了。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hbefa84fcgd9bag41d7ga10fg8ee289b13f63",
-          "text": "跟金色的龙鳞一样坚硬。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hdd6884ccg9cdcg43f6gaf6egeeaae055ce91",
-          "text": "仿佛在天堂般的原野上伸展翅膀一样美妙。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -42347,6 +42689,12 @@
           "handle": "hc78a5a1cg68f8g466egba64gfde4b8299fcf",
           "text": "披风",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h45ba7ecdg8667g4967gb56bgd407a363dd20",
+          "text": "这件披风由厚羊毛编织而成，整体而言比较结实，只是穿起来稍微有些僵硬。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -42366,8 +42714,14 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h18e9e45dgeb5cg4b03g9cd9gaa739a7f5ce8",
-          "text": "戒指",
+          "handle": "hf81d2a49g5d6fg4bc5g8a5dg89ba257c8fdd",
+          "text": "黯淡的戒指",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h85245a33gac38g4b0fg837dg91cc1a844428",
+          "text": "一枚被锈迹损坏的廉价戒指，上面还有因疏忽照顾而泛起的一层薄绿锈。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -42388,32 +42742,14 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h517e1f21gb0a4g48dbgb689g74b6880d6087",
-          "text": "项链",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hcacd3163ge347g42c7ga2c4gbae174d98275",
-          "text": "狗项圈",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd06dc751g98afg43b0gbb22g8e3991ca2094",
-          "text": "狗项圈",
+          "handle": "h5fb0fffbg3a20g41b1g93f5g8feb848281e4",
+          "text": "白银护符",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
-          "handle": "h6876946fg99a1g4a62gb840g3960d89d5002",
-          "text": "大型犬使用的一条老旧皮项圈。铭牌上刻着\"默娜\"这个名字，旁边环绕着无数难以理解的符文。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "ha5cebb79g762cg4649g9009g7fd881d04c7c",
-          "text": "闻起来有一丝锈味，不过看起来还是很时尚的。",
+          "handle": "h9fc54a18g7aefg489fg9ffdg61742359a5a6",
+          "text": "粗短，还有些过时，不过完全是由锻银制成的。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -42421,7 +42757,20 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Amulet_Bronze": {
       "code": "new entry \"ARM_Amulet_Bronze\"\r\ntype \"Armor\"\r\nusing \"ARM_Amulet\"\r\ndata \"RootTemplate\" \"fda631e5-83f5-4ae4-b28f-cf4da102e3be\"",
       "line": 1265,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h64170440gfc33g495aga927g105d138e7c8f",
+          "text": "青铜项链",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hc9b7d9adg3d25g4ca9gb836g5ebe0b84466e",
+          "text": "尽管这条项链看起来闪闪发亮，闻起来却有一股特殊的锈味。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Amulet_Necklace_A_Bronze_Green": {
       "code": "new entry \"ARM_Amulet_Necklace_A_Bronze_Green\"\r\ntype \"Armor\"\r\nusing \"ARM_Amulet_Bronze\"\r\ndata \"RootTemplate\" \"8bba4a7c-a7df-4d1f-b202-286522a028fa\"",
@@ -42429,50 +42778,14 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h550c139dg68e4g4b36gbf3ag2dcabde9db9a",
-          "text": "洛山达护符",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "h70567f6cg2709g4446gab09g718d19a18a4a",
           "text": "暗淡的坠饰",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h9310aa90g5d46g4346g992eg95c0a49b0a0b",
-          "text": "洛山达护符",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfd6df087g2e4bg4c85ga815gcbe68c4c3c5b",
-          "text": "至上真神护符",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h32bccb5cg7464g4af1gbcf7g17c2cdebde28",
-          "text": "这些可怕饰品是和至上真神异教一起传播开来的。虽然骷髅和三角都是用便宜的锡镴制成，但传言说那红色手印却是真实来自牺牲仪式的鲜血。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
           "handle": "h32fa8df7g4418g4350gb0d8g9d75207bc984",
           "text": "斑驳的绿锈正在慢慢侵蚀这个昔日的青铜坠饰。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h80c18d9cg78e9g4b54g958egf613f54bf2f8",
-          "text": "随着至上真神教团的兴起，这些吓人的小饰品也开始陆续出现。颅骨和三角是由廉价白蜡制成的，不过谣言暗示上面的红手印完全是由仪式祭品的鲜血印上去的。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "ha9cdb3e4g3d91g4afbga176gf9d7f9965fe3",
-          "text": "这些可怕饰品是和至上真神异教一起传播开来的。虽然骷髅和三角都是用便宜的锡镴制成，但传言说那红色手印却是真实来自牺牲仪式的鲜血。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -42493,92 +42806,8 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h2f00baacg65a1g4311g81f3g17c1f230ffc2",
-          "text": "米尔寇之盾",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h4fcb2f56g88e1g459dgaacdg5abe8fb3b1c9",
-          "text": "尖刺盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h77a7efc3g122cg4c02ga111gf7d29451c0fe",
-          "text": "月亮提灯",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h7c2004b4g5b2bg432dgac67gbe82667563be",
-          "text": "地精盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hb2bf3758g2e48g4177g9a42g9759678c00b4",
           "text": "镶钉盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hcbeec199g37fbg46ccgbdb9g779ef7ca3866",
-          "text": "铁条盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd3d6cdf5g974bg4331ga603g0982ac309309",
-          "text": "废木盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd8834ec7gb701g412fg882cg33f725772ad5",
-          "text": "木盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf027b6d2ga396g44e0gb178gf35b7f590c20",
-          "text": "铁条盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf781f0d0g7504g408eg8672g68c2c25d8ca0",
-          "text": "木盾",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf9473102g2542g4aa6g89a6g3ab9c3313c09",
-          "text": "盾牌",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h035bc229gefb8g414ag8967g44d4dc92ee70",
-          "text": "这张用木桌改装而来的盾牌上插满了粗长的钉刺。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h1a61f361g4361g45c8ga8cfgf61d882a8064",
-          "text": "鲜血飞溅在这面盾牌上 —— 里外都有。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h299bcebcgd4a4g42c0gaf5fg4ef7bee9f305",
-          "text": "这个厚实的橡木盾用粗糙的锻铁框加固过。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h4c45ad91gd978g400dgba90g2647ae012595",
-          "text": "这个厚实的橡木盾用粗糙的锻铁框加固过。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -42586,43 +42815,26 @@
           "handle": "h7062f2f4g8caeg46a5g8a5ag3ca513d2c541",
           "text": "盾牌这一面的颜色要稍微亮一些 —— 就好像有一部分被切开并替换过了。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h7677dc32g2fa1g4ccegbdf0g3016037ac6d9",
-          "text": "这个木质盾牌的前面画着一个朴素的手形符号。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h93f4e27cg085fg4af8g8520g64eb9b33225e",
-          "text": "这个木质盾牌的前面画着一个朴素的手形符号。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h9c41fb07g02f0g456bga10dg7598ad0b12f3",
-          "text": "尽管有些缺口和凹痕，你依然能在盾牌表面辨认出一朵花的褪色图案。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hdf581df4g7367g4d29gaee4g7f162633f29c",
-          "text": "这面粗糙的木盾是由废金属条固定的，显然是匆忙间拴在一起的。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hf7fc0e6fgba53g4891g8aeag90d76b25b21e",
-          "text": "这个被再利用的桌子部件上有粗长的木刺突起。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_WoodWoad_Shield": {
       "code": "new entry \"ARM_WoodWoad_Shield\"\r\ntype \"Armor\"\r\nusing \"ARM_Shield\"\r\ndata \"RootTemplate\" \"41b07341-1bf3-450d-9303-377c035c09ac\"\r\ndata \"ValueOverride\" \"5\"",
       "line": 1520,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h21299108g7b83g492cg8927g1d5a3b634815",
+          "text": "有机盾牌",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h3e84e31dgd6a6g49a1g9c9fg7dd3d0790136",
+          "text": "这三个小树桩构成了一个独特而有用的盾牌。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Shield_1": {
       "code": "new entry \"ARM_Shield_1\"\r\ntype \"Armor\"\r\nusing \"ARM_Shield\"\r\ndata \"RootTemplate\" \"cb2d6c27-ec29-4555-adf2-41e8c1952439\"\r\ndata \"ArmorClass\" \"3\"\r\ndata \"ValueLevel\" \"5\"\r\ndata \"ValueUUID\" \"a229f048-70b0-4b0c-88cb-29b5c6bdb2d0\"\r\ndata \"Rarity\" \"Rare\"",
@@ -42630,32 +42842,8 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h10945726g11c9g4a46gb4b2g8b283d008f0b",
-          "text": "镶钉盾",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h27034815g3904g49b2g9593g29af0a3db3f7",
-          "text": "盾牌 +2",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h83445a0ag0123g47deg8e3eg8175379d20dc",
-          "text": "镶钉盾",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hd72234d6gc169g4d03gb8e0g6738f4ad2e52",
           "text": "盾牌 +1",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hda92bfeag21cfg4778gb900gb95ac6b783b7",
-          "text": "这面牢固的盾牌被打磨地闪闪发亮。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -43432,12 +43620,6 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "hf0e00f9bg15dag4576ga301g18c52e2d947d",
-          "text": "战斧",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h69b44e9ag222eg4350g97b1g65b5c8e3ef82",
           "text": "微小的划痕破坏了金属的外表 —— 这是某人反复打磨这把斧子的证明。",
@@ -43448,39 +43630,7 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Dagger": {
       "code": "new entry \"WPN_Dagger\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"569b0f3d-abcd-4b01-aaf0-979091288163\"\r\ndata \"Damage Type\" \"Piercing\"\r\ndata \"Damage\" \"1d4\"\r\ndata \"ValueScale\" \"0.5\"\r\ndata \"Weight\" \"0.45\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_PiercingThrust)\"\r\ndata \"Weapon Group\" \"SimpleMeleeWeapon\"\r\ndata \"Weapon Properties\" \"Finesse;Light;Thrown;Melee;Dippable\"\r\ndata \"Proficiency Group\" \"Daggers;SimpleWeapons\"",
       "line": 73,
-      "templateStatuses": [
-        {
-          "uuid": "0b9f4c65-91a4-4e90-9d2e-026e516e88ca",
-          "status": "MAG_WEAPON_BOND",
-          "offset": 2628042,
-          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "uuid": "1667126c-fd47-4e83-919b-c7534081b9ad",
-          "status": "MAG_WEAPON_BOND",
-          "offset": 2731907,
-          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "uuid": "9e6d5d59-e582-454f-a4e5-6dfffb1bfc9b",
-          "status": "MAG_WEAPON_BOND",
-          "offset": 3978954,
-          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        }
-      ],
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h13e81505g180bg48ccga6f9gad79750c62a6",
-          "text": "匕首",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h216ffaeaga2c0g48b4g836bg5be6dfb1f58d",
-          "text": "匕首",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "h3d7a0345g2af5g4bb9gb592gb72fb43588b8",
@@ -43488,77 +43638,30 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h741b078fgc810g4c60ga0f1gdee29d860133",
-          "text": "第一滴血匕首",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd35300deg6d63g430bgbc6eg7b707b80d943",
-          "text": "吸血鬼匕首",
-          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hef81246egb9c6g4a54gaa91g878377e6bcb3",
-          "text": "耐色石镶嵌匕首",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf4cbdab5ga75bg461bg870cg95f7556f7c41",
-          "text": "多洛的匕首",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hff3d4bd9g1ddbg4995gbf94gb5d4de191503",
-          "text": "巴尔信徒匕首",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h3a0bae99gbb93g4eb1gbcf4g7a84f40cc071",
-          "text": "谋杀之王并非生来就是王者。他曾经只是一个微不足道的杀手。当巴尔第一次在一条博德后巷里洒下鲜血时，它滴落在地面上，久久没有散去。在他飞升的时候，这一滴干涸的血迹生长了、扭曲了 —— 变得锋利无比。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h974ef23ag5a5fg4a5ag84daga391e3ab1f6d",
-          "text": "这支匕首的手柄光滑而闪亮，锯齿状的刃锋打磨得又薄又残暴。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "ha4feb68fg9057g4b10gb4e9gc1a3ec8dd280",
-          "text": "游荡者最爱的玩具。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "ha9748042g537dg4a9ag8264gdabb464dd84b",
           "text": "游荡者最爱的玩具。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hb54f07f1g581fg436fg8eceg0599170e41d4",
-          "text": "直刃，其中一个刃是锯齿状的。这种武器可以直观地反映出可以造成的伤口类型。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "he48ad3c5g84c9g4e2dg94e5g40b1ccfb98ba",
-          "text": "谋杀之王并非生来就是王者。他曾经只是一个微不足道的杀手。当巴尔第一次在一条博德后巷里洒下鲜血时，它滴落在地面上，久久没有散去。在他飞升的时候，这一滴干涸的血迹生长了、扭曲了 —— 变得锋利无比。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         }
       ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Dagger_Shar": {
       "code": "new entry \"WPN_Dagger_Shar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger\"\r\ndata \"RootTemplate\" \"258ce9f3-3f32-4546-ae6e-196b3e8e91b5\"",
       "line": 86,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h3d7a0345g2af5g4bb9gb592gb72fb43588b8",
+          "text": "匕首",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "ha9748042g537dg4a9ag8264gdabb464dd84b",
+          "text": "游荡者最爱的玩具。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Flail": {
       "code": "new entry \"WPN_Flail\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"9eadef92-5dd0-408e-9b55-1cf791cafe9d\"\r\ndata \"Damage Type\" \"Bludgeoning\"\r\ndata \"Damage\" \"1d8\"\r\ndata \"ValueLevel\" \"3\"\r\ndata \"Weight\" \"0.9\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_ConcussiveSmash);UnlockSpell(Target_HinderingSmash)\"\r\ndata \"PassivesMainHand\" \"Overwhelm\"\r\ndata \"Weapon Group\" \"MartialMeleeWeapon\"\r\ndata \"Weapon Properties\" \"Melee;Dippable\"\r\ndata \"Proficiency Group\" \"Flails;MartialWeapons\"",
@@ -43566,20 +43669,8 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h12bb89ffg9385g4672g9737g244d3630c3de",
-          "text": "链枷",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hcdb2202bgbc67g4311gbad9gbe7fd688d2ce",
           "text": "链枷",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h289aa222gd59bg432dg9100g6467cda85047",
-          "text": "一片褐色脑组织还倔强地黏在其中一根尖刺上。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -43594,12 +43685,6 @@
       "code": "new entry \"WPN_Glaive\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"99f3b2d9-e03d-4cd5-9a67-5435a95682da\"\r\ndata \"Damage Type\" \"Slashing\"\r\ndata \"Damage\" \"1d10\"\r\ndata \"WeaponRange\" \"250\"\r\ndata \"ValueLevel\" \"4\"\r\ndata \"Weight\" \"2.7\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Rush_SpringAttack);UnlockSpell(Target_Slash_New);UnlockSpell(Shout_Steady)\"\r\ndata \"Weapon Group\" \"MartialMeleeWeapon\"\r\ndata \"Weapon Properties\" \"Heavy;Reach;Twohanded;Melee;Dippable\"\r\ndata \"Proficiency Group\" \"Glaives;MartialWeapons\"",
       "line": 121,
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h43852b2dgb57cg4fdbg82ceg4ee30026fea2",
-          "text": "长柄刀",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "hccdd4592g86aag4319g8d8eg8dbe5b8cb980",
@@ -43625,18 +43710,6 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h2d3f9080g6a76g4388g8c8eg714db6a50391",
-          "text": "巨斧",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hbe13f1c0g05e1g48c9g9446ga2fbbc25d917",
-          "text": "一种相对朴素的巨斧，由粗制的木头和磨尖的烙铁制成。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "hf270fdb7g8cf0g4c62gbf15g6ef656909c8b",
           "text": "这把斧子的木质手柄上雕刻着长方形图案，不过几乎快被盔甲护手给磨掉了。",
@@ -43655,27 +43728,9 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h5592fbfagf71fg4bd4gab58gd17bc25b4869",
-          "text": "巨剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h93d2bd53gdc17g4571g9edbgca1ab710d225",
-          "text": "一枚符文蚀刻在这柄精巧铸剑的基座，代表它是出自矮人铁匠的作品。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "hab6f5de3gc76fg4832g81bbgf1c21bdea4f9",
           "text": "这把剑的护手是用细细的绳子随意固定起来的，挥舞的时候会微微晃动。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd05578f3g91a4g4e50g8c28g925b96cecebf",
-          "text": "数不清的磨石将这把剑的剑刃磨地几乎像纸一样薄。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -43691,27 +43746,9 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h8a73ad74g5a1ag4a03g9674g4a29413e5194",
-          "text": "长戟",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hcd829a70g1af4g426bgb34fg9d779758c4fc",
-          "text": "收费员长戟",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h24bb9d00g5135g439fg8b20ga446e2fbba19",
           "text": "固定在长戟顶端的部分尖刺被折断了，只留下一个残暴的倒钩。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hc9f980d5g8016g44c2g9f7dg0b86187de5ee",
-          "text": "长戟的尖头上布满了黑黑的灰尘。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -43722,56 +43759,14 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h34c6a789g67e5g4203g8112g1594c6c15410",
-          "text": "手术骨锯",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h3920e518gf7d6g469cg9b19g21865f439e97",
-          "text": "幽影诅咒伐木斧",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h49b42906g558ag48aag892bgc6b3c793d10d",
-          "text": "骨锯",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h9dbdc6abgd386g4c84gb8aeg19823d2ed98a",
-          "text": "手斧",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hb8347b32g7aa4g42f9gaa6cgc9fb366ed6e8",
           "text": "手斧",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hff9b3655g1ffcg499bg9126g0c5fa95421b5",
-          "text": "幽影诅咒伐木斧",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h8e049e36g3ff9g4686g9cf3g8fe866c8bced",
-          "text": "锯齿又钝又锈，在一层凝固黑色血液的覆盖下，它美丽的金属工艺几乎难以看见。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
           "handle": "h9bd02595gcd36g41bfgaac3g080dc51672ce",
           "text": "一把简单的短柄斧，因为砍伐树木或是骨头，稍微有些钝。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hc760986eg31dcg4b9bg8855g3e0cfd073e56",
-          "text": "锯齿又钝又锈，在一层凝固黑色血液的覆盖下，它美丽的金属工艺几乎难以看见。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -43783,12 +43778,6 @@
         {
           "field": "DisplayName",
           "handle": "h7d7a9a83g030cg442fg9ad3g9ce170d655cc",
-          "text": "手弩",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hac8a4c35gc18eg4ecbg881eg95fc06bd24c1",
           "text": "手弩",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
@@ -43806,12 +43795,6 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h2020ac34gc4bbg4bedg8406g1a12c83637d2",
-          "text": "重弩",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "h47088ff1gcaceg40dfg809bg97f51070dd94",
           "text": "重弩",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
@@ -43827,18 +43810,25 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_HeavyCrossbow_B": {
       "code": "new entry \"WPN_HeavyCrossbow_B\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow\"\r\ndata \"RootTemplate\" \"6af59cba-cc38-4511-9c3b-75caac4b96b5\"",
       "line": 236,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf51694aega5f3g4e16g9b98gdc8fe9eb4a55",
+          "text": "重弩 +1",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h697df968g3525g4323g9cbeg6787e487f363",
+          "text": "尽管这把弩很重，但弩机却能很轻易地复位。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Javelin": {
       "code": "new entry \"WPN_Javelin\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"0a7adc8d-b561-4f81-a8f2-ec07b5d54955\"\r\ndata \"Damage Type\" \"Piercing\"\r\ndata \"Damage\" \"1d6\"\r\ndata \"ValueScale\" \"0.3\"\r\ndata \"Weight\" \"0.9\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_PiercingThrust)\"\r\ndata \"Weapon Group\" \"SimpleMeleeWeapon\"\r\ndata \"Weapon Properties\" \"Thrown;Melee;Dippable\"\r\ndata \"Proficiency Group\" \"Javelins;SimpleWeapons\"",
       "line": 241,
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h2250b304g9905g4d54ga77fgfcb368fb53c7",
-          "text": "投枪",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "h43d23196g4632g4efbg824cg3bd3019eba42",
@@ -43859,12 +43849,6 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "hb82ee1fag93d5g4f5cg851fgf442bfb9691d",
-          "text": "轻弩",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hcc65614bg45ffg49b3gb12fgc056c34ee37b",
           "text": "轻弩",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
@@ -43883,12 +43867,6 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "ha41eeebdgd383g4e25g8bbcg940c2e2a59ee",
-          "text": "轻型锤",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hae485f52g1da6g4664gb17egbb3a224b1e45",
           "text": "轻锤",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
@@ -43897,12 +43875,6 @@
           "field": "Description",
           "handle": "h3921b421gcc2bg4d67gbc65gbdf9e9e153b1",
           "text": "一个铁匠的骄傲与欢喜，为参加战斗而重新改装过。因为多年待在锻造炉里，它的钢头已经失去了光泽。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h810a7048g6003g4a5cg817dg41f5ae175933",
-          "text": "经过多年的高温锻打，这把锤子的两面都稍微有些凸起。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -43915,18 +43887,6 @@
           "field": "DisplayName",
           "handle": "h5d2dbe01ga65dg4c76g80a5g81a83ab553dd",
           "text": "长弓",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h958f9eddg2e61g4ab3g8eeegf2cc12261ca0",
-          "text": "长弓",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h0d0efda2gd82cg4a21g86cag9ce09554d595",
-          "text": "这把修补过的弓是用树液黏在一起的，外面还有布条包裹，拉动起来并不是很理想。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -43943,36 +43903,6 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h3a251568gbf2ag4fa5gb884g48b57f4732bb",
-          "text": "手动吸血器",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h3b2f7a2eg0563g4b6agbc83ge1c46616a559",
-          "text": "长剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h61f1a6c9g616dg4ca4gbfbcg9c36a7128b67",
-          "text": "长剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hcc6042fbg1f01g4770g8187g0ede0b0263b7",
-          "text": "长剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf36960fbg3aa8g4f8fg8585gaf70d72e826d",
-          "text": "外科医生水蛭",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hfb60d298g3e34g4038g9b1bg9875e92ef98d",
           "text": "长剑",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
@@ -43981,18 +43911,6 @@
           "field": "Description",
           "handle": "h0e835080g139eg4f43g8a5cgc42ca3be203e",
           "text": "一把普通的剑，在新手和战痕累累的手中传递。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hc0d70473g6467g4067g8584g473c2cf77108",
-          "text": "血液和岁月已经锈蚀了这台机器。不过只要好好扭动一下，这台放血装置的刀片依然可以旋转。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hc2379da7ga5c7g47e2g8682gb6c902933185",
-          "text": "一把平凡无奇的剑，在新人和老兵间代代相传。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -44008,27 +43926,9 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h7aaaa240g6996g4159g9852gfbdcde235e98",
-          "text": "钉头锤",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfacc6ef7g48dbg4d87g9972gfaa9c68bce14",
-          "text": "钉头锤",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h5d05aa7ag3d7dg4285g9a17g53d50f806caf",
           "text": "钉头锤上的铁尖刺大多是弯曲的。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hea0c24fdgbc72g4b5dga656g9b07d822a191",
-          "text": "一簇毛发在钉头锤的锯齿尖刺基座上结成了块状。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -44044,27 +43944,9 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "ha1e2acccgbcd7g47ccgb609g8d00f475f823",
-          "text": "长矛",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hb60a428fgf9bbg4399ga2bfg1f582b6a53f3",
-          "text": "破碎的长矛",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "hc83ada1ag1557g4d2dg9b63g98a76daa1738",
           "text": "这支长矛的宽钢头被反复弯折过，然后又重新捶打成原来的形状。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd231228eg5c0dg4336g8d7fg3751ab6230a4",
-          "text": "这支长矛的尖头磨损弯折了，既不适合士兵也不适合小流氓。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -44075,62 +43957,8 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h0bc5c3dcg8c78g4067gb590g7d5c5f497819",
-          "text": "法杖",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h14450088g7bb1g4d02gb86dge0a7bc164b4c",
-          "text": "法杖",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h38a28aefg35ebg4642gb09ege1c4cb5f95eb",
-          "text": "法杖",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "h3dd5273bg1a55g4a75g9f7cgb8d89897de01",
           "text": "长棍",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h407f3ec2g6187g4543gbea2gdd5cf0321d93",
-          "text": "法杖",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h9c35c86cgdef7g4f84ga94fgd44bf29a0963",
-          "text": "法杖",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hc5b45d5fg4ab8g4f39g95d3g7cee9c105bc6",
-          "text": "月之少女法杖",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd4b4f193g0e7bg452cg8297g5e2e9c526ee4",
-          "text": "破碎的长棍",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h2fd0d8a9gd2fag4a96g9f63gc889b0e04f5c",
-          "text": "银色的丝线弯弯绕绕地穿过了这根橡木法杖的纹理。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h36cd7a4dgc905g40eag96b0g22bfe768174c",
-          "text": "这块镶嵌在法杖顶端的银金矿打磨得很尖利，这样一来就能\"刺穿魔网本身\" —— 至少是象征性的。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -44138,54 +43966,6 @@
           "handle": "h4579b12bg8b4ag42ddga1bcg31626ef54713",
           "text": "有人在这块硬木上刻下了27条细线。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h641020f9ge5c0g439bg9d5bgdefc6e0e4622",
-          "text": "这根灰烬杖顶部有阿祖斯印章风格的译文，尽管没有仅限于法师使用。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h7a49b0aage01cg4d2cgbe80g4c8ed49f8cce",
-          "text": "易碎、弯曲的木头让这根长棍更适合生火，而不是打仗。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h880c1a64g47eag453fgb106gdc58457bbd41",
-          "text": "多节、指状的树根将法杖顶端的宝石包裹了起来。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h8bb8412bge6e4g4f1ag913eg4b270081321f",
-          "text": "这根法杖是由螺旋形白桦树制成的，里面有魔法的力量在骚动。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h93cc07cegb7b4g477ag96f6gf75b68df04f0",
-          "text": "这块镶嵌在法杖顶端的银金矿打磨得很尖利，这样一来就能\"刺穿魔网本身\" —— 至少是象征性的。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd2fd9d2dg3aeeg4579g9194g42397142ccbf",
-          "text": "这根法杖上带有蓝色镶嵌物和月亮型的装饰物，代表它会在塞伦涅的神职人员之间广泛应用。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "he4b1ed58g9503g4551gba4eg1529f46f0b87",
-          "text": "这块镶嵌在法杖顶端的银金矿打磨得很尖利，这样一来就能\"刺穿魔网本身\" —— 至少是象征性的。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hed4fffcag0b59g447eg84a5g05cc8c838736",
-          "text": "镶嵌在法杖顶端的银金矿打磨得很是尖利，让它能够\"刺穿魔网\" —— 多么美好的寓意。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -44200,26 +43980,8 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "hc4891452g18acg4c57g88d0g36be1b12cd43",
-          "text": "刺剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd3ae2e74ge52bg4eabg88f6g77a98a8c3a2e",
-          "text": "传奇刺剑",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h010291f5g9c7fg4fe2ga3dag35ba868ec53d",
-          "text": "一把细长却很致命的剑，深水城贵族的最爱。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h39efb7b5ge7e8g4430ga26fgfeedc55080c6",
           "text": "一把细长却很致命的剑，深水城贵族的最爱。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
@@ -44236,30 +43998,6 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h5328279cgd86fg44fbg85b6g52f550dd79a5",
-          "text": "弯刀",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h710b31eagf06dg44aaga32dg9cfd66736cbb",
-          "text": "短弯刀",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf7dc19e7g4a07g4755g8e11g01fd98fcfba3",
-          "text": "火元素执政官的燃烧弯刀",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h0ef95e3cge523g4106g8699g79242a392af6",
-          "text": "这把人造短弯刀显然是按照卓尔的样式仿制的，但质量却远远不及正品。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "hd6fd3501g8d94g4b95g8103gf5a14d6b10e8",
           "text": "这柄人类所造的弯刀远远没能模仿出卓尔弯刀的品质。",
@@ -44270,18 +44008,19 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Scimitar_Shar": {
       "code": "new entry \"WPN_Scimitar_Shar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar\"\r\ndata \"RootTemplate\" \"afdc3411-7dad-4483-8ee1-e6a8f37b3ee4\"\r\ndata \"Damage\" \"1d8\"",
       "line": 415,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h26a3cb9dg5287g4c60g9b02ga7f8775bf638",
+          "text": "弯刀",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortbow": {
       "code": "new entry \"WPN_Shortbow\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"c5403c1d-f372-43e1-927a-9189e9e3545d\"\r\ndata \"Damage Type\" \"Piercing\"\r\ndata \"Damage\" \"1d6\"\r\ndata \"Damage Range\" \"3000\"\r\ndata \"WeaponRange\" \"1800\"\r\ndata \"ValueScale\" \"0.5\"\r\ndata \"Weight\" \"0.9\"\r\ndata \"Slot\" \"Ranged Main Weapon\"\r\ndata \"Projectile\" \"ff93ba9c-124c-454e-ac8c-436c136bcef2\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Projectile_HamstringShot)\"\r\ndata \"Weapon Group\" \"SimpleRangedWeapon\"\r\ndata \"Weapon Properties\" \"Ammunition;Twohanded;Dippable\"\r\ndata \"Proficiency Group\" \"Shortbows;SimpleWeapons\"",
       "line": 421,
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h0b77ac7agcfb5g42f6gaf69g3bd1d08b6005",
-          "text": "短弓",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "h37c15e75ge5b3g449ag8cb5g8c307fb00a6b",
@@ -44302,36 +44041,6 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h09d50828g65b6g46dcgb7ebgd802ac54d072",
-          "text": "短剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h37f963d9gbdccg41b9gbca8g5959cf8d6088",
-          "text": "短剑",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h4ca72dafge69eg4c40gb210g6e49b7d527a7",
-          "text": "外科医生针管",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h69bb2c5cg98feg4693gb38age4ff35b30a81",
-          "text": "手术针管",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hc9dbee00gcbccg4b72ga74agdbf624ead330",
-          "text": "短剑",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "hca4ed5f8g369fg4585g8fcbgd34da529bb26",
           "text": "短剑",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
@@ -44341,18 +44050,6 @@
           "handle": "h5b814b4ag02d9g4ec1gb590g326f259b4b7f",
           "text": "一把普通又有用的剑，冒险者、窃贼和守望者等等的喜欢带在身上。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h6819da0cga7d8g4b47g8c63g7363ff72e676",
-          "text": "注射器长针上的黄绿色渗出物干涸了，让你产生了一种清晰又直观的印象：这个医疗设备从未用于治疗任何人。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h719a5972geac7g48f7gbcacg1de10d666bc5",
-          "text": "一把普通又有用的剑，冒险者、窃贼和守望者等等的喜欢带在身上。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -44360,12 +44057,6 @@
       "code": "new entry \"WPN_Sickle\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"50d677ed-3a0e-40e9-8291-ee6823af5672\"\r\ndata \"Damage Type\" \"Slashing\"\r\ndata \"Damage\" \"1d4\"\r\ndata \"ValueScale\" \"0.3\"\r\ndata \"Weight\" \"0.9\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_Slash_New)\"\r\ndata \"Weapon Group\" \"SimpleMeleeWeapon\"\r\ndata \"Weapon Properties\" \"Light;Melee;Dippable\"\r\ndata \"Proficiency Group\" \"Sickles;SimpleWeapons\"",
       "line": 451,
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "ha6d605c3g44e0g4255ga304g5e48013a7aea",
-          "text": "镰刀",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "hb46823d7ga019g4c0dg9fcfgefd05b0d7166",
@@ -44386,32 +44077,8 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h4b6eb73dg448eg443aga2f9g31e1da139f93",
-          "text": "短矛",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h6b7d1475g95d6g4b57ga3f5gb65a56f2593c",
-          "text": "短矛",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h8c6937d4g5fd9g4a1bg967cg1f152f435755",
-          "text": "塞伦涅信徒短矛",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "he2964589g6ba4g44d7gb4b2g1cc5962e5fe6",
           "text": "短矛",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h455bebe0gfa2eg4efcg8004g0ec4f35f8ac9",
-          "text": "一支很有年代感的短矛，它那经历过数十场战争的钢头上留下了不少伤痕。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -44428,21 +44095,9 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h0a248023ge29fg47cdgacecg6200602c8e17",
-          "text": "三叉戟",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "h6458e539ge7a0g4ae7g8d9bgdd6b55789e5d",
           "text": "三叉戟",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h89a72b67gf945g4086gadc1g6194698683f8",
-          "text": "水元素执政官三叉戟",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
@@ -44463,12 +44118,6 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h73bc21c6gf095g436dgb5b3gc57bc40bd1e3",
-          "text": "战锤",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h3f83b3aegfae5g4ca8g9effgf9e6030d533c",
           "text": "从重量判断，这把锤子明显缺乏保养。",
@@ -44480,12 +44129,6 @@
       "code": "new entry \"WPN_WarPick\"\r\ntype \"Weapon\"\r\nusing \"_BaseWeapon\"\r\ndata \"RootTemplate\" \"a088775a-8f75-42f2-aa74-76a3f80701fa\"\r\ndata \"Damage Type\" \"Piercing\"\r\ndata \"Damage\" \"1d8\"\r\ndata \"ValueLevel\" \"3\"\r\ndata \"Weight\" \"0.9\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_CripplingStrike);UnlockSpell(Target_PiercingThrust);UnlockSpell(Target_HinderingSmash)\"\r\ndata \"Weapon Group\" \"MartialMeleeWeapon\"\r\ndata \"Weapon Properties\" \"Melee;Dippable\"\r\ndata \"Proficiency Group\" \"Warpicks;MartialWeapons\"",
       "line": 523,
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h540bc722g4795g4ee8gb0cbg10101e4d70d5",
-          "text": "战镐",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "h8560977dg5a98g4f55gbbc5g3b52682fee2e",
@@ -44527,12 +44170,6 @@
           "handle": "hdab561d7ga636g4722g9b56g6d4e9a6cc912",
           "text": "匕首 +1",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfe518559gf4e1g4735g8f43g6f7bc05b5b76",
-          "text": "磨利的刀",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
@@ -44586,12 +44223,6 @@
           "field": "DisplayName",
           "handle": "h3fcdde33g7c12g42fbg8b7fg9c1038e96add",
           "text": "巨斧 +1",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hc0bb3cc3geee5g4cccga57dg1beaf887e964",
-          "text": "这把斧子的斧刃又长又平，上面闪烁着新近打磨的油光。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
@@ -44775,22 +44406,10 @@
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h2f69ca46gfaacg4482ga87dg19d4e5d24610",
-          "text": "药杓",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h0ee7c5d6gc775g470fgad90g257ce61ad8c0",
           "text": "一个熟练的铁匠为这个木手柄装饰了质量上乘的金银丝。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h94e7f078g4e72g49eaga2e3g8ab836dbdde4",
-          "text": "某位高超的铁匠为木柄进行了复杂的金丝细工装点。",
-          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -44818,12 +44437,6 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h29c2dfeeg0698g495cgbb19geb28fd1618c2",
-          "text": "长剑 +1",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "h64518e36gad20g44f2gb8d6gbdf60064f295",
           "text": "长剑 +1",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
@@ -44833,19 +44446,26 @@
           "handle": "h4ba0318eg4506g46f8gab05g69d1610d6232",
           "text": "复杂的金银丝包裹在剑刃底部 —— 侧面的符文暗示这不是仅仅是装饰。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h68a0bf82gdc4dg488dgb182gce197c669745",
-          "text": "复杂的金银丝包裹在剑刃底部 —— 侧面的符文暗示这不是仅仅是装饰。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Longsword_Gith": {
       "code": "new entry \"WPN_Longsword_Gith\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"907a794b-b089-406b-880d-6f2df2bb3f13\"\r\ndata \"Weapon Properties\" \"Versatile;Melee;Dippable;Magical\"",
       "line": 722,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb447a316g3ecbg4990g8847gbee7b509ed1d",
+          "text": "吉斯洋基长剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h3735cb5bg786fg40bfg90a5gf8127b0cb23e",
+          "text": "这是一把精心打造的剑，上面的每一个尖头和剑刃都被磨成了致命而完美的角度。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Morningstar_1": {
       "code": "new entry \"WPN_Morningstar_1\"\r\ntype \"Weapon\"\r\nusing \"WPN_Morningstar\"\r\ndata \"RootTemplate\" \"deea755b-5335-49d9-bd0e-dbaab9eaf94c\"\r\ndata \"ValueUUID\" \"4cd41c74-9c86-4233-922e-4db5bc750df5\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical)\"\r\ndata \"Weapon Properties\" \"Melee;Dippable;Magical\"",
@@ -44976,7 +44596,20 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortsword_Gith": {
       "code": "new entry \"WPN_Shortsword_Gith\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortsword_1\"\r\ndata \"RootTemplate\" \"4b54911a-a32d-48ad-8691-ff28801e1275\"\r\ndata \"ValueUUID\" \"4cd41c74-9c86-4233-922e-4db5bc750df5\"\r\ndata \"Weapon Properties\" \"Finesse;Light;Melee;Dippable;Magical\"",
       "line": 814,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha31f73fdg090fg4490g91c8g9df3b2e46358",
+          "text": "吉斯洋基短剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h4d723eadg0130g4eb6gadfbgeb021e847bc3",
+          "text": "尽管上面有些雕文，这把轻量级的剑依然拥有完美的平衡感 —— 它是一件完美无瑕的杀人工具。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Sickle_1": {
       "code": "new entry \"WPN_Sickle_1\"\r\ntype \"Weapon\"\r\nusing \"WPN_Sickle\"\r\ndata \"ValueUUID\" \"4cd41c74-9c86-4233-922e-4db5bc750df5\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical)\"\r\ndata \"Weapon Properties\" \"Light;Melee;Dippable;Magical\"",
@@ -45334,6 +44967,12 @@
           "handle": "ha8750abagb8bdg4ea4g9fb2g95d8b6ae0d8d",
           "text": "短剑 +2",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h5b814b4ag02d9g4ec1gb590g326f259b4b7f",
+          "text": "一把普通又有用的剑，冒险者、窃贼和守望者等等的喜欢带在身上。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -45412,12 +45051,38 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Dagger_B": {
       "code": "new entry \"WPN_Dagger_B\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger\"\r\ndata \"RootTemplate\" \"c68026c8-8af9-4a05-b77a-246a01bafe61\"",
       "line": 1158,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h33896556g20f5g4fe0gb091g97d0d0fc0c88",
+          "text": "匕首 +2",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h0881ee66gc86ag44ffg9b7cg995f8f5867cf",
+          "text": "一把轻巧细长的剑，经过魔法锻造的它能够保持锋利的状态。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Dagger_C": {
       "code": "new entry \"WPN_Dagger_C\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger\"\r\ndata \"RootTemplate\" \"fbb9fdb1-932d-47df-81fb-5785cb19d3a3\"",
       "line": 1163,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "he6fd0f32g2477g4de4g9addgae49be667d9a",
+          "text": "匕首",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h974ef23ag5a5fg4a5ag84daga391e3ab1f6d",
+          "text": "这支匕首的手柄光滑而闪亮，锯齿状的刃锋打磨得又薄又残暴。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_MeatCleaver": {
       "code": "new entry \"WPN_MeatCleaver\"\r\ntype \"Weapon\"\r\nusing \"WPN_Handaxe\"\r\ndata \"RootTemplate\" \"b6b4ac25-e54b-441f-b6d3-423ea728cfb1\"\r\ndata \"ItemGroup\" \"MeatCleaver\"\r\ndata \"Weapon Properties\" \"Melee;Dippable\"",
@@ -45458,7 +45123,20 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Automaton_Halberd": {
       "code": "new entry \"WPN_Automaton_Halberd\"\r\ntype \"Weapon\"\r\nusing \"WPN_Halberd\"\r\ndata \"RootTemplate\" \"f928a70d-5b23-4605-9cae-5342f9ed206e\"\r\ndata \"ItemGroup\" \"\"",
       "line": 1274,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h087a7f52g2c8ag409fg9252gebdba4e7ada3",
+          "text": "长戟",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h24bb9d00g5135g439fg8b20ga446e2fbba19",
+          "text": "固定在长戟顶端的部分尖刺被折断了，只留下一个残暴的倒钩。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_LightCrossbow_Makeshift": {
       "code": "new entry \"WPN_LightCrossbow_Makeshift\"\r\ntype \"Weapon\"\r\nusing \"WPN_LightCrossbow\"\r\ndata \"RootTemplate\" \"52f9bd01-fe6e-416d-896e-8600446abb0d\"\r\ndata \"Damage\" \"1d4\"",
@@ -45517,12 +45195,38 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Kuotoa_Spear": {
       "code": "new entry \"WPN_Kuotoa_Spear\"\r\ntype \"Weapon\"\r\nusing \"WPN_Javelin\"\r\ndata \"RootTemplate\" \"8fdd7b33-6740-4d15-935c-9e54f54e16d4\"",
       "line": 1412,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h1267a55fg94dfg4b60g92f2g85b46412de53",
+          "text": "波尔之臂",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hc4ae7174g996dg44fdgab9cg55fab5f3236c",
+          "text": "从幽暗地域的某种甲壳类动物身上砍下来的钳子，很奇妙地附着在了一根骨干上，可以当成一把临时标枪。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_KingsKnife": {
       "code": "new entry \"WPN_KingsKnife\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword\"\r\ndata \"RootTemplate\" \"5908898d-5d9e-40de-ab07-3f8fb5f0174c\"",
       "line": 1417,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf08fc020gf9b5g4e06g9f70g62ea2f8ff792",
+          "text": "国王匕首",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h9c0696f7g85f1g48d4gbec2gf5396ed0ad5e",
+          "text": "由不匹配的部件粗制滥造而成，锈蚀不堪，而且<i>特别</i>锋利。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Kuotoa_LightCrossbow": {
       "code": "new entry \"WPN_Kuotoa_LightCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_LightCrossbow\"",
@@ -45645,97 +45349,260 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Battleaxe_REF": {
       "code": "new entry \"WPN_Battleaxe_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Battleaxe\"\r\ndata \"RootTemplate\" \"f7a7ab99-6902-4389-8134-1fed85e978e1\"",
       "line": 1537,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf0e00f9bg15dag4576ga301g18c52e2d947d",
+          "text": "战斧",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Dagger_REF": {
       "code": "new entry \"WPN_Dagger_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger\"\r\ndata \"RootTemplate\" \"9ddcb3b2-14fb-48d7-9047-cd2ee34de51c\"",
       "line": 1547,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h13e81505g180bg48ccga6f9gad79750c62a6",
+          "text": "匕首",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h974ef23ag5a5fg4a5ag84daga391e3ab1f6d",
+          "text": "这支匕首的手柄光滑而闪亮，锯齿状的刃锋打磨得又薄又残暴。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Glaive_REF": {
       "code": "new entry \"WPN_Glaive_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Glaive\"\r\ndata \"RootTemplate\" \"fde218da-d768-4be8-b95f-586a124357d3\"",
       "line": 1562,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h43852b2dgb57cg4fdbg82ceg4ee30026fea2",
+          "text": "长柄刀",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_REF": {
       "code": "new entry \"WPN_Greataxe_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greataxe\"\r\ndata \"RootTemplate\" \"70b863dd-fc73-4276-b1d2-330d5e54fe3f\"",
       "line": 1567,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h2d3f9080g6a76g4388g8c8eg714db6a50391",
+          "text": "巨斧",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greatsword_REF": {
       "code": "new entry \"WPN_Greatsword_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greatsword\"\r\ndata \"RootTemplate\" \"dfc51f62-6a05-4bd4-ae92-d1a8a2e3d5a7\"",
       "line": 1577,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h5592fbfagf71fg4bd4gab58gd17bc25b4869",
+          "text": "巨剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Halberd_REF": {
       "code": "new entry \"WPN_Halberd_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Halberd\"\r\ndata \"RootTemplate\" \"723a5397-cd16-4969-8e47-f00a1ba7c368\"",
       "line": 1582,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h8a73ad74g5a1ag4a03g9674g4a29413e5194",
+          "text": "长戟",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hc9f980d5g8016g44c2g9f7dg0b86187de5ee",
+          "text": "长戟的尖头上布满了黑黑的灰尘。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Handaxe_REF": {
       "code": "new entry \"WPN_Handaxe_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Handaxe\"\r\ndata \"RootTemplate\" \"76045155-50ca-4047-a23b-46c1c4ab085e\"",
       "line": 1587,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h9dbdc6abgd386g4c84gb8aeg19823d2ed98a",
+          "text": "手斧",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_HandCrossbow_REF": {
       "code": "new entry \"WPN_HandCrossbow_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_HandCrossbow\"\r\ndata \"RootTemplate\" \"1f5cbcc5-5ba7-4273-ab53-7a12a40cc438\"",
       "line": 1592,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hac8a4c35gc18eg4ecbg881eg95fc06bd24c1",
+          "text": "手弩",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h0507bdbfg9e80g4579ga31cg944acc8c4890",
+          "text": "伴随着一阵轻微又舒心的咔嗒声，弹簧又锁上了。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_HeavyCrossbow_REF": {
       "code": "new entry \"WPN_HeavyCrossbow_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow\"\r\ndata \"RootTemplate\" \"f75005ab-40c3-4e42-b3ed-2b2fb8aa010a\"",
       "line": 1597,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h2020ac34gc4bbg4bedg8406g1a12c83637d2",
+          "text": "重弩",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Javelin_REF": {
       "code": "new entry \"WPN_Javelin_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Javelin\"\r\ndata \"RootTemplate\" \"5cc3db84-3891-4795-afa3-d3cbfffc066e\"",
       "line": 1602,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h2250b304g9905g4d54ga77fgfcb368fb53c7",
+          "text": "投枪",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_LightCrossbow_REF": {
       "code": "new entry \"WPN_LightCrossbow_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_LightCrossbow\"\r\ndata \"RootTemplate\" \"58f57bdc-1d89-4b60-aedc-11f36e270205\"",
       "line": 1607,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb82ee1fag93d5g4f5cg851fgf442bfb9691d",
+          "text": "轻弩",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Longsword_REF": {
       "code": "new entry \"WPN_Longsword_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword\"\r\ndata \"RootTemplate\" \"f344c6b2-64bc-4c6d-a66d-5d3966191210\"",
       "line": 1622,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hcc6042fbg1f01g4770g8187g0ede0b0263b7",
+          "text": "长剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Pike_REF": {
       "code": "new entry \"WPN_Pike_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Pike\"\r\ndata \"RootTemplate\" \"148cd3dd-bf44-4489-a593-0ead19359aa6\"",
       "line": 1642,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha1e2acccgbcd7g47ccgb609g8d00f475f823",
+          "text": "长矛",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Rapier_REF": {
       "code": "new entry \"WPN_Rapier_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Rapier\"\r\ndata \"RootTemplate\" \"8b58571f-5d21-4fb6-80eb-bc1081f809d4\"",
       "line": 1652,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hc4891452g18acg4c57g88d0g36be1b12cd43",
+          "text": "刺剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h39efb7b5ge7e8g4430ga26fgfeedc55080c6",
+          "text": "一把细长却很致命的剑，深水城贵族的最爱。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Scimitar_REF": {
       "code": "new entry \"WPN_Scimitar_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar\"\r\ndata \"RootTemplate\" \"1a63e2ff-7a05-4546-9ef1-75a4b151f513\"",
       "line": 1657,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h710b31eagf06dg44aaga32dg9cfd66736cbb",
+          "text": "短弯刀",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortsword_REF": {
       "code": "new entry \"WPN_Shortsword_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortsword\"\r\ndata \"RootTemplate\" \"276e6ec4-7169-4fea-955e-43f26e82214e\"",
       "line": 1667,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hc9dbee00gcbccg4b72ga74agdbf624ead330",
+          "text": "短剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h5b814b4ag02d9g4ec1gb590g326f259b4b7f",
+          "text": "一把普通又有用的剑，冒险者、窃贼和守望者等等的喜欢带在身上。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Sickle_REF": {
       "code": "new entry \"WPN_Sickle_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Sickle\"\r\ndata \"RootTemplate\" \"4c6e48bc-2651-45ec-9f6d-83b585a7edfc\"",
       "line": 1672,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha6d605c3g44e0g4255ga304g5e48013a7aea",
+          "text": "镰刀",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Trident_REF": {
       "code": "new entry \"WPN_Trident_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_Trident\"\r\ndata \"RootTemplate\" \"3c4c27dd-dd67-456c-9567-bc9fb7867238\"",
       "line": 1687,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h0a248023ge29fg47cdgacecg6200602c8e17",
+          "text": "三叉戟",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_WarPick_REF": {
       "code": "new entry \"WPN_WarPick_REF\"\r\ntype \"Weapon\"\r\nusing \"WPN_WarPick\"\r\ndata \"RootTemplate\" \"4d76009b-7410-424a-8391-362aa95852cd\"",
       "line": 1697,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h540bc722g4795g4ee8gb0cbg10101e4d70d5",
+          "text": "战镐",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Battleaxe_Rusty": {
       "code": "new entry \"WPN_Battleaxe_Rusty\"\r\ntype \"Weapon\"\r\nusing \"WPN_Battleaxe\"\r\ndata \"RootTemplate\" \"3030f1f1-74fc-4008-9317-80c71075c8e3\"\r\ndata \"ValueScale\" \"0.1\"",
@@ -46686,566 +46553,12 @@
     "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_Scroll": {
       "code": "new entry \"OBJ_Scroll\"\r\ntype \"Object\"\r\nusing \"_Book\"\r\ndata \"Weight\" \"0.05\"\r\ndata \"Vitality\" \"1\"",
       "line": 2051,
-      "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h00360ce6gc683g4f75g856bgcd7ed78bac99",
-          "text": "坦帕斯祷词",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h03033c17g3a51g46d5g87d6gc608d2bcd4bd",
-          "text": "圣所捐赠章程",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h07cd0d68g0102g4649g96d6g0ab00766e663",
-          "text": "来自雷文伽德公爵的命令",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h085b7b80ga637g4b8aga28cgd37fff77d8af",
-          "text": "普通人的神圣驱魔指南",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h09459632g9d5dg4a8dg998dgb46403490d5a",
-          "text": "清账屋账目 - 47号",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h0e146136g4665g4dfagaeb8g7cc978d674bc",
-          "text": "戈塔什的公函",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h1ab40b9dg8186g4057g965bg390131fde856",
-          "text": "特里尔塔山丘兽人",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h1befc8cbg5e37g4d10gae64g1560da7b3808",
-          "text": "我要严肃抗议！",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h1cce4929g8003g4344gb9c1ga3102ee2b1d3",
-          "text": "钢铁卫士维护",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h1eab6676g9d54g48c3g8413g3a535d28f47f",
-          "text": "藏宝图",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h258a3253g6278g406dg812fg3c10bc814ffc",
-          "text": "安然无恙：我们的保险库手册",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h384a241ag713fg44a7g93fbg9eb770c64218",
-          "text": "为难民祈福",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h38a9a92bga713g4240g8b80g23ce48146253",
-          "text": "开除马莱克的提醒",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h3e15b5fdge48eg4d7ega096g011187dac16c",
-          "text": "剑湾入侵计划",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h404f1180g2f35g4a6fgbd9egc25f9e69cfb2",
-          "text": "乐谱与歌词：《吟游诗人之舞》",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h459faaccg15eeg47c0gbf16g0f0caed608d8",
-          "text": "赏金清单 —— 最近十天",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h470b9e7fgf6e6g492dgb4aegf7297a72fd1a",
-          "text": "我想你了！",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h4d468676g21b2g4a0bgbf05g169686172961",
-          "text": "染泪信件",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h53a576d4g6b4bg419fgb962gc8b2fa9aef07",
-          "text": "万神殿献礼",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h59f63f9cga0a2g4f7bg838dg78f2db9d1176",
-          "text": "下水道地图",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h5b52bb3fgea94g49e4g9e2eg4b59a84b48de",
-          "text": "来自J的命令",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h61485d66g34bdg48afg922bgcccb7a84248a",
-          "text": "有希望的候选人",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h6558c81cg00efg43b4gb3ccg430aa3630a0c",
-          "text": "我们的小秘密",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h65707d8egfb9bg4d82g8f91ge3b515cf7e36",
-          "text": "惊恐颤栗",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h6695ddbbg261fg4f88g9c5cg619d54cd4658",
-          "text": "清账屋保险库条例",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h689e29c0g4707g44a8g8c86g4cc2e2758bd3",
-          "text": "紧急 —— 巴尔信徒复生",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h69a725efgf61cg461cgab5eg42acf27c84e6",
-          "text": "羊皮卷",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h6b084d70g37c5g44a5g9b10gf0d46c36ae9a",
-          "text": "谋杀杰作",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h6bb972dbgd020g4ff9g8747g10282e7db693",
-          "text": "地狱卷轴",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h6bf4dba2g496ag48e5gaca8g0fe8203c6d0f",
-          "text": "赦免令",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h76f65d07g296cg47c3gabffg5d918336f72e",
-          "text": "乐谱与歌词：《女王的远海》",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h8090f55eg7567g4ff3g8dcbgd2bedcc725dd",
-          "text": "规则清单",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h81200aa6gcd29g417fg9777gc91042277140",
-          "text": "乐谱与歌词：《旧日战争》",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h8731d7d6gce27g4ffega9a4g1d2b38ac69fa",
-          "text": "开启一扇地狱大门",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h89544ff4ge6d2g4716ga9d5gb08892bcda01",
-          "text": "签收须知",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h89b604ddgf2cdg45fegb8bfg5030e65c8d18",
-          "text": "巴萨扎尔没有消息",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h8fd621dbg7ddfg41cbg823eg7f1b8d95800d",
-          "text": "塞莱来信",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h9354a35dgc116g43a9gaf89g2e014eca8208",
-          "text": "凯瑟里克的公函",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h93d23483g75c3g4525gaab1g5f5007dabfbe",
-          "text": "埃尔图迦德入侵计划",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h99809dffg8456g496ag8e28g4184ec13f51d",
-          "text": "使徒日记",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h9bf67004gf254g480cg8297g4a277f2902b1",
-          "text": "将林地踢出棋盘",
-          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "h9e93821eg5606g481bg9cb2gb68f2e4cef49",
-          "text": "噼里啪啦：烟火的乐趣",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "ha45e3eb7g1bedg4856g9441g60bc4b7e6416",
-          "text": "竖琴手推荐书",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "ha5db72b3gb089g4222gac62gd8cf9e7ee967",
-          "text": "给至上真神的信件",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "haca250b7gceefg40b6gafe8ge2f6c6bff4c1",
-          "text": "博德之门入侵计划",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hb31a2341g80afg478dg88dcg401bf4711484",
-          "text": "乐谱与歌词：《力量组曲》",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hb417f29dg1043g4465g8634g78300f1b1920",
-          "text": "上城区准入指令",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hbacd57afg905dg41f1ga211ga3c8b0fd823f",
-          "text": "安装报告",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hc50fe399g6647g42c7g9f49g6e229c0070c9",
-          "text": "格鲁姆波给德里丝的信",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hce6b5963g8883g4fb3g9b2fg287762533816",
-          "text": "写作中的论文",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd3a10d61gfa99g40a9ga643g62ac08a0e883",
-          "text": "聆听我的祈祷。求你了？ ",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hd9d9f1begc8a8g4896gb76fg01d2545a307a",
-          "text": "关于祈祷监督",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hdb54e605gd208g4479g8bf9g3278a4832b5c",
-          "text": "立 刻 折 返！",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he0167e71g6ac1g47ccgbad2gf63ac802f9b9",
-          "text": "详情账簿",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he04183d5gbd2fg48f9ga528gf7a538bb3f4a",
-          "text": "意外天赋",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he3b87339g616dg41a8g83f0gda4d829e8d1c",
-          "text": "顾问弗洛瑞克的判决",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he4970457gf48cg45eagb823ga62cb3365b16",
-          "text": "无教派和平祷文",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he5f47c21g19deg4893gb93fgd0e790667c98",
-          "text": "地精：马格鲁比耶的开场白",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he631a036g1e97g4bd6g8852g90a1eb847e7a",
-          "text": "羊皮卷",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he8353ba6g7d70g4d35g9b5fgb42e1bd639c9",
-          "text": "紧急 —— 失踪报告疾速上升",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "he874b7ccg5690g49f8g85aag7a25855681ec",
-          "text": "乐谱与歌词：《神圣与罪孽》",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hea74c285g007fg42a1g8e41g76989973504a",
-          "text": "结实强壮者必看",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hed0708b3g5e28g4590gacb1ge32bced2f389",
-          "text": "乐谱与歌词：《为我歌唱》",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf563ecfcgd6f2g41e1g9254g3d77ed9fa749",
-          "text": "战场报告",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hf9a325c6ge9a4g4b02g88acga685085ebcf3",
-          "text": "封闭的图书馆区域",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfca6fb6eg7cf7g4ee5g85d1g042c20b0c1be",
-          "text": "多谢了，科拉",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfe40ddf3g3184g47cfgae55gbb044f4f1e39",
-          "text": "盾牌管家审讯日志",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hfec30b71g17f2g4652g8886g8ed3d2f5be45",
-          "text": "星辰拍卖行收据",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h06d8ae34g054cg4c6dg9cfdg33ac2902f883",
-          "text": "一则吟游诗人用的激情乐谱。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h20c5fa2bg1d6fg4735g9866g07a15ae08397",
-          "text": "一则吟游诗人用的真诚乐谱。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h23f2a679gfbacg4965g8047g53250be762bc",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h30472fb3g4653g45c1gbd42g3814b841cc3e",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h30472fb3g4653g45c1gbd42g3814b841cc3e",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h3c3dccefg716bg419agbecaga625a2639d10",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h576e93c7g088eg47f5g9fabgdbac6950cc29",
-          "text": "一则吟游诗人用的战斗乐谱。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h5a6f4a36g11abg42c9g949fgc794c915208a",
-          "text": "一份潦草的城市下水道地图，上面有些业余地画着一个大大的X。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h5c7e1973g6fc5g416bgb4efg3b283cce43b2",
-          "text": "一张便条，上面带有牢有而对称的方格折痕 —— 仿佛经常会为了安全存放而被折叠起来。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h5f7c7b6eg8106g47a7gb1a2g30c9816e08d6",
-          "text": "一则吟游诗人用的活泼乐谱。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h6cca087cg5fe8g4217gb869gef3cbdeed4dc",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h9618bbe9gae50g4142ga317g1dafc002fd47",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h971c62d5ge8a8g4f63gbf94g1929abad7d7c",
-          "text": "一则吟游诗人用的动听乐谱。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "ha663f846gdcc9g4c1cgb8d2g39be9edc2096",
-          "text": "由费洛杰尔烟花铺经营者撰写的一本图文并茂的炸药制作指南。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hb8e04c0fg6315g4edfga0abg7e01b1980f19",
-          "text": "这份卷轴散发着诱人的纸墨香味。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hc6d0c0a7g0379g457dgb4c3gce69a9d74224",
-          "text": "在月出之塔凯瑟里克的房间里找到一本使徒日记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hca085311g0f86g43ecg9e1ag63b1d2eb93fd",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hcba8e98cgced5g4d4egaf0cg589a4000d429",
-          "text": "来自一个遥远国度的真诚信件。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd39bef52gc17cg474fg89acg1de05733e628",
-          "text": "一份描述与一位重要客户的交易的商业文件。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd774e59egb59eg4442g8b97g9c3a4955f0f3",
-          "text": "一则吟游诗人用的喧闹乐谱。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hd9ae1810g6498g4c55ga0a0g0abe397348f4",
-          "text": "一份朴素而不加任何修饰的笔记。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hde962f11gdda6g4586g8b0eg56d4963e91a1",
-          "text": "一份大量印刷的，写着合同细节的传单，按上面的说法谁能找来名为暗夜之歌的遗物便保证能获得高额报酬。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "he03743fdg8fe3g40abga646g3ea7a0ab7c3f",
-          "text": "一张松软的羊皮卷碎片，上面还有一只稚气的手留下的记号。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        }
-      ]
+      "texts": []
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_Scroll_Indestructible": {
       "code": "new entry \"OBJ_Scroll_Indestructible\"\r\ntype \"Object\"\r\nusing \"OBJ_Scroll\"\r\ndata \"Vitality\" \"-1\"\r\ndata \"BludgeoningResistance\" \"\"\r\ndata \"SlashingResistance\" \"\"\r\ndata \"FireResistance\" \"\"\r\ndata \"RadiantResistance\" \"\"",
       "line": 2057,
-      "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h8bedae86gf06ag4bfeg8b2dg237b4402b20c",
-          "text": "基础魔法卷轴",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        }
-      ]
+      "texts": []
     },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _MagicScroll": {
       "code": "new entry \"_MagicScroll\"\r\ntype \"Object\"\r\nusing \"OBJ_Scroll_Indestructible\"\r\ndata \"ValueUUID\" \"903e4dee-a3d5-4f72-8b72-c81541fd29aa\"\r\ndata \"ValueRounding\" \"1\"\r\ndata \"ValueOverride\" \"\"\r\ndata \"Weight\" \"0.02\"\r\ndata \"InventoryTab\" \"Magical\"\r\ndata \"UseCosts\" \"ActionPoint:1\"\r\ndata \"ItemUseType\" \"Scroll\"\r\ndata \"UseConditions\" \"not IsSummon()\"",
@@ -49038,7 +48351,20 @@
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › ARM_Cloak_Long_C": {
       "code": "new entry \"ARM_Cloak_Long_C\"\r\ntype \"Armor\"\r\nusing \"ARM_Cloak\"\r\ndata \"RootTemplate\" \"a5f5a875-932b-44c4-8b45-88d2ed379787\"",
       "line": 164,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hc78a5a1cg68f8g466egba64gfde4b8299fcf",
+          "text": "披风",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h45ba7ecdg8667g4967gb56bgd407a363dd20",
+          "text": "这件披风由厚羊毛编织而成，整体而言比较结实，只是穿起来稍微有些僵硬。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Gortash_Gloves": {
       "code": "new entry \"MAG_Gortash_Gloves\"\r\ntype \"Armor\"\r\nusing \"ARM_Gloves_Leather\"\r\ndata \"RootTemplate\" \"f7d87a7a-e5aa-4bc9-ba51-4e2df3e0bae0\"\r\ndata \"ValueUUID\" \"c5ad02e9-b4d4-4df1-a9cd-02b80d017eaa\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"Boosts\" \"IF(Tagged('PLAYABLE', context.Source)):UnlockSpell(Target_MAG_Tyrant_Command_Container)\"\r\ndata \"PassivesOnEquip\" \"MAG_Force_UnarmedAttack_Passive;MAG_SpellSaveDC_Enchantment_Lesser_Passive\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"Unique\" \"1\"\r\ndata \"MinLevel\" \"1\"",
@@ -49046,21 +48372,9 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "h500197f5g8a90g4c95g9492gb50a91489e0f",
-          "text": "暴君铁手套",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
           "handle": "ha3f0e811gb2dag43e5gab88g3b0bfaee2952",
           "text": "耐色石镶嵌手套",
           "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h2a9db3c6g471bg4f61gb9efg93cd3674a493",
-          "text": "一个暴君的掌控必然是冰冷、无情、复杂的意识钢铁。不论承受怎样的压力，它都无法动摇、不会退缩，而且，它的指尖必须深深刺穿所有反抗它的人。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
@@ -49512,12 +48826,26 @@
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_DeathKnight_Longsword": {
       "code": "new entry \"WPN_DeathKnight_Longsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword\"\r\ndata \"RootTemplate\" \"a4338d7c-5b70-4076-9711-d3803fab2e1b\"",
       "line": 265,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h61f1a6c9g616dg4ca4gbfbcg9c36a7128b67",
+          "text": "长剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_Scimitar_Fire_Myrmidon": {
       "code": "new entry \"WPN_Scimitar_Fire_Myrmidon\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar\"\r\ndata \"RootTemplate\" \"1803db62-d4c8-4f36-a9b9-49e114d07570\"\r\ndata \"Boosts\" \"UnlockSpell(Target_FieryStrike_Myrmidon_Fire)\"\r\ndata \"BoostsOnEquipMainHand\" \"\"\r\ndata \"Weapon Properties\" \"Finesse;Light;Melee\"",
       "line": 343,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf7dc19e7g4a07g4755g8e11g01fd98fcfba3",
+          "text": "火元素执政官的燃烧弯刀",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_Scimitar_Fire_Myrmidon_ConjureElemental": {
       "code": "new entry \"WPN_Scimitar_Fire_Myrmidon_ConjureElemental\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar_Fire_Myrmidon\"\r\ndata \"RootTemplate\" \"cac16ce7-f5fd-4314-8b79-94b56d6a8a09\"\r\ndata \"DefaultBoosts\" \"WeaponDamage(1d6,Fire);WeaponEnchantment(3);WeaponProperty(Magical)\"",
@@ -50688,6 +50016,75 @@
         }
       ]
     },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnFireDamage_Gloves_Passive": {
+      "code": "new entry \"MAG_Fire_HeatOnFireDamage_Gloves_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h25267474g3290g4fa5gbddagbd0fd1d0949a;2\"\r\ndata \"Description\" \"hd09d3672g12e5g4c85g8602g58b348686c4a;3\"\r\ndata \"Properties\" \"OncePerAttack\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"IsDamageTypeFire() and not Self()\"\r\ndata \"StatsFunctors\" \"IF(not HasStatus('MAG_FIRE_HEAT_ONCE_TECHNICAL', context.Source)):ApplyStatus(SELF, MAG_FIRE_HEAT_CHARGE_UP_TECHNICAL,100, 0);ApplyStatus(SELF, MAG_FIRE_HEAT, 100, 2);ApplyStatus(SELF, MAG_FIRE_HEAT_ONCE_TECHNICAL, 100, 0);ApplyStatus(SELF, MAG_FIRE_HEAT_DURATION_TECHNICAL, 100, 1)\"",
+      "line": 1468,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h25267474g3290g4fa5gbddagbd0fd1d0949a",
+          "text": "奥术灰烬"
+        },
+        {
+          "field": "Description",
+          "handle": "hd09d3672g12e5g4c85g8602g58b348686c4a",
+          "text": "每当造成火焰伤害时，获得两回合的<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive": {
+      "code": "new entry \"MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"hb42bace7g894fg4889gb6deg6d646e1037e3;2\"\r\ndata \"Description\" \"ha1d79473g85fcg4f61g8cc6g97d84d881aac;8\"\r\ndata \"Properties\" \"OncePerTurn\"\r\ndata \"StatsFunctorContext\" \"OnDamaged\"\r\ndata \"Conditions\" \"IsDamageTypeFire() and not Self()\"\r\ndata \"StatsFunctors\" \"IF(not HasStatus('MAG_FIRE_HEAT_ONCE_TECHNICAL')):ApplyStatus(MAG_FIRE_HEAT_CHARGE_UP_TECHNICAL,100, 0);ApplyStatus(MAG_FIRE_HEAT, 100, 2);ApplyStatus(MAG_FIRE_HEAT_ONCE_TECHNICAL, 100, 0);ApplyStatus(MAG_FIRE_HEAT_DURATION_TECHNICAL, 100, 1)\"",
+      "line": 1477,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb42bace7g894fg4889gb6deg6d646e1037e3",
+          "text": "炽热之焰"
+        },
+        {
+          "field": "Description",
+          "handle": "ha1d79473g85fcg4f61g8cc6g97d84d881aac",
+          "text": "每次受到其他生物造成的火焰伤害时，获得2回合的 <LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnInflictBurning_Boots_Passive": {
+      "code": "new entry \"MAG_Fire_HeatOnInflictBurning_Boots_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"hae9157c9g33ddg4408g8f3dgf17a474d7fe7;2\"\r\ndata \"Description\" \"h7ea8d75cgf169g4409gae80g33f916e8363e;4\"\r\ndata \"Properties\" \"OncePerAttack\"\r\ndata \"StatsFunctorContext\" \"OnStatusApply\"\r\ndata \"StatsFunctors\" \"IF(not Self() and StatusId('BURNING')):ApplyStatus(SELF, MAG_FIRE_HEAT, 100, 2);IF(not HasStatus('MAG_FIRE_HEAT_ONCE_TECHNICAL', context.Source) and not Self() and StatusId('BURNING')):ApplyStatus(SELF, MAG_FIRE_HEAT_CHARGE_UP_TECHNICAL, 100, 2);ApplyStatus(SELF,MAG_FIRE_HEAT_ONCE_TECHNICAL, 100, 0);ApplyStatus(SELF, MAG_FIRE_HEAT_DURATION_TECHNICAL, 100, 1)\"",
+      "line": 1495,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hae9157c9g33ddg4408g8f3dgf17a474d7fe7",
+          "text": "燃烬术"
+        },
+        {
+          "field": "Description",
+          "handle": "h7ea8d75cgf169g4409gae80g33f916e8363e",
+          "text": "每当你使敌人陷入<LSTag Type=\"Status\" Tooltip=\"BURNING\">燃烧</LSTag>状态，获得两回合的<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_Heat_Convergence_Passive": {
+      "code": "new entry \"MAG_Fire_Heat_Convergence_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h848e2c9fg3432g4695g880fgc7e6647372a0;2\"\r\ndata \"Description\" \"h0a936a4cg714dg4771g80edgae9a7097cd3f;3\"\r\ndata \"ExtraDescription\" \"he6583b00gb321g4748g8eb1g189b0dab2265;1\"\r\ndata \"ExtraDescriptionParams\" \"DealDamage(1,Fire)\"\r\ndata \"Icon\" \"PassiveFeature_HeatConvergence\"\r\ndata \"Properties\" \"IsToggled;Temporary;Highlighted\"\r\ndata \"Boosts\" \"UnlockSpellVariant(HeatConvergenceFireSpellCheck(),ModifyIconGlow(), ModifyTooltipDescription())\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"IsDamageTypeFire() and not Self()\"\r\ndata \"StatsFunctors\" \"RemoveStatus(SELF, MAG_FIRE_HEAT);RemoveStatus(SELF, MAG_FIRE_HEAT_CONVERGENCE)\"\r\ndata \"ToggleOnFunctors\" \"ApplyStatus(MAG_FIRE_HEAT_CONVERGENCE, 100, -1)\"\r\ndata \"ToggleOffFunctors\" \"RemoveStatus(MAG_FIRE_HEAT_CONVERGENCE)\"",
+      "line": 1513,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h848e2c9fg3432g4695g880fgc7e6647372a0",
+          "text": "灼热趋同"
+        },
+        {
+          "field": "Description",
+          "handle": "h0a936a4cg714dg4771g80edgae9a7097cd3f",
+          "text": "消耗你的<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态，发动一次强力攻击。"
+        },
+        {
+          "field": "ExtraDescription",
+          "handle": "he6583b00gb321g4748g8eb1g189b0dab2265",
+          "text": "下次造成火焰伤害时，根据自身灼热效果，每剩余一回合额外造成[1]。"
+        }
+      ]
+    },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Heat_Fire_Robe_Passive": {
       "code": "new entry \"MAG_Heat_Fire_Robe_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h8d3a2beeg0f50g4fa5g9a69g2bac34265935;2\"\r\ndata \"Description\" \"h6c450e30g5ff6g4b32g95dagaad272722afc;4\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4+ProficiencyBonus, Fire)\"\r\ndata \"StatsFunctorContext\" \"OnAttacked\"\r\ndata \"Conditions\" \"IsSpell() and IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) and not Self() and IsSavingThrow()\"\r\ndata \"StatsFunctors\" \"ApplyStatus(SELF,PASSIVE_FIRE_SHIELD_WARM_ATTACKER,100,0);DealDamage(SWAP, 1d4+ProficiencyBonus, Fire,Magical)\"",
       "line": 1528,
@@ -51286,6 +50683,22 @@
       "line": 2670,
       "texts": []
     },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_HeatOnWeaponDamage_Passive": {
+      "code": "new entry \"MAG_Fire_HeatOnWeaponDamage_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h6d7bd506g0399g40d8g9ccbgf2cbb415a1d1;2\"\r\ndata \"Description\" \"h000d4a79ge387g43d7ga7eeg22c52d2fc408;4\"\r\ndata \"DescriptionParams\" \"2\"\r\ndata \"Properties\" \"OncePerAttack\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"AttackedWithPassiveSourceWeapon()\"\r\ndata \"StatsFunctors\" \"IF(not HasStatus('MAG_FIRE_HEAT_ONCE_TECHNICAL', context.Source)):ApplyStatus(SELF, MAG_FIRE_HEAT_CHARGE_UP_TECHNICAL,100, 0);ApplyStatus(SELF, MAG_FIRE_HEAT, 100, 2);ApplyStatus(SELF,MAG_FIRE_HEAT_ONCE_TECHNICAL, 100, 0);ApplyStatus(SELF, MAG_FIRE_HEAT_DURATION_TECHNICAL, 100, 1)\"",
+      "line": 2710,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h6d7bd506g0399g40d8g9ccbgf2cbb415a1d1",
+          "text": "热力充沛"
+        },
+        {
+          "field": "Description",
+          "handle": "h000d4a79ge387g43d7ga7eeg22c52d2fc408",
+          "text": "使用此武器造成伤害时，获得 [1] 回合的 <LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态。"
+        }
+      ]
+    },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Vicious_Weapon_Passive": {
       "code": "new entry \"MAG_Vicious_Weapon_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h14bb2ed0gfdfcg41d1g8f4fg7616054f5657;2\"\r\ndata \"Description\" \"hbea31881gb41cg4adagbd4cg6fc6bd561bf2;4\"\r\ndata \"DescriptionParams\" \"7\"\r\ndata \"BoostContext\" \"OnCreate\"\r\ndata \"Boosts\" \"IF(IsWeaponAttack() and IsCritical()):DamageBonus(7,,false)\"",
       "line": 2735,
@@ -51395,6 +50808,22 @@
           "field": "Description",
           "handle": "h1c73d482ga6f3g4c33g90edg4b33345cb51d",
           "text": "使用近战武器命中时，消耗你一个<LSTag Tooltip=\"Reaction\">反应</LSTag>并造成等同于你的<LSTag Tooltip=\"ProficiencyBonus\">熟练项加值</LSTag>的额外黯蚀伤害。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_Heat_Passive": {
+      "code": "new entry \"MAG_Legendary_Chromatic_Heat_Passive\"\r\ntype \"PassiveData\"\r\nusing \"MAG_Fire_HeatOnFireDamage_Gloves_Passive\"\r\ndata \"DisplayName\" \"h27c8a3cegdc91g4f43gbf9fg0e4faee404a0;3\"\r\ndata \"Description\" \"ha9c6eeadg24d0g47c3gb841g1c5123463af6;3\"\r\ndata \"DescriptionParams\" \"2\"\r\ndata \"Properties\" \"OncePerAttack;IsHidden\"\r\ndata \"Conditions\" \"IsSpell() and not Self()\"",
+      "line": 3013,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h27c8a3cegdc91g4f43gbf9fg0e4faee404a0",
+          "text": "怒火中烧"
+        },
+        {
+          "field": "Description",
+          "handle": "ha9c6eeadg24d0g47c3gb841g1c5123463af6",
+          "text": "每次使用法术造成伤害时，你获得[1]回合的<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态。"
         }
       ]
     },
@@ -52036,7 +51465,20 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_JusticiarArmor_Gloves": {
       "code": "new entry \"MAG_JusticiarArmor_Gloves\"\r\ntype \"Armor\"\r\nusing \"SHA_JusticiarArmor_Gloves\"\r\ndata \"RootTemplate\" \"518a925b-eb77-44e7-999d-e8c195b2261d\"\r\ndata \"ValueUUID\" \"f0e7be35-8be4-483d-afa8-dc9a104ea758\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"RollBonus(SavingThrow, 1, Strength)\"",
       "line": 130,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h634c1c0eg1682g4772gaf25g89149ea93209",
+          "text": "暗夜法官手套",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h85390e25gee78g45c5gb066gf9b38bf5843b",
+          "text": "很多人都会害怕黑暗的掌控。暗夜法官手套的掌控是预留给少数不幸者的神圣恐惧。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_ElementalGish_ElementalInfusion_Ring": {
       "code": "new entry \"MAG_ElementalGish_ElementalInfusion_Ring\"\r\ntype \"Armor\"\r\nusing \"_Ring_Magic\"\r\ndata \"RootTemplate\" \"9ce563ca-82b0-4c28-bd82-8640fd0a5be3\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_ElementalGish_ElementalInfusion_Ring_Passive\"\r\ndata \"Unique\" \"1\"",
@@ -52160,6 +51602,78 @@
           "field": "Description",
           "handle": "hdbde7941g993cg474cgad7cg88b3da00eb36",
           "text": "这枚戒指散发出了一丝吝啬的光芒 —— 与其说是赞同，倒不如说是对光明的控诉。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnFireDamage_Gloves": {
+      "code": "new entry \"MAG_Fire_HeatOnFireDamage_Gloves\"\r\ntype \"Armor\"\r\nusing \"_Hand_Magic\"\r\ndata \"RootTemplate\" \"aaf703d3-77d2-4259-9369-f98416be0e2e\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_HeatOnFireDamage_Gloves_Passive\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"Unique\" \"1\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 473,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h827c4d04g0bd9g4335gadb5gcfe8e97ea971",
+          "text": "奥术热能手套",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hfabde914g1396g4245g93c6g5166f3afe1c7",
+          "text": "灰尘落在了手套的手指上，让缝合线也变黑了。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_SelfImmolation_Ring": {
+      "code": "new entry \"MAG_Fire_SelfImmolation_Ring\"\r\ntype \"Armor\"\r\nusing \"_Ring_Magic\"\r\ndata \"RootTemplate\" \"69362d04-4569-4ec8-8946-c20ee2dc1490\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"UnlockSpell(Shout_MAG_Fire_SelfImmolation)\"\r\ndata \"Unique\" \"1\"",
+      "line": 485,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hec80c9afgf2a7g4922gb3b6g71ff82a82b81",
+          "text": "自我献祭之戒",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h3028421ag879bg419dg93f3g5a78082f8892",
+          "text": "这枚戒指上的三颗宝石辐射出了灼人的热度 —— 哪怕用手指轻轻扫过都会把你烧成灰烬。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnTakingFireDamage_Amulet": {
+      "code": "new entry \"MAG_Fire_HeatOnTakingFireDamage_Amulet\"\r\ntype \"Armor\"\r\nusing \"_Amulet_Magic\"\r\ndata \"RootTemplate\" \"ad278f33-7c10-4779-88fc-d1448f25ae72\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_HeatOnTakingFireDamage_Amulet_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 493,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h8aaf80d3gdfe9g4387ga3bfgef3ce0d1407a",
+          "text": "火焰之心",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h2235c76cgcf9fg4a80g950cgd94970883200",
+          "text": "红宝石的红色反光看起来就像诡异的火焰在你皮肤上舞蹈。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Fire_HeatOnInflictBurning_Boots": {
+      "code": "new entry \"MAG_Fire_HeatOnInflictBurning_Boots\"\r\ntype \"Armor\"\r\nusing \"_Foot_Magic\"\r\ndata \"RootTemplate\" \"eff1515c-4612-4e23-9b50-71f318a2f117\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_HeatOnInflictBurning_Boots_Passive\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"Unique\" \"1\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 513,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "he6dd3483g2ea4g4bc8gb60ag8677274ecb2c",
+          "text": "燃烬靴",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h3659d4eeg7617g40c7g8ecdgde553cdb8cd3",
+          "text": "尽管这双皮靴上有很多烧焦的印子，不知为什么，它至今依然是柔软灵活、完好无缺。",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         }
       ]
@@ -52821,6 +52335,12 @@
           "handle": "he050c4c0g2f38g4241g9e4eg9cb294593602",
           "text": "德鲁伊皮甲",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h55e19904g3762g4f09gad78g616d8b7799fa",
+          "text": "这件经常穿戴的皮革胸甲的袖孔上排列着凌乱的黑色污点。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -53274,6 +52794,48 @@
       "line": 1782,
       "texts": []
     },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MAG_Automaton_FireballShot": {
+      "code": "new entry \"Projectile_MAG_Automaton_FireballShot\"\r\ntype \"SpellData\"\r\ndata \"SpellType\" \"Projectile\"\r\nusing \"Projectile_Fireball\"\r\ndata \"Level\" \"\"\r\ndata \"SpellSchool\" \"\"\r\ndata \"Cooldown\" \"OncePerShortRestPerItem\"\r\ndata \"SpellProperties\" \"GROUND:CreateSurface(6, 2,Hellfire);GROUND:SurfaceChange(Ignite);GROUND:SurfaceChange(Melt);ApplyStatus(SELF, MAG_AUTOMATON_FIREBALL_SHOT_OWNER,100,10)\"\r\ndata \"SpellSuccess\" \"DealDamage(4d6,Fire,Magical)\"\r\ndata \"SpellFail\" \"DealDamage((4d6)/2,Fire,Magical)\"\r\ndata \"Icon\" \"Action_Monster_GortashMachine_FlameThrower\"\r\ndata \"DisplayName\" \"h01c1b86bge1f5g461fg920eg08b3607a6010;3\"\r\ndata \"Description\" \"h58096498g4691g4778g867agf87437fb2e15;2\"\r\ndata \"ExtraDescription\" \"hd2aed529ge9deg4bbdg8ea3g0b3c4f2fba53;2\"\r\ndata \"TooltipDamageList\" \"DealDamage(4d6,Fire)\"\r\ndata \"UseCosts\" \"ActionPoint:1\"\r\ndata \"SpellAnimation\" \"73afb4e5-8cfe-4479-95cf-16889597fee3,,;9583ecee-cf6c-4735-86db-7ebf1df15eae,,;de006e3f-70fb-4eb7-a98d-d845d15b20e8,,;50696db7-d931-4734-915d-32d038ba99a5,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,\"\r\ndata \"DualWieldingSpellAnimation\" \"73afb4e5-8cfe-4479-95cf-16889597fee3,,;7e67bfd0-2fc2-4d10-bed5-cfda9e660de5,,;eb054308-7fce-4b85-bf4c-7a0031fda7ac,,:4a789a60-04b8-4a26-b476-65cf26ca558b,,;a11b8bcb-ba24-417a-aa86-4e4379c41ee2,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;b2e9c771-3497-444c-b360-23b4441985a1,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,\"\r\ndata \"WeaponTypes\" \"Ammunition\"\r\ndata \"SpellFlags\" \"HasSomaticComponent;HasHighGroundRangeExtension;RangeIgnoreVerticalThreshold;IsHarmful;CanAreaDamageEvade;IsDefaultWeaponAction;IsConcentration\"\r\ndata \"PrepareEffect\" \"ab9a9a13-7ceb-46ee-bd9e-74c044516fb1\"\r\ndata \"CastEffect\" \"b26abd87-14b7-4ed0-93d1-f424bc4fa236\"\r\ndata \"Sheathing\" \"Ranged\"",
+      "line": 1909,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h01c1b86bge1f5g461fg920eg08b3607a6010",
+          "text": "火热射击"
+        },
+        {
+          "field": "Description",
+          "handle": "h58096498g4691g4778g867agf87437fb2e15",
+          "text": "用火焰烧焦敌人。"
+        },
+        {
+          "field": "ExtraDescription",
+          "handle": "hd2aed529ge9deg4bbdg8ea3g0b3c4f2fba53",
+          "text": "在法术结束前，你可以重新施展这道法术。每次重新施法都会产生<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MAG_Automaton_FireballShot_Recreate": {
+      "code": "new entry \"Projectile_MAG_Automaton_FireballShot_Recreate\"\r\ntype \"SpellData\"\r\ndata \"SpellType\" \"Projectile\"\r\nusing \"Projectile_MAG_Automaton_FireballShot\"\r\ndata \"Cooldown\" \"\"\r\ndata \"SpellProperties\" \"GROUND:CreateSurface(6, 2,Hellfire);GROUND:SurfaceChange(Ignite);GROUND:SurfaceChange(Melt);ApplyStatus(SELF, MAG_FIRE_HEAT,100, 2)\"\r\ndata \"DisplayName\" \"h193e0e16gde05g4aaag8dc7g210e32dbf6d9;2\"\r\ndata \"Description\" \"h63406df1gd9b8g4bfcg8ec7g87f8c0630c11;1\"\r\ndata \"ExtraDescription\" \"hb63b2c29g54fcg4de8g861bg38c9667e90cd;2\"\r\ndata \"SpellFlags\" \"HasSomaticComponent;HasHighGroundRangeExtension;RangeIgnoreVerticalThreshold;IsHarmful;CanAreaDamageEvade;IsDefaultWeaponAction\"",
+      "line": 1933,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h193e0e16gde05g4aaag8dc7g210e32dbf6d9",
+          "text": "重复火热射击"
+        },
+        {
+          "field": "Description",
+          "handle": "h63406df1gd9b8g4bfcg8ec7g87f8c0630c11",
+          "text": "用火焰烧焦敌人。"
+        },
+        {
+          "field": "ExtraDescription",
+          "handle": "hb63b2c29g54fcg4de8g861bg38c9667e90cd",
+          "text": "每次重新施展这个法术时都会产生<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>。"
+        }
+      ]
+    },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MAG_MelfsMagicArrow": {
       "code": "new entry \"Projectile_MAG_MelfsMagicArrow\"\r\ntype \"SpellData\"\r\ndata \"SpellType\" \"Projectile\"\r\nusing \"Projectile_AcidArrow\"\r\ndata \"Cooldown\" \"OncePerRestPerItem\"\r\ndata \"UseCosts\" \"ActionPoint:1\"",
       "line": 1976,
@@ -53298,20 +52860,7 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › Quest_SCL_Moonblade": {
       "code": "new entry \"Quest_SCL_Moonblade\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"Boosts\" \"RollBonus(MeleeWeaponAttack,1);\"\r\ndata \"Unique\" \"1\"\r\ndata \"Weapon Properties\" \"Versatile;Melee;Dippable;Magical\"",
       "line": 6,
-      "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h228d4adbg1ac6g45a9ga809g46e3d2d5914a",
-          "text": "月之刃",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h03ce9852g20b4g43f0g8cdbg1e2ce1a12e86",
-          "text": "这把神圣的精灵剑曾经属于凯瑟里克·索姆。塞伦涅的祝福让剑刃闪烁着银色的光芒。",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        }
-      ]
+      "texts": []
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › Quest_SCL_Eclipseblade": {
       "code": "new entry \"Quest_SCL_Eclipseblade\"\r\ntype \"Weapon\"\r\nusing \"Quest_SCL_Moonblade\"",
@@ -53589,6 +53138,12 @@
           "handle": "h3ab27a39gb637g461eg8967gc3f31c4516fc",
           "text": "合成斧",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "ha79383fbg8de0g4e5agb8b0gbd44c270466d",
+          "text": "斧刃和手柄上的复杂雕纹清晰地展现出了铁匠的技巧。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -53719,22 +53274,74 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Surgeon_Bonesaw": {
       "code": "new entry \"MAG_Surgeon_Bonesaw\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"81177d6e-6761-4f8e-9bbe-1e291dd18664\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Boosts\" \"IF (Tagged('ACT2_TWN_HOSPITAL_NURSE',context.Source)):UnlockSpell(Target_SurgeryEnabler_Bonesaw_Nurse);\"\r\ndata \"BoostsOnEquipMainHand\" \"IF (Tagged('PLAYABLE')):UnlockSpell(Target_OpeningAttack); IF (Tagged('PLAYABLE')):UnlockSpell(Target_Slash_New); IF (Tagged('PLAYABLE')):UnlockSpell(Target_MAG_WeaponAction_Bonesaw)\"\r\ndata \"PassivesOnEquip\" \"TWN_Hospital_Nurse_WeaponBoosts\"\r\ndata \"Unique\" \"1\"",
       "line": 359,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h86ab1d9ag3303g472dgafa4g54e77d1d0a4a",
+          "text": "骨锯",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hf070ba15g450cg442egaf5eg41042fccaecd",
+          "text": "锯齿又钝又锈，在一层凝固黑色血液的覆盖下，它美丽的金属工艺几乎难以看见。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Surgeon_Leech": {
       "code": "new entry \"MAG_Surgeon_Leech\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger_1\"\r\ndata \"RootTemplate\" \"a27e3e3a-ef55-4733-9655-29c7913d26d5\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Boosts\" \"IF (Tagged('ACT2_TWN_HOSPITAL_NURSE',context.Source)):UnlockSpell(Target_SurgeryEnabler_Leech_Nurse);\"\r\ndata \"BoostsOnEquipMainHand\" \"IF (Tagged('PLAYABLE')):UnlockSpell(Target_PiercingThrust); IF (Tagged('PLAYABLE')):UnlockSpell(Target_MAG_WeaponAction_Leech)\"\r\ndata \"PassivesOnEquip\" \"TWN_Hospital_Nurse_WeaponBoosts\"\r\ndata \"Unique\" \"1\"",
       "line": 369,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h2641c522g7419g4cc3gb5c7gac6c012c42b9",
+          "text": "人工吸血器",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h4b3dce7fg1ffbg4fa7gb819g88dbe579f2cf",
+          "text": "血液和岁月已经锈蚀了这件器具。不过只要好好扭动一下，这个放血装置的刀片依然可以旋转。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Surgeon_Syringe": {
       "code": "new entry \"MAG_Surgeon_Syringe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger_1\"\r\ndata \"RootTemplate\" \"95c3af3c-83b9-4cc0-b633-1493b7daca4d\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Boosts\" \"IF (Tagged('ACT2_TWN_HOSPITAL_NURSE',context.Source)):UnlockSpell(Target_SurgeryEnabler_Syringe_Nurse);\"\r\ndata \"BoostsOnEquipMainHand\" \"IF (Tagged('PLAYABLE')):UnlockSpell(Target_PiercingThrust); IF (Tagged('PLAYABLE')):UnlockSpell(Target_MAG_WeaponAction_Syringe)\"\r\ndata \"PassivesOnEquip\" \"TWN_Hospital_Nurse_WeaponBoosts\"\r\ndata \"Unique\" \"1\"",
       "line": 379,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h0cbe35b4g07edg4706g883eg6ba686b4c4a8",
+          "text": "注射器",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "haa3d6455gc2f2g448cgb5cfg2fcb860c6285",
+          "text": "注射器长针上的黄绿色渗出物干涸了，让你产生了一种清晰又直观的印象：这个医疗设备从未用于治疗任何人。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Surgeon_Trepan": {
       "code": "new entry \"MAG_Surgeon_Trepan\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortsword_1\"\r\ndata \"RootTemplate\" \"8fee8eb3-f16b-4b9a-85a0-d46a9cd4937e\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Boosts\" \"IF(Tagged('ACT2_TWN_HOSPITAL_NURSE',context.Source)):UnlockSpell(Target_SurgeryEnabler_Trepan_Nurse);\"\r\ndata \"BoostsOnEquipMainHand\" \"IF (Tagged('PLAYABLE')):UnlockSpell(Target_OpeningAttack); IF (Tagged('PLAYABLE')):UnlockSpell(Target_PiercingThrust); IF (Tagged('PLAYABLE')):UnlockSpell(Target_MAG_WeaponAction_Trepan)\"\r\ndata \"PassivesOnEquip\" \"TWN_Hospital_Nurse_WeaponBoosts\"\r\ndata \"Unique\" \"1\"",
       "line": 389,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h5176b6b9ga6a9g4cffgb6cag113c8ef28417",
+          "text": "环锯",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h0943a085g988ag4130gbe28gce5001f44781",
+          "text": "令人宽慰的翡翠把手跟环锯阴森的尖头形成了鲜明的对比 —— 这是对它预期用途的一种提醒。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Zhentarim_BloodfeederBlade_Rapier": {
       "code": "new entry \"MAG_Zhentarim_BloodfeederBlade_Rapier\"\r\ntype \"Weapon\"\r\nusing \"WPN_Rapier_1\"\r\ndata \"RootTemplate\" \"a8dc9927-1aa3-45ee-8fea-4106e431c194\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Boosts\" \"UnlockSpell(Shout_MAG_Zhentarim_Bloodfeeding)\"\r\ndata \"PassivesOnEquip\" \"MAG_Zhentarim_BloodfeederBlade_Rapier_Passive\"\r\ndata \"Unique\" \"1\"",
@@ -54283,7 +53890,20 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_Sarevok_OfChaos_Greatsword_NoPassives": {
       "code": "new entry \"MAG_BG_Sarevok_OfChaos_Greatsword_NoPassives\"\r\ntype \"Weapon\"\r\nusing \"MAG_BG_Sarevok_OfChaos_Greatsword\"\r\ndata \"RootTemplate\" \"ed8c8311-fb23-4620-95a9-8f2b24e10c91\"\r\ndata \"Boosts\" \"CannotBeDisarmed()\"\r\ndata \"PassivesOnEquip\" \"\"",
       "line": 776,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "he90d2745g770eg431dg857eg69d5c567fc08",
+          "text": "混沌之剑",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hb6966adbgfdffg42b1g862cg62ab0e3eb7f9",
+          "text": "沙洛佛克的宝剑。他是葛立安养子的兄弟，邪神巴尔的孩子。尽管很多力量都随着他的逝去流失了，这把剑依然令人敬畏，还散发着一道恶毒的光芒。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_Harold_HeavyCrossbow": {
       "code": "new entry \"MAG_BG_Harold_HeavyCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow_2\"\r\ndata \"RootTemplate\" \"22bf3680-a37f-4a04-b036-2865805f3d60\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_BG_Harold_HeavyCrossbow_Passive\"\r\ndata \"Unique\" \"1\"",
@@ -54496,6 +54116,12 @@
           "handle": "h81375557g090eg4065gaee1g0f576c4d3f80",
           "text": "恶毒短剑",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hb951b90cga223g4076g8ea6gf7129ae659dc",
+          "text": "尽管上面雕文繁复，这把轻量级的短剑依然拥有完美的平衡 —— 是一件完美无瑕的杀人工具。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -54508,6 +54134,12 @@
           "handle": "h2be9f603g543fg4a95gb9fbg1b34c6cbd361",
           "text": "恶毒短弓",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hc11fb3efg7365g401egbc3egeb76fb4bae0c",
+          "text": "柔韧的紫杉木再加上一条结实的弓弦，这把短弓发射起来又直又准。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -54520,6 +54152,12 @@
           "handle": "hfa55dd2cgde7eg4fd5g8d5ag898feae3d126",
           "text": "恶毒战斧",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h0ea9776fg8987g4397g92cbgaa09d11b670e",
+          "text": "不论什么时候碰到这把斧子，你的双手都会感觉被一股魔力脉冲穿透。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -54720,7 +54358,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheClover_Scimitar": {
       "code": "new entry \"MAG_TheClover_Scimitar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar_2\"\r\ndata \"RootTemplate\" \"517231eb-e812-43ed-9ce3-482ba7ed31e6\"\r\ndata \"ValueUUID\" \"d24c441f-7ebe-4229-8522-cf34c257ff20\"\r\ndata \"Rarity\" \"Legendary\"\r\ndata \"Boosts\" \"UnlockSpell(Target_MAG_TrueStrike)\"\r\ndata \"BoostsOnEquipOffHand\" \"AC(1)\"\r\ndata \"PassivesOnEquip\" \"MAG_TheClover_Rearrangement_Passive\"\r\ndata \"PassivesMainHand\" \"MAG_TheClover_Mainhand_Passive\"\r\ndata \"PassivesOffHand\" \"MAG_TheClover_OffHand_Passive\"\r\ndata \"Unique\" \"1\"\r\ndata \"Proficiency Group\" \"MartialWeapons;Shortswords;Scimitars\"",
       "line": 1006,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hd3b452b6g1061g46e6gbde1g9145c2faf813",
+          "text": "苜蓿",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheDueller_Rapier": {
       "code": "new entry \"MAG_TheDueller_Rapier\"\r\ntype \"Weapon\"\r\nusing \"WPN_Rapier_2\"\r\ndata \"RootTemplate\" \"d49bf05e-4f94-4860-bd8c-ae63dae811be\"\r\ndata \"ValueUUID\" \"d24c441f-7ebe-4229-8522-cf34c257ff20\"\r\ndata \"Rarity\" \"Legendary\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(3);WeaponProperty(Magical)\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_OpeningAttack);UnlockSpell(Target_PiercingThrust);UnlockSpell(Target_HinderingSmash);UnlockSpell(Target_MAG_Legendary_CompelledDuel);UnlockSpell(Target_MAG_TheDueller_BonusAttack)\"\r\ndata \"PassivesMainHand\" \"MAG_TheDueller_ImprovedDuelist_Passive;MAG_TheDueller_WitheringCut_Passive\"\r\ndata \"Unique\" \"1\"",
@@ -55285,6 +54930,12 @@
           "handle": "h367259e3gf04eg4d71gadf5gcde8741338b9",
           "text": "蹁跹清风",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h706d769cg783cg49b2g89e6g165114ae2ce0",
+          "text": "细小的血斑融进了刀刃之中，仿佛是长柄刀在吸血一样。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -55319,12 +54970,6 @@
       "line": 1336,
       "templateStatuses": [
         {
-          "uuid": "c9b018e7-f3a9-4500-a6b0-386d7e6b7295",
-          "status": "MAG_MELEE_CASTER_BOON",
-          "offset": 3591468,
-          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
-        {
           "uuid": "e925fb75-96a5-4634-9e0b-a239e48da115",
           "status": "MAG_MELEE_CASTER_BOON",
           "offset": 3832666,
@@ -55338,12 +54983,6 @@
         }
       ],
       "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h13113701g2858g47cbgb3b8g0def2e531409",
-          "text": "地狱刺剑",
-          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
-        },
         {
           "field": "DisplayName",
           "handle": "h4623bc1fgf5bdg46c3gb645gbace7f685b65",
@@ -55502,15 +55141,15 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "hf08fc020gf9b5g4e06g9f70g62ea2f8ff792",
-          "text": "国王匕首",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+          "handle": "hb3066974g8a50g4fdcg86abg78c7d8e82cea",
+          "text": "地脉迷城之王的匕首",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
-          "handle": "h9c0696f7g85f1g48d4gbec2gf5396ed0ad5e",
-          "text": "由不匹配的部件粗制滥造而成，锈蚀不堪，而且<i>特别</i>锋利。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+          "handle": "hed4c9549gb168g4029g8e08g182847664caf",
+          "text": "这把备受珍视的匕首曾属于疯法师海拉斯特·黑袍，被窃来作为贡品献给了灰矮人之王。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -55832,6 +55471,22 @@
         }
       ]
     },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_HEAT": {
+      "code": "new entry \"MAG_FIRE_HEAT\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"BURNING\"\r\ndata \"DisplayName\" \"h301ace0cgf27ag4060g930bg932bea7aa140;3\"\r\ndata \"Description\" \"h912d8550g0251g44b8g848bg5f13b2ae7cba;6\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Fire)\"\r\ndata \"StackId\" \"MAG_FIRE_HEAT\"\r\ndata \"StackType\" \"Additive\"\r\ndata \"Boosts\" \"\"\r\ndata \"Passives\" \"MAG_Fire_Heat_Convergence_Passive\"\r\ndata \"RemoveConditions\" \"HasStatus('DOWNED')\"\r\ndata \"RemoveEvents\" \"OnTurn\"\r\ndata \"TooltipDamage\" \"DealDamage(1d4, Fire)\"\r\ndata \"TickFunctors\" \"IF(not HasStatus('DOWNED')):DealDamage(1d4, Fire,Magical)\"\r\ndata \"StatusPropertyFlags\" \"Burning;DisableOverhead\"\r\ndata \"OnApplyFunctors\" \"\"\r\ndata \"OnRemoveFunctors\" \"RemoveStatus(MAG_FIRE_HEAT_CONVERGENCE)\"\r\ndata \"StatusGroups\" \"\"\r\ndata \"StatusEffect\" \"\"",
+      "line": 5773,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h301ace0cgf27ag4060g930bg932bea7aa140",
+          "text": "灼热"
+        },
+        {
+          "field": "Description",
+          "handle": "h912d8550g0251g44b8g848bg5f13b2ae7cba",
+          "text": "被复仇的烈焰所吞噬。每回合受到[1]，但是可以使用<LSTag Type=\"Passive\" Tooltip=\"MAG_Fire_Heat_Convergence_Passive\">灼热趋同</LSTag>。"
+        }
+      ]
+    },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_HEAT_CONVERGENCE": {
       "code": "new entry \"MAG_FIRE_HEAT_CONVERGENCE\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hf55ce69eg1806g4e09g8ca6gf3fc29433319;2\"\r\ndata \"Description\" \"h937786ebg645dg4ce2g84a8geb475fae8694;2\"\r\ndata \"DescriptionParams\" \"1\"\r\ndata \"Icon\" \"PassiveFeature_HeatConvergence\"\r\ndata \"SoundStart\" \"Misc_Status_Heat_Convergence_Enter_MO\"\r\ndata \"SoundLoop\" \"Misc_Status_Heat_Convergence_MO\"\r\ndata \"SoundStop\" \"Misc_Status_Heat_Convergence_MO_Stop\"\r\ndata \"StackId\" \"MAG_FIRE_HEAT_CONVERGENCE\"\r\ndata \"Boosts\" \"IF(IsDamageTypeFire() and not Self()):DamageBonus(MAG_FIRE_HEAT.Duration, Fire)\"\r\ndata \"RemoveConditions\" \"IsDamageTypeFire() and not Self()\"\r\ndata \"RemoveEvents\" \"OnDamage\"\r\ndata \"ApplyEffect\" \"96f3a781-7e09-423a-a937-c1afc659b01a\"\r\ndata \"StatusEffect\" \"60794bbe-4627-488c-813d-33afa2df5b53\"",
       "line": 5794,
@@ -56137,6 +55792,22 @@
           "field": "Description",
           "handle": "hc17b1187g0155g4d5cg9960g22f04716b532",
           "text": "消耗[1]层<LSTag Type=\"Status\" Tooltip=\"MAG_CHARGED_LIGHTNING\">闪电充能</LSTag>，让你的攻击造成额外伤害。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_Fire_SelfImmolation": {
+      "code": "new entry \"Shout_MAG_Fire_SelfImmolation\"\r\ntype \"SpellData\"\r\ndata \"SpellType\" \"Shout\"\r\nusing \"Shout_ActionSurge\"\r\ndata \"Cooldown\" \"OncePerShortRestPerItem\"\r\ndata \"AIFlags\" \"CanNotUse\"\r\ndata \"SpellProperties\" \"DealDamage(1d4, Fire,Magical);ApplyStatus(MAG_FIRE_HEAT,100,2);ApplyStatus(MAG_FIRE_HEAT_DURATION_TECHNICAL, 100, 1)\"\r\ndata \"Icon\" \"Action_Mag_SelfImmolation\"\r\ndata \"DisplayName\" \"hb8d61edeg25fcg4746g8104g30e07b88a196;2\"\r\ndata \"Description\" \"hfb89f7deg6c81g432ag8f03g85c4f779dfdc;5\"\r\ndata \"TooltipDamageList\" \"DealDamage(1d4, Fire)\"\r\ndata \"TooltipStatusApply\" \"ApplyStatus(MAG_FIRE_HEAT,100,2)\"\r\ndata \"PrepareSound\" \"Action_Prepare_Item_BlazingRetaliation\"\r\ndata \"PrepareLoopSound\" \"Action_Loop_Item_BlazingRetaliation\"\r\ndata \"CastSound\" \"Action_Cast_SelfImmolation\"\r\ndata \"TargetSound\" \"Action_Impact_SelfImmolation\"\r\ndata \"UseCosts\" \"BonusActionPoint:1\"\r\ndata \"SpellAnimation\" \"5e57443f-284e-47b2-915e-5b6417db269c,,;d8b7f668-db2b-43b0-9707-5da2ed2cf27e,,;7521e279-1bb3-4105-b32d-8206234836a3,,;d172e037-7041-4352-9a20-5f4b185f9ef1,,;5bcdefbb-2194-46c2-ac77-0b2d8472a5f7,,;,,;5fdb66be-7506-411a-a7ea-c4783288aac8,,;,,;,,\"\r\ndata \"VerbalIntent\" \"Buff\"\r\ndata \"SpellStyleGroup\" \"Intent\"\r\ndata \"Requirements\" \"\"\r\ndata \"PrepareEffect\" \"c88e9cfa-df92-477a-ae75-cbfb932350b4\"\r\ndata \"CastEffect\" \"a1b88099-33d8-4615-9766-659d629c89ba\"",
+      "line": 663,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb8d61edeg25fcg4746g8104g30e07b88a196",
+          "text": "自我献祭"
+        },
+        {
+          "field": "Description",
+          "handle": "hfb89f7deg6c81g432ag8f03g85c4f779dfdc",
+          "text": "将自己点燃，获得<LSTag Type=\"Status\" Tooltip=\"MAG_FIRE_HEAT\">灼热</LSTag>状态。"
         }
       ]
     },
@@ -56972,6 +56643,12 @@
           "handle": "h813cdb76g104ag4776gb7ecgd63ea81d0e5a",
           "text": "莎尔匕首",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h6e66ce5bg5f0ag4319g877agdcc9bbcf13bc",
+          "text": "这支匕首的手柄光滑而闪亮，锯齿状的刃锋打磨得又薄又残暴。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -57397,15 +57074,15 @@
       "texts": [
         {
           "field": "DisplayName",
-          "handle": "hf08fc020gf9b5g4e06g9f70g62ea2f8ff792",
-          "text": "国王匕首",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+          "handle": "hb3066974g8a50g4fdcg86abg78c7d8e82cea",
+          "text": "地脉迷城之王的匕首",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
-          "handle": "h9c0696f7g85f1g48d4gbec2gf5396ed0ad5e",
-          "text": "由不匹配的部件粗制滥造而成，锈蚀不堪，而且<i>特别</i>锋利。",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+          "handle": "hed4c9549gb168g4029g8e08g182847664caf",
+          "text": "这把备受珍视的匕首曾属于疯法师海拉斯特·黑袍，被窃来作为贡品献给了灰矮人之王。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -58223,6 +57900,12 @@
           "handle": "h813cdb76g104ag4776gb7ecgd63ea81d0e5a",
           "text": "莎尔匕首",
           "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h6e66ce5bg5f0ag4319g877agdcc9bbcf13bc",
+          "text": "这支匕首的手柄光滑而闪亮，锯齿状的刃锋打磨得又薄又残暴。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
     },
@@ -58489,18 +58172,6 @@
           "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
         },
         {
-          "field": "DisplayName",
-          "handle": "h2902fd71g6568g4ebbg98fdg4e8b7c42d7b6",
-          "text": "波尔的镰刀",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "h2deee33fg42dfg4a9dg8ddcg9fd215591634",
-          "text": "强大的波尔为它注入了不可思议的力量！",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
-        },
-        {
           "field": "Description",
           "handle": "h9b7ac0b7g5e1fg4307ga7a8gc911787a28ad",
           "text": "受威严的波尔的无上伟力赐福！",
@@ -58565,7 +58236,20 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_SharranCrossbow": {
       "code": "new entry \"UND_SharranCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_LightCrossbow_1\"\r\ndata \"RootTemplate\" \"43b7fbf5-7f6e-4e9e-bce7-c679eea44593\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical)\"\r\ndata \"Unique\" \"1\"",
       "line": 382,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hcc65614bg45ffg49b3gb12fgc056c34ee37b",
+          "text": "轻弩",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h7d93980bg9045g4ee2g8fd5g2c0b9ea37193",
+          "text": "这把弩的铸铁闩上布满了斑驳的锈迹。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_SwordInStone": {
       "code": "new entry \"UND_SwordInStone\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"6d0d3206-50b5-48ed-af92-a146ed6b98f2\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"Boosts\" \"Skill(Performance, 1);UnlockSpell(Shout_MAG_Harpers_SingingSword_Container)\"\r\ndata \"StatusOnEquip\" \"MAG_SWORD_IN_STONE_TECHNICAL\"\r\ndata \"Unique\" \"1\"\r\ndata \"Weapon Properties\" \"Versatile;Melee;Dippable;Magical;Finesse\"",
@@ -58576,12 +58260,6 @@
           "handle": "h53a4178fg4ab0g4c36gbab1g2cd87c693f3e",
           "text": "生离死别",
           "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "DisplayName",
-          "handle": "hc082e9abgc50dg4111g8184gdf94dae1fba0",
-          "text": "生离死别",
-          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         },
         {
           "field": "Description",
@@ -58630,20 +58308,7 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UNI_NarrativeLoot_SilverDagger": {
       "code": "new entry \"UNI_NarrativeLoot_SilverDagger\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"Unique\" \"1\"",
       "line": 432,
-      "texts": [
-        {
-          "field": "DisplayName",
-          "handle": "h4b0014e5g5b71g4c53g8f6eg6dc11ecfefde",
-          "text": "抛光匕首",
-          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
-        },
-        {
-          "field": "Description",
-          "handle": "hbf57e8ebgbe3eg4fc4g8cf9gc51bd9b75b15",
-          "text": "匕首的裹皮握把上印有雄鹿首纹 —— 那是翠绿闲庭的徽记。",
-          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
-        }
-      ]
+      "texts": []
     },
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UNI_RepeatStaff": {
       "code": "new entry \"UNI_RepeatStaff\"\r\ntype \"Weapon\"\r\nusing \"WPN_Quarterstaff_1\"\r\ndata \"RootTemplate\" \"48b4f49b-2937-4664-ac87-7db2c64d09c9\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_UnarmedEnchantment_1_Passive;UNI_RepeatStaff_Passive\"\r\ndata \"ObjectCategory\" \"MagicArcane\"\r\ndata \"Unique\" \"1\"",
@@ -58710,22 +58375,74 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithShortsword": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithShortsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortsword_1\"\r\ndata \"RootTemplate\" \"824a370a-5fc6-4435-b58f-33a0d91f5b08\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 498,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha31f73fdg090fg4490g91c8g9df3b2e46358",
+          "text": "吉斯洋基短剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h4d723eadg0130g4eb6gadfbgeb021e847bc3",
+          "text": "尽管上面有些雕文，这把轻量级的剑依然拥有完美的平衡感 —— 它是一件完美无瑕的杀人工具。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithLongsword": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithLongsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"0553ced5-00b0-4c39-8ee4-519f6401f44a\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 508,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb447a316g3ecbg4990g8847gbee7b509ed1d",
+          "text": "吉斯洋基长剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h3735cb5bg786fg40bfg90a5gf8127b0cb23e",
+          "text": "这是一把精心打造的剑，上面的每一个尖头和剑刃都被磨成了致命而完美的角度。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithGreatsword": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithGreatsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greatsword_1\"\r\ndata \"RootTemplate\" \"769adbf8-d3bf-48f7-8c2b-21fb892b1d33\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 518,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hae39a7dcge0f6g49e2g9bf6g08664c230c13",
+          "text": "吉斯洋基巨剑",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h0149fa94g03dfg475cg8524g500195cbdb95",
+          "text": "尽管拥有大量装饰，上面还镶嵌着红宝石，这把剑的锋利边缘依然暗示它不仅仅是一件装饰品。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithHeavyCrossbow": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithHeavyCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow_1\"\r\ndata \"RootTemplate\" \"765dd845-e71c-4a96-bff2-b4ecb08478dc\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 527,
-      "texts": []
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h10045ed4g1ad0g4cfaga0c3gb4b44d13b847",
+          "text": "吉斯洋基弩",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h5187dcf4gc8ceg481bg9412gacf2abd35f18",
+          "text": "这把重弩是由一种可拉伸的古怪金属制成的，似乎并不是费伦原产。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe": {
       "code": "new entry \"MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Handaxe_1\"\r\ndata \"RootTemplate\" \"4f67b6cb-ccc4-497e-b5d3-2804726e8706\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_IncreaseSlashingDamageToBurning_Passive\"\r\ndata \"ObjectCategory\" \"MagicWeapons\"\r\ndata \"Unique\" \"1\"",

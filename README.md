@@ -48,8 +48,9 @@ console.log(spell.inheritanceChain());
 - 伤害识别忽略 `AI_ONLY:` 前缀的 functor 片段，不再把仅含 AI_ONLY 伤害的字段当作玩家可触发的伤害来源。例如非荣誉的 `GAPING_WOUND` 只在关联步骤中作为挂载 `GapingWound_Passive` 的状态出现，伤害结算从 `GAPING_WOUND_DAMAGE.OnApplyFunctors` 开始；荣誉模式仍由 `Boosts DamageTakenBonus(2)` 作为伤害步骤。
 - 当同一记录还包含非基础武器伤害时，字段高亮会弱化 `DealDamage(MainMeleeWeapon/MainRangedWeapon/...)` 这类基础武器伤害，只加粗该能力的重点伤害，例如爆裂箭只加粗 `DealDamage(2d6,Force...)`。
 - 伤害阶段中，被当前链引用的目标片段也会加粗，例如仇恨灵光 `AURA_OF_HATE` 的 `AuraStatuses "IF(not Self() and (Tagged('UNDEAD') or Tagged('FIEND'))):ApplyStatus(AURA_OF_HATE_BUFF)"` 会高亮，明确 `AURA_OF_HATE_BUFF` 的来源关系。
+- 扩展 functor 字段解析：将 `WeaponFunctors`、`ThrowableSpellSuccess/Properties`、`OnApplySuccess/Fail`、`OnTickSuccess/Fail`、`ToggleOn/OffFunctors`、`OriginSpell*`、`Success`/`Failure` 纳入 grant/check 边解析；因此能追踪女妖之弓→`FRIGHTENED`、灾祸短剑→`BANE`、轻语系列→`SILENCED`、投掷→`PRONE_AFTER_THROW`、心灵遥控→`TELEKINESIS_TECHNICAL`，`MAG_Fire_Heat_Convergence_Passive.ToggleOnFunctors` 也进入 provider 阶段。
 - 将猩红诡计的两种伤害拆为独立能力：`Crimson_Mischief_Vicious`（猩红残暴：优势攻击额外 7 穿刺；标准来自被动，荣誉来自武器改写条件）与 `Crimson_Mischief`（弱肉强食：目标生命值 ≤50% 时武器额外 1d4 穿刺，文本来自 `MAG_WYR_Orin_Bhaalist_Dagger_Passive`）。荣誉模式武器 `DefaultBoosts` 被改写后不再包含 1d4，游戏内说明仍展示“弱肉强食”，属于荣誉模式该被动不生效的已知问题（wiki 也有记录）；荣誉图只展示实际生效的“猩红残暴”。
-- [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 `StatusList` 与 `Attributes.SkillID`。配对时同时核对 Stats ID 和 RootTemplate UUID。浮窗中的十六进制偏移相对于解压后的 LSF 文件。
+- [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 `StatusList` 与 `Attributes.SkillID`，并按 Stats 的 `RootTemplate` UUID 与模板 `MapKey` 配对；模板缺少文本字段时沿 `ParentTemplateId` 继承链解析 `DisplayName` / `Description`，并记录实际提供文本的模板文件。`MAG_TheClover_Scimitar`、`MAG_Surgeon_Bonesaw`、`MAG_JusticiarArmor_Gloves` 等此前缺失文本的物品已补全；浮窗中的十六进制偏移相对于解压后的 LSF 文件。
 - 浮窗会高亮所有阶段的关联字段；带目标 ID 的代码片段可点击跳转到同一引用链内对应的目标条目定义并展开它。物品模板证据中的 `StatusList.Status.Object`、`Attributes.SkillID` 等引用目标同样以可点击代码片段呈现；未进入引用图的字段和更复杂 functor 表达式仍按原文展示。
 - [引用检查](tests/references.test.mjs) 核对每组的结算入口、关联字段、原文句柄、代码行号、可达性、继承边及自动文本/来源选择。字段关系只证明存在静态引用，不能验证游戏运行时的伤害结算。
 
