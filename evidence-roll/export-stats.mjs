@@ -10,6 +10,38 @@ const sources = JSON.parse(read("src/sources.json"));
 const scan = process.argv.includes("--scan");
 const groups = [];
 const unique = (values) => [...new Set(values)];
+function reachableFrom(index, starts, target) {
+  const seen = new Set(starts);
+  const queue = [...starts];
+  for (const id of queue) {
+    for (const edge of index.outgoing.get(id) ?? []) {
+      if (edge.kind !== "grant" && edge.kind !== "inherit") continue;
+      if (edge.to === target) return true;
+      if (seen.has(edge.to)) continue;
+      seen.add(edge.to);
+      queue.push(edge.to);
+    }
+  }
+  return false;
+}
+// Drop seeded helpers that only lost their reference chain because an honour
+// override cleared the linking field (for example Passives "").
+function filterModeSeeds(ids, index, standardIndex) {
+  let remaining = ids.slice();
+  for (;;) {
+    const next = remaining.filter((id) => {
+      const others = remaining.filter((other) => other !== id);
+      if (!others.length) return true;
+      if (!reachableFrom(standardIndex, others, id)) return true;
+      if (reachableFrom(index, others, id)) return true;
+      return (index.incoming.get(id) ?? []).some(
+        (edge) => edge.kind === "grant" && !ids.includes(edge.from),
+      );
+    });
+    if (next.length === remaining.length) return remaining;
+    remaining = next;
+  }
+}
 const damage =
   /\b(?:DamageBonus|DamageTakenBonus|WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DealDamage)\(/;
 const expected = {
@@ -144,9 +176,10 @@ for (const mode of modesAll) {
   const index = referenceIndex(stats, mode === "honour");
   traces[mode] = {};
   for (const key of Object.keys(primary)) {
+    const seedIds = unique(primary[key].map(entryId));
     const steps = trace(
       index,
-      unique(primary[key].map(entryId)),
+      filterModeSeeds(seedIds, index, standardIndex),
       { seedUse },
     );
     traces[mode][key] = steps;

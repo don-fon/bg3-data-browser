@@ -117,6 +117,13 @@ function flatWeaponBonus(list, descriptions) {
   });
 }
 
+export function localizedVariantGroups(id, honour) {
+  const entry = stats.get(id, { honour });
+  if (!entry) return null;
+  const groups = collectGroups([entry], new Set([id]), honour);
+  return groups.length ? groups : null;
+}
+
 export function localizedGroups(
   key,
   source,
@@ -124,8 +131,12 @@ export function localizedGroups(
   view = graphEntries(key, source, honour),
 ) {
   const { ids: primary, textIds: ids, textEntries } = view;
+  return collectGroups(descriptionEntries(textEntries, ids), primary, honour);
+}
+
+function collectGroups(entries, primary, honour) {
   const groups = new Map();
-  for (const data of descriptionEntries(textEntries, ids)) {
+  for (const data of entries) {
     const id = data.id;
     const texts = new Map();
     for (const field of ["DisplayName", "Description", "ExtraDescription"]) {

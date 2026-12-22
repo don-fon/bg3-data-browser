@@ -391,6 +391,27 @@ p:has(.type[data-type="weaponThrow"]) {
   color: #081631;
   font-weight: 700;
 }
+#entry-code .code-reference[data-target] {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+#entry-code .code-reference[data-target]:hover {
+  color: #254f94;
+}
+.stats-fields tr.trace-field th {
+  background: #edf3ff;
+  color: #17335f;
+}
+#entry-code .stats-fields tr.origin-override > th {
+  background: #ffe8cc;
+  color: #8a3f0c;
+  font-weight: 700;
+}
+#entry-code details.trace-jump-target > summary {
+  color: #254f94;
+  font-weight: 700;
+}
 #entry-code pre {
   padding: 12px;
   background: #f3f6fc;
@@ -431,6 +452,33 @@ p:has(.type[data-type="weaponThrow"]) {
   text-underline-offset: 3px;
 }
 
+.trace-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.trace-tabs[hidden] { display: none; }
+.trace-tabs [role="tab"] {
+  padding: 4px 10px;
+  border: 1px solid #d5deec;
+  border-radius: 999px;
+  background: #f6f8fc;
+  color: #354d72;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.trace-tabs [role="tab"][aria-selected="true"] {
+  border-color: #254f94;
+  background: #254f94;
+  color: #fff;
+}
+.trace-tabs [role="tab"]:focus-visible {
+  outline: 2px solid #254f94;
+  outline-offset: 2px;
+}
 #entry-code .trace-stage + .trace-stage { margin-top: 18px; }
 #entry-code h5 { margin: 7px 0; color: #56647e; font-size: 12px; }
 #entry-code h4 {

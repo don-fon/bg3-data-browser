@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { getGraph } from "../src/rules.js";
 import sources from "../src/sources.json" with { type: "json" };
-import { localizedGroups } from "../src/localized-groups.js";
+import { localizedGroups, localizedVariantGroups } from "../src/localized-groups.js";
+import { splitVariantTabs } from "../src/variants.js";
 import details from "../src/entry-details.json" with { type: "json" };
 
 test("localized entries keep variants together and show only additional attack damage", () => {
@@ -93,6 +94,141 @@ test("localized entries keep variants together and show only additional attack d
 
 const pageUrl = new URL("../../bg3-damage-riders.html", import.meta.url).href;
 const contexts = ["weapon", "unarmed", "throw"];
+test("variant localized groups use their own TooltipDamageList and DescriptionParams", () => {
+  const bonus = (id, honour) => localizedVariantGroups(id, honour)[0].bonus[0];
+  assert.deepEqual(
+    [
+      "Target_Smite_Divine",
+      "Target_Smite_Divine_2",
+      "Target_Smite_Divine_3",
+      "Target_Smite_Divine_4",
+      "Target_Smite_Divine_5",
+      "Target_Smite_Divine_6",
+    ].map((id) => bonus(id, true)),
+    ["+2d8 光耀", "+3d8 光耀", "+4d8 光耀", "+5d8 光耀", "+5d8 光耀", "+5d8 光耀"],
+  );
+  assert.match(
+    localizedVariantGroups("Interrupt_Smite_Divine_2", true)[0].descriptions[0],
+    /额外的3d8 光耀伤害/,
+  );
+  assert.match(
+    localizedVariantGroups("Interrupt_Smite_Divine_6", true)[0].descriptions[0],
+    /额外的5d8 光耀伤害/,
+  );
+});
+
+test("multi-variant traces are grouped into ordered tabs", () => {
+  const arrow = splitVariantTabs(
+    details.traces.standard.Arrow_of_Lightning,
+    false,
+  );
+  assert.deepEqual(
+    arrow.map((variant) => variant.label),
+    ["火焰箭", "寒冰箭", "强酸箭", "闪电箭"],
+  );
+  assert.deepEqual(
+    arrow.map((variant) => variant.steps.map((step) => step.stage)),
+    Array(4).fill(["damage", "item"]),
+  );
+  for (const [index, id] of [
+    "Fire",
+    "Ice",
+    "Acid",
+    "Lightning",
+  ].entries()) {
+    assert.match(arrow[index].steps[0].path, new RegExp(`Projectile_ArrowOf${id}$`));
+    assert.match(arrow[index].steps[1].path, new RegExp(`OBJ_ArrowOf${id}$`));
+  }
+
+  const smite = splitVariantTabs(details.traces.standard.DivineSmite, false);
+  assert.deepEqual(
+    smite.map((variant) => variant.label),
+    ["1环", "2环", "3环", "4环", "5环", "6环"],
+  );
+  assert.match(smite[0].steps[0].path, /Target_Smite_Divine$/);
+  assert.match(smite[5].steps[0].path, /Target_Smite_Divine_6$/);
+
+  const marko = splitVariantTabs(details.traces.standard.Markoheshkir, false);
+  assert.deepEqual(
+    marko.slice(0, 2).map((variant) => variant.label),
+    ["克雷斯卡的火焰擒握", "克雷斯卡的寒冰通道"],
+  );
+  for (const variant of marko) {
+    assert.ok(variant.steps.some((step) => step.path.endsWith("MAG_TheChromatic_Staff")));
+  }
+  const swarm = splitVariantTabs(details.traces.standard.Swarmkeeper, false);
+  assert.deepEqual(
+    swarm.map((variant) => variant.label),
+    ["蜜蜂军团：攻击", "水母云：攻击", "飞蛾疾风：攻击"],
+  );
+  const markSwarm = splitVariantTabs(
+    details.traces.standard["batch:HUNTERS_MARK_SWARM_BEE"],
+    false,
+  );
+  assert.deepEqual(
+    markSwarm.map((variant) => variant.label),
+    ["猎物气息（蜜蜂）", "猎物气息（水母）", "猎物气息（飞蛾）"],
+  );
+  const arcane = splitVariantTabs(
+    details.traces.standard["batch:ArcaneShot"],
+    false,
+  );
+  assert.deepEqual(
+    arcane.map((variant) => variant.label),
+    [
+      "奥术射击：欺诈箭",
+      "奥术射击：虚弱箭",
+      "奥术射击：缠绕箭",
+      "奥术射击：追踪箭",
+      "奥术射击：暗影箭",
+    ],
+  );
+  for (const variant of arcane) {
+    assert.ok(variant.steps.some((step) => step.path.endsWith(" › ArcaneShot")));
+  }
+  const sneak = splitVariantTabs(details.traces.standard.Sneak_Attack, false);
+  assert.deepEqual(
+    sneak.map((variant) => variant.label),
+    ["潇洒偷袭", "偷袭"],
+  );
+  const honourSneak = splitVariantTabs(details.traces.honour.Sneak_Attack, true);
+  assert.deepEqual(
+    honourSneak.map((variant) => variant.label),
+    ["潇洒偷袭", "潇洒偷袭（重击）", "偷袭", "偷袭（重击）"],
+  );
+  assert.equal(
+    splitVariantTabs(details.traces.standard.Dwarven_Thrower, false),
+    null,
+  );
+});
+
+test("honour overrides drop seeded helpers whose only link was cleared", () => {
+  const has = (mode, key, suffix) =>
+    details.traces[mode][key].some(
+      (step) => step.path.endsWith(" › " + suffix),
+    );
+  assert.equal(has("honour", "Gaping_Wounds", "GapingWound_Passive"), false);
+  assert.equal(has("honour", "Gaping_Wounds", "GAPING_WOUND_DAMAGE"), false);
+  assert.equal(has("standard", "Gaping_Wounds", "GapingWound_Passive"), true);
+  assert.equal(has("standard", "Gaping_Wounds", "GAPING_WOUND_DAMAGE"), true);
+  assert.equal(
+    has(
+      "honour",
+      "Phalar_Aluve_Shriek",
+      "MAG_SingingSword_Bane_ThunderDamage_Passive",
+    ),
+    false,
+  );
+  assert.equal(
+    has(
+      "standard",
+      "Phalar_Aluve_Shriek",
+      "MAG_SingingSword_Bane_ThunderDamage_Passive",
+    ),
+    true,
+  );
+});
+
 test("only the honour terminal is isolated and every entry has a source", () => {
   for (const honour of [true, false]) {
     const { nodes, links } = getGraph(honour);
@@ -424,22 +560,61 @@ test("real pointer and keyboard input across all views", async () => {
             .locator("article a")
             .filter({ hasText: /^反应至圣斩$/ })
             .click();
-          const overrides = await page
-            .getByRole("region", { name: "荣誉覆盖" })
-            .locator("summary")
-            .allTextContents();
-          const inherited = await page
-            .getByRole("region", { name: "基础定义（继承）" })
-            .locator("summary")
-            .allTextContents();
+          const reactionDialog = page.getByRole("dialog", {
+            name: "反应至圣斩",
+          });
+          const reactionTabs = reactionDialog.locator('.trace-tabs [role="tab"]');
+          assert.deepEqual(await reactionTabs.allTextContents(), [
+            "1环",
+            "2环",
+            "3环",
+            "4环",
+            "5环",
+            "6环",
+          ]);
+          const overrides = [];
+          const inherited = [];
+          const locations = [];
+          const reactionTexts = [];
+          for (let index = 0; index < 6; index++) {
+            await reactionTabs.nth(index).click();
+            reactionTexts.push(
+              await page.locator("#entry-chinese").innerText(),
+            );
+            const code = reactionDialog.locator("#entry-code");
+            locations.push(
+              ...(await code.locator("details > summary").allTextContents()),
+            );
+            overrides.push(
+              ...(await code.locator("tr.origin-override > th").allTextContents()),
+            );
+            inherited.push(
+              ...(await code.locator("tr.origin-inherited > th").allTextContents()),
+            );
+          }
+          assert.deepEqual(
+            reactionTexts.map(
+              (text) => text.match(/额外的(\d+d\d+) 光耀伤害/)?.[1],
+            ),
+            ["2d8", "3d8", "4d8", "5d8", "5d8", "5d8"],
+          );
           const levels = (locations) =>
             locations.map((location) =>
               Number(
                 location.match(/Interrupt_Smite_Divine(?:_(\d+))?$/)[1] ?? 1,
               ),
             );
-          assert.deepEqual(levels(overrides), [1, 2, 3, 4, 5, 6]);
-          assert.deepEqual(levels(inherited), [1, 2, 3, 4, 5, 6]);
+          assert.equal(locations.length, 6);
+          assert.ok(locations.every((location) => location.includes("/Honour/")));
+          assert.deepEqual(levels(locations), [1, 2, 3, 4, 5, 6]);
+          assert.ok(overrides.includes("Properties"));
+          assert.ok(inherited.includes("DisplayName"));
+          assert.ok(inherited.includes("Description"));
+          assert.equal(
+            await reactionDialog.locator("#entry-code h5").count(),
+            0,
+          );
+          await reactionTabs.nth(0).click();
           const smiteText = await page.locator("#entry-chinese").innerText();
           assert.match(smiteText, /2d8 光耀伤害/);
           assert.doesNotMatch(smiteText, /5d8 光耀伤害/);
@@ -451,14 +626,6 @@ test("real pointer and keyboard input across all views", async () => {
           assert.equal(await page.locator("#entry-chinese a").count(), 0);
           assert.match(smiteText, /1d8 光耀/);
           assert.doesNotMatch(smiteText, /\[[12]\]/);
-          assert.equal(overrides.length, 6);
-          assert.equal(inherited.length, 6);
-          assert.ok(
-            overrides.every((location) => location.includes("/Honour/")),
-          );
-          assert.ok(
-            inherited.every((location) => location.includes("Shared.pak")),
-          );
           await page.keyboard.press("Escape");
         }
         if (rule === "honour") {
@@ -469,15 +636,29 @@ test("real pointer and keyboard input across all views", async () => {
           const active = page.getByRole("dialog", {
             name: "主动至圣斩 1–3 环",
           });
-          assert.equal(
-            await active
-              .locator("#entry-chinese > strong .entry-damage")
-              .innerText(),
-            "+2d8 光耀",
-          );
+          const activeTabs = active.locator('#entry-tabs [role="tab"]');
+          assert.deepEqual(await activeTabs.allTextContents(), [
+            "1环",
+            "2环",
+            "3环",
+          ]);
+          const activeTexts = [];
+          for (let index = 0; index < 3; index++) {
+            await activeTabs.nth(index).click();
+            activeTexts.push(
+              await active.locator("#entry-chinese").innerText(),
+            );
+          }
           assert.deepEqual(
-            await active.locator("#entry-chinese > *").allTextContents(),
-            ["至圣斩 +2d8 光耀", "对邪魔和不死生物额外造成1d8 光耀伤害。"],
+            activeTexts.map(
+              (text) => text.match(/[+]\d+d\d+ 光耀/)?.[0],
+            ),
+            ["+2d8 光耀", "+3d8 光耀", "+4d8 光耀"],
+          );
+          assert.ok(
+            activeTexts.every((text) =>
+              text.includes("对邪魔和不死生物额外造成1d8 光耀伤害。"),
+            ),
           );
           await page.keyboard.press("Escape");
         }
@@ -499,7 +680,7 @@ test("real pointer and keyboard input across all views", async () => {
           0,
         );
         const bowEntries = await bow.locator("summary").allTextContents();
-        assert.equal(bowEntries.length, rule === "honour" ? 3 : 2);
+        assert.equal(bowEntries.length, 2);
         for (const location of bowEntries)
           assert.match(
             location,
@@ -507,9 +688,9 @@ test("real pointer and keyboard input across all views", async () => {
           );
         const weapon = bow.locator('[data-stage="item"]');
         if (rule === "honour") {
-          assert.deepEqual(await weapon.locator("h5").allTextContents(), [
-            "荣誉覆盖",
-            "基础定义（继承）",
+          assert.equal(await weapon.locator("h5").count(), 0);
+          assert.deepEqual(await weapon.locator("summary").allTextContents(), [
+            "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_StrongString_Longbow",
           ]);
         }
         const bowBase = weapon.locator("details").last();
@@ -522,7 +703,88 @@ test("real pointer and keyboard input across all views", async () => {
           await bowBase.locator("table").innerText(),
           /using "WPN_Longbow_1"/,
         );
+        if (rule === "honour") {
+          assert.deepEqual(
+            await bowBase.locator("tr.origin-override > th").allTextContents(),
+            ["ValueScale"],
+          );
+          assert.ok(
+            (
+              await bowBase.locator("tr.origin-inherited > th").allTextContents()
+            ).includes("PassivesOnEquip"),
+          );
+        }
         await page.keyboard.press("Escape");
+        if (rule === "honour") {
+          await page.locator('article a[data-wiki$="/Gaping_Wounds"]').click();
+          const wound = page.getByRole("dialog", { name: "开放伤口" });
+          const woundCode = await wound.locator("#entry-code").innerText();
+          assert.doesNotMatch(woundCode, /GapingWound_Passive|GAPING_WOUND_DAMAGE/);
+          assert.equal(await wound.locator('[data-stage="item"]').count(), 0);
+          assert.doesNotMatch(woundCode, /WPN_Dagger/);
+          const damage = wound.locator('[data-stage="damage"]');
+          assert.equal(await damage.locator("h5").count(), 0);
+          const woundCard = damage.locator(
+            'details[data-entry="GAPING_WOUND"]',
+          );
+          assert.equal(await woundCard.count(), 1);
+          assert.equal(
+            await woundCard.locator("summary").textContent(),
+            "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
+          );
+          const woundSummaries = (
+            await wound.locator("summary").allTextContents()
+          ).filter((location) => location.endsWith(" › GAPING_WOUND"));
+          assert.deepEqual(woundSummaries, [
+            "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
+          ]);
+          await woundCard.locator("summary").click();
+          assert.deepEqual(
+            await woundCard
+              .locator("tr.origin-override > th")
+              .allTextContents(),
+            ["Boosts", "Passives"],
+          );
+          const inheritedFields = await woundCard
+            .locator("tr.origin-inherited > th")
+            .allTextContents();
+          for (const field of [
+            "DisplayName",
+            "Description",
+            "DescriptionParams",
+            "Icon",
+            "TickFunctors",
+          ])
+            assert.ok(inheritedFields.includes(field), field);
+          const woundRows = await woundCard.locator("tr").evaluateAll((rows) =>
+            Object.fromEntries(
+              rows.map((row) => [
+                row.querySelector("th").textContent,
+                {
+                  value: row.querySelector("td").innerText,
+                  override: row.classList.contains("origin-override"),
+                  inherited: row.classList.contains("origin-inherited"),
+                },
+              ]),
+            ),
+          );
+          assert.equal(woundRows.Boosts.value, "DamageTakenBonus(2)");
+          assert.equal(woundRows.Boosts.override, true);
+          assert.equal(woundRows.Passives.value, "");
+          assert.equal(woundRows.Passives.override, true);
+          assert.equal(woundRows.TickFunctors.inherited, true);
+          assert.notEqual(
+            await woundCard
+              .locator("tr.origin-override > th")
+              .first()
+              .evaluate((cell) => getComputedStyle(cell).backgroundColor),
+            await woundCard
+              .locator("tr.origin-inherited > th")
+              .first()
+              .evaluate((cell) => getComputedStyle(cell).backgroundColor),
+          );
+          await page.keyboard.press("Escape");
+        }
         const dwarf = page.locator('article a[data-wiki$="/Dwarven_Thrower"]');
         if (await dwarf.count()) {
           await dwarf.click();
@@ -549,19 +811,79 @@ test("real pointer and keyboard input across all views", async () => {
             await stages.first().locator("table").first().innerText(),
             /MAG_DWARVEN_THROWER_TECHNICAL/,
           );
-          const highlighted = await page
-            .locator("#entry-code .code-reference")
+          const highlighted = await stages
+            .first()
+            .locator(".code-reference")
             .allTextContents();
           assert.equal(highlighted.length, 2);
           for (const part of highlighted) {
             assert.match(part, /MAG_DWARVEN_THROWER_TECHNICAL.*DealDamage/);
           }
+          const itemDetails = stages.last().locator("details").last();
+          await itemDetails.locator("summary").click();
+          const jump = itemDetails
+            .locator(
+              '.code-reference[data-target="MAG_PHB_DwarvenThrower_Passive"]',
+            )
+            .first();
+          assert.ok(await jump.count());
+          await jump.click();
+          const description = stages.nth(2).locator("details").first();
+          assert.ok(await description.evaluate((node) => node.open));
+          const templateRef = itemDetails.locator(
+            '.template-evidence .code-reference[data-target="MAG_DWARVEN_THROWER_TECHNICAL"]',
+          );
+          assert.ok(await templateRef.count());
+          await status.evaluate((node) => {
+            node.open = false;
+          });
+          await templateRef.click();
+          assert.ok(await status.evaluate((node) => node.open));
           assert.match(
             await stages.last().textContent(),
             /StatusList.Status.Object = MAG_DWARVEN_THROWER_TECHNICAL/,
           );
           await page.keyboard.press("Escape");
         }
+        const arrow = page
+          .locator('article a[data-wiki$="/Arrow_of_Lightning"]:visible')
+          .first();
+        assert.ok(await arrow.count());
+        await arrow.click();
+        const arrowDialog = page.getByRole("dialog", {
+          name: "元素箭 · 爆炸段",
+        });
+        const arrowTabs = arrowDialog.locator('#entry-tabs [role="tab"]');
+        assert.equal(await arrowDialog.locator("#entry-code .trace-tabs").count(), 0);
+        assert.deepEqual(await arrowTabs.allTextContents(), [
+          "火焰箭",
+          "寒冰箭",
+          "强酸箭",
+          "闪电箭",
+        ]);
+        assert.equal(await arrowTabs.first().getAttribute("aria-selected"), "true");
+        let arrowCode = await arrowDialog.locator("#entry-code").innerText();
+        let arrowChinese = await arrowDialog.locator("#entry-chinese").innerText();
+        assert.match(arrowCode, /Projectile_ArrowOfFire/);
+        assert.match(arrowCode, /OBJ_ArrowOfFire/);
+        assert.doesNotMatch(arrowCode, /Projectile_ArrowOfIce/);
+        assert.match(arrowChinese, /火焰箭/);
+        assert.match(arrowChinese, /火焰爆炸/);
+        assert.doesNotMatch(arrowChinese, /寒冰爆炸/);
+        await arrowTabs.nth(3).click();
+        assert.equal(await arrowTabs.nth(3).getAttribute("aria-selected"), "true");
+        assert.equal(await arrowTabs.first().getAttribute("aria-selected"), "false");
+        arrowCode = await arrowDialog.locator("#entry-code").innerText();
+        arrowChinese = await arrowDialog.locator("#entry-chinese").innerText();
+        assert.match(arrowCode, /Projectile_ArrowOfLightning/);
+        assert.match(arrowCode, /OBJ_ArrowOfLightning/);
+        assert.doesNotMatch(arrowCode, /Projectile_ArrowOfFire/);
+        assert.match(arrowChinese, /闪电箭/);
+        assert.match(arrowChinese, /闪电爆炸/);
+        assert.doesNotMatch(arrowChinese, /火焰爆炸/);
+        await arrowTabs.nth(3).press("ArrowLeft");
+        assert.equal(await arrowTabs.nth(2).getAttribute("aria-selected"), "true");
+        await page.keyboard.press("Escape");
         const fireBolt = page.locator('article a[data-wiki$="/Fire_Bolt"]');
         await fireBolt.click();
         const dialog = page.getByRole("dialog", { name: "火焰箭" });

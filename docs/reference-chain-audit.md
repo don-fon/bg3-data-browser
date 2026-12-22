@@ -205,7 +205,13 @@
   - 多个 `damage` 步骤：33 / 36 个词条，最多 10 个
   - 空 `link` 占位步骤：3 个词条
   - 荣誉覆盖层与基础层同 ID 的步骤（非荣誉 2、荣誉 57 个词条）以及 `using` 继承步骤均视为有效引用链，不再计为缺陷。
-- 仍未完成：多伤害变体分组、界面各阶段字段高亮与代码双向跳转、完整 functor 语法解析与根模板引用覆盖、黄金链测试；`sources.json` 的种子目录与 `rider-groups.txt` 仍是手工词条清单。
+  - 多伤害变体已接入标签页（两种模式各 24 个词条）：标签栏位于详情浮窗顶部，切换时同时更新技能描述和引用链代码。默认展示排序后的首个变体；法术环位按低环优先，元素差异按 PAK 行号排序，数字档位按档位升序；专属步骤随标签切换，公共步骤在各标签中保留。新增覆盖 `Swarmkeeper`、`batch:HUNTERS_MARK_SWARM_BEE`、`batch:ArcaneShot`、`Sneak_Attack`（含荣誉重击变体）；容器步骤 `ArcaneShot` 作为公共步骤保留。标签名使用游戏内汉化；同名变体用游戏描述自动提取的差异文本区分，多描述单组按标签顺序或差异词匹配到对应变体。每个变体优先从自身条目读取本地化文本、`DescriptionParams` 与 `TooltipDamageList` 计算加成，修复了主动至圣斩 1–3 环基础光耀伤害未随环位变化的问题（2d8 / 3d8 / 4d8），反应至圣斩描述参数也随环位变化。
+- 荣誉覆盖展示已合并（`src/entry-details.js` / `src/graph.css`）：同一 ID 的荣誉覆盖步骤与基础定义步骤在渲染前合并为单个折叠块，折叠行只展示荣誉文件的 PAK 路径，展开后通过 `stats.get(id, { honour: true })` 展示合并后的有效字段表；荣誉记录显式声明的字段（含显式清空的 `Passives ""`）标记为 `origin-override`，左格使用 `#ffe8cc` 底色、`#8a3f0c` 字色和加粗样式，其余继承字段标记为 `origin-inherited` 并保持原有左格样式。跨阶段的同 ID 基础步骤也并入荣誉条目所在阶段，移除“荣誉覆盖 / 基础定义（继承）”分块标题；测试覆盖了 `GAPING_WOUND`、反应至圣斩与 `Titanstring_Bow` 的合并字段、折叠路径和左格样式差异。
+- 荣誉引用链过滤失效种子（`evidence-roll/export-stats.mjs`）：`filterModeSeeds` 对每个词条比较标准模式与当前模式的 `grant` / `inherit` 可达性，过滤掉标准模式仅靠其他种子可达、但荣誉覆盖清空对应引用字段后失去链接且没有外部授予来源的辅助种子。`Gaping_Wounds` 荣誉下因此不再出现 `GapingWound_Passive` 和 `GAPING_WOUND_DAMAGE`，`Phalar_Aluve_Shriek` 荣誉下不再出现 `MAG_SingingSword_Bane_ThunderDamage_Passive`；两者非荣誉模式仍保留，并已补充断言。
+- 物品定义步骤超过 10 条时整段隐藏（`src/entry-details.js`）：避免 `Gaping_Wounds` 等词条平铺上百个物品定义；10 条及以下保持原展示，已补充浏览器断言。
+- 界面已接入所有阶段的关联字段高亮（`trace-field`）与目标 ID 代码片段点击跳转，可展开并定位同一引用链内的目标条目定义；只对引用图已识别的阶段和字段生效。
+- 模板证据的结构化引用目标（`StatusList.Status.Object`、`Attributes.SkillID`，以及后续可通过 `relations` 数组扩展的其他模板字段）也会高亮并可跳转到链内目标；根模板解析器目前仍只产出已支持字段的引用。
+- 剩余已知缺口（不影响大部分词条展示）：9 / 12 个多伤害词条尚未自动识别为变体（`Gaping_Wounds`、`Crimson_Mischief`、`ForcefulSneak`、`AURA_OF_HATE_BUFF`、`CRUSADERS_MANTLE_AURA`、`MAG_GIANT_SLAYER_STRENGTH_BONUS`、`MAG_CQC_ARCANE_CHARGE`、`ARCANEBURSTING_DAMAGE`、`Divine_Strike` 等，多为多效果链；荣誉下另有 `Thunderous_Smite`、`BanishingSmiteMelee`、`Target_Smite_Blinding`、`Target_BoomingBlade_ClassSpell` 的层级重复），3 个词条仍有未高亮字段的 `link` 连接步骤，完整 functor 语法解析与根模板引用覆盖未完成，`sources.json` 的种子目录与 `rider-groups.txt` 仍是手工词条清单，黄金链测试未补齐。
 - 目标标准澄清：
   - 引用链不强求把同一条目的伤害代码和文本描述拆成两个阶段；同一条目的文本直接并入该段并标注“含文本描述”即可。
   - 荣誉覆盖层与基础层允许同 ID 重复展示，`using` 继承步骤本身也是有效引用链。

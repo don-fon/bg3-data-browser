@@ -1,12 +1,14 @@
 import { isDamageClause } from "./stat-references.js";
-import { localizedGroups } from "./localized-groups.js";
+import { localizedGroups, localizedVariantGroups } from "./localized-groups.js";
 import { graphEntries, stats } from "./stats.js";
 import { entryId, isHonour, recordLines } from "./stats-store.js";
+import { splitVariantTabs } from "./variants.js";
 
 const dialog = document.querySelector("#entry-details");
 const title = document.querySelector("#entry-title");
 const chinese = document.querySelector("#entry-chinese");
 const code = document.querySelector("#entry-code");
+const tabsHost = document.querySelector("#entry-tabs");
 const wiki = document.querySelector("#entry-wiki");
 
 dialog.addEventListener("click", (event) => {
@@ -18,10 +20,34 @@ export function openEntryDetails(key, name, source, honour) {
   wiki.href = source.wiki;
   chinese.replaceChildren();
   code.replaceChildren();
+  tabsHost.replaceChildren();
+  tabsHost.hidden = true;
 
   const view = graphEntries(key, source, honour);
 
   const groups = localizedGroups(key, source, honour, view);
+  const variants = splitVariantTabs(view.steps, honour);
+  if (variants) {
+    tabsHost.hidden = false;
+    renderVariants(variants, groups, honour);
+  } else {
+    renderDescription(groups);
+    appendStages(code, view.steps);
+  }
+  dialog.showModal();
+  dialog.querySelector(".entry-body").scrollTop = 0;
+}
+
+const stages = {
+  damage: "伤害结算",
+  link: "关联状态与触发",
+  description: "文本描述",
+  provider: "来源引用",
+  item: "物品定义",
+};
+
+function renderDescription(groups) {
+  chinese.replaceChildren();
   for (const { name, bonus, descriptions } of groups) {
     if (name || bonus.length) {
       const heading = document.createElement("strong");
@@ -40,31 +66,134 @@ export function openEntryDetails(key, name, source, honour) {
       chinese.append(line);
     }
   }
-  appendTrace(view.steps);
-
   if (!groups.length) chinese.textContent = "本机语言包中未找到对应文本。";
-  dialog.showModal();
-  dialog.querySelector(".entry-body").scrollTop = 0;
 }
 
-const stages = {
-  damage: "伤害结算",
-  link: "关联状态与触发",
-  description: "文本描述",
-  provider: "来源引用",
-  item: "物品定义",
-};
-
-function appendTrace(steps) {
-  const overridden = new Set(
-    steps
-      .filter((step) => isHonour(step.path))
-      .map((step) => entryId(step.path)),
+function groupsForVariant(variant, variants, groups, honour) {
+  const own = localizedVariantGroups(variant.id, honour);
+  if (own) return own;
+  if (!groups.length) return [];
+  if (groups.length === 1) {
+    const group = groups[0];
+    if (group.descriptions.length <= 1 || variants.length <= 1) return [group];
+    const prefix = group.name ? group.name + "（" : "";
+    if (
+      prefix &&
+      variant.label.startsWith(prefix) &&
+      variant.label.endsWith("）")
+    ) {
+      const keyword = variant.label.slice(prefix.length, -1);
+      const matches = group.descriptions.filter((text) =>
+        text.includes(keyword),
+      );
+      if (matches.length === 1) return [{ ...group, descriptions: matches }];
+    }
+    const index = variants.indexOf(variant);
+    if (group.descriptions.length === variants.length && index >= 0)
+      return [{ ...group, descriptions: [group.descriptions[index]] }];
+    return [group];
+  }
+  const index = variants.indexOf(variant);
+  const matched = groups.find(
+    (group) =>
+      group.name === variant.label ||
+      (group.name && variant.label.startsWith(group.name + "（")),
   );
+  if (matched) return [matched];
+  return index >= 0 ? [groups[index] ?? groups[0]] : [groups[0]];
+}
+
+function renderVariants(variants, groups, honour) {
+  const buttons = variants.map((variant, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("role", "tab");
+    button.id = "trace-variant-tab-" + index;
+    button.textContent = variant.label;
+    button.addEventListener("click", () => select(index));
+    button.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key))
+        return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === "ArrowLeft")
+        next = (index - 1 + variants.length) % variants.length;
+      if (event.key === "ArrowRight") next = (index + 1) % variants.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = variants.length - 1;
+      select(next);
+      buttons[next].focus();
+    });
+    tabsHost.append(button);
+    return button;
+  });
+  function select(index) {
+    for (const [i, button] of buttons.entries()) {
+      const active = i === index;
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    }
+    renderDescription(groupsForVariant(variants[index], variants, groups, honour));
+    code.replaceChildren();
+    appendStages(code, variants[index].steps);
+  }
+  select(0);
+}
+
+function mergeHonourSteps(steps) {
+  const anchors = new Map();
+  for (const step of steps) {
+    if (!isHonour(step.path)) continue;
+    const id = entryId(step.path);
+    if (!anchors.has(id)) anchors.set(id, step);
+  }
+  if (!anchors.size) return steps;
+  const merged = new Map();
+  for (const step of steps) {
+    const id = entryId(step.path);
+    if (!anchors.has(id)) continue;
+    if (!merged.has(id))
+      merged.set(id, {
+        ...anchors.get(id),
+        fields: [],
+        templates: [],
+        sources: [],
+        merged: true,
+      });
+    const item = merged.get(id);
+    item.fields.push(...step.fields);
+    for (const template of step.templates)
+      if (
+        !item.templates.some(
+          (existing) =>
+            existing.path === template.path &&
+            existing.offset === template.offset,
+        )
+      )
+        item.templates.push(template);
+    item.sources.push({ path: step.path, fields: step.fields });
+  }
+  const result = [];
+  for (const step of steps) {
+    const id = entryId(step.path);
+    const anchor = anchors.get(id);
+    if (!anchor) {
+      result.push(step);
+      continue;
+    }
+    if (step === anchor) result.push(merged.get(id));
+  }
+  return result;
+}
+
+function appendStages(container, originalSteps) {
+  const steps = mergeHonourSteps(originalSteps);
+  const displayed = new Set(steps.map((step) => entryId(step.path)));
   let number = 0;
   for (const [stage, label] of Object.entries(stages)) {
     const rows = steps.filter((step) => step.stage === stage);
     if (!rows.length) continue;
+    if (stage === "item" && rows.length > 10) continue;
     const group = document.createElement("div");
     group.className = "trace-stage";
     group.dataset.stage = stage;
@@ -78,72 +207,167 @@ function appendTrace(steps) {
       label +
       (withText ? " · 含文本描述" : "");
     group.append(heading);
-    const byLayer = new Map();
-    for (const step of rows) {
-      const layer = isHonour(step.path)
-        ? "荣誉覆盖"
-        : overridden.has(entryId(step.path))
-          ? "基础定义（继承）"
-          : "基础定义";
-      if (!byLayer.has(layer)) byLayer.set(layer, []);
-      byLayer.get(layer).push(step);
-    }
-    for (const layer of ["荣誉覆盖", "基础定义（继承）", "基础定义"]) {
-      if (byLayer.has(layer))
-        appendCodeGroup(group, layer, byLayer.get(layer), overridden.size > 0);
-    }
-    code.append(group);
+    for (const step of rows) appendCodeGroup(group, step, displayed);
+    container.append(group);
   }
 }
 
-function appendCodeGroup(group, label, items, showLayer) {
-  const container = document.createElement("section");
-  container.setAttribute("aria-label", label);
-  if (showLayer) {
-    const heading = document.createElement("h5");
-    heading.textContent = label;
-    container.append(heading);
-  }
-  for (const { path: location, fields, templates, stage } of items) {
-    const record = stats.record(location);
-    const disclosure = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.textContent = location;
-    disclosure.append(summary);
-    appendRecord(
-      disclosure,
-      record,
-      location,
-      stage === "damage" ? fields : [],
-    );
-    for (const t of templates) {
-      const evidence = document.createElement("pre");
-      evidence.textContent = [
-        t.path + " · 0x" + t.offset.toString(16).toUpperCase(),
-        "GameObjects.MapKey = " + t.uuid,
-        "GameObjects.Stats = " + entryId(location),
-        t.status !== undefined
-          ? "StatusList.Status.Object = " + t.status
-          : "Attributes.SkillID = " + t.skill,
-      ].join("\n");
-      disclosure.append(evidence);
+function appendCodeGroup(group, step, displayed) {
+  const { path: location, fields, templates, stage, merged } = step;
+  const record = stats.record(location);
+  const disclosure = document.createElement("details");
+  disclosure.dataset.entry = entryId(location);
+  const summary = document.createElement("summary");
+  summary.textContent = location;
+  disclosure.append(summary);
+  if (merged) appendMergedRecord(disclosure, location, step);
+  else appendRecord(disclosure, record, location, fields, stage);
+  for (const t of templates)
+    appendTemplateEvidence(disclosure, location, t, displayed);
+  group.append(disclosure);
+}
+
+function appendTemplateEvidence(disclosure, location, template, displayed) {
+  const evidence = document.createElement("pre");
+  evidence.className = "template-evidence";
+  evidence.textContent = [
+    template.path + " · 0x" + template.offset.toString(16).toUpperCase(),
+    "GameObjects.MapKey = " + template.uuid,
+    "GameObjects.Stats = " + entryId(location),
+  ].join("\n") + "\n";
+  const relations = [];
+  if (template.status !== undefined)
+    relations.push(["StatusList.Status.Object", template.status]);
+  if (template.skill !== undefined)
+    relations.push(["Attributes.SkillID", template.skill]);
+  for (const relation of template.relations ?? [])
+    relations.push([relation.field, relation.target]);
+  for (const [index, [field, target]] of relations.entries()) {
+    evidence.append(field + " = ");
+    const reference = document.createElement("span");
+    reference.className = "code-reference";
+    reference.textContent = target;
+    if (displayed.has(target)) {
+      reference.dataset.target = target;
+      reference.title = "定位到 " + target;
     }
-    container.append(disclosure);
+    evidence.append(reference);
+    if (index < relations.length - 1) evidence.append("\n");
   }
-  group.append(container);
+  disclosure.append(evidence);
 }
 
 // Type discriminators precede using in derived stats and stay in the
 // declaration block even for entries without a parent.
 const typeFields = new Set(["SpellType", "StatusType"]);
+const tokensOf = (part) => part.split(/[^\w-]+/);
+const targetOfPart = (part, targets) =>
+  tokensOf(part).find((token) => targets.has(token));
+const refersToTarget = (part, targets) =>
+  targetOfPart(part, targets) !== undefined;
 
-function appendRecord(disclosure, record, path, fields) {
+function appendMergedRecord(disclosure, path, step) {
+  const id = entryId(path);
+  const entry = stats.get(id, { honour: true });
+  const record = stats.record(path);
   const lines = [...recordLines(record, path)];
   const boundary = lines.findLastIndex((row) => /^\s*using "/.test(row.source));
-  const active = new Set(fields.map((f) => f.line));
+  const declarations = [];
+  const overrideFields = new Set();
+  for (const [i, row] of lines.entries()) {
+    if (row.field) overrideFields.add(row.field);
+    if (!row.field || i <= boundary || typeFields.has(row.field)) {
+      if (row.source.trim()) declarations.push(row.source);
+    }
+  }
+  for (const source of step.sources ?? []) {
+    if (source.path === path) continue;
+    const sourceRecord = stats.record(source.path);
+    if (!sourceRecord) continue;
+    for (const row of recordLines(sourceRecord, source.path)) {
+      if (
+        !row.field &&
+        /^\s*using "/.test(row.source) &&
+        !declarations.includes(row.source)
+      )
+        declarations.push(row.source);
+    }
+  }
+  if (declarations.length) {
+    const pre = document.createElement("pre");
+    pre.textContent = declarations.join("\n");
+    disclosure.append(pre);
+  }
+  const activeKeys = new Set();
+  const targets = new Set();
+  for (const source of step.sources ?? []) {
+    for (const f of source.fields) {
+      if (f.line) activeKeys.add(source.path + "\u0000" + f.line);
+      if (f.target) targets.add(f.target);
+    }
+  }
+  const rows = entry
+    .fieldNames()
+    .filter((name) => !typeFields.has(name))
+    .map((name) => {
+      const origin = entry.origin(name);
+      const originPath = origin.definition ?? origin.path;
+      return {
+        field: name,
+        value: origin.value ?? "",
+        originPath,
+        override: overrideFields.has(name),
+        active:
+          origin.line !== undefined &&
+          activeKeys.has(originPath + "\u0000" + origin.line),
+      };
+    });
+  if (!rows.length) return;
+  const scoped =
+    targets.size > 0 &&
+    rows.some(
+      (row) =>
+        row.active &&
+        row.value
+          .split(";")
+          .some(
+            (part) =>
+              isDamageClause(row.field, part) &&
+              refersToTarget(part, targets),
+          ),
+    );
+  const table = document.createElement("table");
+  table.className = "stats-fields";
+  table.setAttribute("aria-label", id + " 数据字段");
+  disclosure.append(table);
+  for (const row of rows) {
+    const tr = table.insertRow();
+    tr.classList.add(row.override ? "origin-override" : "origin-inherited");
+    if (row.active) tr.classList.add("trace-field");
+    const key = document.createElement("th");
+    key.scope = "row";
+    key.textContent = row.field;
+    tr.append(key);
+    const cell = tr.insertCell();
+    const parts = row.value.split(/(?<=;)/);
+    for (const [j, part] of parts.entries()) {
+      if (j) cell.append("\n");
+      const highlight =
+        row.active &&
+        (step.stage === "damage"
+          ? isDamageClause(row.field, part) &&
+            (!scoped || refersToTarget(part, targets))
+          : targets.size > 0 && refersToTarget(part, targets));
+      appendPart(cell, part, highlight, targetOfPart(part, targets));
+    }
+  }
+}
+
+function appendRecord(disclosure, record, path, fields, stage) {
+  const lines = [...recordLines(record, path)];
+  const boundary = lines.findLastIndex((row) => /^\s*using "/.test(row.source));
+  const active = new Set(fields.filter((f) => f.line).map((f) => f.line));
   const targets = new Set(fields.map((f) => f.target).filter(Boolean));
-  const refersToTarget = (part) =>
-    part.split(/[^\w-]+/).some((token) => targets.has(token));
   // A shared action can have damage for unrelated items in other fields.
   const scoped =
     targets.size > 0 &&
@@ -153,7 +377,9 @@ function appendRecord(disclosure, record, path, fields) {
         row.value
           ?.split(";")
           .some(
-            (part) => isDamageClause(row.field, part) && refersToTarget(part),
+            (part) =>
+              isDamageClause(row.field, part) &&
+              refersToTarget(part, targets),
           ),
     );
   let pre, table;
@@ -176,6 +402,7 @@ function appendRecord(disclosure, record, path, fields) {
       disclosure.append(table);
     }
     const tr = table.insertRow();
+    if (active.has(row.line)) tr.classList.add("trace-field");
     const key = document.createElement("th");
     key.scope = "row";
     key.textContent = row.field;
@@ -184,18 +411,18 @@ function appendRecord(disclosure, record, path, fields) {
     const parts = row.value.split(/(?<=;)/);
     for (const [j, part] of parts.entries()) {
       if (j) cell.append("\n");
-      appendPart(
-        cell,
-        part,
+      const highlight =
         active.has(row.line) &&
-          isDamageClause(row.field, part) &&
-          (!scoped || refersToTarget(part)),
-      );
+        (stage === "damage"
+          ? isDamageClause(row.field, part) &&
+            (!scoped || refersToTarget(part, targets))
+          : targets.size > 0 && refersToTarget(part, targets));
+      appendPart(cell, part, highlight, targetOfPart(part, targets));
     }
   }
 }
 
-function appendPart(container, text, highlight) {
+function appendPart(container, text, highlight, target) {
   if (!highlight) {
     container.append(text);
     return;
@@ -203,5 +430,23 @@ function appendPart(container, text, highlight) {
   const reference = document.createElement("span");
   reference.className = "code-reference";
   reference.textContent = text;
+  if (target) {
+    reference.dataset.target = target;
+    reference.title = "定位到 " + target;
+  }
   container.append(reference);
 }
+
+code.addEventListener("click", (event) => {
+  const reference = event.target.closest(".code-reference[data-target]");
+  if (!reference) return;
+  const target = reference.dataset.target;
+  const destination = [...code.querySelectorAll("details[data-entry]")].find(
+    (details) => details.dataset.entry === target,
+  );
+  if (!destination) return;
+  destination.open = true;
+  destination.classList.add("trace-jump-target");
+  destination.scrollIntoView({ block: "nearest" });
+  setTimeout(() => destination.classList.remove("trace-jump-target"), 1200);
+});

@@ -20938,64 +20938,32 @@
             {
               "field": "TickFunctors",
               "line": 1464
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND_DAMAGE",
-          "stage": "damage",
-          "fields": [
-            {
-              "field": "OnApplyFunctors",
-              "line": 1483
             },
             {
-              "field": "using",
-              "target": "GAPING_WOUND"
+              "field": "DisplayName",
+              "line": 1455,
+              "handle": "h6c59bf1dg68d1g42baga2d0gda475d321741"
+            },
+            {
+              "field": "Description",
+              "line": 1456,
+              "handle": "h158578d5gc1feg4b37g848fg1bd3a81f2ab1"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 1457
             }
           ],
           "templates": []
         },
         {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_PiercingThrust",
-          "stage": "link",
+          "stage": "provider",
           "fields": [
             {
               "field": "SpellSuccess",
               "line": 1217,
               "target": "GAPING_WOUND"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › GapingWound_Passive",
-          "stage": "description",
-          "fields": [
-            {
-              "field": "StatsFunctors",
-              "line": 208,
-              "target": "GAPING_WOUND_DAMAGE"
-            },
-            {
-              "field": "DisplayName",
-              "line": 201,
-              "handle": "h0df4bbfeg2e17g442bga43dg602eccff89c5"
-            },
-            {
-              "field": "Description",
-              "line": 202,
-              "handle": "h64706031g9dd0g45f2gb085gac54f2858230"
-            },
-            {
-              "field": "DescriptionParams",
-              "line": 203
-            },
-            {
-              "field": "ExtraDescription",
-              "line": 204,
-              "handle": "h4952fe52g2eaeg4cf9g9c14g17900a256f1f"
             }
           ],
           "templates": []
