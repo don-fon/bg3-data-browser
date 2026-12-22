@@ -5,6 +5,7 @@
 - 期望目标：浮窗中的代码展示按严谨引用链顺序排列：**伤害代码 → 关联定义 → 文本描述 → 结尾引用核对（如单一来源物品）→ 物品代码**，并由完善的解析框架自动生成，而不是逐条手工补链。
 - 基准效果：`Dwarven_Thrower`（矮人投手）的四段链 `damage → link → description → item`。
 - 审计方式：源码阅读 + 对 `src/entry-details.json`（195 个词条 × 荣誉/非荣誉两种模式）、`.stats-cache/records.json` 与 `evidence-roll/effective-riders.tsv` 的静态统计分析；未访问游戏运行时。
+- 更新说明：本审计正文保留基线快照；2026-12-22 已实施第一轮自动引用链改造，当前进展、已完成项与剩余问题见文末“后续进展”。
 
 ## 结论
 
@@ -169,3 +170,42 @@
 3. **显式阶段模型**：明确区分“伤害代码”“关联定义”“文本描述”“来源引用”“物品定义”；对同一 Stats 条目同时包含伤害与文本的情况制定统一展示策略。
 4. **物品归属与根模板**：补全根模板格式及 `StatusList` 之外的引用结构；对单物品来源稳定追加物品，对多候选来源给出候选或明确说明，而不是静默丢弃。
 5. **黄金链测试**：按词条类别断言阶段完整性、无重复 ID、无空引用步骤、单物品归属存在，以及多形态条目的分组顺序。
+
+## 后续进展（2026-12-22，第一轮自动引用链改造）
+
+本轮针对审计中的“生成链依赖手工清单/旧启发式”问题做了基础重构，尚未解决阶段合并、图层重复和界面高亮等问题。
+
+### 已完成
+
+- **双向引用图纳入 `using` 继承边**（`src/stat-references.js`）
+  - 每条继承边 `kind: "inherit"`、`field: "using"`，记录声明 `using` 的 PAK Stats 文件/行号以及父条目有效定义的位置。
+  - `referencesOf`、`locate`、`codeAt`、`path` 均支持双向查询继承边；例如 `Projectile_ArrowOfDragonSlaying --using--> Projectile__ArrowOfXSlaying`。
+- **`trace` 改为图驱动自动发现**（`evidence-roll/trace-stats.mjs`）
+  - 新签名 `trace(index, primary, { seedUse })`，不再接收 `textIds`，也不读取 `sources.json` 或 `localizationEntries`。
+  - 新增 `discoverTexts()`：从种子条目与引用图自动选择文本代表、去重同名能力、利用跨词条种子频次过滤通用共享动作（如通用 `Throw_Throw`），并过滤由伤害状态通过 `Passives` 附带的辅助被动。
+  - 变体与使用关系直接由引用图的继承边生成：`inheritRoute` 判断伤害起点是否继承文本端点，并输出对应 `using` 步骤；箭矢示例的 `description: Projectile_ArrowOfDragonSlaying [using → Projectile__ArrowOfXSlaying]` 即由该边自动生成。
+  - 来源继续由 `sourceRoutes()` 自动发现：保留全部物品归属与法术/技能来源，且来源检索使用所选文本组内的全部条目，避免荣誉模式丢失技术状态对应的物品来源。
+- **移除手工 `localizationEntries`**
+  - 从 `src/sources.json` 删除全部手工 `localizationEntries` 字段（14 个词条）。
+  - `evidence-roll/export-stats.mjs` 的 `localization` 改为由 `discoverTexts()` 自动生成；`src/stats.js` 不再回退读取 `source.paths`。
+  - `src/sources.json` 目前只保留“词条 key → 候选种子条目 ID / Wiki 链接”的目录用途；它不再决定文本条目、变体或来源。
+- **数据与测试**
+  - 用本机缓存的 PAK 解析数据重新生成 `src/entry-details.json`，重新构建页面。
+  - `tests/references.test.mjs` 新增继承边双向定位、无 `localizationEntries` 断言，以及 `Dwarven_Thrower` / `Hex` / `Markoheshkir` / `Arrow_of_Dragon_Slaying` / `ForcefulSneak` 的自动文本选择断言；`npm test` 17 项全部通过。
+
+### 本轮后的指标（与本审计基线对比）
+
+- 词条总数仍为 195；来源覆盖：
+  - 有物品来源：111 / 112（非荣誉 / 荣誉）
+  - 有法术/技能等非物品来源：54 / 54
+  - 两者皆无（多为自身即来源的法术/技能）：57 / 56
+  - 多物品词条：26 / 38；最多物品来源：141 / 151
+- 仍需解决的结构问题：
+  - 同一 Stats 条目同时包含伤害代码与文本描述时，当前合并为首段 `01 伤害结算 · 含文本描述`（177 / 148 个词条）。**按 2026-12-22 澄清后的标准，这属于可接受展示，不再计为缺陷**；没有独立 `description` 阶段（162 / 137）本身也不代表缺失。
+  - 多个 `damage` 步骤：33 / 36 个词条，最多 10 个
+  - 空 `link` 占位步骤：3 个词条
+  - 荣誉覆盖层与基础层同 ID 的步骤（非荣誉 2、荣誉 57 个词条）以及 `using` 继承步骤均视为有效引用链，不再计为缺陷。
+- 仍未完成：多伤害变体分组、界面各阶段字段高亮与代码双向跳转、完整 functor 语法解析与根模板引用覆盖、黄金链测试；`sources.json` 的种子目录与 `rider-groups.txt` 仍是手工词条清单。
+- 目标标准澄清：
+  - 引用链不强求把同一条目的伤害代码和文本描述拆成两个阶段；同一条目的文本直接并入该段并标注“含文本描述”即可。
+  - 荣誉覆盖层与基础层允许同 ID 重复展示，`using` 继承步骤本身也是有效引用链。

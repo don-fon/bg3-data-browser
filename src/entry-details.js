@@ -122,7 +122,9 @@ function appendCodeGroup(group, label, items, showLayer) {
         t.path + " · 0x" + t.offset.toString(16).toUpperCase(),
         "GameObjects.MapKey = " + t.uuid,
         "GameObjects.Stats = " + entryId(location),
-        "StatusList.Status.Object = " + t.status,
+        t.status !== undefined
+          ? "StatusList.Status.Object = " + t.status
+          : "Attributes.SkillID = " + t.skill,
       ].join("\n");
       disclosure.append(evidence);
     }

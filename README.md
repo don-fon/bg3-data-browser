@@ -37,12 +37,12 @@ console.log(spell.inheritanceChain());
 
 ## 浮窗引用链
 
-`npm run stats:refresh` 在全量索引上分别构建两种规则的引用关系。图表条目提供候选 Stats ID，`localizationEntries` 和批量表的可选第六列用于指定需要展示的能力。候选列表顺序不决定代码区的展示顺序。
+`npm run stats:refresh` 在全量索引上分别构建两种规则的引用关系。`src/sources.json` 只维护词条 key 到候选 Stats ID 种子及 Wiki 链接的目录；文本条目、变体关系和来源由引用图自动推导，不再使用 `localizationEntries`。候选列表顺序不决定代码区的展示顺序。
 
-- [解析引用](src/stat-references.js) 按有效字段区分授予能力、施加状态和条件检查。只用授予关系反查物品，不把检查某个状态的装备当作提供该状态的物品。
-- [生成引用链](evidence-roll/trace-stats.mjs) 先列伤害字段，再列关联定义和说明字段。相同代码只出现一次。若同一条目同时包含结算和说明，二者在首段合并。反查时只自动追加能唯一确定的物品。多来源条目仅保留候选中明确关联且有实际授予关系的物品。
-- [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 StatusList。配对时同时核对 Stats ID 和 RootTemplate UUID。浮窗中的十六进制偏移相对于解压后的 LSF 文件。
-- [引用检查](tests/references.test.mjs) 核对每组的结算入口、关联字段、原文句柄、代码行号及可达性。字段关系只证明存在静态引用，不能验证游戏运行时的伤害结算。
+- [解析引用](src/stat-references.js) 按有效字段区分授予能力、施加状态、条件检查和 `using` 继承边；继承边与引用边都记录 PAK 文件/行号，可用 `locate` / `codeAt` / `referencesOf` / `path` 双向回查。来源检索只用授予关系反查物品，不把检查某个状态的装备当作提供该状态的物品。
+- [生成引用链](evidence-roll/trace-stats.mjs) 先列伤害字段，再列关联定义和说明字段。相同代码只出现一次。若同一条目同时包含结算和说明，二者在首段合并（仍属待修正的展示策略）。`discoverTexts()` 从种子条目与 `using` 继承边自动选择文本代表、过滤共享通用动作与辅助被动；`sourceRoutes()` 自动收集全部物品归属和法术/技能来源，不再要求唯一物品。
+- [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 `StatusList` 与 `Attributes.SkillID`。配对时同时核对 Stats ID 和 RootTemplate UUID。浮窗中的十六进制偏移相对于解压后的 LSF 文件。
+- [引用检查](tests/references.test.mjs) 核对每组的结算入口、关联字段、原文句柄、代码行号、可达性、继承边及自动文本/来源选择。字段关系只证明存在静态引用，不能验证游戏运行时的伤害结算。
 
 ## 修改图谱
 

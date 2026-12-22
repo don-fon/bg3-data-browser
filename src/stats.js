@@ -5,9 +5,9 @@ export const levelMaps = details.levelMaps;
 export const stats = createStats(details.records);
 
 export function graphEntries(key, source, honour) {
-  const ids = new Set((details.primary[key] ?? source.paths).map(entryId));
+  const ids = new Set((details.primary[key] ?? []).map(entryId));
   const textIds = new Set(
-    (details.localization[key] ?? source.paths).map(entryId),
+    (details.localization[key] ?? details.primary[key] ?? []).map(entryId),
   );
   const resolve = (ids) =>
     [...ids].map((id) => stats.get(id, { honour })).filter(Boolean);

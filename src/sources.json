@@ -63,9 +63,6 @@
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Necrotic",
       "GustavX.pak › Public/HonourX/Stats/Generated/Data/Spell_Target.txt › Target_DivineStrike_Melee_Death",
       "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Necrotic"
-    ],
-    "localizationEntries": [
-      "Target_DivineStrike_Melee_Death"
     ]
   },
   "Swarmkeeper": {
@@ -123,9 +120,6 @@
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Healer_HealSelfPoisonWeapon_Passive",
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_WEAPON_COATED_WITH_POISON",
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_DIPPED_POISON_BROODMOTHERS_REVENGE"
-    ],
-    "localizationEntries": [
-      "MAG_Healer_HealSelfPoisonWeapon_Passive"
     ]
   },
   "BrawlerUnarmed": {
@@ -161,9 +155,6 @@
     "paths": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Hex",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › HEX_OWNER"
-    ],
-    "localizationEntries": [
-      "Hex"
     ]
   },
   "Hexblades_Curse_28Condition_29": {
@@ -301,16 +292,10 @@
     "paths": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › HUNTERS_MARK_OWNER"
-    ],
-    "localizationEntries": [
-      "HUNTERS_MARK_OWNER"
     ]
   },
   "Dwarven_Thrower": {
     "wiki": "https://bg3.wiki/wiki/Dwarven_Thrower",
-    "localizationEntries": [
-      "MAG_PHB_DwarvenThrower_Passive"
-    ],
     "paths": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_PHB_DwarvenThrower_Passive",
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_PHB_DwarvenThrower_Warhammer",
@@ -323,9 +308,6 @@
     "paths": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw",
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Shout.txt › Shout_ElementalCleaver"
-    ],
-    "localizationEntries": [
-      "Shout_ElementalCleaver"
     ]
   },
   "DivineSmite": {
@@ -466,14 +448,6 @@
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_THUNDER",
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_NoxiousFumes_Passive",
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_Poisoned_Passive"
-    ],
-    "localizationEntries": [
-      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_ACID",
-      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_COLD",
-      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE",
-      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_LIGHTNING",
-      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_POISON",
-      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_THUNDER"
     ]
   },
   "Poisoner%27s_Robe": {
@@ -489,9 +463,6 @@
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_ChargedLightning_LightningBlast",
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_BLAST",
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_ChargedLightning_LightningBlast_Passive"
-    ],
-    "localizationEntries": [
-      "Shout_MAG_ChargedLightning_LightningBlast"
     ]
   },
   "LightningDischarge": {
@@ -517,9 +488,6 @@
   },
   "ForcefulSneak": {
     "wiki": "https://bg3.wiki/wiki/Stalker_Gloves",
-    "localizationEntries": [
-      "MAG_ForcefulSneakAttack_Passive"
-    ],
     "paths": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ForcefulSneakAttack_Passive",
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_ForcefulSneakAttack_Passive",
@@ -809,9 +777,6 @@
       "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Rage_Rage_Boosts",
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › Rage_Rage_Boosts_2",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › RAGE"
-    ],
-    "localizationEntries": [
-      "RAGE"
     ]
   },
   "batch:RAGE_GIANT": {
@@ -819,9 +784,6 @@
     "paths": [
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › RAGE_GIANT",
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › RAGE_GIANT_2"
-    ],
-    "localizationEntries": [
-      "RAGE_GIANT"
     ]
   },
   "batch:ELEMENTAL_CLEAVER_ACID": {
@@ -1235,9 +1197,6 @@
       "GustavX.pak › Public/HonourX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_5_DAMAGE",
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_11_DAMAGE",
       "GustavX.pak › Public/HonourX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_11_DAMAGE"
-    ],
-    "localizationEntries": [
-      "BOOMING_BLADE_DAMAGE"
     ]
   },
   "batch:GRASPINGARROW_DAMAGE": {
@@ -1245,9 +1204,6 @@
     "paths": [
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › GRASPINGARROW_DAMAGE",
       "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › GRASPINGARROW"
-    ],
-    "localizationEntries": [
-      "GRASPINGARROW_DAMAGE"
     ]
   },
   "batch:TAD_Displace_FallDamage": {
@@ -1420,9 +1376,6 @@
       "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › HolyRebuke",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_HolyRebuke",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › HOLY_REBUKE"
-    ],
-    "localizationEntries": [
-      "Target_HolyRebuke"
     ]
   },
   "batch:Projectile_ArrowOfSmokepowder": {

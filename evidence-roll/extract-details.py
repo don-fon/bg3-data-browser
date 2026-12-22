@@ -65,6 +65,7 @@ def collect(data_dir, scan=False):
         if not fields[path] and any(tag in path for tag in ("/Armor.txt", "/Weapon.txt", "/Object.txt"))
     }
     links = {}
+    skill_links = {}
     if item_paths:
         templates = runpy.run_path(str(Path(__file__).with_name("root-templates.py")))["templates"]
         item_ids = {path.rsplit(" › ", 1)[-1] for path in item_paths}
@@ -75,12 +76,16 @@ def collect(data_dir, scan=False):
                 template_files[virtual] = (package.name, content)
         for virtual, (package, content) in template_files.items():
             status_links = []
-            for stats, field, handle in templates(content, status_links):
+            attached_skills = []
+            for stats, field, handle in templates(content, status_links, attached_skills):
                 if stats in item_text:
                     item_text[stats].add((field, handle, f"{package} › {virtual}"))
             for stats, uuid, status, offset in status_links:
                 links.setdefault(stats, []).append({"uuid": uuid, "status": status, "offset": offset,
                                                  "path": f"{package} › {virtual}"})
+            for stats, uuid, skill, offset in attached_skills:
+                skill_links.setdefault(stats, []).append({"uuid": uuid, "skill": skill, "offset": offset,
+                                                       "path": f"{package} › {virtual}"})
         for path in item_paths:
             fields[path] = sorted(item_text[path.rsplit(" › ", 1)[-1]], key=lambda row: (row[0] != "DisplayName", row[1], row[2]))
     handles = {handle for references in fields.values() for _, handle, *_ in references}
@@ -99,6 +104,8 @@ def collect(data_dir, scan=False):
         item = path.rsplit(" › ",1)[-1]
         if item in links and path.endswith(("/Weapon.txt › " + item, "/Armor.txt › " + item, "/Object.txt › " + item)):
             record["templateStatuses"] = links[item]
+        if item in skill_links and path.endswith(("/Weapon.txt › " + item, "/Armor.txt › " + item, "/Object.txt › " + item)):
+            record["templateSkills"] = skill_links[item]
         record["texts"] = [
             {"field": field, "handle": handle, "text": texts[handle], **({"template": origin[0]} if origin else {})}
             for field, handle, *origin in fields[path]

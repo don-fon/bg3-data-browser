@@ -2,7 +2,7 @@
 import re
 import struct
 
-def templates(content, status_links=None):
+def templates(content, status_links=None, skill_links=None):
     # Version 7 LSF with uncompressed name, node, attribute and value tables.
     if content[:8] != b"LSOF\x07\0\0\0":
         return
@@ -38,6 +38,7 @@ def templates(content, status_links=None):
         if kind == "GameObjects":
             wanted[index] = {}
     statuses = []
+    skills = []
     offset = values
     for attr, packed, index in struct.iter_unpack("<IIi", content[attrs:values]):
         length = packed >> 6
@@ -45,17 +46,32 @@ def templates(content, status_links=None):
             field = names[attr >> 16][attr & 65535]
             if field in ("Stats", "DisplayName", "Description", "MapKey"):
                 wanted[index][field] = content[offset:offset + length]
-        elif status_links is not None and nodes_by_index[index][0] == "Status" and names[attr >> 16][attr & 65535] == "Object":
-            parent = nodes_by_index[index][1]
-            if parent >= 0 and nodes_by_index[parent][0] == "StatusList":
-                owner = nodes_by_index[parent][1]
-                statuses.append((owner, offset, content[offset:offset + length].rstrip(bytes(1)).decode("utf8")))
+        elif nodes_by_index[index][0] == "Status" and names[attr >> 16][attr & 65535] == "Object":
+            if status_links is not None:
+                parent = nodes_by_index[index][1]
+                if parent >= 0 and nodes_by_index[parent][0] == "StatusList":
+                    owner = nodes_by_index[parent][1]
+                    statuses.append((owner, offset, content[offset:offset + length].rstrip(bytes(1)).decode("utf8")))
+        elif nodes_by_index[index][0] == "Attributes" and names[attr >> 16][attr & 65535] == "SkillID":
+            if skill_links is not None:
+                parent = nodes_by_index[index][1]
+                depth = 0
+                while parent >= 0 and nodes_by_index[parent][0] != "GameObjects" and depth < 4:
+                    parent = nodes_by_index[parent][1]
+                    depth += 1
+                if parent >= 0 and nodes_by_index[parent][0] == "GameObjects":
+                    skills.append((parent, offset, content[offset:offset + length].rstrip(bytes(1)).decode("utf8")))
         offset += length
     for owner, offset, status in statuses:
         node = wanted.get(owner, {})
         if node.get("Stats") and node.get("MapKey"):
             stats, uuid = (node[field].rstrip(bytes(1)).decode("utf8") for field in ("Stats","MapKey"))
             status_links.append((stats, uuid, status, offset))
+    for owner, offset, skill in skills:
+        node = wanted.get(owner, {})
+        if node.get("Stats") and node.get("MapKey"):
+            stats, uuid = (node[field].rstrip(bytes(1)).decode("utf8") for field in ("Stats","MapKey"))
+            skill_links.append((stats, uuid, skill, offset))
     for node in wanted.values():
         stats = node.get("Stats", b"").rstrip(bytes(1)).decode("utf8", "replace")
         for field in ("DisplayName", "Description"):

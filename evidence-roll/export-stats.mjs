@@ -1,5 +1,5 @@
 import { referenceIndex } from "../src/stat-references.js";
-import { trace } from "./trace-stats.mjs";
+import { discoverTexts, trace } from "./trace-stats.mjs";
 import { stats, records } from "./local-stats.mjs";
 import { entryId } from "../src/stats-store.js";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -25,7 +25,7 @@ if (scan) {
   for (const key in sources) if (key.startsWith("batch:")) delete sources[key];
   for (const line of read("evidence-roll/rider-groups.txt").split(/\r?\n/)) {
     if (!line.trim() || line.startsWith("#")) continue;
-    const [node, scope, slug, title, list, textList] = line
+    const [node, scope, slug, title, list] = line
       .split("|")
       .map((part) => part.trim());
     const ids = list.split(/\s+/);
@@ -51,7 +51,6 @@ if (scan) {
     }
     if (!label) throw Error("Missing label " + key);
     sources[key] = { wiki: "https://bg3.wiki/wiki/" + slug, paths };
-    if (textList) sources[key].localizationEntries = textList.split(/\s+/);
     groups.push({ key, label, modes, node, contexts });
   }
 }
@@ -59,9 +58,15 @@ const primary = {},
   localization = {},
   entries = {},
   used = new Set();
+const seedUse = new Map();
+for (const source of Object.values(sources))
+  for (const id of unique(source.paths.map(entryId)))
+    seedUse.set(id, (seedUse.get(id) ?? 0) + 1);
+const standardIndex = referenceIndex(stats, false);
 for (const [key, source] of Object.entries(sources)) {
   const ids = unique(source.paths.map(entryId));
-  const textIds = source.localizationEntries ?? ids;
+  const discovered = discoverTexts(standardIndex, ids, { seedUse });
+  const textIds = discovered.ids.length ? discovered.ids : ids;
   primary[key] = ids.flatMap(stats.versions);
   localization[key] = textIds.flatMap(stats.versions);
   const paths = new Set();
@@ -142,7 +147,7 @@ for (const mode of modesAll) {
     const steps = trace(
       index,
       unique(primary[key].map(entryId)),
-      unique(localization[key].map(entryId)),
+      { seedUse },
     );
     traces[mode][key] = steps;
     for (const { path } of steps) {

@@ -4,7 +4,7 @@
 
 ## 文档索引
 
-- [引用链代码展示审计与问题清单](reference-chain-audit.md)（2026-12-22，基线 `master@7bab925`）
+- [引用链代码展示审计与问题清单](reference-chain-audit.md)（2026-12-22，基线 `master@7bab925`；文末含第一轮自动引用链改造进展）
 - [项目 README](../README.md)
 - [附伤机制静态逆向证据](../evidence/README.md)
 - [批量归类复核记录](../evidence-roll/rider-review.md)
