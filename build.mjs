@@ -1,0 +1,47 @@
+import { build } from "esbuild";
+import { readFile, writeFile, rename } from "node:fs/promises";
+import { createServer } from "node:http";
+
+async function compile() {
+  const [template, css, bundle] = await Promise.all([
+    readFile("index.html", "utf8"),
+    readFile("src/graph.css", "utf8"),
+    build({
+      entryPoints: ["src/main.js"],
+      bundle: true,
+      write: false,
+      charset: "utf8",
+      target: "es2022",
+    }),
+  ]);
+  return template
+    .replace("<!-- styles -->", () => "<style>" + css + "</style>")
+    .replace(
+      "<!-- app -->",
+      () => "<script>" + bundle.outputFiles[0].text + "</script>",
+    );
+}
+if (process.argv.includes("--serve")) {
+  createServer(async (request, response) => {
+    if (request.url !== "/" && request.url !== "/index.html") {
+      response.writeHead(404).end();
+      return;
+    }
+    try {
+      const page = await compile();
+      response.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+      });
+      response.end(page);
+    } catch (error) {
+      console.error(error);
+      response.writeHead(500).end("Build failed");
+    }
+  }).listen(5173, "127.0.0.1", () => console.log("http://127.0.0.1:5173/"));
+} else {
+  const output = "../bg3-damage-riders.html";
+  const temporary = output + "." + process.pid + ".tmp";
+  await writeFile(temporary, await compile());
+  await rename(temporary, output);
+}

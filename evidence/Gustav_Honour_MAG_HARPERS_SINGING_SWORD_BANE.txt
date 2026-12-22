@@ -1,0 +1,7 @@
+new entry "MAG_HARPERS_SINGING_SWORD_BANE"
+type "StatusData"
+data "StatusType" "BOOST"
+using "MAG_HARPERS_SINGING_SWORD_BANE"
+data "Boosts" "RollBonus(Attack,-1d4);RollBonus(SavingThrow,-1d4);RollBonus(DeathSavingThrow,-1d4);DamageTakenBonus(1d4, Thunder, False)"
+data "Passives" ""
+

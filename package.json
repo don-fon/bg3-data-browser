@@ -1,0 +1,17 @@
+{
+  "name": "bg3-damage-graph",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "stats:refresh": "python -X utf8 evidence-roll/scan-riders.py",
+    "dev": "node build.mjs --serve",
+    "build": "node build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

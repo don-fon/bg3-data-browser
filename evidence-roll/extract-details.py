@@ -1,0 +1,127 @@
+"""Collect local BG3 stats and the referenced Chinese localization records."""
+import argparse
+import runpy
+import json
+from pathlib import Path
+import re
+import subprocess
+import struct
+import zlib
+import xml.etree.ElementTree as ET
+
+import lz4.block
+
+PROJECT = Path(__file__).resolve().parents[1]
+ENTRY = re.compile(r'(?m)^[ \t]*new entry "([^"]+)"')
+LOCALIZED = re.compile(r'^data "((?:DisplayName|Description|ExtraDescription|ShortDescription)(?:[0-9]+)?)" "(h[^";]+)(?:;\d+)?"', re.M)
+
+
+def read_package(package, include):
+    with package.open("rb") as stream:
+        stream.seek(struct.unpack_from("<Q", stream.read(40), 8)[0])
+        count, size = struct.unpack("<II", stream.read(8))
+        index = lz4.block.decompress(stream.read(size), count * 272)
+        for name, low, high, part, flags, length, raw in struct.iter_unpack("<256sIHBBII", index):
+            name = name.split(b"\0", 1)[0].decode()
+            if not include(name):
+                continue
+            if part:
+                raise ValueError(f"Unsupported archive part {part} in {package.name}: {name}")
+            stream.seek(low + (high << 32))
+            content = stream.read(length)
+            if flags & 15 == 2:
+                content = lz4.block.decompress(content, raw)
+            elif flags & 15 == 1:
+                content = zlib.decompress(content)
+            yield name, content
+
+
+def collect(data_dir, scan=False):
+    packages = [data_dir / f"{name}.pak" for name in ("Shared", "Gustav", "GustavX")]
+    packages.extend(sorted(data_dir.glob("Patch*.pak"), key=lambda p: [int(n) for n in re.findall(r"\d+", p.stem)]))
+    records, latest = {}, {}
+    for package in packages:
+        for path, content in read_package(package, lambda name: "/Stats/Generated/" in name and name.endswith(".txt")):
+            latest[path] = package.name
+            stats = content.decode("utf-8-sig")
+            matches = list(ENTRY.finditer(stats))
+            line, previous = 1, 0
+            for i, match in enumerate(matches):
+                entry = match[1]
+                end = matches[i + 1].start() if i + 1 < len(matches) else len(stats)
+                line += stats.count("\n", previous, match.start())
+                previous = match.start()
+                location = f"{package.name} › {path} › {entry}"
+                records[location] = {"code": stats[match.start():end].strip(), "line": line}
+    # A later archive replaces the entire virtual file. Keep older code for audit.
+    for location, record in records.items():
+        package, path, _ = location.split(" › ")
+        if latest[path] != package:
+            record["superseded"] = True
+
+    fields = {path: LOCALIZED.findall(record["code"]) for path, record in records.items()}
+    item_paths = {
+        path for path in records
+        if not fields[path] and any(tag in path for tag in ("/Armor.txt", "/Weapon.txt", "/Object.txt"))
+    }
+    links = {}
+    if item_paths:
+        templates = runpy.run_path(str(Path(__file__).with_name("root-templates.py")))["templates"]
+        item_ids = {path.rsplit(" › ", 1)[-1] for path in item_paths}
+        item_text = {entry: set() for entry in item_ids}
+        template_files = {}
+        for package in packages:
+            for virtual, content in read_package(package, lambda name: "/RootTemplates/" in name and name.endswith(".lsf")):
+                template_files[virtual] = (package.name, content)
+        for virtual, (package, content) in template_files.items():
+            status_links = []
+            for stats, field, handle in templates(content, status_links):
+                if stats in item_text:
+                    item_text[stats].add((field, handle, f"{package} › {virtual}"))
+            for stats, uuid, status, offset in status_links:
+                links.setdefault(stats, []).append({"uuid": uuid, "status": status, "offset": offset,
+                                                 "path": f"{package} › {virtual}"})
+        for path in item_paths:
+            fields[path] = sorted(item_text[path.rsplit(" › ", 1)[-1]], key=lambda row: (row[0] != "DisplayName", row[1], row[2]))
+    handles = {handle for references in fields.values() for _, handle, *_ in references}
+    texts = {}
+    chinese = data_dir / "Localization/Chinese/Chinese.pak"
+    for _, content in read_package(chinese, lambda name: name == "Localization/Chinese/chinese.loca"):
+        magic, count, offset = struct.unpack_from("<4sII", content)
+        if magic != b"LOCA" or offset != 12 + count * 70:
+            raise ValueError("Unexpected Chinese localization format")
+        for handle, _, length in struct.iter_unpack("<64sHI", content[12:offset]):
+            handle = handle.rstrip(b"\0").decode()
+            if handle in handles:
+                texts[handle] = content[offset:offset + length].rstrip(b"\0").decode()
+            offset += length
+    for path, record in records.items():
+        item = path.rsplit(" › ",1)[-1]
+        if item in links and path.endswith(("/Weapon.txt › " + item, "/Armor.txt › " + item, "/Object.txt › " + item)):
+            record["templateStatuses"] = links[item]
+        record["texts"] = [
+            {"field": field, "handle": handle, "text": texts[handle], **({"template": origin[0]} if origin else {})}
+            for field, handle, *origin in fields[path]
+            if handle in texts
+        ]
+    cache = PROJECT / ".stats-cache"
+    cache.mkdir(exist_ok=True)
+    maps = {}
+    for package in packages:
+        for path, content in read_package(package, lambda name: name.endswith("/Levelmaps/LevelMapValues.lsx")):
+            for node in ET.fromstring(content).iter("node"):
+                attrs = {t.get("id"): t.get("value") for t in node.findall("attribute")}
+                levels = {int(k[5:]): v for k, v in attrs.items() if re.fullmatch(r"Level[0-9]+", k)}
+                if levels and attrs.get("Name"):
+                    maps[attrs["Name"]] = {"levels": levels, "path": f"{package.name} › {path}"}
+    (cache / "level-maps.json").write_text(json.dumps(maps, ensure_ascii=False), encoding="utf8")
+    index = cache / "records.json"
+    index.write_text(json.dumps(records, ensure_ascii=False), encoding="utf8")
+    subprocess.run(["node", "evidence-roll/export-stats.mjs", *(["--scan"] if scan else [])],
+                   cwd=PROJECT, check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data_dir", type=Path)
+    collect(parser.parse_args().data_dir)

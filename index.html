@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>博德之门 3 · 附伤触发图</title>
+    <!-- styles -->
+  </head>
+  <body>
+    <main>
+      <div id="viewport">
+        <div id="graph">
+          <nav id="rules" aria-label="规则">
+            <button value="honour" aria-pressed="true">荣誉</button
+            ><button value="standard" aria-pressed="false">非荣誉</button>
+          </nav>
+          <svg viewBox="0 0 1280 1100" aria-hidden="true"></svg>
+          <div id="nodes"></div>
+        </div>
+      </div>
+    </main>
+    <dialog id="entry-details" aria-labelledby="entry-title">
+      <header>
+        <h2 id="entry-title"></h2>
+        <form method="dialog">
+          <button aria-label="关闭详情" autofocus>×</button>
+        </form>
+      </header>
+      <div class="entry-body">
+        <section aria-label="技能描述">
+          <div id="entry-chinese"></div>
+        </section>
+        <section aria-labelledby="entry-code-heading">
+          <h3 id="entry-code-heading">代码位置与内容</h3>
+          <div id="entry-code"></div>
+        </section>
+      </div>
+      <footer>
+        <a id="entry-wiki" target="_blank" rel="noopener noreferrer"
+          >查看 Wiki ↗</a
+        >
+      </footer>
+    </dialog>
+    <!-- app -->
+  </body>
+</html>

@@ -1,0 +1,3 @@
+function IsRedirectedDamage()
+    return ConditionResult(context.HitDescription.HitWith == HitWith.Redirection)
+end

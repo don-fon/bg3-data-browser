@@ -1,0 +1,1656 @@
+[
+  {
+    "key": "batch:FightingStyle_Dueling",
+    "label": "对决",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:GreatWeaponMaster_BonusDamage",
+    "label": "巨武器大师：全力一击",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Sharpshooter_AllIn",
+    "label": "神射手：孤注一掷",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:DIVINE_FAVOR",
+    "label": "神恩",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:ImprovedDivineSmite",
+    "label": "精通至圣斩",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:AURA_OF_HATE_BUFF",
+    "label": "仇恨灵光",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:INQUISITORS_MIGHT",
+    "label": "检察官的威能",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:SYMBIOTIC_ENTITY",
+    "label": "共生实体",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:CRUSADERS_MANTLE_AURA",
+    "label": "十字军披风",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:ELEMENTAL_WEAPON_ACID",
+    "label": "元素武器",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:OIL_OF_SHARPNESS_MELEE",
+    "label": "锐利之油",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED",
+    "label": "稀释锐利之油",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Legendary_PsionicWeapon_Passive",
+    "label": "星界银剑",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Githborn_Mindcrusher_Greatsword_Passive",
+    "label": "碎魂者巨剑",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_OfArchery_Gloves_Passive",
+    "label": "箭术手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Drowelf_PoisonAgainstEnsnared_Passive",
+    "label": "残忍蛰刺",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_DarkJusticiarGloves_Passive",
+    "label": "暗夜法官手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Ambushing_Attack_Passive",
+    "label": "伏击者",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_BansheeBless_Passive",
+    "label": "女妖之弓",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Infernal_Metal_Gloves_FireDamage_Passive",
+    "label": "黯狱手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Lesser_Infernal_Metal_Gloves_FireDamage_Passive",
+    "label": "幽狱手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Monk_Magic_Boots_Passive",
+    "label": "不羁库席戈之靴",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Force_SoulCatchingDamage_Passive",
+    "label": "灵魂捕捉手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Radiant_UnarmedAttack_Passive",
+    "label": "天使拳击手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Cold_UnarmedAttack_Passive",
+    "label": "雪尘修道院手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Fire_UnarmedAttack_Passive",
+    "label": "热情灰烬手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Thunder_UnarmedAttack_Passive",
+    "label": "雷掌前锋",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Lightning_UnarmedAttack_Passive",
+    "label": "叉状闪电手指",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:Manifestation_of_Body",
+    "label": "肉身具现",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:Manifestation_of_Mind",
+    "label": "心灵具现",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:Manifestation_of_Soul",
+    "label": "灵魂具现",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Monk_Magic_Gloves_Passive",
+    "label": "不羁库席戈的手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "throw"
+    ]
+  },
+  {
+    "key": "batch:Rage_Rage_Boosts",
+    "label": "狂暴",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed",
+      "throw"
+    ]
+  },
+  {
+    "key": "batch:RAGE_GIANT",
+    "label": "巨人狂暴",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "throw"
+    ]
+  },
+  {
+    "key": "batch:ELEMENTAL_CLEAVER_ACID",
+    "label": "元素战刃",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Lifedrinker",
+    "label": "饮命者",
+    "modes": [
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Lifedrinker",
+    "label": "饮命者",
+    "modes": [
+      "standard"
+    ],
+    "node": "full",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Fire_IncreasedDamage_Passive",
+    "label": "火焰戒指",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Cold_IncreaseColdDamageOnCast_Passive",
+    "label": "悼霜",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_FIRE_HEAT_CONVERGENCE",
+    "label": "灼热趋同",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_WYRM_UndeadBane_GreatAxe_Passive",
+    "label": "不死灾祸",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:MAG_Tyr_OfJustice_WarHammer_Passive",
+    "label": "正义之锤",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:TAD_PSIONIC_OVERLOAD",
+    "label": "突触力量过载",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell",
+      "unarmed",
+      "spellAttack"
+    ]
+  },
+  {
+    "key": "batch:MAG_LowHP_IncreasedSpellDamage_Passive",
+    "label": "伊尔梅特之助",
+    "modes": [
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weaponSpell",
+      "spellAttack",
+      "missile",
+      "save"
+    ]
+  },
+  {
+    "key": "batch:MAG_LowHP_IncreasedSpellDamage_Passive",
+    "label": "伊尔梅特之助",
+    "modes": [
+      "standard"
+    ],
+    "node": "passive",
+    "contexts": [
+      "weaponSpell",
+      "spellAttack",
+      "missile",
+      "save"
+    ]
+  },
+  {
+    "key": "batch:MAG_LifeStealingCritical_Passive",
+    "label": "偷生之剑",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "passive",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:DIPPED_POISON",
+    "label": "蘸取毒素",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:POISON_SERPENT_VENOM_DIPPED",
+    "label": "蛇毒",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:POISON_WYVERN_DIPPED",
+    "label": "翼龙毒素",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:POISON_PURPLE_WORM_DIPPED",
+    "label": "紫虫毒素",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:FANGS_OF_THE_FIRE_SNAKE",
+    "label": "火蛇利牙（后续攻击）",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_GIANT_SLAYER_STRENGTH_BONUS",
+    "label": "博德安的巨人杀手",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_FIRE_ALWAYS_DIPPED_FIRE",
+    "label": "永燃之刃",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:ABSORB_ELEMENTS_ACID_DAMAGE",
+    "label": "吸收元素",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:MAG_SPELLBLADE_ACID_ENERGY",
+    "label": "元素灌注",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Interrupt_DivineStrike_Cold",
+    "label": "神圣打击 · 反应",
+    "modes": [
+      "honour"
+    ],
+    "node": "terminal",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Interrupt_DivineStrike_Cold",
+    "label": "神圣打击 · 反应",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_AttackDamage_Bonus_Passive",
+    "label": "大师的遗产",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_MonsterSlayer_Passive",
+    "label": "怪物猎手长柄刀",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_SHA_SharBlessing_Spear_Passive",
+    "label": "莎尔的黄昏短矛",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_ShapesifterSlayer_Passive",
+    "label": "君主之剑",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_CrushingBlow_Passive",
+    "label": "碾压手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_UnarmedEnchantment_1_Passive",
+    "label": "柯瑞隆的恩赐",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Force_UnarmedAttack_Passive",
+    "label": "黑色之手侍从手套／暴君铁手套",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive",
+    "label": "狂战士的号角",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_MartialBravery_Passive",
+    "label": "斯凯比的拳击手饰环",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_Druid_Spore_NecroticSpellcasting_Passive",
+    "label": "孢子守护者护甲",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ArcaneShot",
+    "label": "奥术射击 · 命中附伤",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Curse_ExtraDamage",
+    "label": "降咒 · 额外伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell",
+      "unarmed",
+      "spellAttack"
+    ]
+  },
+  {
+    "key": "batch:MAG_CQC_ARCANE_CHARGE",
+    "label": "奥术充能",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "spellAttack",
+      "missile",
+      "save",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:MAG_ImpalerDamageBonus_Passive",
+    "label": "穿刺者",
+    "modes": [
+      "standard"
+    ],
+    "node": "passive",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Searing",
+    "label": "灼热斩 · 命中",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Searing",
+    "label": "灼热斩 · 命中",
+    "modes": [
+      "honour"
+    ],
+    "node": "restricted",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Wrathful",
+    "label": "激愤斩",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Wrathful",
+    "label": "激愤斩",
+    "modes": [
+      "honour"
+    ],
+    "node": "restricted",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Branding",
+    "label": "印记斩（近战）",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Branding",
+    "label": "印记斩（近战）",
+    "modes": [
+      "honour"
+    ],
+    "node": "restricted",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Blinding",
+    "label": "致盲斩",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_Smite_Blinding",
+    "label": "致盲斩",
+    "modes": [
+      "honour"
+    ],
+    "node": "restricted",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Projectile_HailOfThorns",
+    "label": "荆雹术",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Interrupt_ChannelDivinity_TouchOfDeath",
+    "label": "死亡之触",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Interrupt_ChannelDivinity_TouchOfDeath",
+    "label": "死亡之触",
+    "modes": [
+      "honour"
+    ],
+    "node": "terminal",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Interrupt_TheDueller_WitheringCut",
+    "label": "决斗者的特权",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_BoomingBlade_ClassSpell",
+    "label": "轰鸣剑 · 命中雷鸣段",
+    "modes": [
+      "standard"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:Target_BoomingBlade_ClassSpell",
+    "label": "轰鸣剑 · 命中雷鸣段",
+    "modes": [
+      "honour"
+    ],
+    "node": "terminal",
+    "contexts": [
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:ArmorOfAgathys",
+    "label": "艾嘉西斯之铠",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:FireShield_Chill",
+    "label": "火焰护盾 · 冷焰／暖焰",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Acid_AcidMeleeCounter_Cloak_Passive",
+    "label": "血肉消熔披风",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Barbarian_Armor_BoneSpike_Passive",
+    "label": "骨刺装束",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Druid_Ironvine_Shield_Passive",
+    "label": "铁藤盾牌",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive",
+    "label": "幽狱护甲",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_LowHP_CounterOnDamage_Passive",
+    "label": "强健链甲衫",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Heat_Fire_Robe_Passive",
+    "label": "黑曜石花边长袍",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:Interrupt_TAD_PsionicBacklash",
+    "label": "心灵反噬",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_Thunder_Reverberation",
+    "label": "反响",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_MentalFatigue_PsychicDischarge_Passive",
+    "label": "精神疲劳",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:BOOMING_BLADE_DAMAGE",
+    "label": "轰鸣剑 · 移动雷鸣段",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:GRASPINGARROW_DAMAGE",
+    "label": "攫取箭 · 移动伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:TAD_Displace_FallDamage",
+    "label": "位移 · 坠落附伤",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_ImpalerDamageBonus_Passive",
+    "label": "穿刺者",
+    "modes": [
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:SEARING_SMITE",
+    "label": "灼热斩 · 后续灼烧",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:DEN_CapturedGoblin_MurderDagger",
+    "label": "刺客之触",
+    "modes": [
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:DEN_CapturedGoblin_MurderDagger",
+    "label": "刺客之触",
+    "modes": [
+      "standard"
+    ],
+    "node": "passive",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:MAG_Force_Pike",
+    "label": "反抗尖矛",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Moonlight_Glaive",
+    "label": "月光",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:MAG_Murderous_Dagger",
+    "label": "凶残切割",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:UND_Duergar_ShortswordOfFirstBlood",
+    "label": "第一滴血短剑",
+    "modes": [
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:UND_Duergar_ShortswordOfFirstBlood",
+    "label": "第一滴血短剑",
+    "modes": [
+      "standard"
+    ],
+    "node": "full",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:UND_DuergarRaft_PestKillerAxe",
+    "label": "剿灭者之斧",
+    "modes": [
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:UND_DuergarRaft_PestKillerAxe",
+    "label": "剿灭者之斧",
+    "modes": [
+      "standard"
+    ],
+    "node": "passive",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:UND_KC_Elder_Warpick",
+    "label": "深度挖掘",
+    "modes": [
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:UND_KC_Elder_Warpick",
+    "label": "深度挖掘",
+    "modes": [
+      "standard"
+    ],
+    "node": "passive",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:UND_Nere_Sword",
+    "label": "尖叫之剑",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:WPN_Tower_AutomatonHalberd",
+    "label": "造物之光",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:ALCH_ELIXIR_ENLARGE",
+    "label": "巨像灵药",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY",
+    "label": "塞伦涅的暗夜短矛",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ]
+  },
+  {
+    "key": "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1",
+    "label": "狂想曲",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:MAG_HARPERS_HARMONIZING_RAPIER_HARMONY",
+    "label": "和谐决斗者",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:ARCANEBURSTING_DAMAGE",
+    "label": "爆裂箭 · 爆炸",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ENSNARING_STRIKE",
+    "label": "诱捕打击 · 持续伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ACID_ARROW",
+    "label": "马友夫强酸箭 · 后续伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ALCH_TOXIN_BASIC_CONDITION",
+    "label": "基础毒素 · 后续伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION",
+    "label": "蛇毒 · 后续伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ALCH_TOXIN_WYVERN_CONDITION",
+    "label": "翼龙毒素 · 后续伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:ALCH_TOXIN_PURPLEWORM_CONDITION",
+    "label": "紫虫毒素 · 后续伤害",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:BLEEDING",
+    "label": "流血",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:BURNING",
+    "label": "燃烧",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:HolyRebuke",
+    "label": "神圣叱责",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "counter",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:Projectile_ArrowOfSmokepowder",
+    "label": "火药箭 · 爆炸",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Projectile_ArrowOfWraithsEmbrace",
+    "label": "伊尔梅特之箭",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_MAG_WeaponAction_FlashingDawn",
+    "label": "晨爆打击",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_MAG_WeaponAction_FrigidBlade",
+    "label": "阿兰德拉的浪涛",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_MAG_WeaponAction_Mindoverload",
+    "label": "压迫灵魂之剑",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_MAG_WeaponAction_Mindcrush",
+    "label": "碎魂者",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_MAG_WeaponAction_GiantSubjugation",
+    "label": "博德安的巨人杀手 · 巨物特攻",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:Target_MAG_WeaponAction_UndyingSubjugation",
+    "label": "不死灾祸 · 邪魔与不死生物",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "castHit",
+    "contexts": [
+      "weapon"
+    ]
+  },
+  {
+    "key": "batch:HUNTERS_MARK_SWARM_BEE",
+    "label": "虫群 · 猎人印记追加段",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  }
+]

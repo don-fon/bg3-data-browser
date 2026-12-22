@@ -1,0 +1,7 @@
+new entry "MAG_SingingSword_Bane_ThunderDamage_Passive"
+type "PassiveData"
+data "DisplayName" "h5dfb3188g1721g44ebgb18egafa7f55d68a1;1"
+data "StatsFunctorContext" "OnDamaged"
+data "Conditions" "HasDamageEffectFlag(DamageFlags.Hit) and not IsRedirectedDamage()"
+data "StatsFunctors" "DealDamage(1d4, Thunder,Magical)"
+

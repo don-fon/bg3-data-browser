@@ -1,0 +1,61 @@
+# BG3 附伤触发图
+
+建议使用 Node.js 24。首次安装运行 `npm ci`。浏览器测试使用本机安装的 Google Chrome。
+
+- `npm run dev` 启动 http://127.0.0.1:5173/ 。修改源码后刷新页面即可重新构建。
+- `npm run build` 将样式和脚本内联到上级目录的 `bg3-damage-riders.html`，可直接双击打开。请在源码中修改，构建会覆盖该文件。
+- `npm test` 先构建，再验证荣誉和非荣誉两张合并图的节点、连线、来源字段和浏览器交互。测试不会访问外部 Wiki，也不会运行游戏验证伤害结算。
+
+## 从本机 PAK 刷新
+
+依赖 Python、lz4 和 Node.js。游戏更新后在项目目录执行以下命令。
+
+```powershell
+npm run stats:refresh -- "D:/SteamLibrary/steamapps/common/Baldurs Gate 3/Data"
+npm test
+```
+
+刷新会重建本机全量索引 `.stats-cache/records.json`、图表精简数据 `src/entry-details.json`、批量词条和 [按有效字段扫描的结果](evidence-roll/effective-riders.tsv)。常规网页构建无需游戏文件。手工分类保存在 `evidence-roll/rider-groups.txt` 和 `src/rules.js`，扫描只校验机制字段，不执行游戏条件。
+
+### 从项目根目录的 ES 模块查询
+
+```js
+import { stats } from "./evidence-roll/local-stats.mjs";
+
+const spell = stats.get("Target_Smite_Divine_4", { honour: true });
+console.log(spell.DisplayName, spell.Description, spell.DescriptionParams);
+console.log(spell.TooltipDamageList, spell.SpellSuccess, spell.SpellFlags);
+console.log(spell.raw("Description"), spell.origin("Description"));
+console.log(spell.inheritanceChain());
+```
+
+网页使用 `src/stats.js` 中同名接口，只含图中条目及依赖。未指定 honour 时取非荣誉。ID 不存在时返回 undefined。文本属性返回中文模板，raw 保留游戏字段值，浮窗负责代入参数。origin 返回字段所在路径、行号及原值。二进制物品模板提供文件路径和文本句柄，无文本行号。inheritanceChain 按当前定义到祖先排列，missingParent 表示未找到的父 ID。
+
+### 解析范围
+
+按补丁文件名中的数字排序，同虚拟路径的后加载文件替换前一文件。项目使用 Shared、SharedDev、Gustav、GustavDev、GustavX 的模块顺序，荣誉模式再加载 Honour 和 HonourX。同名 using 回到上一层定义，其他 using 查找当前模式下的父条目。字段以最近的显式定义为准，空字符串会覆盖父值。模块顺序是本项目对已安装原版数据的建模，未模拟模组加载器或引擎运行时修改。物品模板限现有解析器支持的未压缩 LSF v7。
+
+## 浮窗引用链
+
+`npm run stats:refresh` 在全量索引上分别构建两种规则的引用关系。图表条目提供候选 Stats ID，`localizationEntries` 和批量表的可选第六列用于指定需要展示的能力。候选列表顺序不决定代码区的展示顺序。
+
+- [解析引用](src/stat-references.js) 按有效字段区分授予能力、施加状态和条件检查。只用授予关系反查物品，不把检查某个状态的装备当作提供该状态的物品。
+- [生成引用链](evidence-roll/trace-stats.mjs) 先列伤害字段，再列关联定义和说明字段。相同代码只出现一次。若同一条目同时包含结算和说明，二者在首段合并。反查时只自动追加能唯一确定的物品。多来源条目仅保留候选中明确关联且有实际授予关系的物品。
+- [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 StatusList。配对时同时核对 Stats ID 和 RootTemplate UUID。浮窗中的十六进制偏移相对于解压后的 LSF 文件。
+- [引用检查](tests/references.test.mjs) 核对每组的结算入口、关联字段、原文句柄、代码行号及可达性。字段关系只证明存在静态引用，不能验证游戏运行时的伤害结算。
+
+## 修改图谱
+
+1. 在 `src/sources.json` 维护来源 ID、游戏数据路径和 Wiki 地址。以游戏数据为分类依据，Wiki 只用于跳转。
+2. 在 `src/rules.js` 的 `attackRules` 中按规则和攻击方式维护数据。`getGraph` 汇总三种攻击方式，保留各条目的适用范围，再按直接前置和后置集合合并节点。边的顺序为触发方、被触发方。新增节点应至少参与一条边。
+3. 在 `src/layout.js` 配置位置和连线，在 `src/graph.css` 调整样式。保持 SVG 连线层不拦截鼠标。
+4. `src/main.js` 负责视图切换、节点渲染和高亮。选中节点时显示直接上游及所有可达下游。点击标题或卡片空白处固定，再点一次或按 Esc 取消。名称链接可悬停查看路径，点击打开原文和代码浮窗，可从浮窗跳转 Wiki。
+5. 在 `tests/graph.test.mjs` 添加关键联动断言，然后运行 `npm test`。
+
+## TODO · 闪电充能满层放电（1d8）
+
+- [ ] 分别验证荣誉和非荣誉下，一次多伤害段攻击能否重复放电。追踪 `MAG_CHARGED_LIGHTNING_LIGHTNING_DISCHARGE_ONCE_TECHNICAL` 的生效和清除时机。加层被动的 `OncePerAttack` 不能用于判断放电次数。
+- [ ] 追踪 `OnDamage → ApplyStatus → OnApplyFunctors → DealDamage(1d8, Lightning, Magical)`，对照元素箭爆炸段，核实能否继续触发尖啸、火热之欲等附伤。
+- [ ] 若一次攻击最多放电一次，且后续触发能力与元素箭爆炸段一致，将满层放电视为左侧第二档独立伤害段，移除指向放电的入边并更新测试。验证前保留当前图。
+
+[放电被动和状态原文](evidence-charges/data.txt) · [元素箭原文](evidence-charges/arrows.txt) · [引擎事件证据](evidence/README.md)

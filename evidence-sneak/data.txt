@@ -1,0 +1,292 @@
+Shared Public/Shared/Stats/Generated/Data/Spell_Target.txt 0151e1d5b04c9098cb103503ccd4ff607d88a58e158e148ed0c798e1bdc74538
+new entry "Target_SneakAttack"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_MainHandAttack"
+data "Cooldown" "OncePerTurn"
+data "TargetRadius" "MeleeMainWeaponRange"
+data "RequirementConditions" "WieldingFinesseWeaponInSpecificHand(context.Source,false) and HasActionResource('SneakAttack_Charge',1,0,false,false,context.Source)"
+data "SpellRoll" "Attack(AttackType.MeleeWeaponAttack)"
+data "SpellSuccess" "DealDamage(MainMeleeWeapon + LevelMapValue(SneakAttack), MainMeleeWeaponDamageType);ExecuteWeaponFunctors(MainHand)"
+data "TargetConditions" "Character() and not Self() and not Dead() and ((HasAdvantage(AttackType.MeleeWeaponAttack) or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage(AttackType.MeleeWeaponAttack)) and not Tagged('INANIMATE')"
+data "Icon" "Action_SneakAttack_Melee"
+data "DisplayName" "h256bdc37g70bdg458bgae28g999cfab73548;1"
+data "Description" "he28213afga38ag4f07gbc83gfb1c8d9978f1;5"
+data "ExtraDescription" "ha6523313gf209g4f1ag89cagc3d13e5f3316;6"
+data "ExtraDescriptionParams" "Distance(1.5)"
+data "TooltipDamageList" "DealDamage(MainMeleeWeapon + LevelMapValue(SneakAttack), MainMeleeWeaponDamageType)"
+data "CastSound" "Action_Cast_SneakAttack"
+data "TargetSound" "Action_Impact_SneakAttack"
+data "CastTextEvent" "Cast"
+data "UseCosts" "ActionPoint:1;SneakAttack_Charge:1"
+data "SpellAnimation" "a0be34b6-48c6-4ff7-a57a-b2e9fccbdda0,,;ceace50f-ceef-4cdd-9995-b18aed12acd5,,;71cc648d-73f2-4db8-ae9f-76e649c7613f,,;7765e1e7-f20a-4323-af19-ad3752626797,,;a097bbc5-568d-4c01-a84d-56960e2f6545,,;6dfe95cd-e8f6-4e6f-854b-b7d2886f5dcd,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,"
+data "DualWieldingSpellAnimation" "c25d80c5-aaf3-4aba-bc1f-bb1c8534725e,,;45bcbbd4-f9ca-4b19-88c2-822c5e2b0d8b,,;466e7470-712f-4a67-8ef1-5908a20b0449,,;c1713221-163b-4bae-95de-e6681d665c76,,;dc83b386-41f5-43df-9649-788107052830,,;b63dee1e-08e1-4f7a-88ee-1e6baa38e0dd,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,"
+data "SpellStyleGroup" "Class"
+data "WeaponTypes" "Melee"
+data "SpellFlags" "IsMelee;IsHarmful"
+data "PrepareEffect" "62fa9d2f-ec0b-4900-a455-ec9b5e6e3eb4"
+data "CastEffect" "6ebc0b77-460f-4be0-90ce-355cfa5b67c1"
+data "TargetEffect" "b51922cf-e412-4462-8274-144781bac7f3"
+data "Sheathing" "Melee"
+
+
+Shared Public/Shared/Stats/Generated/Data/Spell_Projectile.txt eb16789989593afea73023beff6eda118f541f7114fa6e24ddb36b6678154258
+new entry "Projectile_SneakAttack"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_MainHandAttack"
+data "Cooldown" "OncePerTurn"
+data "TargetRadius" "RangedMainWeaponRange"
+data "SpellRoll" "Attack(AttackType.RangedWeaponAttack)"
+data "SpellSuccess" "DealDamage(MainRangedWeapon+ LevelMapValue(SneakAttack), MainRangedWeaponDamageType);ExecuteWeaponFunctors(MainHand)"
+data "SpellFail" "IF(HasStatus('YSRSLIDFWWADNIWHWIHLY')):SpawnExtraProjectiles(Projectile_SneakAttack);ApplyStatus(YSRSLIDFWWADNIWHWIHLY_YWNK,100,1)"
+data "TargetConditions" "Character() and not Self() and not Dead() and ((HasAdvantage(AttackType.RangedWeaponAttack) or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage(AttackType.RangedWeaponAttack))"
+data "ProjectileCount" "1"
+data "Trajectories" "52f94ae8-7b9d-4410-9290-91a8a909b612,b50a1c9f-0414-6136-3910-4579d6f162f9,5d0c3de8-d2cd-0f2f-1274-821d99ad1dcf"
+data "Icon" "Action_SneakAttack_Ranged"
+data "DisplayName" "h6b58bcf5g0aa9g48a7g9296g59f2899fb1e5;1"
+data "Description" "h09e1b1c0g0540g4737gb65dgdc58ff9bf98b;7"
+data "ExtraDescription" "h6a5e31efg2e94g4316ga2d0ge2a980b91b5e;5"
+data "ExtraDescriptionParams" "Distance(1.5)"
+data "TooltipDamageList" "DealDamage(MainRangedWeapon+ LevelMapValue(SneakAttack), MainRangedWeaponDamageType)"
+data "TooltipAttackSave" "RangedWeaponAttack"
+data "CastSound" "Action_Cast_SneakAttackProjectile"
+data "CastTextEvent" "Cast"
+data "UseCosts" "ActionPoint:1;SneakAttack_Charge:1"
+data "SpellAnimation" "a0be34b6-48c6-4ff7-a57a-b2e9fccbdda0,,;ceace50f-ceef-4cdd-9995-b18aed12acd5,,;71cc648d-73f2-4db8-ae9f-76e649c7613f,,;7765e1e7-f20a-4323-af19-ad3752626797,,;a097bbc5-568d-4c01-a84d-56960e2f6545,,;,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "DualWieldingSpellAnimation" "73afb4e5-8cfe-4479-95cf-16889597fee3,,;45bcbbd4-f9ca-4b19-88c2-822c5e2b0d8b,,;466e7470-712f-4a67-8ef1-5908a20b0449,,;c1713221-163b-4bae-95de-e6681d665c76,,;6ec808e1-e128-44ef-9361-a713bf86de8f,,;,,;f920a0a6-f257-4ce4-8d17-2dcaa7bb7bbb,,;,,;,,"
+data "SpellStyleGroup" "Class"
+data "WeaponTypes" "Ammunition"
+data "SpellFlags" "HasHighGroundRangeExtension;RangeIgnoreVerticalThreshold;IsHarmful;CannotTargetItems;CannotTargetTerrain"
+data "RequirementConditions" "HasActionResource('SneakAttack_Charge',1,0,false,false,context.Source)"
+data "PrepareEffect" "62fa9d2f-ec0b-4900-a455-ec9b5e6e3eb4"
+data "CastEffect" "bf5fa9ef-7d14-4061-b393-10852789ff1b"
+data "Sheathing" "Ranged"
+
+
+Shared Public/Shared/Stats/Generated/Data/Interrupt.txt b9832ff889c7ce1b0f76780047fde88778e7cef76fd7cc013df0675592b04073
+new entry "Interrupt_Smite_Divine"
+type "InterruptData"
+data "DisplayName" "hec12d3b6g365eg4809g8053gbbf4ec3c0686;1"
+data "Description" "h905cec81g7e41g4b05gaaddg3d51678f3ecc;4"
+data "DescriptionParams" "DealDamage(2d8,Radiant);DealDamage(1d8,Radiant)"
+data "ExtraDescription" "hcd476fdag8f18g48b5gb90egc5d15da4b8e7;3"
+data "Icon" "Action_Paladin_DivineSmite"
+data "InterruptContext" "OnCastHit"
+data "InterruptContextScope" "Self"
+data "Container" "YesNoDecision"
+data "Conditions" "IsAbleToReact(context.Observer) and not Self() and not Item() and IsMeleeAttack() and not IsDivineSmite() and Self(context.Source,context.Observer) and HasDamageEffectFlag(DamageFlags.Hit) and IsWeaponAttack() and not IsCritical() and not IsKillingBlow() and not AnyEntityIsItem();"
+data "Properties" "IF(not UndeadOrFiend(context.Target)):DealDamage(2d8,Radiant,Magical);IF(UndeadOrFiend(context.Target)):DealDamage(3d8,Radiant,Magical);ApplyStatus(INTERRUPT_SMITE_DIVINE_VFX,100,0)"
+data "Cost" "SpellSlotsGroup:1:1:1"
+data "Stack" "DivineSmite"
+data "EnableCondition" "not HasStatus('SG_Polymorph') or HasAnyStatus({'SG_Disguise','WILDSHAPE_STARRY_ARCHER_PLAYER','WILDSHAPE_STARRY_CHALICE_PLAYER','WILDSHAPE_STARRY_DRAGON_PLAYER'});"
+data "EnableContext" "OnStatusApplied;OnStatusRemoved"
+
+
+Shared Public/SharedDev/Stats/Generated/Data/Spell_Target.txt cfba05f2e3fb650f37ea59d8abb0c48d2b4753b329c2af431bfe530c0db5ed1c
+new entry "Target_SneakAttack_Swarm"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_SneakAttack"
+data "SpellFlags" "IsMelee;IsHarmful;IsSwarmAttack"
+
+
+Shared Public/SharedDev/Stats/Generated/Data/Passive.txt 2fc6ae419e17c7e40942d96677f6a19c7685368ba18e28a35c25bf878def87ea
+new entry "SneakAttack_Unlock"
+type "PassiveData"
+data "DisplayName" "hc4558204g2c77g4b58gafb6g0ba6b3995c49;1"
+data "Properties" "IsHidden"
+data "Boosts" "UnlockInterrupt(Interrupt_SneakAttack);UnlockInterrupt(Interrupt_SneakAttack_Critical)"
+
+
+Shared Public/SharedDev/Stats/Generated/Data/Spell_Projectile.txt 3cdb61dd646fef093716dd7dc33340e2fa3058e7e92e6bbfd67ca1d3244c848e
+new entry "Projectile_SneakAttack_Swarm"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_SneakAttack"
+data "SpellFail" ""
+data "ExtraProjectileTargetConditions" ""
+data "SpellFlags" "HasHighGroundRangeExtension;RangeIgnoreVerticalThreshold;IsHarmful;CannotTargetItems;CannotTargetTerrain;IsSwarmAttack"
+
+
+Shared Public/SharedDev/Stats/Generated/Data/Interrupt.txt bec8e2d006ed172862570d4b2db82e2ea9bf7cb82b141a3799ce490e06c8ff59
+new entry "Interrupt_SneakAttack"
+type "InterruptData"
+data "DisplayName" "hd8a8ad84g4f65g46fdgb04dg5b91daf7f291;1"
+data "Description" "h23701712ge994g40bfga729g36dc38dc7c65;2"
+data "ExtraDescription" "h76d95144gbf2eg4c33gae0bg9661d52519e1;1"
+data "Icon" "Action_SneakAttack_Melee"
+data "InterruptContext" "OnCastHit"
+data "InterruptContextScope" "Self"
+data "Container" "YesNoDecision"
+data "Conditions" "Self(context.Source,context.Observer) and not Self() and HasDamageEffectFlag(DamageFlags.Hit) and ((WieldingFinesseWeaponInSpecificHand(context.Observer,false) and IsMainHandWeaponAttack()) or (WieldingFinesseWeaponInSpecificHand(context.Observer,true) and IsOffHandAttack()) or IsThrowAttackRoll() or (WieldingWeapon('Ammunition', false, true, context.Observer) and IsRangedWeaponAttack())) and not IsCritical() and not IsKillingBlow() and (HasDamageEffectFlag(DamageFlags.AttackAdvantage) or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDamageEffectFlag(DamageFlags.AttackDisadvantage) and not (SpellId('Projectile_SneakAttack') or SpellId('Target_SneakAttack')) and not AnyEntityIsItem();"
+data "Properties" "IF(IsMeleeAttack()):DealDamage(LevelMapValue(SneakAttack), MainMeleeWeaponDamageType);IF(IsRangedAttack()):DealDamage(LevelMapValue(SneakAttack), MainRangedWeaponDamageType);IF(HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)):DealDamage(1d4, Force,Magical)"
+data "Cost" "SneakAttack_Charge:1"
+data "Stack" "SneakAttack"
+data "Cooldown" "OncePerTurn"
+data "InterruptDefaultValue" "Enabled"
+data "EnableCondition" "HasActionResource('SneakAttack_Charge',1,0,false,false,context.Source) and (WieldingFinesseWeaponInSpecificHand(context.Source, false) or WieldingFinesseWeaponInSpecificHand(context.Source, true) or WieldingWeapon('Ammunition', false, true, context.Source) or SpellTypeIs(SpellType.Throw)) and (not HasStatus('SG_Polymorph') or HasAnyStatus({'SG_Disguise','WILDSHAPE_STARRY_ARCHER_PLAYER','WILDSHAPE_STARRY_CHALICE_PLAYER','WILDSHAPE_STARRY_DRAGON_PLAYER'}));"
+data "EnableContext" "OnActionResourcesChanged;OnEquip"
+
+
+Shared Public/SharedDev/Stats/Generated/Data/Interrupt.txt bec8e2d006ed172862570d4b2db82e2ea9bf7cb82b141a3799ce490e06c8ff59
+new entry "Interrupt_SneakAttack_Critical"
+type "InterruptData"
+using "Interrupt_SneakAttack"
+data "DisplayName" "haf81f97cgee6ag46cbg8749g814ddcccccec;1"
+data "Conditions" "Self(context.Source,context.Observer) and not Self() and ((WieldingFinesseWeaponInSpecificHand(context.Observer,false) and IsMainHandWeaponAttack()) or (WieldingFinesseWeaponInSpecificHand(context.Observer,true) and IsOffHandAttack()) or IsThrowAttackRoll() or (WieldingWeapon('Ammunition', false, true, context.Observer) and IsRangedWeaponAttack())) and HasDamageEffectFlag(DamageFlags.Hit) and IsCritical() and not IsKillingBlow() and (HasDamageEffectFlag(DamageFlags.AttackAdvantage) or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDamageEffectFlag(DamageFlags.AttackDisadvantage) and not (SpellId('Projectile_SneakAttack') or SpellId('Target_SneakAttack')) and not AnyEntityIsItem();"
+data "InterruptDefaultValue" "Enabled"
+
+
+Gustav Public/GustavDev/Stats/Generated/Data/Spell_Target.txt 626e4bf3c93df1d478c1c75c7aef59599915142aec8b6973b2cd85feac1e9043
+new entry "Target_LOW_Guildhall_AdaptableSneakAttack"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_SneakAttack"
+data "RequirementConditions" ""
+data "DisplayName" "h60952eacg7137g4065gae3fgb700c0b6f7bd;1"
+
+
+Gustav Public/GustavDev/Stats/Generated/Data/Spell_Target.txt 626e4bf3c93df1d478c1c75c7aef59599915142aec8b6973b2cd85feac1e9043
+new entry "Target_LOW_UnholyAssassin_SneakAttack"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_SneakAttack"
+data "SpellProperties" "GROUND:DealDamage(MainMeleeWeapon, MainMeleeWeaponDamageType);GROUND:ExecuteWeaponFunctors(MainHand);CastOffhand[GROUND:DealDamage(OffhandMeleeWeapon, OffhandMeleeWeaponDamageType);GROUND:ExecuteWeaponFunctors(OffHand)];IF(not Player(context.Source)):ApplyStatus(SELF,AI_HELPER_EXTRAATTACK,100,1);AI_ONLY:IF(HasStatus('HOLD_PERSON')):DealDamage(5d6,Piercing)"
+
+
+Gustav Public/GustavDev/Stats/Generated/Data/Passive.txt 93948160821d0e6bb78a2c42c5e95f9e8342a744b1fd21eb26929b4b71e09530
+new entry "LOW_Guildhall_AdaptableSneakAttacks"
+type "PassiveData"
+data "DisplayName" "hf5a9f9ccgaf81g4dc2gaec3g63ef2a42c768;1"
+data "Description" "ha8defcdbg72abg4f83g941bgb85bfc019439;2"
+data "Properties" "Highlighted"
+
+
+Gustav Public/GustavDev/Stats/Generated/Data/Passive.txt 93948160821d0e6bb78a2c42c5e95f9e8342a744b1fd21eb26929b4b71e09530
+new entry "MAG_ForcefulSneakAttack_Passive"
+type "PassiveData"
+data "DisplayName" "h5593a398g9a3bg4272gaf2cga94278f772cd;1"
+data "Description" "hfa1c8818g9301g48afgba5ege06d5bd04fbf;1"
+data "DescriptionParams" "DealDamage(1d4, Force)"
+data "StatsFunctorContext" "OnDamage"
+data "Conditions" "SpellId('Target_SneakAttack') or SpellId('Projectile_SneakAttack') or SpellId('Interrupt_SneakAttack')"
+data "StatsFunctors" "DealDamage(1d4, Force,Magical)"
+
+
+Gustav Public/Honour/Stats/Generated/Data/Passive.txt e8065e849c0958dcb28f6c535a2b3f89071e1927ee5e8cf87f73f997ac940a16
+new entry "MAG_ForcefulSneakAttack_Passive"
+type "PassiveData"
+using "MAG_ForcefulSneakAttack_Passive"
+data "StatsFunctors" "DealDamage(1d4, Force,Magical,,0,,true,true)"
+
+
+Gustav Public/Honour/Stats/Generated/Data/Interrupt.txt 15c65c0335596ec7713024fdad3fc9910f762289fd00999330cda8068701f95f
+new entry "Interrupt_SneakAttack"
+type "InterruptData"
+using "Interrupt_SneakAttack"
+data "Properties" "IF(IsMeleeAttack()):DealDamage(LevelMapValue(SneakAttack), MainMeleeWeaponDamageType,,,0,,true,true);IF(IsRangedAttack()):DealDamage(LevelMapValue(SneakAttack), MainRangedWeaponDamageType,,,0,,true,true);IF(HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)):DealDamage(1d4, Force,Magical,,0,,true,true)"
+data "EnableContext" "OnActionResourcesChanged;OnEquip"
+
+
+Gustav Public/Honour/Stats/Generated/Data/Interrupt.txt 15c65c0335596ec7713024fdad3fc9910f762289fd00999330cda8068701f95f
+new entry "Interrupt_SneakAttack_Critical"
+type "InterruptData"
+using "Interrupt_SneakAttack_Critical"
+data "Properties" "IF(IsMeleeAttack()):DealDamage(LevelMapValue(SneakAttack), MainMeleeWeaponDamageType,,,0,,true,true);IF(IsRangedAttack()):DealDamage(LevelMapValue(SneakAttack), MainRangedWeaponDamageType,,,0,,true,true);IF(HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)):DealDamage(1d4, Force,Magical,,0,,true,true)"
+
+
+Gustav Public/Honour/Stats/Generated/Data/Interrupt.txt 15c65c0335596ec7713024fdad3fc9910f762289fd00999330cda8068701f95f
+new entry "Interrupt_Smite_Divine"
+type "InterruptData"
+using "Interrupt_Smite_Divine"
+data "Properties" "IF(not UndeadOrFiend(context.Target)):DealDamage(2d8,Radiant,Magical,,0,,true,false);IF(UndeadOrFiend(context.Target)):DealDamage(3d8,Radiant,Magical,,0,,true,false);ApplyStatus(INTERRUPT_SMITE_DIVINE_VFX,100,0)"
+
+
+GustavX Public/HonourX/Stats/Generated/Data/Interrupt.txt fb6d7a96f1b55b0476b7997609fb2b4eb29e6c739838f29420f34dd286482dc4
+new entry "Interrupt_SneakAttack_Rakish"
+type "InterruptData"
+using "Interrupt_SneakAttack_Rakish"
+data "Properties" "IF(IsMeleeAttack()):DealDamage(LevelMapValue(SneakAttack), MainMeleeWeaponDamageType,,,0,,true,true);IF(IsRangedAttack()):DealDamage(LevelMapValue(SneakAttack), MainRangedWeaponDamageType,,,0,,true,true);IF(HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)):DealDamage(1d4, Force,Magical,,0,,true,true);"
+
+
+GustavX Public/HonourX/Stats/Generated/Data/Interrupt.txt fb6d7a96f1b55b0476b7997609fb2b4eb29e6c739838f29420f34dd286482dc4
+new entry "Interrupt_SneakAttack_Rakish_Critical"
+type "InterruptData"
+using "Interrupt_SneakAttack_Rakish_Critical"
+data "Properties" "IF(IsMeleeAttack()):DealDamage(LevelMapValue(SneakAttack), MainMeleeWeaponDamageType,,,0,,true,true);IF(IsRangedAttack()):DealDamage(LevelMapValue(SneakAttack), MainRangedWeaponDamageType,,,0,,true,true);IF(HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)):DealDamage(1d4, Force,Magical,,0,,true,true);"
+
+
+GustavX Public/GustavX/Stats/Generated/Data/Spell_Target.txt 7a8bdbec6473d077feb871022a0e48963629dc946fd9c1ab3025407688fa92f2
+new entry "Target_SneakAttack_Rakish"
+type "SpellData"
+data "SpellType" "Target"
+using "Target_SneakAttack_Swarm"
+data "TargetConditions" "Character() and not Self() and not Dead() and (HasAdvantage(AttackType.MeleeWeaponAttack) or HasAllyWithinRange('SG_Incapacitated',1.5) or (not HasEnemyWithinRange('SG_Incapacitated',1.5, nil, 2,context.Source,context.Target) and not HasAllyWithinRange('SG_Incapacitated',1.5, nil,false,context.Source,context.Target))) and not HasDisadvantage(AttackType.MeleeWeaponAttack) and not Tagged('INANIMATE');"
+data "Icon" "Action_RakishAudacity_SneakAttack_Melee"
+data "DisplayName" "h25821f6agfc1ag4cecg92bbgecf41a1db0db;2"
+data "Description" "h2dc80234gde9cg4159g9b33gfdc583e61533;5"
+data "DescriptionParams" "Distance(2)"
+data "ExtraDescription" "h76d453acgeab3g4378g9916g94d1b467999d;1"
+data "ExtraDescriptionParams" ""
+data "CastSound" "Spell_Cast_Rogue_RakishAudacityMelee"
+data "TargetSound" "Impact_Rogue_RakishAudacityMelee"
+
+
+GustavX Public/GustavX/Stats/Generated/Data/Passive.txt ac877e7e75da40429b730dcc5fe083388f260494f46f92027e9b297988bdc69d
+new entry "SneakAttack_Unlock"
+type "PassiveData"
+data "DisplayName" "hda7154c9g13f4g4b24gbf26g96c03c4eb431;1"
+data "Properties" "IsHidden"
+data "Boosts" "UnlockInterrupt(Interrupt_SneakAttack);UnlockInterrupt(Interrupt_SneakAttack_Critical);UnlockSpell(Target_SneakAttack);UnlockSpell(Projectile_SneakAttack)"
+
+
+GustavX Public/GustavX/Stats/Generated/Data/Passive.txt ac877e7e75da40429b730dcc5fe083388f260494f46f92027e9b297988bdc69d
+new entry "SneakAttackSwitch"
+type "PassiveData"
+data "DisplayName" "hbd22212fgd95bg454dg8e01g0031b9c40f6f;1"
+data "Properties" "IsHidden"
+data "Boosts" "UnlockInterrupt(Interrupt_SneakAttack_Rakish);UnlockInterrupt(Interrupt_SneakAttack_Rakish_Critical);UnlockSpell(Target_SneakAttack_Rakish);UnlockSpell(Projectile_SneakAttack_Rakish)"
+
+
+GustavX Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt d3f390373f08ba3eb869810ed23b0cae5418b6f8470501feb1fb7dd4aa8d1e96
+new entry "Projectile_SneakAttack_Rakish"
+type "SpellData"
+data "SpellType" "Projectile"
+using "Projectile_SneakAttack"
+data "TargetConditions" "Character() and not Self() and not Dead() and not Tagged('INANIMATE') and ((HasAdvantage(AttackType.MeleeWeaponAttack) or HasAllyWithinRange('SG_Incapacitated',1.5)) or (not HasEnemyWithinRange('SG_Incapacitated',1.5, nil, 2,context.Source,context.Target) and not HasAllyWithinRange('SG_Incapacitated',1.5, nil,false,context.Source,context.Target))) and not HasDisadvantage(AttackType.RangedWeaponAttack);"
+data "ExtraProjectileTargetConditions" "Enemy();"
+data "Icon" "Action_RakishAudacity_SneakAttack_Ranged"
+data "DisplayName" "h1472d877gd13dg4e5bg9cefg430db373640f;2"
+data "Description" "h8d0277f2g00aeg45f2ga5b5g53233c5076b5;6"
+data "DescriptionParams" "Distance(2)"
+data "ExtraDescription" "hd7406e1cgb9f5g4f4fgb846ga8e16500b357;1"
+data "ExtraDescriptionParams" ""
+data "CastSound" "Spell_Cast_Rogue_RakishAudacityRanged"
+
+
+GustavX Public/GustavX/Stats/Generated/Data/Interrupt.txt 3df3b7dd82b60ffda7e8eabae3aadc1caac80e292c764267018003b8d2e18ec4
+new entry "Interrupt_SneakAttack_Rakish"
+type "InterruptData"
+using "Interrupt_SneakAttack"
+data "DisplayName" "h65030d75gbed6g4271g905eg9faa0a1a91f4;1"
+data "Description" "ha1365754g4f79g4a78g93acgcab60d3acc30;3"
+data "DescriptionParams" "Distance(2)"
+data "ExtraDescription" "ha3a08c23g045eg455cg8365g0aab1c2fccd0;2"
+data "Icon" "Action_RakishAudacity_SneakAttack_Melee"
+data "Conditions" "Self(context.Source,context.Observer) and not Self() and HasDamageEffectFlag(DamageFlags.Hit) and ((WieldingFinesseWeaponInSpecificHand(context.Observer,false) and IsMainHandWeaponAttack()) or (WieldingFinesseWeaponInSpecificHand(context.Observer,true) and IsOffHandAttack()) or IsThrowAttackRoll() or (WieldingWeapon('Ammunition', false, true, context.Observer) and IsRangedWeaponAttack())) and not IsCritical() and not IsKillingBlow() and not HasDamageEffectFlag(DamageFlags.AttackDisadvantage) and ((HasAdvantage(AttackType.MeleeWeaponAttack) or HasAllyWithinRange('SG_Incapacitated',1.5)) or (not HasEnemyWithinRange('SG_Incapacitated',1.5, nil, 2,context.Source,context.Target) and not HasAllyWithinRange('SG_Incapacitated',1.5, nil,false,context.Source,context.Target))) and not AnyEntityIsItem() and not SpellId('Target_DirtyTrick_Blind');"
+data "Properties" "IF(IsMeleeAttack()):DealDamage(LevelMapValue(SneakAttack), MainMeleeWeaponDamageType);IF(IsRangedAttack()):DealDamage(LevelMapValue(SneakAttack), MainRangedWeaponDamageType);IF(HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)):DealDamage(1d4, Force,Magical);"
+
+
+GustavX Public/GustavX/Stats/Generated/Data/Interrupt.txt 3df3b7dd82b60ffda7e8eabae3aadc1caac80e292c764267018003b8d2e18ec4
+new entry "Interrupt_SneakAttack_Rakish_Critical"
+type "InterruptData"
+using "Interrupt_SneakAttack_Critical"
+data "DisplayName" "hce8fc065g31ceg42e9g9302gad480abf540c;2"
+data "Description" "h9fb058c8g566dg472egb2dcg1ce062ceab0c;2"
+data "DescriptionParams" "Distance(2)"
+data "ExtraDescription" "h2a70fe3fg9251g483cga71bgc5489fc03330;2"
+data "Icon" "Action_RakishAudacity_SneakAttack_Melee"
+data "Conditions" "Self(context.Source,context.Observer) and HasDamageEffectFlag(DamageFlags.Hit) and ((WieldingFinesseWeaponInSpecificHand(context.Observer,false) and IsMainHandWeaponAttack()) or (WieldingFinesseWeaponInSpecificHand(context.Observer,true) and IsOffHandAttack()) or IsThrowAttackRoll() or (WieldingWeapon('Ammunition', false, true, context.Observer) and IsRangedWeaponAttack())) and IsCritical() and not IsKillingBlow() and not HasDamageEffectFlag(DamageFlags.AttackDisadvantage) and ((HasAdvantage(AttackType.MeleeWeaponAttack) or HasAllyWithinRange('SG_Incapacitated',1.5)) or (not HasEnemyWithinRange('SG_Incapacitated',1.5, nil, 2,context.Source,context.Target) and not HasAllyWithinRange('SG_Incapacitated',1.5, nil,false,context.Source,context.Target))) and not AnyEntityIsItem() and not SpellId('Target_DirtyTrick_Blind');"
+
+

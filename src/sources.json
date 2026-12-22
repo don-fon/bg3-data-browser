@@ -1,0 +1,1492 @@
+{
+  "Arrow_of_Dragon_Slaying": {
+    "wiki": "https://bg3.wiki/wiki/Arrow_of_Dragon_Slaying",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile__ArrowOfXSlaying",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfDragonSlaying"
+    ]
+  },
+  "Arrow_of_Lightning": {
+    "wiki": "https://bg3.wiki/wiki/Arrow_of_Lightning",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfFire",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfIce",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfAcid",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfLightning"
+    ]
+  },
+  "DivineSmiteHigh": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Smite",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_4",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_5",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_6"
+    ]
+  },
+  "Thunderous_Smite": {
+    "wiki": "https://bg3.wiki/wiki/Thunderous_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Thunderous",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Thunderous"
+    ]
+  },
+  "Valiant_Damage": {
+    "wiki": "https://bg3.wiki/wiki/Valiant_Damage",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_CombatInspiration_Damage",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_CombatInspiration_Damage_d8",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_CombatInspiration_Damage_d10"
+    ]
+  },
+  "Searing_Blood": {
+    "wiki": "https://bg3.wiki/wiki/Searing_Blood",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_SearingBlood"
+    ]
+  },
+  "Sneak_Attack": {
+    "wiki": "https://bg3.wiki/wiki/Sneak_Attack",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Critical",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Rakish",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Critical",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Rakish",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Rakish_Critical"
+    ]
+  },
+  "Divine_Strike": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Strike",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Target.txt › Target_DivineStrike_Melee_Death",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Necrotic",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Spell_Target.txt › Target_DivineStrike_Melee_Death",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Necrotic"
+    ],
+    "localizationEntries": [
+      "Target_DivineStrike_Melee_Death"
+    ]
+  },
+  "Swarmkeeper": {
+    "wiki": "https://bg3.wiki/wiki/Swarmkeeper",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_GatheredSwarm_Bee_Attack",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_GatheredSwarm_Jellyfish_Attack",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_GatheredSwarm_Moth_Attack",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_GatheredSwarm_Bee_Attack",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_GatheredSwarm_Jellyfish_Attack",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_GatheredSwarm_Moth_Attack"
+    ]
+  },
+  "Caustic_Band": {
+    "wiki": "https://bg3.wiki/wiki/Caustic_Band",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Acid_AcidDamageOnWeaponAttack_Ring_Passive"
+    ]
+  },
+  "Strange_Conduit_Ring": {
+    "wiki": "https://bg3.wiki/wiki/Strange_Conduit_Ring",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring_Passive"
+    ]
+  },
+  "Hunters_Mark": {
+    "wiki": "https://bg3.wiki/wiki/Hunter%27s_Mark",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › HuntersMark"
+    ]
+  },
+  "Arcane_Synergy_28Condition_29": {
+    "wiki": "https://bg3.wiki/wiki/Arcane_Synergy_%28Condition%29",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GISH_ARCANE_SYNERGY",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Gish_ArcaneSynergy_Circlet_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Gish_ArcaneSynergy_Ring_Passive"
+    ]
+  },
+  "Enlarge": {
+    "wiki": "https://bg3.wiki/wiki/Enlarge",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ENLARGE"
+    ]
+  },
+  "Dip": {
+    "wiki": "https://bg3.wiki/wiki/Dip",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_FIRE"
+    ]
+  },
+  "Broodmothers_Revenge": {
+    "wiki": "https://bg3.wiki/wiki/Broodmother%27s_Revenge",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Healer_HealSelfPoisonWeapon_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_WEAPON_COATED_WITH_POISON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_DIPPED_POISON_BROODMOTHERS_REVENGE"
+    ],
+    "localizationEntries": [
+      "MAG_Healer_HealSelfPoisonWeapon_Passive"
+    ]
+  },
+  "BrawlerUnarmed": {
+    "wiki": "https://bg3.wiki/wiki/Tavern_Brawler",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › TavernBrawler",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › TavernBrawler"
+    ]
+  },
+  "Ring_of_Flinging": {
+    "wiki": "https://bg3.wiki/wiki/Ring_of_Flinging",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Harpers_RingOfProjection_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › MAG_Harpers_RingOfProjection"
+    ]
+  },
+  "Thorn_Blade": {
+    "wiki": "https://bg3.wiki/wiki/Thorn_Blade",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › MAG_Thorn_Blade_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_HAV_ThornBlade_Scimitar",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_Thorn_Blade_Passive"
+    ]
+  },
+  "Callous_Glow_Ring": {
+    "wiki": "https://bg3.wiki/wiki/Callous_Glow_Ring",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring_Passive"
+    ]
+  },
+  "Hex": {
+    "wiki": "https://bg3.wiki/wiki/Hex",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Hex",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › HEX_OWNER"
+    ],
+    "localizationEntries": [
+      "Hex"
+    ]
+  },
+  "Hexblades_Curse_28Condition_29": {
+    "wiki": "https://bg3.wiki/wiki/Hexblade%27s_Curse_%28Condition%29",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › HEXBLADES_CURSE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › HexbladesCurse"
+    ]
+  },
+  "Agonising_Blast": {
+    "wiki": "https://bg3.wiki/wiki/Agonising_Blast",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › AgonizingBlast"
+    ]
+  },
+  "Lightning_Charges": {
+    "wiki": "https://bg3.wiki/wiki/Lightning_Charges",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_ChargedLightning_LightningDamage_Passive"
+    ]
+  },
+  "Dolor_Amarus": {
+    "wiki": "https://bg3.wiki/wiki/Dolor_Amarus",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Vicious_Weapon_Passive"
+    ]
+  },
+  "Titanstring_Bow": {
+    "wiki": "https://bg3.wiki/wiki/Titanstring_Bow",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_StrengthBonusToWeaponDamage_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_StrongString_Longbow",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_StrongString_Longbow"
+    ]
+  },
+  "Phalar_Aluve_Shriek": {
+    "wiki": "https://bg3.wiki/wiki/Phalar_Aluve:_Shriek",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_HARPERS_SINGING_SWORD_BANE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_SingingSword_Bane_ThunderDamage_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › MAG_HARPERS_SINGING_SWORD_BANE"
+    ]
+  },
+  "Gaping_Wounds": {
+    "wiki": "https://bg3.wiki/wiki/Gaping_Wounds",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND_DAMAGE",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › GapingWound_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND"
+    ]
+  },
+  "Craterflesh_Gloves": {
+    "wiki": "https://bg3.wiki/wiki/Craterflesh_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Critical_Force_Gloves",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Critical_Force_Critical_Passive"
+    ]
+  },
+  "Colossus_Slayer": {
+    "wiki": "https://bg3.wiki/wiki/Colossus_Slayer",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › ColossusSlayer",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › ColossusSlayer"
+    ]
+  },
+  "Firestoker": {
+    "wiki": "https://bg3.wiki/wiki/Firestoker",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Fire_IncreasePiercingDamageToBurning_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_Fire_IncreasePiercingDamageToBurning_Passive"
+    ]
+  },
+  "Dragons_Grasp": {
+    "wiki": "https://bg3.wiki/wiki/Dragon%27s_Grasp",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Fire_IncreaseSlashingDamageToBurning_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_Fire_IncreaseSlashingDamageToBurning_Passive"
+    ]
+  },
+  "Render_of_Mind_and_Body": {
+    "wiki": "https://bg3.wiki/wiki/Render_of_Mind_and_Body",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Blindside_Shortsword_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Blindside_Shortsword",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_Blindside_Shortsword_Passive"
+    ]
+  },
+  "Crimson_Mischief": {
+    "wiki": "https://bg3.wiki/wiki/Crimson_Mischief",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive"
+    ]
+  },
+  "Blooded_Greataxe": {
+    "wiki": "https://bg3.wiki/wiki/Blooded_Greataxe",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_LowHP_IncreaseDamage_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamage_Greataxe",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_LowHP_IncreaseDamage_Passive"
+    ]
+  },
+  "BrawlerThrow": {
+    "wiki": "https://bg3.wiki/wiki/Tavern_Brawler",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › TavernBrawler",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › TavernBrawler"
+    ]
+  },
+  "Flurry_of_Blows": {
+    "wiki": "https://bg3.wiki/wiki/Flurry_of_Blows",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_FlurryOfBlows"
+    ]
+  },
+  "Fangs_of_the_Fire_Snake": {
+    "wiki": "https://bg3.wiki/wiki/Fangs_of_the_Fire_Snake",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_FangsOfTheFireSnake"
+    ]
+  },
+  "Throw": {
+    "wiki": "https://bg3.wiki/wiki/Throw",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw"
+    ]
+  },
+  "HuntersMarkThrow": {
+    "wiki": "https://bg3.wiki/wiki/Hunter%27s_Mark",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › HUNTERS_MARK_OWNER"
+    ],
+    "localizationEntries": [
+      "HUNTERS_MARK_OWNER"
+    ]
+  },
+  "Dwarven_Thrower": {
+    "wiki": "https://bg3.wiki/wiki/Dwarven_Thrower",
+    "localizationEntries": [
+      "MAG_PHB_DwarvenThrower_Passive"
+    ],
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_PHB_DwarvenThrower_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_PHB_DwarvenThrower_Warhammer",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_DWARVEN_THROWER_TECHNICAL",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw"
+    ]
+  },
+  "Elemental_Cleaver": {
+    "wiki": "https://bg3.wiki/wiki/Elemental_Cleaver",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Shout.txt › Shout_ElementalCleaver"
+    ],
+    "localizationEntries": [
+      "Shout_ElementalCleaver"
+    ]
+  },
+  "DivineSmite": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_2",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_3",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_4",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_5",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_6",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_2",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_3",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_4",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_5",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_6"
+    ]
+  },
+  "Eldritch_Blast": {
+    "wiki": "https://bg3.wiki/wiki/Eldritch_Blast",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_EldritchBlast"
+    ]
+  },
+  "Scorching_Ray": {
+    "wiki": "https://bg3.wiki/wiki/Scorching_Ray",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ScorchingRay"
+    ]
+  },
+  "Fire_Bolt": {
+    "wiki": "https://bg3.wiki/wiki/Fire_Bolt",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_FireBolt"
+    ]
+  },
+  "Ray_of_Frost": {
+    "wiki": "https://bg3.wiki/wiki/Ray_of_Frost",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_RayOfFrost"
+    ]
+  },
+  "Guiding_Bolt": {
+    "wiki": "https://bg3.wiki/wiki/Guiding_Bolt",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_GuidingBolt"
+    ]
+  },
+  "Magic_Missile": {
+    "wiki": "https://bg3.wiki/wiki/Magic_Missile",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MagicMissile"
+    ]
+  },
+  "Fireball": {
+    "wiki": "https://bg3.wiki/wiki/Fireball",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Fireball"
+    ]
+  },
+  "Shocking_Grasp": {
+    "wiki": "https://bg3.wiki/wiki/Shocking_Grasp",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ShockingGrasp"
+    ]
+  },
+  "Sacred_Flame": {
+    "wiki": "https://bg3.wiki/wiki/Sacred_Flame",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_SacredFlame"
+    ]
+  },
+  "Thunderwave": {
+    "wiki": "https://bg3.wiki/wiki/Thunderwave",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Zone.txt › Zone_Thunderwave"
+    ]
+  },
+  "Burning_Hands": {
+    "wiki": "https://bg3.wiki/wiki/Burning_Hands",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Zone.txt › Zone_BurningHands"
+    ]
+  },
+  "Spellmight_Gloves": {
+    "wiki": "https://bg3.wiki/wiki/Spellmight_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Arcanist_Gloves",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Arcanist_Gloves_Passive"
+    ]
+  },
+  "Potent_Robe": {
+    "wiki": "https://bg3.wiki/wiki/Potent_Robe",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_CharismaCaster_Robe",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_CharismaCaster_CantripBooster_Passive"
+    ]
+  },
+  "Necklace_of_Elemental_Augmentation": {
+    "wiki": "https://bg3.wiki/wiki/Necklace_of_Elemental_Augmentation",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_ElementalGish_CantripBooster_Amulet",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ElementalGish_CantripBooster_Amulet_Passive"
+    ]
+  },
+  "Empowered_Evocation": {
+    "wiki": "https://bg3.wiki/wiki/Empowered_Evocation",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › EmpoweredEvocation"
+    ]
+  },
+  "Potent_Spellcasting": {
+    "wiki": "https://bg3.wiki/wiki/Potent_Spellcasting",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › PotentSpellcasting"
+    ]
+  },
+  "Elemental_Affinity%3A_Damage": {
+    "wiki": "https://bg3.wiki/wiki/Elemental_Affinity%3A_Damage",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › ElementalAffinity_Damage",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTALAFFINITY_ACID_EXTRA_DAMAGE_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTALAFFINITY_COLD_EXTRA_DAMAGE_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTALAFFINITY_FIRE_EXTRA_DAMAGE_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTALAFFINITY_LIGHTNING_EXTRA_DAMAGE_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTALAFFINITY_POISON_EXTRA_DAMAGE_TECHNICAL"
+    ]
+  },
+  "Markoheshkir": {
+    "wiki": "https://bg3.wiki/wiki/Markoheshkir",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_ACID",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_COLD",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_LIGHTNING",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_POISON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_THUNDER",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_NoxiousFumes_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_Chromatic_Poisoned_Passive"
+    ],
+    "localizationEntries": [
+      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_ACID",
+      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_COLD",
+      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE",
+      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_LIGHTNING",
+      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_POISON",
+      "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_THUNDER"
+    ]
+  },
+  "Poisoner%27s_Robe": {
+    "wiki": "https://bg3.wiki/wiki/Poisoner%27s_Robe",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › FOR_SpiderQueen_Robe_Passive"
+    ]
+  },
+  "Lightning_Blast": {
+    "wiki": "https://bg3.wiki/wiki/Lightning_Blast",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_ChargedLightning_LightningBlast_Amulet",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Shout.txt › Shout_MAG_ChargedLightning_LightningBlast",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_BLAST",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_ChargedLightning_LightningBlast_Passive"
+    ],
+    "localizationEntries": [
+      "Shout_MAG_ChargedLightning_LightningBlast"
+    ]
+  },
+  "LightningDischarge": {
+    "wiki": "https://bg3.wiki/wiki/Lightning_Charges",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_ChargedLightning_LightningDischarge_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING"
+    ]
+  },
+  "Branding_Smite": {
+    "wiki": "https://bg3.wiki/wiki/Branding_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Smite_Branding"
+    ]
+  },
+  "ActiveSneak": {
+    "wiki": "https://bg3.wiki/wiki/Sneak_Attack",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_SneakAttack",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_SneakAttack"
+    ]
+  },
+  "ForcefulSneak": {
+    "wiki": "https://bg3.wiki/wiki/Stalker_Gloves",
+    "localizationEntries": [
+      "MAG_ForcefulSneakAttack_Passive"
+    ],
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ForcefulSneakAttack_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_ForcefulSneakAttack_Passive",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Critical",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Rakish",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Critical",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Rakish",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_SneakAttack_Rakish_Critical"
+    ]
+  },
+  "BanishingSmiteRanged": {
+    "wiki": "https://bg3.wiki/wiki/Banishing_Smite",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Smite_Banishing"
+    ]
+  },
+  "BanishingSmiteMelee": {
+    "wiki": "https://bg3.wiki/wiki/Banishing_Smite",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Banishing",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Banishing"
+    ]
+  },
+  "DivineSmiteLow": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_2",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_3",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_2",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Divine_3"
+    ]
+  },
+  "DivineSmiteReaction": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_2",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_3",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_4",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_5",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_6",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_2",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_3",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_4",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_5",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_Smite_Divine_6"
+    ]
+  },
+  "MainHandAttack": {
+    "wiki": "https://bg3.wiki/wiki/Main_Hand_Attack",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_MainHandAttack",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_MainHandAttack"
+    ]
+  },
+  "batch:FightingStyle_Dueling": {
+    "wiki": "https://bg3.wiki/wiki/Duelling",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FightingStyle_Dueling"
+    ]
+  },
+  "batch:GreatWeaponMaster_BonusDamage": {
+    "wiki": "https://bg3.wiki/wiki/Great_Weapon_Master:_All_In",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › GreatWeaponMaster_BonusDamage"
+    ]
+  },
+  "batch:Sharpshooter_AllIn": {
+    "wiki": "https://bg3.wiki/wiki/Sharpshooter:_All_In",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Sharpshooter_AllIn"
+    ]
+  },
+  "batch:DIVINE_FAVOR": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Favour",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIVINE_FAVOR"
+    ]
+  },
+  "batch:ImprovedDivineSmite": {
+    "wiki": "https://bg3.wiki/wiki/Improved_Divine_Smite",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › ImprovedDivineSmite"
+    ]
+  },
+  "batch:AURA_OF_HATE_BUFF": {
+    "wiki": "https://bg3.wiki/wiki/Aura_of_Hate",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › AURA_OF_HATE_BUFF",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › AURA_OF_HATE"
+    ]
+  },
+  "batch:INQUISITORS_MIGHT": {
+    "wiki": "https://bg3.wiki/wiki/Inquisitor%27s_Might",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › INQUISITORS_MIGHT"
+    ]
+  },
+  "batch:SYMBIOTIC_ENTITY": {
+    "wiki": "https://bg3.wiki/wiki/Symbiotic_Entity",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › SYMBIOTIC_ENTITY"
+    ]
+  },
+  "batch:CRUSADERS_MANTLE_AURA": {
+    "wiki": "https://bg3.wiki/wiki/Crusader%27s_Mantle",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › CRUSADERS_MANTLE_AURA",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › CRUSADERS_MANTLE"
+    ]
+  },
+  "batch:ELEMENTAL_WEAPON_ACID": {
+    "wiki": "https://bg3.wiki/wiki/Elemental_Weapon",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_ACID",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_COLD",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_FIRE",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_LIGHTNING",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_THUNDER",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_ACID_2",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_COLD_2",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_FIRE_2",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_LIGHTNING_2",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_WEAPON_THUNDER_2"
+    ]
+  },
+  "batch:OIL_OF_SHARPNESS_MELEE": {
+    "wiki": "https://bg3.wiki/wiki/Oil_of_Sharpness",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › OIL_OF_SHARPNESS_MELEE",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › OIL_OF_SHARPNESS_RANGED"
+    ]
+  },
+  "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": {
+    "wiki": "https://bg3.wiki/wiki/Diluted_Oil_of_Sharpness",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ALCH_OIL_DAMAGEATTACKBUFF_DIPPED"
+    ]
+  },
+  "batch:MAG_Legendary_PsionicWeapon_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Silver_Sword_of_the_Astral_Plane",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Legendary_PsionicWeapon_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_GreaterSilver_Greatsword"
+    ]
+  },
+  "batch:MAG_Githborn_Mindcrusher_Greatsword_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Soulbreaker_Greatsword",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_Mindcrusher_Greatsword_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Githborn_Mindcrusher_Greatsword"
+    ]
+  },
+  "batch:MAG_OfArchery_Gloves_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Gloves_of_Archery",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_OfArchery_Gloves_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › UNI_ARM_OfArchery_Gloves",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › UNI_ARM_OfArchery_Gloves"
+    ]
+  },
+  "batch:MAG_Drowelf_PoisonAgainstEnsnared_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Cruel_Sting",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Drowelf_PoisonAgainstEnsnared_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Drowelf_SpiderSnare_Longsword"
+    ]
+  },
+  "batch:MAG_DarkJusticiarGloves_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Dark_Justiciar_Gauntlets",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_DarkJusticiarGloves_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › SHA_JusticiarArmor_Gloves"
+    ]
+  },
+  "batch:MAG_Ambushing_Attack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Ambusher",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Ambushing_Attack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Ambusher_Shortsword",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Ambusher_Shortsword"
+    ]
+  },
+  "batch:MAG_BansheeBless_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Bow_of_the_Banshee",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_BansheeBless_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_OfTheBanshee_Bow"
+    ]
+  },
+  "batch:MAG_Infernal_Metal_Gloves_FireDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Helldusk_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Infernal_Metal_Gloves_FireDamage_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Infernal_Metal_Gloves"
+    ]
+  },
+  "batch:MAG_Lesser_Infernal_Metal_Gloves_FireDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Flawed_Helldusk_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Lesser_Infernal_Metal_Gloves_FireDamage_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Lesser_Infernal_Metal_Gloves"
+    ]
+  },
+  "batch:MAG_Monk_Magic_Boots_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Boots_of_Uninhibited_Kushigo",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Magic_Boots_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Boots"
+    ]
+  },
+  "batch:MAG_Force_SoulCatchingDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Gloves_of_Soul_Catching",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Force_SoulCatchingDamage_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_PHB_OfSoulCatching_Gloves"
+    ]
+  },
+  "batch:MAG_Radiant_UnarmedAttack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Seraphic_Pugilist_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Radiant_UnarmedAttack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_OpenHand_Radiant_Gloves"
+    ]
+  },
+  "batch:MAG_Cold_UnarmedAttack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Snow-Dusted_Monastery_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Cold_UnarmedAttack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Cold_Gloves"
+    ]
+  },
+  "batch:MAG_Fire_UnarmedAttack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Gloves_of_Cinder_and_Sizzle",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Fire_UnarmedAttack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Fire_Gloves"
+    ]
+  },
+  "batch:MAG_Thunder_UnarmedAttack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Thunderpalm_Strikers",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Thunder_UnarmedAttack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Thunder_Gloves"
+    ]
+  },
+  "batch:MAG_Lightning_UnarmedAttack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/The_Fork-Lightning_Fingers",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Lightning_UnarmedAttack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Lightning_Gloves"
+    ]
+  },
+  "batch:Manifestation_of_Body": {
+    "wiki": "https://bg3.wiki/wiki/Manifestation_of_Body",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › Manifestation_of_Body"
+    ]
+  },
+  "batch:Manifestation_of_Mind": {
+    "wiki": "https://bg3.wiki/wiki/Manifestation_of_Mind",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › Manifestation_of_Mind"
+    ]
+  },
+  "batch:Manifestation_of_Soul": {
+    "wiki": "https://bg3.wiki/wiki/Manifestation_of_Soul",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › Manifestation_of_Soul"
+    ]
+  },
+  "batch:MAG_Monk_Magic_Gloves_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Gloves_of_Uninhibited_Kushigo",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Magic_Gloves_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Gloves"
+    ]
+  },
+  "batch:Rage_Rage_Boosts": {
+    "wiki": "https://bg3.wiki/wiki/Rage",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Rage_Rage_Boosts",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › Rage_Rage_Boosts_2",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › RAGE"
+    ],
+    "localizationEntries": [
+      "RAGE"
+    ]
+  },
+  "batch:RAGE_GIANT": {
+    "wiki": "https://bg3.wiki/wiki/Giant%27s_Rage",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › RAGE_GIANT",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › RAGE_GIANT_2"
+    ],
+    "localizationEntries": [
+      "RAGE_GIANT"
+    ]
+  },
+  "batch:ELEMENTAL_CLEAVER_ACID": {
+    "wiki": "https://bg3.wiki/wiki/Elemental_Cleaver",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_CLEAVER_ACID",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_CLEAVER_COLD",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_CLEAVER_FIRE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_CLEAVER_LIGHTNING",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › ELEMENTAL_CLEAVER_THUNDER",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Shout.txt › Shout_ElementalCleaver"
+    ]
+  },
+  "batch:Lifedrinker": {
+    "wiki": "https://bg3.wiki/wiki/Lifedrinker",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › Lifedrinker",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › Lifedrinker"
+    ]
+  },
+  "batch:MAG_Fire_IncreasedDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Ring_of_Fire",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Fire_IncreasedDamage_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Fire_IncreasedDamage_Ring"
+    ]
+  },
+  "batch:MAG_Cold_IncreaseColdDamageOnCast_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Mourning_Frost",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Cold_IncreaseColdDamageOnCast_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_Cold_IncreaseColdDamageOnCast_Staff"
+    ]
+  },
+  "batch:MAG_FIRE_HEAT_CONVERGENCE": {
+    "wiki": "https://bg3.wiki/wiki/Heat_Convergence",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_HEAT_CONVERGENCE"
+    ]
+  },
+  "batch:MAG_WYRM_UndeadBane_GreatAxe_Passive": {
+    "wiki": "https://bg3.wiki/wiki/The_Undead_Bane",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYRM_UndeadBane_GreatAxe_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WYRM_UndeadBane_GreatAxe"
+    ]
+  },
+  "batch:MAG_Tyr_OfJustice_WarHammer_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Hammer_of_the_Just",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Tyr_OfJustice_WarHammer_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Tyrrant_Warhammer"
+    ]
+  },
+  "batch:TAD_PSIONIC_OVERLOAD": {
+    "wiki": "https://bg3.wiki/wiki/Psionic_Overload",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › TAD_PSIONIC_OVERLOAD"
+    ]
+  },
+  "batch:MAG_LowHP_IncreasedSpellDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Ilmater%27s_Aid",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_LowHP_IncreasedSpellDamage_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_LowHP_IncreasedSpellDamage_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_LowHP_IncreasedSpellDamage_Amulet"
+    ]
+  },
+  "batch:MAG_LifeStealingCritical_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Sword_of_Life_Stealing",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LifeStealingCritical_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_LifeStealingCritical_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_PHB_OfLifestealing_Shortsword",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_PHB_OfLifestealing_Shortsword"
+    ]
+  },
+  "batch:DIPPED_POISON": {
+    "wiki": "https://bg3.wiki/wiki/Basic_Poison",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON"
+    ]
+  },
+  "batch:POISON_SERPENT_VENOM_DIPPED": {
+    "wiki": "https://bg3.wiki/wiki/Serpent_Fang_Toxin",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED"
+    ]
+  },
+  "batch:POISON_WYVERN_DIPPED": {
+    "wiki": "https://bg3.wiki/wiki/Wyvern_Toxin",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_WYVERN_DIPPED"
+    ]
+  },
+  "batch:POISON_PURPLE_WORM_DIPPED": {
+    "wiki": "https://bg3.wiki/wiki/Purple_Worm_Toxin",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_PURPLE_WORM_DIPPED"
+    ]
+  },
+  "batch:FANGS_OF_THE_FIRE_SNAKE": {
+    "wiki": "https://bg3.wiki/wiki/Fangs_of_the_Fire_Snake",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › FANGS_OF_THE_FIRE_SNAKE"
+    ]
+  },
+  "batch:MAG_GIANT_SLAYER_STRENGTH_BONUS": {
+    "wiki": "https://bg3.wiki/wiki/Balduran%27s_Giantslayer",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GIANT_SLAYER_STRENGTH_BONUS",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GIANT_SLAYER_LEGENDARY_ENLRAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Giantslayer_Greatsword",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Giantslayer_Passive"
+    ]
+  },
+  "batch:MAG_FIRE_ALWAYS_DIPPED_FIRE": {
+    "wiki": "https://bg3.wiki/wiki/Everburn_Blade",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_ALWAYS_DIPPED_FIRE",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_Fire_AlwaysDippedInFire_Greatsword"
+    ]
+  },
+  "batch:ABSORB_ELEMENTS_ACID_DAMAGE": {
+    "wiki": "https://bg3.wiki/wiki/Absorb_Elements",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ABSORB_ELEMENTS_ACID_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ABSORB_ELEMENTS_COLD_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ABSORB_ELEMENTS_FIRE_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ABSORB_ELEMENTS_LIGHTNING_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ABSORB_ELEMENTS_THUNDER_DAMAGE"
+    ]
+  },
+  "batch:MAG_SPELLBLADE_ACID_ENERGY": {
+    "wiki": "https://bg3.wiki/wiki/Elemental_Infusion",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SPELLBLADE_ACID_ENERGY",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SPELLBLADE_COLD_ENERGY",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SPELLBLADE_FIRE_ENERGY",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SPELLBLADE_LIGHTNING_ENERGY",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SPELLBLADE_THUNDER_ENERGY"
+    ]
+  },
+  "batch:Interrupt_DivineStrike_Cold": {
+    "wiki": "https://bg3.wiki/wiki/Divine_Strike",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Cold",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Cold",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Fire",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Fire",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Lightning",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Lightning",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_MeleeWeapon",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_MeleeWeapon",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Necrotic",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Necrotic",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Poison",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Poison",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Radiant",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Radiant",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_RangedWeapon",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_RangedWeapon",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Thunder",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Interrupt.txt › Interrupt_DivineStrike_Thunder"
+    ]
+  },
+  "batch:MAG_AttackDamage_Bonus_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Legacy_of_the_Masters",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_AttackDamage_Bonus_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_BG_OfTheMasters_Legacy_Gauntlet",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › MAG_BG_OfTheMasters_Legacy_Gauntlet"
+    ]
+  },
+  "batch:MAG_MonsterSlayer_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Monster_Slayer_Glaive",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_MonsterSlayer_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_MonsterSlayer_Glaive"
+    ]
+  },
+  "batch:MAG_SHA_SharBlessing_Spear_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Shar%27s_Spear_of_Evening",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › MAG_SHA_SharBlessing_Spear_Passive",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SharBlessing_Spear"
+    ]
+  },
+  "batch:MAG_ShapesifterSlayer_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Sword_of_the_Emperor",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShapesifterSlayer_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › LOW_Elfsong_EmperorSword_LongSword"
+    ]
+  },
+  "batch:MAG_CrushingBlow_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Gloves_of_Crushing",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_CrushingBlow_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_BG_OfCrushing_Gloves",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › MAG_BG_OfCrushing_Gloves"
+    ]
+  },
+  "batch:MAG_UnarmedEnchantment_1_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Corellon%27s_Grace",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_UnarmedEnchantment_1_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UNI_RepeatStaff"
+    ]
+  },
+  "batch:MAG_Force_UnarmedAttack_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Servitor_of_the_Black_Hand_Gloves",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Force_UnarmedAttack_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Banites_Gloves",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Gortash_Gloves"
+    ]
+  },
+  "batch:MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Horns_of_the_Berserker",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Hat_Barbarian_Hide"
+    ]
+  },
+  "batch:MAG_MartialBravery_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Scabby_Pugilist_Circlet",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_MartialBravery_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_BarbMonk_Leather_Circlet",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › MAG_BarbMonk_Leather_Circlet"
+    ]
+  },
+  "batch:MAG_Druid_Spore_NecroticSpellcasting_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Armour_of_the_Sporekeeper",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Druid_Spore_NecroticSpellcasting_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Druid_Spore_Magic_Leather_Armor",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › MAG_Druid_Spore_Magic_Leather_Armor"
+    ]
+  },
+  "batch:ArcaneShot": {
+    "wiki": "https://bg3.wiki/wiki/Arcane_Archer",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › ArcaneShot",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArcaneShot_BeguilingArrow",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArcaneShot_ShadowArrow",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArcaneShot_EnfeeblingArrow",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArcaneShot_GraspingArrow",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArcaneShot_SeekingArrow"
+    ]
+  },
+  "batch:Curse_ExtraDamage": {
+    "wiki": "https://bg3.wiki/wiki/Bestow_Curse",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Curse_ExtraDamage",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › CURSE_EXTRA_DAMAGE"
+    ]
+  },
+  "batch:MAG_CQC_ARCANE_CHARGE": {
+    "wiki": "https://bg3.wiki/wiki/Arcane_Charge",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CQC_ARCANE_CHARGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GISH_ARCANE_CHARGE"
+    ]
+  },
+  "batch:MAG_ImpalerDamageBonus_Passive": {
+    "wiki": "https://bg3.wiki/wiki/The_Impaler",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ImpalerDamageBonus_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_ImpalerDamageBonus_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheImpaler_Pike",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheImpaler_Pike"
+    ]
+  },
+  "batch:Target_Smite_Searing": {
+    "wiki": "https://bg3.wiki/wiki/Searing_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Searing",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Searing"
+    ]
+  },
+  "batch:Target_Smite_Wrathful": {
+    "wiki": "https://bg3.wiki/wiki/Wrathful_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Wrathful",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Wrathful"
+    ]
+  },
+  "batch:Target_Smite_Branding": {
+    "wiki": "https://bg3.wiki/wiki/Branding_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Branding",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Branding"
+    ]
+  },
+  "batch:Target_Smite_Blinding": {
+    "wiki": "https://bg3.wiki/wiki/Blinding_Smite",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Blinding",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Spell_Target.txt › Target_Smite_Blinding"
+    ]
+  },
+  "batch:Projectile_HailOfThorns": {
+    "wiki": "https://bg3.wiki/wiki/Hail_of_Thorns",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_HailOfThorns"
+    ]
+  },
+  "batch:Interrupt_ChannelDivinity_TouchOfDeath": {
+    "wiki": "https://bg3.wiki/wiki/Touch_of_Death",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Interrupt.txt › Interrupt_ChannelDivinity_TouchOfDeath",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Interrupt.txt › Interrupt_ChannelDivinity_TouchOfDeath"
+    ]
+  },
+  "batch:Interrupt_TheDueller_WitheringCut": {
+    "wiki": "https://bg3.wiki/wiki/Duellist%27s_Prerogative",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Interrupt.txt › Interrupt_TheDueller_WitheringCut"
+    ]
+  },
+  "batch:Target_BoomingBlade_ClassSpell": {
+    "wiki": "https://bg3.wiki/wiki/Booming_Blade",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Target.txt › Target_BoomingBlade_ClassSpell",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Spell_Target.txt › Target_BoomingBlade_ClassSpell"
+    ]
+  },
+  "batch:ArmorOfAgathys": {
+    "wiki": "https://bg3.wiki/wiki/Armour_of_Agathys",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › ArmorOfAgathys"
+    ]
+  },
+  "batch:FireShield_Chill": {
+    "wiki": "https://bg3.wiki/wiki/Fire_Shield",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › FireShield_Chill",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › FireShield_Warm"
+    ]
+  },
+  "batch:MAG_Acid_AcidMeleeCounter_Cloak_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Fleshmelter_Cloak",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Acid_AcidMeleeCounter_Cloak_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Acid_AcidMeleeCounter_Cloak"
+    ]
+  },
+  "batch:MAG_Barbarian_Armor_BoneSpike_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Bonespike_Garb",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Barbarian_Armor_BoneSpike_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Barbarian_BoneSpike_Armor"
+    ]
+  },
+  "batch:MAG_Druid_Ironvine_Shield_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Ironvine_Shield",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Druid_Ironvine_Shield_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Druid_Ironvine_Shield"
+    ]
+  },
+  "batch:MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Flawed_Helldusk_Armour",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Lesser_Infernal_Plate_Armor"
+    ]
+  },
+  "batch:MAG_LowHP_CounterOnDamage_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Robust_Chain_Shirt",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_LowHP_CounterOnDamage_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_LowHP_CounterOnDamage_ChainShirt"
+    ]
+  },
+  "batch:MAG_Heat_Fire_Robe_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Obsidian_Laced_Robe",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Heat_Fire_Robe_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Heat_Fire_Robe"
+    ]
+  },
+  "batch:Interrupt_TAD_PsionicBacklash": {
+    "wiki": "https://bg3.wiki/wiki/Psionic_Backlash",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Interrupt.txt › Interrupt_TAD_PsionicBacklash"
+    ]
+  },
+  "batch:MAG_Thunder_Reverberation": {
+    "wiki": "https://bg3.wiki/wiki/Reverberation",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Thunder_Reverberation",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_THUNDER_REVERBERATION"
+    ]
+  },
+  "batch:MAG_MentalFatigue_PsychicDischarge_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Mental_Fatigue",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_MentalFatigue_PsychicDischarge_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_PSYCHIC_MENTAL_FATIGUE"
+    ]
+  },
+  "batch:BOOMING_BLADE_DAMAGE": {
+    "wiki": "https://bg3.wiki/wiki/Booming_Blade",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_DAMAGE",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_DAMAGE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_5_DAMAGE",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_5_DAMAGE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_11_DAMAGE",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Status_BOOST.txt › BOOMING_BLADE_11_DAMAGE"
+    ],
+    "localizationEntries": [
+      "BOOMING_BLADE_DAMAGE"
+    ]
+  },
+  "batch:GRASPINGARROW_DAMAGE": {
+    "wiki": "https://bg3.wiki/wiki/Grasping_Arrow",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › GRASPINGARROW_DAMAGE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › GRASPINGARROW"
+    ],
+    "localizationEntries": [
+      "GRASPINGARROW_DAMAGE"
+    ]
+  },
+  "batch:TAD_Displace_FallDamage": {
+    "wiki": "https://bg3.wiki/wiki/Displace",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Passive.txt › TAD_Displace_FallDamage",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › TAD_Displace_FallDamage",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › TAD_DISPLACE"
+    ]
+  },
+  "batch:SEARING_SMITE": {
+    "wiki": "https://bg3.wiki/wiki/Searing_Smite",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › SEARING_SMITE"
+    ]
+  },
+  "batch:DEN_CapturedGoblin_MurderDagger": {
+    "wiki": "https://bg3.wiki/wiki/Assassin%27s_Touch",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › DEN_CapturedGoblin_MurderDagger",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › DEN_CapturedGoblin_MurderDagger",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › DEN_CapturedGoblin_MurderDagger_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › DEN_CapturedGoblin_MurderDagger_Passive"
+    ]
+  },
+  "batch:MAG_Force_Pike": {
+    "wiki": "https://bg3.wiki/wiki/Breaching_Pikestaff",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Force_Pike"
+    ]
+  },
+  "batch:MAG_Moonlight_Glaive": {
+    "wiki": "https://bg3.wiki/wiki/Moonlight_Glaive",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Moonlight_Glaive"
+    ]
+  },
+  "batch:MAG_Murderous_Dagger": {
+    "wiki": "https://bg3.wiki/wiki/Murderous_Cut",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Murderous_Dagger",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive"
+    ]
+  },
+  "batch:UND_Duergar_ShortswordOfFirstBlood": {
+    "wiki": "https://bg3.wiki/wiki/Shortsword_of_First_Blood",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_Duergar_ShortswordOfFirstBlood",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › UND_Duergar_ShortswordOfFirstBlood",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_Duergar_ShortswordOfFirstBlood_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › UND_Duergar_ShortswordOfFirstBlood_Passive"
+    ]
+  },
+  "batch:UND_DuergarRaft_PestKillerAxe": {
+    "wiki": "https://bg3.wiki/wiki/Exterminator%27s_Axe",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_DuergarRaft_PestKillerAxe_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › UND_DuergarRaft_PestKillerAxe_Passive"
+    ]
+  },
+  "batch:UND_KC_Elder_Warpick": {
+    "wiki": "https://bg3.wiki/wiki/Deep_Delver",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_KC_Elder_Warpick",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › UND_KC_Elder_Warpick",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_Elder_Warpick_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › UND_Elder_Warpick_Passive"
+    ]
+  },
+  "batch:UND_Nere_Sword": {
+    "wiki": "https://bg3.wiki/wiki/Sword_of_Screams",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_Nere_Sword"
+    ]
+  },
+  "batch:WPN_Tower_AutomatonHalberd": {
+    "wiki": "https://bg3.wiki/wiki/Light_of_Creation",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › WPN_Tower_AutomatonHalberd"
+    ]
+  },
+  "batch:ALCH_ELIXIR_ENLARGE": {
+    "wiki": "https://bg3.wiki/wiki/Elixir_of_the_Colossus",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ALCH_ELIXIR_ENLARGE",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › ALCH_ELIXIR_ENLARGE"
+    ]
+  },
+  "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": {
+    "wiki": "https://bg3.wiki/wiki/Sel%C3%BBne%27s_Spear_of_Night",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY"
+    ]
+  },
+  "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1": {
+    "wiki": "https://bg3.wiki/wiki/Rhapsody",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BLOODFEEDER_SCARLET_REMITTANCE_1",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BLOODFEEDER_SCARLET_REMITTANCE_2",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BLOODFEEDER_SCARLET_REMITTANCE_3"
+    ]
+  },
+  "batch:MAG_HARPERS_HARMONIZING_RAPIER_HARMONY": {
+    "wiki": "https://bg3.wiki/wiki/Harmonic_Dueller",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_HARPERS_HARMONIZING_RAPIER_HARMONY"
+    ]
+  },
+  "batch:ARCANEBURSTING_DAMAGE": {
+    "wiki": "https://bg3.wiki/wiki/Arcane_Shot:_Bursting_Arrow",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › ARCANEBURSTING_DAMAGE",
+      "GustavX.pak › Public/HonourX/Stats/Generated/Data/Status_BOOST.txt › ARCANEBURSTING_DAMAGE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArcaneShot_BurstingArrow"
+    ]
+  },
+  "batch:ENSNARING_STRIKE": {
+    "wiki": "https://bg3.wiki/wiki/Ensnaring_Strike",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ENSNARING_STRIKE"
+    ]
+  },
+  "batch:ACID_ARROW": {
+    "wiki": "https://bg3.wiki/wiki/Melf%27s_Acid_Arrow",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ACID_ARROW"
+    ]
+  },
+  "batch:ALCH_TOXIN_BASIC_CONDITION": {
+    "wiki": "https://bg3.wiki/wiki/Basic_Poison",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_BASIC_CONDITION"
+    ]
+  },
+  "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION": {
+    "wiki": "https://bg3.wiki/wiki/Serpent_Fang_Toxin",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_SERPENTVENOM_CONDITION"
+    ]
+  },
+  "batch:ALCH_TOXIN_WYVERN_CONDITION": {
+    "wiki": "https://bg3.wiki/wiki/Wyvern_Toxin",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_WYVERN_CONDITION"
+    ]
+  },
+  "batch:ALCH_TOXIN_PURPLEWORM_CONDITION": {
+    "wiki": "https://bg3.wiki/wiki/Purple_Worm_Toxin",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_PURPLEWORM_CONDITION"
+    ]
+  },
+  "batch:BLEEDING": {
+    "wiki": "https://bg3.wiki/wiki/Bleeding",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › BLEEDING"
+    ]
+  },
+  "batch:BURNING": {
+    "wiki": "https://bg3.wiki/wiki/Burning",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › BURNING"
+    ]
+  },
+  "batch:HolyRebuke": {
+    "wiki": "https://bg3.wiki/wiki/Holy_Rebuke",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › HolyRebuke",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_HolyRebuke",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › HOLY_REBUKE"
+    ],
+    "localizationEntries": [
+      "Target_HolyRebuke"
+    ]
+  },
+  "batch:Projectile_ArrowOfSmokepowder": {
+    "wiki": "https://bg3.wiki/wiki/Arrow_of_Smokepowder",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfSmokepowder"
+    ]
+  },
+  "batch:Projectile_ArrowOfWraithsEmbrace": {
+    "wiki": "https://bg3.wiki/wiki/Arrow_of_Wraith%27s_Embrace",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_ArrowOfWraithsEmbrace"
+    ]
+  },
+  "batch:Target_MAG_WeaponAction_FlashingDawn": {
+    "wiki": "https://bg3.wiki/wiki/Flashing_Dawn",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_FlashingDawn",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Dawn_Morningstar",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_RadiantLight_Morningstar"
+    ]
+  },
+  "batch:Target_MAG_WeaponAction_FrigidBlade": {
+    "wiki": "https://bg3.wiki/wiki/Allandra%27s_Whelm",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_FrigidBlade",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_LC_Frigid_Trident"
+    ]
+  },
+  "batch:Target_MAG_WeaponAction_Mindoverload": {
+    "wiki": "https://bg3.wiki/wiki/Sword_of_Oppressed_Souls",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_Mindoverload",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Illithid_MindOverload_Weapon_Longsword"
+    ]
+  },
+  "batch:Target_MAG_WeaponAction_Mindcrush": {
+    "wiki": "https://bg3.wiki/wiki/Soulbreaker",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_Mindcrush",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Githborn_Mindcrusher_Greatsword",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_GreaterSilver_Greatsword"
+    ]
+  },
+  "batch:Target_MAG_WeaponAction_GiantSubjugation": {
+    "wiki": "https://bg3.wiki/wiki/Balduran%27s_Giantslayer",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_GiantSubjugation",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Giantslayer_Greatsword"
+    ]
+  },
+  "batch:Target_MAG_WeaponAction_UndyingSubjugation": {
+    "wiki": "https://bg3.wiki/wiki/The_Undead_Bane",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Target.txt › Target_MAG_WeaponAction_UndyingSubjugation",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WYRM_UndeadBane_GreatAxe"
+    ]
+  },
+  "batch:HUNTERS_MARK_SWARM_BEE": {
+    "wiki": "https://bg3.wiki/wiki/Gathered_Swarm",
+    "paths": [
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › HUNTERS_MARK_SWARM_BEE",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › HUNTERS_MARK_SWARM_JELLYFISH",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Status_BOOST.txt › HUNTERS_MARK_SWARM_MOTH"
+    ]
+  }
+}
