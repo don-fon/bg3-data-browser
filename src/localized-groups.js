@@ -7,7 +7,7 @@ function localizationText(text) {
     .replace(/<\/?LSTag\b[^>]*>/gi, "");
 }
 
-const damageTypes = {
+export const damageTypes = {
   Acid: "强酸",
   Bludgeoning: "钝击",
   Cold: "寒冷",

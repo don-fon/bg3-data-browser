@@ -74,7 +74,7 @@ function buildCatalog(honour, graph) {
     }
   }
   const seen = new Set();
-  const seenNames = new Set();
+  const seenNames = new Map();
   const add = (key, name, scopes, node, formula) => {
     const category = categoryByKey[key] ?? "other";
     const leaf = leaves.get(category);
@@ -86,13 +86,19 @@ function buildCatalog(honour, graph) {
       : leaf.label;
     for (const displayName of displayNames) {
       const seenKey = key + "\0" + displayName;
+      if (seen.has(seenKey)) continue;
       const seenName = category + "\0" + displayName;
-      if (seen.has(seenKey) || seenNames.has(seenName)) continue;
+      const existing = seenNames.get(seenName);
+      if (existing) {
+        seen.add(seenKey);
+        if (existing.key !== key) existing.related.push(key);
+        continue;
+      }
       seen.add(seenKey);
-      seenNames.add(seenName);
-      leaf.items.push(
-        makeItem(key, displayName, scopes, node, groupLabel, formula),
-      );
+      const item = makeItem(key, displayName, scopes, node, groupLabel, formula);
+      item.related = [];
+      seenNames.set(seenName, item);
+      leaf.items.push(item);
     }
   };
   for (const [node, { groups }] of graph.nodes) {
@@ -257,39 +263,37 @@ export function createSidebar() {
     const main = document.createElement("button");
     main.type = "button";
     main.className = "source-main";
-    main.title =
-      (item.node ? "在图中定位 · " : "查看详情 · ") +
-      item.key.replace(/^batch:/, "");
+    main.title = "查看详情 · " + item.key.replace(/^batch:/, "");
     const name = document.createElement("span");
     name.className = "source-name";
     name.textContent = item.name;
     main.append(name);
-    main.onclick = () => {
-      if (item.node && state.locate)
-        state.locate({
-          node: item.node,
-          channel: item.channel,
-          key: item.key,
-        });
-      else openDetails(item);
-    };
-    const detail = document.createElement("button");
-    detail.type = "button";
-    detail.className = "source-detail";
-    detail.textContent = "详情";
-    detail.title = "查看原文、代码与引用链";
-    detail.setAttribute("aria-label", "查看" + detailName(item.name) + "详情");
-    detail.onclick = () => openDetails(item);
-    row.append(main, detail);
+    main.onclick = () => openDetails(item);
+    row.append(main);
     return row;
   }
 
   function openDetails(item) {
+    const options = { hideCode: true };
+    if (item.related?.length)
+      options.related = item.related.map((key) => ({
+        key,
+        source: sources[key],
+      }));
+    if (item.node && state.locate) {
+      options.locate = state.locate;
+      options.target = {
+        node: item.node,
+        channel: item.channel,
+        key: item.key,
+      };
+    }
     openEntryDetails(
       item.key,
       detailName(item.name),
       sources[item.key],
       state.honour,
+      options,
     );
   }
 

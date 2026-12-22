@@ -187,10 +187,29 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     assert.ok(wyvernIndex >= 0);
     const wyvernRow = page.locator(".source-row").nth(wyvernIndex);
     await wyvernRow.locator(".source-main").click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      true,
+    );
+    assert.equal(await page.locator("#entry-title").innerText(), "翼龙毒素");
+    assert.equal(
+      await page.locator("#entry-code-section").evaluate((el) => el.hidden),
+      true,
+    );
+    assert.equal(
+      await page.locator("#entry-mechanisms .mechanism-highlight").count(),
+      1,
+    );
+    await page.locator("#entry-mechanisms .mechanism-highlight").click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      false,
+    );
     assert.equal(await page.locator("article.pinned").count(), 1);
     assert.equal(await page.locator(".source-row.active").count(), 1);
     await page.keyboard.press("Escape");
-    await wyvernRow.locator(".source-detail").click();
+    assert.equal(await wyvernRow.locator(".source-detail").count(), 0);
+    await wyvernRow.locator(".source-main").click();
     assert.equal(
       await page.locator("#entry-details").evaluate((el) => el.open),
       true,
@@ -227,6 +246,15 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     assert.equal(await page.locator(".scope-tag").count(), 0);
     await page.locator(".source-row .source-main").click();
     assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      true,
+    );
+    await page.locator("#entry-mechanisms .mechanism-highlight").click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      false,
+    );
+    assert.equal(
       await page.locator('article[data-node="full"].pinned').count(),
       1,
     );
@@ -236,17 +264,74 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     assert.equal(await page.locator("article.pinned").count(), 0);
     assert.equal(await page.locator(".source-row.active").count(), 0);
 
-    await page.locator(".source-row .source-detail").click();
+    await page.locator(".source-row .source-main").click();
     const dialog = page.getByRole("dialog", { name: "火球术" });
     assert.equal(await dialog.isVisible(), true);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#entry-details").evaluate((el) => el.open), false);
+
+    await input.fill("巨人杀手");
+    const giantNames = await page
+      .locator(".source-row .source-name")
+      .allTextContents();
+    const giantIndex = giantNames.indexOf("博德安的巨人杀手");
+    assert.ok(giantIndex >= 0);
+    const giantRow = page.locator(".source-row").nth(giantIndex);
+    await giantRow.locator(".source-main").click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      true,
+    );
+    assert.equal(await page.locator("#entry-title").innerText(), "博德安的巨人杀手");
+    assert.deepEqual(
+      await page.locator("#entry-mechanisms .mechanism-name").allTextContents(),
+      ["巨人杀手", "巨人形态"],
+    );
+    assert.equal(
+      await page.locator("#entry-mechanisms .mechanism-highlight").count(),
+      2,
+    );
+    await page
+      .locator("#entry-mechanisms .mechanism-highlight")
+      .nth(1)
+      .click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      false,
+    );
+    assert.equal(
+      await page.locator('article[data-node="attackBonus"].pinned').count(),
+      1,
+    );
+    assert.equal(await page.locator(".source-row.active").count(), 1);
+    await page.keyboard.press("Escape");
 
     await input.fill("轰鸣剑");
     assert.deepEqual(
       await page.locator(".source-row .source-name").allTextContents(),
       ["轰鸣剑"],
     );
+    await page.locator(".source-row .source-main").click();
+    assert.equal(await page.locator("#entry-title").innerText(), "轰鸣剑");
+    assert.deepEqual(
+      await page.locator("#entry-mechanisms .mechanism-name").allTextContents(),
+      ["移动时雷鸣伤害", "命中时雷鸣伤害（戏法升级）"],
+    );
+    assert.deepEqual(
+      await page.locator("#entry-mechanisms .mechanism-meta").allTextContents(),
+      ["1 / 5 / 11 级：1d8 / 2d8 / 3d8", "5 / 11 级：1d8 / 2d8"],
+    );
+    assert.equal(
+      await page.locator("#entry-mechanisms .mechanism-highlight").count(),
+      2,
+    );
+    await page.locator("#entry-mechanisms .mechanism-highlight").first().click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      false,
+    );
+    assert.equal(await page.locator("article.pinned").count(), 1);
+    await page.keyboard.press("Escape");
     await input.fill("");
 
     await input.fill("DivineSmiteHigh");

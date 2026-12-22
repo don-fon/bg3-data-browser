@@ -1,6 +1,10 @@
 import { isDamageClause } from "./stat-references.js";
-import { localizedGroups, localizedVariantGroups } from "./localized-groups.js";
-import { graphEntries, stats } from "./stats.js";
+import {
+  damageTypes,
+  localizedGroups,
+  localizedVariantGroups,
+} from "./localized-groups.js";
+import { graphEntries, levelMaps, stats } from "./stats.js";
 import { entryId, isHonour, recordLines } from "./stats-store.js";
 import { splitVariantTabs } from "./variants.js";
 
@@ -8,20 +12,25 @@ const dialog = document.querySelector("#entry-details");
 const title = document.querySelector("#entry-title");
 const chinese = document.querySelector("#entry-chinese");
 const code = document.querySelector("#entry-code");
+const codeSection = document.querySelector("#entry-code-section");
 const tabsHost = document.querySelector("#entry-tabs");
+const mechanismsHost = document.querySelector("#entry-mechanisms");
 const wiki = document.querySelector("#entry-wiki");
 
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-export function openEntryDetails(key, name, source, honour) {
+export function openEntryDetails(key, name, source, honour, options = {}) {
   title.textContent = name;
   wiki.href = source.wiki;
   chinese.replaceChildren();
   code.replaceChildren();
   tabsHost.replaceChildren();
   tabsHost.hidden = true;
+  mechanismsHost.replaceChildren();
+  mechanismsHost.hidden = true;
+  codeSection.hidden = !!options.hideCode;
 
   const view = graphEntries(key, source, honour);
 
@@ -34,8 +43,166 @@ export function openEntryDetails(key, name, source, honour) {
     renderDescription(groups);
     appendStages(code, view.steps);
   }
+  renderMechanisms(view.steps, variants, honour, options);
   dialog.showModal();
   dialog.querySelector(".entry-body").scrollTop = 0;
+}
+
+function damageIdsFrom(steps) {
+  const ids = [];
+  for (const step of steps)
+    if (step.stage === "damage" && !ids.includes(entryId(step.path)))
+      ids.push(entryId(step.path));
+  return ids;
+}
+
+function describeMechanism(ids, honour) {
+  const entries = ids.map((id) => stats.get(id, { honour }));
+  for (const [index, id] of ids.entries()) {
+    const entry = entries[index];
+    if (!/移动时/.test(entry?.Description ?? "")) continue;
+    const tiers = [];
+    for (const [tierIndex, tierId] of ids.entries()) {
+      const match = entries[tierIndex]?.OnApplyFunctors?.match(
+        /DealDamage\((\d+d\d+|\d+),\s*(\w+)/,
+      );
+      if (!match) continue;
+      const level = Number(tierId.match(/_(\d+)(?:_|$)/)?.[1]) || 1;
+      tiers.push({
+        level,
+        amount: match[1],
+        type: damageTypes[match[2]] ?? match[2],
+      });
+    }
+    if (!tiers.length) continue;
+    tiers.sort((a, b) => a.level - b.level);
+    const type = tiers[0].type;
+    return {
+      label: "移动时" + type + "伤害",
+      meta:
+        tiers.map((tier) => tier.level).join(" / ") +
+        " 级：" +
+        tiers.map((tier) => tier.amount).join(" / "),
+      sortLevel: tiers[0].level,
+    };
+  }
+  for (const [index, id] of ids.entries()) {
+    const raw = [
+      entries[index]?.SpellSuccess,
+      entries[index]?.SpellProperties,
+      entries[index]?.TooltipDamageList,
+    ]
+      .filter(Boolean)
+      .join(";");
+    const match = raw.match(
+      /CharacterLevelGreaterThan\((\d+)\)[^;]*DealDamage\(LevelMapValue\((\w+)\),\s*(\w+)/,
+    );
+    if (!match) continue;
+    const minLevel = Number(match[1]) + 1;
+    const type = damageTypes[match[3]] ?? match[3];
+    const tiers = [];
+    for (const [level, amount] of Object.entries(
+      levelMaps[match[2]]?.levels ?? {},
+    )
+      .map(([key, value]) => [Number(key), value])
+      .sort((a, b) => a[0] - b[0])) {
+      if (level < minLevel) continue;
+      const previous = tiers.at(-1);
+      if (!previous || previous.amount !== amount) tiers.push({ level, amount });
+    }
+    const suffix = minLevel > 1 ? "（戏法升级）" : "";
+    return {
+      label: "命中时" + type + "伤害" + suffix,
+      meta: tiers.length
+        ? tiers.map((tier) => tier.level).join(" / ") +
+          " 级：" +
+          tiers.map((tier) => tier.amount).join(" / ")
+        : "",
+      sortLevel: minLevel,
+    };
+  }
+  const entry = entries[0];
+  return {
+    label: entry?.DisplayName?.trim() || ids[0],
+    meta: "",
+  };
+}
+
+function mechanismGroups(steps, related, honour) {
+  const groups = new Map();
+  const add = (damageSteps) => {
+    for (const id of damageIdsFrom(damageSteps)) {
+      const entry = stats.get(id, { honour });
+      const key = entry?.DisplayName?.trim() || id;
+      if (!groups.has(key)) groups.set(key, []);
+      const ids = groups.get(key);
+      if (!ids.includes(id)) ids.push(id);
+    }
+  };
+  add(steps);
+  for (const item of related ?? []) {
+    if (!item?.source) continue;
+    add(graphEntries(item.key, item.source, honour).steps);
+  }
+  return [...groups.values()].map((ids) => ({
+    ids,
+    ...describeMechanism(ids, honour),
+  }));
+}
+
+function renderMechanisms(steps, variants, honour, { locate, target, related }) {
+  if (!locate || !target) return;
+  const primaryIds = damageIdsFrom(steps);
+  if (!primaryIds.length) return;
+  mechanismsHost.hidden = false;
+  const title = document.createElement("span");
+  title.className = "mechanism-title";
+  title.textContent = "附伤机制";
+  mechanismsHost.append(title);
+  const variantLabels = new Map(
+    (variants ?? []).map((variant) => [variant.id, variant.label]),
+  );
+  let mechanisms;
+  if (related?.length) {
+    mechanisms = mechanismGroups(steps, related, honour);
+    if (mechanisms.every((mechanism) => mechanism.sortLevel !== undefined))
+      mechanisms.sort((a, b) => a.sortLevel - b.sortLevel);
+  } else {
+    mechanisms = primaryIds.map((id) => ({
+      label:
+        variantLabels.get(id) ||
+        stats.get(id, { honour })?.DisplayName?.trim() ||
+        id,
+      meta: "",
+    }));
+  }
+  for (const mechanism of mechanisms) {
+    const item = document.createElement("span");
+    item.className = "mechanism-item";
+    const copy = document.createElement("span");
+    copy.className = "mechanism-copy";
+    const label = document.createElement("span");
+    label.className = "mechanism-name";
+    label.textContent = mechanism.label;
+    copy.append(label);
+    if (mechanism.meta) {
+      const meta = document.createElement("span");
+      meta.className = "mechanism-meta";
+      meta.textContent = mechanism.meta;
+      copy.append(meta);
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mechanism-highlight";
+    button.textContent = "高亮";
+    button.setAttribute("aria-label", "在主图高亮 " + mechanism.label);
+    button.onclick = () => {
+      dialog.close();
+      locate(target);
+    };
+    item.append(copy, button);
+    mechanismsHost.append(item);
+  }
 }
 
 const stages = {
