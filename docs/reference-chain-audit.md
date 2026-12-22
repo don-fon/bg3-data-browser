@@ -1,0 +1,171 @@
+# 引用链代码展示审计与问题清单
+
+- 审计日期：2026-12-22
+- 审计基线：`master` 分支 `7bab925`（侧边栏改动前；侧边栏改动位于 `backup/sidebar`，与本审计无关）
+- 期望目标：浮窗中的代码展示按严谨引用链顺序排列：**伤害代码 → 关联定义 → 文本描述 → 结尾引用核对（如单一来源物品）→ 物品代码**，并由完善的解析框架自动生成，而不是逐条手工补链。
+- 基准效果：`Dwarven_Thrower`（矮人投手）的四段链 `damage → link → description → item`。
+- 审计方式：源码阅读 + 对 `src/entry-details.json`（195 个词条 × 荣誉/非荣誉两种模式）、`.stats-cache/records.json` 与 `evidence-roll/effective-riders.tsv` 的静态统计分析；未访问游戏运行时。
+
+## 结论
+
+当前引用链并非由统一的解析框架直接生成，而是：
+
+1. 手动词条与文本条目清单（`src/sources.json`、`evidence-roll/rider-groups.txt`）；
+2. 字段白名单正则构造引用索引（`src/stat-references.js`）；
+3. 单条最短路径 BFS + 大量特例合并（`evidence-roll/trace-stats.mjs`）；
+4. 按固定阶段名分组渲染（`src/entry-details.js`）。
+
+按“伤害步骤不含文本字段、存在独立 `description` 阶段、无重复 ID 步骤”的最低严格标准统计：
+
+| 模式 | 接近矮人投手式的严格分离链 | 文本描述被合并进伤害首段 | 没有独立“文本描述”阶段 | 只有单个步骤 |
+|---|---:|---:|---:|---:|
+| 非荣誉 | 21 / 195 | 174 / 195 | 159 / 195 | 75 / 195 |
+| 荣誉 | 17 / 195 | 146 / 195 | 133 / 195 | 63 / 195 |
+
+当前状态不是个别条目遗漏，而是绝大多数条目都不符合目标链形态。
+
+## 基准：矮人投手当前链路
+
+当前 `Dwarven_Thrower` 的步骤：
+
+1. `damage`：`Throw_Throw` 的 `SpellProperties` / `SpellSuccess` 命中 `MAG_DWARVEN_THROWER_TECHNICAL`
+2. `link`：`MAG_DWARVEN_THROWER_TECHNICAL`
+3. `description`：`MAG_PHB_DwarvenThrower_Passive` 的 `DisplayName` / `Description` / `DescriptionParams`
+4. `item`：`MAG_PHB_DwarvenThrower_Warhammer`，通过根模板 `RootTemplate → MAG_DWARVEN_THROWER_TECHNICAL` 和 `PassivesOnEquip → MAG_PHB_DwarvenThrower_Passive` 接上
+
+它之所以看起来正确，是因为伤害、文本和物品本来就是三个不同条目。即使该基准也存在瑕疵：
+
+- `link` 行 `MAG_DWARVEN_THROWER_TECHNICAL` 没有任何字段高亮，是空占位行；
+- `damage` 行的 `SpellSuccess` 同时出现无目标与有目标两条记录。
+
+## 问题清单
+
+### 1. 绝大多数条目把文本描述合并进伤害代码首段
+
+相关实现：`evidence-roll/trace-stats.mjs` 中 `add()` 与 `row()`（约 L48–L75）及伤害/文本字段收集（约 L195–L212）。
+
+- 同一条目中的 `DisplayName` / `Description` 会被直接加入伤害行，`row()` 只保留最高优先阶段，因此界面显示为 `01 伤害结算 · 含文本描述`，不再有独立的 `文本描述` 阶段。
+- 受影响示例：`Caustic_Band`（腐蚀指环）、`Titanstring_Bow`、`Spellmight_Gloves`、`Hunters_Mark`、`Enlarge`、`Hex`、`Fire_Bolt`、`Fireball`、`Magic_Missile`、`Divine_Strike`，以及大量 `batch:` 词条。
+- 典型对比：
+  - `Caustic_Band`：`damage: ...Ring_Passive [Boosts, DisplayName, Description, DescriptionParams] → item: ...Ring`，没有 `文本描述` 阶段。
+  - `Dwarven_Thrower`：`damage → link → description → item` 四段分离。
+- `README.md` 当前把“若同一条目同时包含结算和说明，二者在首段合并”写成设计规则，这与“从伤害代码开始、到文本描述结尾”的目标直接冲突；需要先明确同一 Stats 条目同时包含代码与文本时的展示策略（拆成两个逻辑阶段，还是显式标注合并）。
+
+### 2. 荣誉模式大量重复同一 ID 的步骤
+
+相关实现：`evidence-roll/trace-stats.mjs` 中 `add()` 的继承层补行逻辑（约 L56–L75）。
+
+- 当荣誉覆盖层与基础定义同 ID 时，会同时生成两条步骤。
+- 荣誉下 **48 个词条**存在重复 ID 步骤；非荣誉下 1 个（`batch:BOOMING_BLADE_DAMAGE`）。
+- **11 个词条**出现同一物品两行（荣誉覆盖 + 基础定义），如 `Caustic_Band`、`Titanstring_Bow`、`Ring_of_Flinging`、`ForcefulSneak`、`batch:MAG_OfArchery_Gloves_Passive`。
+- 描述重复示例：`Thorn_Blade` 有两条 `MAG_Thorn_Blade_Passive`（基础定义 + 荣誉 `using` 行）；`Firestoker`、`Dragons_Grasp`、`Crimson_Mischief`、`Blooded_Greataxe` 等同样重复。
+- 伤害与描述都被拆成多份，例如 `DivineSmite` 荣誉下变成 **21 步**：14 条 `damage`（覆盖层和基础层各一份）加 6 条 `description`（`Interrupt_Smite_Divine` 系列重复）；`DivineSmiteLow`、`DivineSmiteReaction`、`Thunderous_Smite`、`BanishingSmiteMelee` 也重复。
+- `batch:BOOMING_BLADE_DAMAGE` 非荣誉下 `BOOMING_BLADE` 描述出现两次，来自 Gustav 与 GustavX 两个文件版本；当前只按路径去重，不按逻辑条目去重。
+
+### 3. 多形态/多等级条目被平铺，不是一条链
+
+相关实现：`evidence-roll/trace-stats.mjs` 的 `trace()`（约 L110–L194）与最终排序（约 L246–L258）。
+
+- 每个命中的起点都被追加为 `damage` 行，最终只按阶段分组排序，同阶段内没有变异体、等级或元素分组关系。
+- 非荣誉下 31 个词条有多个 `damage` 步骤，例如：
+  - `DivineSmite`：10 个伤害条目平铺；
+  - `Arrow_of_Lightning`：4 种元素箭；
+  - `Markoheshkir`：6 种元素调谐，总计 17 步；
+  - `Elemental_Affinity%3A_Damage`：5 种元素技术条目；
+  - `ActiveSneak`：近战/远程两份；
+  - `batch:ELEMENTAL_WEAPON_ACID`：10 个条目；
+  - `batch:Interrupt_DivineStrike_Cold`：9 个条目（荣誉下 18 步）。
+- 当前呈现更像“变体集合全部打印”，而不是带主从关系的单条引用链。
+
+### 4. 物品反查规则会漏掉或放弃物品代码
+
+相关实现：`evidence-roll/trace-stats.mjs` 的 `trace()` 中物品归属判定（约 L92–L109）。
+
+- 只有反向授予关系满足 `owners.size === 1` 且没有独立文本时，才追加物品步骤。
+- 只有 **77 / 78 个词条**有 `item` 阶段；117–118 个词条没有。
+- 18 个词条因多个物品候选而全部丢弃，例如 `Hunters_Mark`（2 个候选）、`Dolor_Amarus`（4 个）、`Phalar_Aluve_Shriek`（2 个）、`Lightning_Charges`（7 个）、`Gaping_Wounds`（134 个）、`batch:BLEEDING`（141 个）、`batch:BURNING`（12 个）。
+- 另有 14 个词条属于“有物品归属，但某个文本条目独立”而被 `independent` 标志整体否决；其中：
+  - `batch:CRUSADERS_MANTLE_AURA` 只有一个归属 `MAG_Radiant_CrusaderMantle_Cloak`，仍未显示物品代码；
+  - `batch:ACID_ARROW` 只有一个归属 `MAG_BasicEnchanted_Quarterstaff`，仍未显示物品代码。
+- 多数物品 `item` 行只带 `PassivesOnEquip` 字段；根模板关联只出现在 3 个词条中：`Dwarven_Thrower`、`batch:MAG_GIANT_SLAYER_STRENGTH_BONUS`、`batch:MAG_FIRE_ALWAYS_DIPPED_FIRE`。
+
+### 5. 根模板解析覆盖有限
+
+相关实现：`evidence-roll/root-templates.py`。
+
+- 当前仅支持 LSF v7、未压缩、metadata 为 0 或 2 的模板文件。
+- 只读取 `GameObjects` 的 `Stats` / `DisplayName` / `Description` / `MapKey`。
+- 只读取 `StatusList.Object` 这一种引用形式，未覆盖压缩/其他版本 LSF、LSX 及其他模板引用结构。
+- 对 `.stats-cache/records.json` 的统计：
+  - 非 superseded 物品 ID 共 3139 个，有 `RootTemplate` 的 2704 个；
+  - 能从根模板取到文本的 2443 个（约 90%），**261 个有 `RootTemplate` 却没取到模板文本**；
+  - 有 `templateStatuses` 引用的物品 ID 仅 111 个；
+  - 当前导出明细中的 163 个物品 ID 中，151 个没有任何 `templateStatuses`，18 个没有模板文本（多数是 `_Ring_Magic`、`_BaseWeapon` 这类抽象基类）。
+- “矮人投手”的物品链恰好依赖这条窄解析路径，根模板解析不完整会直接限制同类物品链的自动生成。
+
+### 6. 引用索引是字段白名单 + 正则，不是完整 Functor 解析
+
+相关实现：`src/stat-references.js` 中字段正则、伤害/授予/条件判断（约 L40–L93）。
+
+- 全量 Stats 扫描发现以下字段存在伤害或授予调用但不在当前字段覆盖范围内：
+  - `WeaponFunctors`
+  - `OnTickSuccess` / `OnTickFail`
+  - `OnApplySuccess` / `OnApplyFail`
+  - `ToggleOnFunctors` / `ToggleOffFunctors`
+  - `OriginSpellSuccess` / `OriginSpellFail` / `OriginSpellProperties`
+  - `ThrowableSpellSuccess` / `ThrowableSpellProperties`
+  - `Success` / `Failure`
+- 对当前 195 个图谱词条，真实影响包括：
+  - `batch:MAG_BansheeBless_Passive` 的 `WeaponFunctors`；
+  - `ThrowableSpellSuccess` 的授予边（涉及 `Throw`、`HuntersMarkThrow`、`Dwarven_Thrower`、`Elemental_Cleaver`）。
+- 其余命中大多是 `Tooltip*` / `DescriptionParams`，这些本就应排除。
+- 条件引用只匹配 `HasStatus` / `HasPassive` / `SpellId`，不识别否定条件及其他条件函数；引用链不是基于完整语法树生成。
+
+### 7. 生成逻辑包含多处硬编码特例
+
+相关实现：`evidence-roll/trace-stats.mjs`、`src/stat-references.js`、`src/localized-groups.js`、`src/sources.json`。
+
+- `routeTo()` 只返回 BFS 找到的第一条最短路径，同一条目的其他分支不会保留。
+- 跳过逻辑根据 `variant`、`independentHit`、`explicitDescriptions` 决定是否忽略伤害起点，规则不透明。
+- 容器法术只处理 `ContainerSpells`。
+- 回合文本补链只在 `DescriptionParams` 缺失且文本匹配 `\[\d+\]回合` 时，才检查 `Passives` + `StatsFunctors`。
+- `descriptionEntries()` 用 `RootSpellID`、`SpellSlotsGroup`、继承关系等启发式筛选文本条目。
+- `localized-groups.js` 另有独立的参数格式化和文本去重逻辑，与 trace 的文本条目选择不是同一套解析结果。
+- `src/sources.json` 与 `evidence-roll/rider-groups.txt` 仍是手工清单；当前 195 个词条 = 72 个常规 + 123 个 `batch:`，批量归类共 137 处放置。
+- `evidence-roll/effective-riders.tsv` 中仍有 2447 条 `unclassified`（包含 NPC、系统条目等，不全是遗漏，但说明尚未由代码自动收口）。
+
+### 8. 界面层只高亮伤害阶段字段
+
+相关实现：`src/entry-details.js` 的 `appendTrace()`（约 L107–L118）。
+
+- 只有 `stage === "damage"` 的字段会被传入高亮；`link`、`description`、`provider`、`item` 阶段虽然记录了 `field` / `target` / `handle`，渲染时传空数组，不显示引用字段的关联高亮。
+- 因此即使数据层存在引用边，界面也难以看出“哪一行代码把上下一步接起来”。
+
+### 9. 现有测试只验证弱约束
+
+相关实现：`tests/references.test.mjs`。
+
+当前测试只检查：
+
+- 第一步是 `damage` 且含伤害函数；
+- 阶段顺序不倒退；
+- 路径唯一；
+- 有连接图；
+- 对 `Dwarven_Thrower`、`LightningDischarge` 等少数词条断言固定 ID 列表。
+
+没有检查：
+
+- 是否存在独立的 `description` 阶段（合并进伤害首段也能通过）；
+- 是否有重复 ID 步骤（荣誉下 48 个词条重复也能通过）；
+- 单一归属物品是否真的追加了 `item`（`CRUSADERS_MANTLE_AURA` 等不显示也能通过）；
+- 多伤害变体是否应分组、同阶段内因果顺序是否正确；
+- `link` 步骤是否为空占位；
+- 一个词条的链是否真的按“伤害代码 → 文本描述 → 物品代码”完整走通。
+
+## 建议的修复方向（尚未实施）
+
+1. **Stats/Functor 语法解析层**：解析所有 functor 字段及 `ApplyStatus` / `AddPassive` / `UnlockSpell` 等调用的目标，统一产出 `damage`、`grant`、`check` 边，替代字段白名单正则。
+2. **有效定义与图层合并**：荣誉覆盖只作为基础定义的字段覆盖注解，不把同一逻辑条目拆成多条展示行；同一 ID 跨包版本按有效定义合并。
+3. **显式阶段模型**：明确区分“伤害代码”“关联定义”“文本描述”“来源引用”“物品定义”；对同一 Stats 条目同时包含伤害与文本的情况制定统一展示策略。
+4. **物品归属与根模板**：补全根模板格式及 `StatusList` 之外的引用结构；对单物品来源稳定追加物品，对多候选来源给出候选或明确说明，而不是静默丢弃。
+5. **黄金链测试**：按词条类别断言阶段完整性、无重复 ID、无空引用步骤、单物品归属存在，以及多形态条目的分组顺序。
