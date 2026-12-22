@@ -8,14 +8,31 @@
   </head>
   <body>
     <main>
-      <div id="viewport">
-        <div id="graph">
-          <nav id="rules" aria-label="规则">
-            <button value="honour" aria-pressed="true">荣誉</button
-            ><button value="standard" aria-pressed="false">非荣誉</button>
-          </nav>
-          <svg viewBox="0 0 1280 1100" aria-hidden="true"></svg>
-          <div id="nodes"></div>
+      <aside id="search-panel" aria-label="伤害来源分类与检索">
+        <div class="search-head">
+          <h1>伤害来源</h1>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="名称 / ID / 关键词"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="搜索伤害来源"
+          />
+          <p id="search-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="search-results"></div>
+      </aside>
+      <div id="stage">
+        <div id="viewport">
+          <div id="graph">
+            <nav id="rules" aria-label="规则">
+              <button value="honour" aria-pressed="true">荣誉</button
+              ><button value="standard" aria-pressed="false">非荣誉</button>
+            </nav>
+            <svg viewBox="0 0 1280 1100" aria-hidden="true"></svg>
+            <div id="nodes"></div>
+          </div>
         </div>
       </div>
     </main>

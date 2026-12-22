@@ -373,6 +373,15 @@ export function trace(index, primary, options = {}) {
       if (target && get(target))
         row(get(target).inheritanceChain()[0], "link");
     }
+  // Keep explicitly seeded item definitions even when the item does not grant
+  // the damage status directly (for example legacy poison dipping statuses).
+  for (const id of explicit) {
+    if ([...steps.keys()].some((path) => entryId(path) === id)) continue;
+    const entry = get(id);
+    if (!entry) continue;
+    if (entry.origin("DisplayName")) add(entry, "DisplayName", "item");
+    else row(entry.inheritanceChain()[0], "item");
+  }
   for (const step of steps.values()) {
     if (step.stage === "link" && step.fields.some((f) => f.handle))
       step.stage = "description";

@@ -68,6 +68,7 @@ def collect(data_dir, scan=False):
     links = {}
     skill_links = {}
     templates_by_uuid = {}
+    all_templates_by_uuid = {}
     template_files = {}
     for package in packages:
         for virtual, content in read_package(package, lambda name: "/RootTemplates/" in name and name.endswith(".lsf")):
@@ -78,6 +79,7 @@ def collect(data_dir, scan=False):
             for template in parse_templates(content):
                 template["origin"] = f"{package} › {virtual}"
                 templates_by_uuid[template["uuid"]] = template
+                all_templates_by_uuid.setdefault(template["uuid"], []).append(template)
     item_uuid = {}
     for path, record in records.items():
         if record.get("superseded") or not any(tag in path for tag in item_files):
@@ -109,10 +111,11 @@ def collect(data_dir, scan=False):
             handle = re.search(rb"h[a-f0-9g]{36}", value)
             if handle and item in item_text:
                 item_text[item].add((field, handle[0].decode(), origin))
-        for status, offset in template["statuses"]:
-            links.setdefault(item, []).append({"uuid": uuid, "status": status, "offset": offset, "path": template["origin"]})
-        for skill, offset in template["skills"]:
-            skill_links.setdefault(item, []).append({"uuid": uuid, "skill": skill, "offset": offset, "path": template["origin"]})
+        for variant in all_templates_by_uuid.get(uuid, [template]):
+            for status, offset in variant["statuses"]:
+                links.setdefault(item, []).append({"uuid": uuid, "status": status, "offset": offset, "path": variant["origin"]})
+            for skill, offset in variant["skills"]:
+                skill_links.setdefault(item, []).append({"uuid": uuid, "skill": skill, "offset": offset, "path": variant["origin"]})
     for path in item_paths:
         fields[path] = sorted(item_text[path.rsplit(" › ", 1)[-1]], key=lambda row: (row[0] != "DisplayName", row[1], row[2]))
     handles = {handle for references in fields.values() for _, handle, *_ in references}

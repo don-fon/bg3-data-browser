@@ -1,0 +1,933 @@
+{
+  "groups": [
+    {
+      "id": "item",
+      "label": "物品",
+      "children": [
+        {
+          "id": "arrow",
+          "label": "箭矢"
+        },
+        {
+          "id": "toxin",
+          "label": "毒素"
+        },
+        {
+          "id": "coating",
+          "label": "涂层"
+        },
+        {
+          "id": "elixir",
+          "label": "灵药"
+        },
+        {
+          "id": "potion",
+          "label": "药水"
+        },
+        {
+          "id": "thrown",
+          "label": "投掷物"
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "label": "装备",
+      "children": [
+        {
+          "id": "melee",
+          "label": "近战武器"
+        },
+        {
+          "id": "ranged",
+          "label": "远程武器"
+        },
+        {
+          "id": "shield",
+          "label": "盾牌"
+        },
+        {
+          "id": "head",
+          "label": "头部"
+        },
+        {
+          "id": "cloak",
+          "label": "披风"
+        },
+        {
+          "id": "body",
+          "label": "护甲"
+        },
+        {
+          "id": "gloves",
+          "label": "手套"
+        },
+        {
+          "id": "boots",
+          "label": "靴子"
+        },
+        {
+          "id": "amulet",
+          "label": "护符"
+        },
+        {
+          "id": "ring",
+          "label": "戒指"
+        }
+      ]
+    },
+    {
+      "id": "spell",
+      "label": "法术",
+      "children": [
+        {
+          "id": "spell0",
+          "label": "戏法"
+        },
+        {
+          "id": "spell1",
+          "label": "1环"
+        },
+        {
+          "id": "spell2",
+          "label": "2环"
+        },
+        {
+          "id": "spell3",
+          "label": "3环"
+        },
+        {
+          "id": "spell4",
+          "label": "4环"
+        },
+        {
+          "id": "spell5",
+          "label": "5环"
+        },
+        {
+          "id": "spell6",
+          "label": "6环"
+        }
+      ]
+    },
+    {
+      "id": "class",
+      "label": "职业"
+    },
+    {
+      "id": "feat",
+      "label": "专长"
+    },
+    {
+      "id": "status",
+      "label": "状态"
+    },
+    {
+      "id": "general",
+      "label": "通用"
+    },
+    {
+      "id": "other",
+      "label": "其他"
+    }
+  ],
+  "categories": {
+    "ActiveSneak": "class",
+    "Agonising_Blast": "class",
+    "Arcane_Synergy_28Condition_29": "status",
+    "Arrow_of_Dragon_Slaying": "arrow",
+    "Arrow_of_Lightning": "arrow",
+    "BanishingSmiteMelee": "spell5",
+    "BanishingSmiteRanged": "spell5",
+    "batch:ABSORB_ELEMENTS_ACID_DAMAGE": "cloak",
+    "batch:ACID_ARROW": "spell2",
+    "batch:ALCH_ELIXIR_ENLARGE": "elixir",
+    "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": "coating",
+    "batch:ALCH_TOXIN_BASIC_CONDITION": "toxin",
+    "batch:ALCH_TOXIN_PURPLEWORM_CONDITION": "toxin",
+    "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION": "toxin",
+    "batch:ALCH_TOXIN_WYVERN_CONDITION": "toxin",
+    "batch:ARCANEBURSTING_DAMAGE": "class",
+    "batch:ArcaneShot": "class",
+    "batch:ArmorOfAgathys": "spell1",
+    "batch:AURA_OF_HATE_BUFF": "class",
+    "batch:BLEEDING": "status",
+    "batch:BOOMING_BLADE_DAMAGE": "spell0",
+    "batch:BURNING": "status",
+    "batch:CRUSADERS_MANTLE_AURA": "spell3",
+    "batch:Curse_ExtraDamage": "spell3",
+    "batch:DEN_CapturedGoblin_MurderDagger": "melee",
+    "batch:DIPPED_POISON": "toxin",
+    "batch:DIVINE_FAVOR": "spell1",
+    "batch:ELEMENTAL_CLEAVER_ACID": "class",
+    "batch:ELEMENTAL_WEAPON_ACID": "spell3",
+    "batch:ENSNARING_STRIKE": "spell1",
+    "batch:FANGS_OF_THE_FIRE_SNAKE": "class",
+    "batch:FightingStyle_Dueling": "class",
+    "batch:FireShield_Chill": "spell4",
+    "batch:GRASPINGARROW_DAMAGE": "class",
+    "batch:GreatWeaponMaster_BonusDamage": "feat",
+    "batch:HolyRebuke": "class",
+    "batch:HUNTERS_MARK_SWARM_BEE": "spell1",
+    "batch:ImprovedDivineSmite": "class",
+    "batch:INQUISITORS_MIGHT": "class",
+    "batch:Interrupt_ChannelDivinity_TouchOfDeath": "class",
+    "batch:Interrupt_DivineStrike_Cold": "class",
+    "batch:Interrupt_TAD_PsionicBacklash": "class",
+    "batch:Interrupt_TheDueller_WitheringCut": "melee",
+    "batch:Lifedrinker": "class",
+    "batch:MAG_Acid_AcidMeleeCounter_Cloak_Passive": "cloak",
+    "batch:MAG_Ambushing_Attack_Passive": "melee",
+    "batch:MAG_AttackDamage_Bonus_Passive": "gloves",
+    "batch:MAG_BansheeBless_Passive": "ranged",
+    "batch:MAG_Barbarian_Armor_BoneSpike_Passive": "body",
+    "batch:MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive": "head",
+    "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1": "melee",
+    "batch:MAG_Cold_IncreaseColdDamageOnCast_Passive": "melee",
+    "batch:MAG_Cold_UnarmedAttack_Passive": "gloves",
+    "batch:MAG_CQC_ARCANE_CHARGE": "status",
+    "batch:MAG_CrushingBlow_Passive": "gloves",
+    "batch:MAG_DarkJusticiarGloves_Passive": "gloves",
+    "batch:MAG_Drowelf_PoisonAgainstEnsnared_Passive": "melee",
+    "batch:MAG_Druid_Ironvine_Shield_Passive": "shield",
+    "batch:MAG_Druid_Spore_NecroticSpellcasting_Passive": "body",
+    "batch:MAG_FIRE_ALWAYS_DIPPED_FIRE": "melee",
+    "batch:MAG_FIRE_HEAT_CONVERGENCE": "status",
+    "batch:MAG_Fire_IncreasedDamage_Passive": "ring",
+    "batch:MAG_Fire_UnarmedAttack_Passive": "gloves",
+    "batch:MAG_Force_Pike": "melee",
+    "batch:MAG_Force_SoulCatchingDamage_Passive": "gloves",
+    "batch:MAG_Force_UnarmedAttack_Passive": "gloves",
+    "batch:MAG_GIANT_SLAYER_STRENGTH_BONUS": "melee",
+    "batch:MAG_Githborn_Mindcrusher_Greatsword_Passive": "melee",
+    "batch:MAG_HARPERS_HARMONIZING_RAPIER_HARMONY": "melee",
+    "batch:MAG_Heat_Fire_Robe_Passive": "body",
+    "batch:MAG_ImpalerDamageBonus_Passive": "melee",
+    "batch:MAG_Infernal_Metal_Gloves_FireDamage_Passive": "gloves",
+    "batch:MAG_Legendary_PsionicWeapon_Passive": "melee",
+    "batch:MAG_Lesser_Infernal_Metal_Gloves_FireDamage_Passive": "gloves",
+    "batch:MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive": "body",
+    "batch:MAG_LifeStealingCritical_Passive": "melee",
+    "batch:MAG_Lightning_UnarmedAttack_Passive": "gloves",
+    "batch:MAG_LowHP_CounterOnDamage_Passive": "body",
+    "batch:MAG_LowHP_IncreasedSpellDamage_Passive": "amulet",
+    "batch:MAG_MartialBravery_Passive": "head",
+    "batch:MAG_MentalFatigue_PsychicDischarge_Passive": "status",
+    "batch:MAG_Monk_Magic_Boots_Passive": "boots",
+    "batch:MAG_Monk_Magic_Gloves_Passive": "gloves",
+    "batch:MAG_MonsterSlayer_Passive": "melee",
+    "batch:MAG_Moonlight_Glaive": "melee",
+    "batch:MAG_Murderous_Dagger": "melee",
+    "batch:MAG_OfArchery_Gloves_Passive": "gloves",
+    "batch:MAG_Radiant_UnarmedAttack_Passive": "gloves",
+    "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": "melee",
+    "batch:MAG_SHA_SharBlessing_Spear_Passive": "melee",
+    "batch:MAG_ShapesifterSlayer_Passive": "melee",
+    "batch:MAG_SPELLBLADE_ACID_ENERGY": "ring",
+    "batch:MAG_Thunder_Reverberation": "status",
+    "batch:MAG_Thunder_UnarmedAttack_Passive": "gloves",
+    "batch:MAG_Tyr_OfJustice_WarHammer_Passive": "melee",
+    "batch:MAG_UnarmedEnchantment_1_Passive": "melee",
+    "batch:MAG_WYRM_UndeadBane_GreatAxe_Passive": "melee",
+    "batch:Manifestation_of_Body": "class",
+    "batch:Manifestation_of_Mind": "class",
+    "batch:Manifestation_of_Soul": "class",
+    "batch:OIL_OF_SHARPNESS_MELEE": "coating",
+    "batch:POISON_PURPLE_WORM_DIPPED": "toxin",
+    "batch:POISON_SERPENT_VENOM_DIPPED": "toxin",
+    "batch:POISON_WYVERN_DIPPED": "toxin",
+    "batch:Projectile_ArrowOfSmokepowder": "arrow",
+    "batch:Projectile_ArrowOfWraithsEmbrace": "arrow",
+    "batch:Projectile_HailOfThorns": "spell1",
+    "batch:RAGE_GIANT": "class",
+    "batch:Rage_Rage_Boosts": "class",
+    "batch:SEARING_SMITE": "spell1",
+    "batch:Sharpshooter_AllIn": "feat",
+    "batch:SYMBIOTIC_ENTITY": "class",
+    "batch:TAD_Displace_FallDamage": "class",
+    "batch:TAD_PSIONIC_OVERLOAD": "class",
+    "batch:Target_BoomingBlade_ClassSpell": "spell0",
+    "batch:Target_MAG_WeaponAction_FlashingDawn": "melee",
+    "batch:Target_MAG_WeaponAction_FrigidBlade": "melee",
+    "batch:Target_MAG_WeaponAction_GiantSubjugation": "melee",
+    "batch:Target_MAG_WeaponAction_Mindcrush": "melee",
+    "batch:Target_MAG_WeaponAction_Mindoverload": "melee",
+    "batch:Target_MAG_WeaponAction_UndyingSubjugation": "melee",
+    "batch:Target_Smite_Blinding": "spell3",
+    "batch:Target_Smite_Branding": "spell2",
+    "batch:Target_Smite_Searing": "spell1",
+    "batch:Target_Smite_Wrathful": "spell1",
+    "batch:UND_Duergar_ShortswordOfFirstBlood": "melee",
+    "batch:UND_DuergarRaft_PestKillerAxe": "melee",
+    "batch:UND_KC_Elder_Warpick": "melee",
+    "batch:UND_Nere_Sword": "melee",
+    "batch:WPN_Tower_AutomatonHalberd": "melee",
+    "Blooded_Greataxe": "melee",
+    "Branding_Smite": "spell2",
+    "BrawlerThrow": "feat",
+    "BrawlerUnarmed": "feat",
+    "Broodmothers_Revenge": "amulet",
+    "Burning_Hands": "spell1",
+    "Callous_Glow_Ring": "ring",
+    "Caustic_Band": "ring",
+    "Colossus_Slayer": "class",
+    "Craterflesh_Gloves": "gloves",
+    "Crimson_Mischief": "melee",
+    "Crimson_Mischief_Vicious": "melee",
+    "Dip": "general",
+    "Divine_Strike": "class",
+    "DivineSmite": "class",
+    "DivineSmiteHigh": "class",
+    "DivineSmiteLow": "class",
+    "DivineSmiteReaction": "class",
+    "Dolor_Amarus": "status",
+    "Dragons_Grasp": "melee",
+    "Dwarven_Thrower": "melee",
+    "Eldritch_Blast": "spell0",
+    "Elemental_Affinity%3A_Damage": "class",
+    "Elemental_Cleaver": "class",
+    "Empowered_Evocation": "class",
+    "Enlarge": "spell2",
+    "Fangs_of_the_Fire_Snake": "class",
+    "Fire_Bolt": "spell0",
+    "Fireball": "spell3",
+    "Firestoker": "ranged",
+    "Flurry_of_Blows": "class",
+    "ForcefulSneak": "gloves",
+    "Gaping_Wounds": "status",
+    "Guiding_Bolt": "spell1",
+    "Hex": "spell1",
+    "Hexblades_Curse_28Condition_29": "class",
+    "Hunters_Mark": "spell1",
+    "HuntersMarkThrow": "spell1",
+    "Lightning_Blast": "amulet",
+    "Lightning_Charges": "status",
+    "LightningDischarge": "status",
+    "Magic_Missile": "spell1",
+    "MainHandAttack": "general",
+    "Markoheshkir": "melee",
+    "Necklace_of_Elemental_Augmentation": "amulet",
+    "Phalar_Aluve_Shriek": "melee",
+    "Poisoner%27s_Robe": "body",
+    "Potent_Robe": "body",
+    "Potent_Spellcasting": "class",
+    "Ray_of_Frost": "spell0",
+    "Render_of_Mind_and_Body": "melee",
+    "Ring_of_Flinging": "ring",
+    "Sacred_Flame": "spell0",
+    "Scorching_Ray": "spell2",
+    "Searing_Blood": "melee",
+    "Shocking_Grasp": "spell0",
+    "Sneak_Attack": "class",
+    "Spellmight_Gloves": "gloves",
+    "Strange_Conduit_Ring": "ring",
+    "Swarmkeeper": "class",
+    "Thorn_Blade": "melee",
+    "Throw": "general",
+    "Thunderous_Smite": "spell1",
+    "Thunderwave": "spell1",
+    "Titanstring_Bow": "ranged",
+    "Valiant_Damage": "class"
+  },
+  "names": {
+    "Arrow_of_Dragon_Slaying": [
+      "龙族必杀箭"
+    ],
+    "MainHandAttack": [
+      "主手攻击"
+    ],
+    "ActiveSneak": [
+      "偷袭（近战）",
+      "偷袭（远程）"
+    ],
+    "Flurry_of_Blows": [
+      "疾风连击"
+    ],
+    "Throw": [
+      "投掷"
+    ],
+    "Caustic_Band": [
+      "腐蚀指环"
+    ],
+    "Strange_Conduit_Ring": [
+      "奇异通道之戒"
+    ],
+    "Hunters_Mark": [
+      "猎人印记"
+    ],
+    "Arcane_Synergy_28Condition_29": [
+      "奥术协同"
+    ],
+    "Enlarge": [
+      "变巨术"
+    ],
+    "Dip": [
+      "蘸取火焰"
+    ],
+    "Broodmothers_Revenge": [
+      "巢穴之母的复仇"
+    ],
+    "Thorn_Blade": [
+      "荆棘之刃"
+    ],
+    "Firestoker": [
+      "引火者"
+    ],
+    "Dragons_Grasp": [
+      "巨龙之握"
+    ],
+    "Render_of_Mind_and_Body": [
+      "身心高歌"
+    ],
+    "Crimson_Mischief_Vicious": [
+      "猩红残暴"
+    ],
+    "Blooded_Greataxe": [
+      "染血巨斧"
+    ],
+    "batch:FightingStyle_Dueling": [
+      "对决"
+    ],
+    "batch:GreatWeaponMaster_BonusDamage": [
+      "巨武器大师：全力一击"
+    ],
+    "batch:Sharpshooter_AllIn": [
+      "神射手：孤注一掷"
+    ],
+    "batch:DIVINE_FAVOR": [
+      "神恩"
+    ],
+    "batch:ImprovedDivineSmite": [
+      "精通至圣斩"
+    ],
+    "batch:AURA_OF_HATE_BUFF": [
+      "仇恨灵光"
+    ],
+    "batch:INQUISITORS_MIGHT": [
+      "检察官的威能"
+    ],
+    "batch:SYMBIOTIC_ENTITY": [
+      "共生实体"
+    ],
+    "batch:CRUSADERS_MANTLE_AURA": [
+      "十字军披风"
+    ],
+    "batch:ELEMENTAL_WEAPON_ACID": [
+      "元素武器"
+    ],
+    "batch:OIL_OF_SHARPNESS_MELEE": [
+      "锐利之油"
+    ],
+    "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": [
+      "涂抹稀释锐利之油"
+    ],
+    "batch:MAG_Legendary_PsionicWeapon_Passive": [
+      "星界银剑"
+    ],
+    "batch:MAG_Githborn_Mindcrusher_Greatsword_Passive": [
+      "碎魂者巨剑"
+    ],
+    "batch:MAG_OfArchery_Gloves_Passive": [
+      "箭术手套"
+    ],
+    "batch:MAG_Drowelf_PoisonAgainstEnsnared_Passive": [
+      "残忍蛰刺"
+    ],
+    "batch:MAG_DarkJusticiarGloves_Passive": [
+      "暗夜法官手套"
+    ],
+    "batch:MAG_Ambushing_Attack_Passive": [
+      "伏击者"
+    ],
+    "batch:MAG_BansheeBless_Passive": [
+      "女妖之弓"
+    ],
+    "batch:MAG_Infernal_Metal_Gloves_FireDamage_Passive": [
+      "黯狱手套"
+    ],
+    "batch:MAG_Lesser_Infernal_Metal_Gloves_FireDamage_Passive": [
+      "幽狱手套"
+    ],
+    "batch:Rage_Rage_Boosts": [
+      "狂暴"
+    ],
+    "batch:ELEMENTAL_CLEAVER_ACID": [
+      "元素战刃"
+    ],
+    "batch:Lifedrinker": [
+      "饮命者"
+    ],
+    "batch:DIPPED_POISON": [
+      "蘸取毒素"
+    ],
+    "batch:POISON_SERPENT_VENOM_DIPPED": [
+      "蛇毒"
+    ],
+    "batch:POISON_WYVERN_DIPPED": [
+      "翼龙毒素"
+    ],
+    "batch:POISON_PURPLE_WORM_DIPPED": [
+      "紫虫毒素"
+    ],
+    "batch:FANGS_OF_THE_FIRE_SNAKE": [
+      "火蛇利牙"
+    ],
+    "batch:MAG_GIANT_SLAYER_STRENGTH_BONUS": [
+      "博德安的巨人杀手"
+    ],
+    "batch:MAG_FIRE_ALWAYS_DIPPED_FIRE": [
+      "永燃之刃"
+    ],
+    "batch:MAG_AttackDamage_Bonus_Passive": [
+      "大师的遗产"
+    ],
+    "batch:MAG_MonsterSlayer_Passive": [
+      "怪物猎手长柄刀"
+    ],
+    "batch:MAG_SHA_SharBlessing_Spear_Passive": [
+      "莎尔的黄昏短矛"
+    ],
+    "batch:MAG_ShapesifterSlayer_Passive": [
+      "君主之剑"
+    ],
+    "batch:MAG_ImpalerDamageBonus_Passive": [
+      "穿刺者"
+    ],
+    "batch:DEN_CapturedGoblin_MurderDagger": [
+      "刺客之触"
+    ],
+    "batch:MAG_Force_Pike": [
+      "反抗尖矛"
+    ],
+    "batch:MAG_Moonlight_Glaive": [
+      "月光"
+    ],
+    "batch:MAG_Murderous_Dagger": [
+      "凶残切割"
+    ],
+    "batch:UND_Duergar_ShortswordOfFirstBlood": [
+      "第一滴血短剑"
+    ],
+    "batch:UND_DuergarRaft_PestKillerAxe": [
+      "剿灭者之斧"
+    ],
+    "batch:UND_KC_Elder_Warpick": [
+      "深度挖掘"
+    ],
+    "batch:UND_Nere_Sword": [
+      "尖叫之剑"
+    ],
+    "batch:WPN_Tower_AutomatonHalberd": [
+      "造物之光"
+    ],
+    "batch:ALCH_ELIXIR_ENLARGE": [
+      "巨像灵药"
+    ],
+    "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": [
+      "塞伦涅的暗夜短矛"
+    ],
+    "BrawlerUnarmed": [
+      "酒馆殴斗者"
+    ],
+    "batch:MAG_Monk_Magic_Boots_Passive": [
+      "不羁库席戈之靴"
+    ],
+    "batch:MAG_Force_SoulCatchingDamage_Passive": [
+      "灵魂捕捉手套"
+    ],
+    "batch:MAG_Radiant_UnarmedAttack_Passive": [
+      "天使拳击手套"
+    ],
+    "batch:MAG_Cold_UnarmedAttack_Passive": [
+      "雪尘修道院手套"
+    ],
+    "batch:MAG_Fire_UnarmedAttack_Passive": [
+      "热情灰烬手套"
+    ],
+    "batch:MAG_Thunder_UnarmedAttack_Passive": [
+      "雷掌前锋"
+    ],
+    "batch:MAG_Lightning_UnarmedAttack_Passive": [
+      "叉状闪电手指"
+    ],
+    "batch:Manifestation_of_Body": [
+      "肉身具现"
+    ],
+    "batch:Manifestation_of_Mind": [
+      "心灵具现"
+    ],
+    "batch:Manifestation_of_Soul": [
+      "灵魂具现"
+    ],
+    "batch:MAG_CrushingBlow_Passive": [
+      "碾压手套"
+    ],
+    "batch:MAG_UnarmedEnchantment_1_Passive": [
+      "柯瑞隆的恩赐"
+    ],
+    "batch:MAG_Force_UnarmedAttack_Passive": [
+      "削弱一击"
+    ],
+    "Ring_of_Flinging": [
+      "投掷之戒"
+    ],
+    "batch:MAG_Monk_Magic_Gloves_Passive": [
+      "不羁库席戈的手套"
+    ],
+    "batch:RAGE_GIANT": [
+      "巨人之怒"
+    ],
+    "Arrow_of_Lightning": [
+      "火焰箭",
+      "寒冰箭",
+      "强酸箭",
+      "闪电箭"
+    ],
+    "DivineSmiteHigh": [
+      "至圣斩"
+    ],
+    "Valiant_Damage": [
+      "英勇伤害"
+    ],
+    "Searing_Blood": [
+      "断裂之刃"
+    ],
+    "batch:Interrupt_TheDueller_WitheringCut": [
+      "决斗者的特权"
+    ],
+    "batch:Projectile_ArrowOfSmokepowder": [
+      "射击烟粉箭"
+    ],
+    "batch:Projectile_ArrowOfWraithsEmbrace": [
+      "伊尔梅特之箭"
+    ],
+    "batch:Target_MAG_WeaponAction_FlashingDawn": [
+      "晨爆打击"
+    ],
+    "batch:Target_MAG_WeaponAction_FrigidBlade": [
+      "阿兰德拉的浪涛"
+    ],
+    "batch:Target_MAG_WeaponAction_Mindoverload": [
+      "压迫灵魂之剑"
+    ],
+    "batch:Target_MAG_WeaponAction_Mindcrush": [
+      "碎魂者"
+    ],
+    "batch:Target_MAG_WeaponAction_GiantSubjugation": [
+      "推翻大个"
+    ],
+    "batch:Target_MAG_WeaponAction_UndyingSubjugation": [
+      "亵渎灾祸"
+    ],
+    "Fangs_of_the_Fire_Snake": [
+      "火蛇利牙"
+    ],
+    "Branding_Smite": [
+      "印记斩（远程）"
+    ],
+    "BanishingSmiteRanged": [
+      "放逐斩(远程)"
+    ],
+    "batch:Projectile_HailOfThorns": [
+      "荆雹术"
+    ],
+    "Eldritch_Blast": [
+      "魔能爆"
+    ],
+    "Scorching_Ray": [
+      "灼热射线"
+    ],
+    "Fire_Bolt": [
+      "火焰箭"
+    ],
+    "Ray_of_Frost": [
+      "冷冻射线"
+    ],
+    "Guiding_Bolt": [
+      "曳光弹"
+    ],
+    "Shocking_Grasp": [
+      "电爪"
+    ],
+    "Magic_Missile": [
+      "魔法飞弹"
+    ],
+    "Fireball": [
+      "火球术"
+    ],
+    "Thunderwave": [
+      "雷鸣波"
+    ],
+    "Burning_Hands": [
+      "燃烧之手"
+    ],
+    "Sacred_Flame": [
+      "圣火术"
+    ],
+    "DivineSmiteLow": [
+      "至圣斩"
+    ],
+    "DivineSmiteReaction": [
+      "至圣斩"
+    ],
+    "HuntersMarkThrow": [
+      "猎人印记"
+    ],
+    "Dwarven_Thrower": [
+      "矮人投手"
+    ],
+    "Elemental_Cleaver": [
+      "元素战刃"
+    ],
+    "Thunderous_Smite": [
+      "雷鸣斩"
+    ],
+    "BanishingSmiteMelee": [
+      "放逐斩(近战)"
+    ],
+    "batch:Target_Smite_Searing": [
+      "炽焰斩"
+    ],
+    "batch:Target_Smite_Wrathful": [
+      "激愤斩"
+    ],
+    "batch:Target_Smite_Branding": [
+      "印记斩（近战）"
+    ],
+    "batch:Target_Smite_Blinding": [
+      "致盲斩"
+    ],
+    "Sneak_Attack": [
+      "偷袭",
+      "潇洒偷袭"
+    ],
+    "ForcefulSneak": [
+      "追猎手套"
+    ],
+    "batch:Interrupt_DivineStrike_Cold": [
+      "神圣打击：寒冷"
+    ],
+    "batch:Interrupt_ChannelDivinity_TouchOfDeath": [
+      "死亡之触"
+    ],
+    "batch:Target_BoomingBlade_ClassSpell": [
+      "轰鸣剑"
+    ],
+    "Craterflesh_Gloves": [
+      "剜肉手套"
+    ],
+    "batch:MAG_LifeStealingCritical_Passive": [
+      "偷生之剑"
+    ],
+    "Lightning_Blast": [
+      "闪电护符"
+    ],
+    "LightningDischarge": [
+      "闪电充能"
+    ],
+    "Callous_Glow_Ring": [
+      "无情光芒之戒"
+    ],
+    "Hex": [
+      "脆弱诅咒"
+    ],
+    "Hexblades_Curse_28Condition_29": [
+      "咒剑诅咒"
+    ],
+    "Lightning_Charges": [
+      "闪电充能"
+    ],
+    "Dolor_Amarus": [
+      "悲惨痛击"
+    ],
+    "Titanstring_Bow": [
+      "泰坦弦弓"
+    ],
+    "batch:MAG_Fire_IncreasedDamage_Passive": [
+      "火焰戒指"
+    ],
+    "batch:MAG_Cold_IncreaseColdDamageOnCast_Passive": [
+      "悼霜"
+    ],
+    "batch:MAG_FIRE_HEAT_CONVERGENCE": [
+      "灼热趋同"
+    ],
+    "batch:MAG_WYRM_UndeadBane_GreatAxe_Passive": [
+      "不死灾祸"
+    ],
+    "batch:MAG_Tyr_OfJustice_WarHammer_Passive": [
+      "正义之锤"
+    ],
+    "batch:TAD_PSIONIC_OVERLOAD": [
+      "突触力量过载"
+    ],
+    "batch:ABSORB_ELEMENTS_ACID_DAMAGE": [
+      "吸收元素"
+    ],
+    "batch:MAG_SPELLBLADE_ACID_ENERGY": [
+      "强酸灌注"
+    ],
+    "batch:MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive": [
+      "狂战士的号角"
+    ],
+    "batch:MAG_MartialBravery_Passive": [
+      "斯凯比的拳击手饰环"
+    ],
+    "batch:MAG_Druid_Spore_NecroticSpellcasting_Passive": [
+      "孢子守护者护甲"
+    ],
+    "batch:ArcaneShot": [
+      "奥术射击"
+    ],
+    "batch:Curse_ExtraDamage": [
+      "降咒",
+      "降咒：额外伤害"
+    ],
+    "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1": [
+      "狂想曲"
+    ],
+    "batch:MAG_HARPERS_HARMONIZING_RAPIER_HARMONY": [
+      "和声"
+    ],
+    "BrawlerThrow": [
+      "酒馆殴斗者"
+    ],
+    "Spellmight_Gloves": [
+      "法威手套"
+    ],
+    "Agonising_Blast": [
+      "苦痛魔爆"
+    ],
+    "Empowered_Evocation": [
+      "强效塑能"
+    ],
+    "Potent_Spellcasting": [
+      "预兆施法"
+    ],
+    "Potent_Robe": [
+      "威能长袍"
+    ],
+    "Necklace_of_Elemental_Augmentation": [
+      "元素强化项链"
+    ],
+    "Elemental_Affinity%3A_Damage": [
+      "元素亲和：伤害"
+    ],
+    "Markoheshkir": [
+      "玛科赫什基"
+    ],
+    "Poisoner%27s_Robe": [
+      "投毒者的长袍"
+    ],
+    "batch:MAG_LowHP_IncreasedSpellDamage_Passive": [
+      "伊尔梅特之助"
+    ],
+    "batch:MAG_CQC_ARCANE_CHARGE": [
+      "强力魔法",
+      "奥术蓄能"
+    ],
+    "Phalar_Aluve_Shriek": [
+      "生离死别"
+    ],
+    "Gaping_Wounds": [
+      "开放伤口"
+    ],
+    "Crimson_Mischief": [
+      "弱肉强食"
+    ],
+    "DivineSmite": [
+      "至圣斩"
+    ],
+    "Divine_Strike": [
+      "神圣打击：黯蚀"
+    ],
+    "Swarmkeeper": [
+      "蜜蜂军团：攻击",
+      "水母云：攻击",
+      "飞蛾疾风：攻击"
+    ],
+    "Colossus_Slayer": [
+      "巨像屠夫"
+    ],
+    "batch:ArmorOfAgathys": [
+      "艾嘉西斯之铠"
+    ],
+    "batch:FireShield_Chill": [
+      "火焰护盾",
+      "火焰护盾：寒冷"
+    ],
+    "batch:MAG_Acid_AcidMeleeCounter_Cloak_Passive": [
+      "血肉消熔披风"
+    ],
+    "batch:MAG_Barbarian_Armor_BoneSpike_Passive": [
+      "骨刺装束"
+    ],
+    "batch:MAG_Druid_Ironvine_Shield_Passive": [
+      "铁藤盾牌"
+    ],
+    "batch:MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive": [
+      "幽狱护甲"
+    ],
+    "batch:MAG_LowHP_CounterOnDamage_Passive": [
+      "强健链甲衫"
+    ],
+    "batch:MAG_Heat_Fire_Robe_Passive": [
+      "黑曜石花边长袍"
+    ],
+    "batch:Interrupt_TAD_PsionicBacklash": [
+      "心灵反冲"
+    ],
+    "batch:MAG_Thunder_Reverberation": [
+      "残响"
+    ],
+    "batch:MAG_MentalFatigue_PsychicDischarge_Passive": [
+      "精神疲劳"
+    ],
+    "batch:BOOMING_BLADE_DAMAGE": [
+      "轰鸣剑"
+    ],
+    "batch:GRASPINGARROW_DAMAGE": [
+      "缠绕箭：缠绕"
+    ],
+    "batch:TAD_Displace_FallDamage": [
+      "移位坠落伤害"
+    ],
+    "batch:SEARING_SMITE": [
+      "炽焰斩"
+    ],
+    "batch:ARCANEBURSTING_DAMAGE": [
+      "奥术射击：爆裂箭"
+    ],
+    "batch:ENSNARING_STRIKE": [
+      "诱捕攻击（近战）",
+      "诱捕攻击（远程）"
+    ],
+    "batch:ACID_ARROW": [
+      "马友夫强酸箭"
+    ],
+    "batch:ALCH_TOXIN_BASIC_CONDITION": [
+      "简易毒素"
+    ],
+    "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION": [
+      "蛇牙毒素"
+    ],
+    "batch:ALCH_TOXIN_WYVERN_CONDITION": [
+      "翼龙毒素"
+    ],
+    "batch:ALCH_TOXIN_PURPLEWORM_CONDITION": [
+      "紫虫毒素"
+    ],
+    "batch:BLEEDING": [
+      "流血"
+    ],
+    "batch:BURNING": [
+      "燃烧"
+    ],
+    "batch:HolyRebuke": [
+      "神圣叱责"
+    ],
+    "batch:HUNTERS_MARK_SWARM_BEE": [
+      "猎人印记"
+    ]
+  }
+}

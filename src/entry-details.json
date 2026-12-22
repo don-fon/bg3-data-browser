@@ -8329,6 +8329,42 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › OIL_OF_SHARPNESS",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6996,
+              "target": "OIL_OF_SHARPNESS_MELEE"
+            },
+            {
+              "field": "OnApplyFunctors",
+              "line": 6996,
+              "target": "OIL_OF_SHARPNESS_RANGED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_Oil_Of_Sharpness",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5612,
+              "target": "OIL_OF_SHARPNESS"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "84eedc44-3b1b-49c4-9417-9e5a99ea6e56",
+              "status": "OIL_OF_SHARPNESS",
+              "offset": 9758830,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": [
@@ -8356,6 +8392,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ALCH_OIL_DAMAGEATTACKBUFF",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 8174,
+              "target": "ALCH_OIL_DAMAGEATTACKBUFF_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Object.txt › ALCH_Solution_Oil_DamageAttackBuff",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1863,
+              "target": "ALCH_OIL_DAMAGEATTACKBUFF"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "955d3880-3d10-4fb5-845b-96b6b52aef9a",
+              "status": "ALCH_OIL_DAMAGEATTACKBUFF",
+              "offset": 3907537,
+              "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:MAG_Legendary_PsionicWeapon_Passive": [
@@ -10233,6 +10300,17 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "h9a28c230ge2f2g4648g8c59g76650186008e"
+            }
+          ],
+          "templates": []
         }
       ],
       "batch:POISON_SERPENT_VENOM_DIPPED": [
@@ -10257,6 +10335,17 @@
             {
               "field": "DescriptionParams",
               "line": 6909
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "hcae89a1ag5d66g4a89g8e0cgcd9743d8d8d3"
             }
           ],
           "templates": []
@@ -10287,6 +10376,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_WYVERN",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6890,
+              "target": "POISON_WYVERN_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_WyvernPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5787,
+              "target": "POISON_WYVERN"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+              "status": "POISON_WYVERN",
+              "offset": 12170380,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:POISON_PURPLE_WORM_DIPPED": [
@@ -10311,6 +10431,17 @@
             {
               "field": "DescriptionParams",
               "line": 6930
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "ha5fba5ccgae1bg4ff7gbc57g80b4527556da"
             }
           ],
           "templates": []
@@ -14073,6 +14204,25 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Object.txt › ALCH_Solution_Elixir_Enlarge",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1720,
+              "target": "ALCH_ELIXIR_ENLARGE"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "0aacb1f9-116a-45ec-9b0c-cb436301d4b2",
+              "status": "ALCH_ELIXIR_ENLARGE",
+              "offset": 2623598,
+              "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": [
@@ -14097,6 +14247,17 @@
             {
               "field": "DescriptionParams",
               "line": 7696
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SeluneBlessing_Spear",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "h02fe9d0fgd894g4e7fgb6e3ga80885a505dc"
             }
           ],
           "templates": []
@@ -14577,6 +14738,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_BASIC",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6668,
+              "target": "ALCH_TOXIN_BASIC_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_Basic_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3234,
+              "target": "ALCH_TOXIN_BASIC_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_Basic",
           "stage": "provider",
           "fields": [
@@ -14587,6 +14772,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_BASIC_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6683,
+              "target": "Toxin_Basic_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5759,
+              "target": "TOXIN_BASIC"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "8b5f7965-6cd1-42c1-8449-c6562a270ad9",
+              "status": "TOXIN_BASIC",
+              "offset": 9896223,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION": [
@@ -14616,6 +14832,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_SERPENTVENOM",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6696,
+              "target": "TOXIN_SERPENTVENOM_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_SerpentVenom_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3244,
+              "target": "ALCH_TOXIN_SERPENTVENOM_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_SerpentVenom",
           "stage": "provider",
           "fields": [
@@ -14626,6 +14866,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_SERPENTVENOM_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6708,
+              "target": "Toxin_SerpentVenom_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5776,
+              "target": "TOXIN_SERPENTVENOM"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "b0385b93-f525-4740-8126-471a76fa31a2",
+              "status": "TOXIN_SERPENTVENOM",
+              "offset": 10760604,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_TOXIN_WYVERN_CONDITION": [
@@ -14655,6 +14926,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_WYVERN",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6722,
+              "target": "TOXIN_WYVERN_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_Wyvern_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3254,
+              "target": "ALCH_TOXIN_WYVERN_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_Wyvern",
           "stage": "provider",
           "fields": [
@@ -14665,6 +14960,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_WYVERN_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6735,
+              "target": "Toxin_Wyvern_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_WyvernPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5787,
+              "target": "TOXIN_WYVERN"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+              "status": "TOXIN_WYVERN",
+              "offset": 4626975,
+              "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_TOXIN_PURPLEWORM_CONDITION": [
@@ -14694,6 +15020,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_PURPLEWORM",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6748,
+              "target": "TOXIN_PURPLEWORM_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_PurpleWorm_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3264,
+              "target": "ALCH_TOXIN_PURPLEWORM_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_PurpleWorm",
           "stage": "provider",
           "fields": [
@@ -14704,6 +15054,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_PURPLEWORM_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6760,
+              "target": "Toxin_PurpleWorm_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5798,
+              "target": "TOXIN_PURPLEWORM"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "56e531e9-78e4-430b-bc98-611c1b1ccd08",
+              "status": "TOXIN_PURPLEWORM",
+              "offset": 8647184,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:BLEEDING": [
@@ -16762,6 +17143,18 @@
           "templates": []
         },
         {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MOO_BLOODPOTION_TIEFLING",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 6042,
+              "target": "Zone_MOO_BloodPotion_BurningHands"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_FieryStrike_Myrmidon_Fire",
           "stage": "provider",
           "fields": [
@@ -16887,6 +17280,17 @@
               "field": "StatsFunctors",
               "line": 827,
               "target": "BURNING"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Zone.txt › Zone_MOO_BloodPotion_BurningHands",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "using",
+              "target": "Zone_BurningHands"
             }
           ],
           "templates": []
@@ -17360,17 +17764,6 @@
         },
         {
           "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Zone.txt › Zone_LOW_MinscHideout_SluiceValve_FireBlast",
-          "stage": "provider",
-          "fields": [
-            {
-              "field": "using",
-              "target": "Zone_BurningHands"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Zone.txt › Zone_MOO_BloodPotion_BurningHands",
           "stage": "provider",
           "fields": [
             {
@@ -17969,6 +18362,25 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › OBJ_BloodPotion_Tiefling",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 428,
+              "target": "MOO_BLOODPOTION_TIEFLING"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "9cd26812-b428-45be-9fa9-8ef55856c52b",
+              "status": "MOO_BLOODPOTION_TIEFLING",
+              "offset": 3245582,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
         },
         {
           "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Gortash_HeavyCrossbow",
@@ -27337,6 +27749,42 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › OIL_OF_SHARPNESS",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6996,
+              "target": "OIL_OF_SHARPNESS_MELEE"
+            },
+            {
+              "field": "OnApplyFunctors",
+              "line": 6996,
+              "target": "OIL_OF_SHARPNESS_RANGED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_Oil_Of_Sharpness",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5612,
+              "target": "OIL_OF_SHARPNESS"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "84eedc44-3b1b-49c4-9417-9e5a99ea6e56",
+              "status": "OIL_OF_SHARPNESS",
+              "offset": 9758830,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": [
@@ -27364,6 +27812,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ALCH_OIL_DAMAGEATTACKBUFF",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 8174,
+              "target": "ALCH_OIL_DAMAGEATTACKBUFF_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Object.txt › ALCH_Solution_Oil_DamageAttackBuff",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1863,
+              "target": "ALCH_OIL_DAMAGEATTACKBUFF"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "955d3880-3d10-4fb5-845b-96b6b52aef9a",
+              "status": "ALCH_OIL_DAMAGEATTACKBUFF",
+              "offset": 3907537,
+              "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:MAG_Legendary_PsionicWeapon_Passive": [
@@ -29318,6 +29797,17 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "h9a28c230ge2f2g4648g8c59g76650186008e"
+            }
+          ],
+          "templates": []
         }
       ],
       "batch:POISON_SERPENT_VENOM_DIPPED": [
@@ -29342,6 +29832,17 @@
             {
               "field": "DescriptionParams",
               "line": 6909
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "hcae89a1ag5d66g4a89g8e0cgcd9743d8d8d3"
             }
           ],
           "templates": []
@@ -29372,6 +29873,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_WYVERN",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6890,
+              "target": "POISON_WYVERN_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_WyvernPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5787,
+              "target": "POISON_WYVERN"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+              "status": "POISON_WYVERN",
+              "offset": 12170380,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:POISON_PURPLE_WORM_DIPPED": [
@@ -29396,6 +29928,17 @@
             {
               "field": "DescriptionParams",
               "line": 6930
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "ha5fba5ccgae1bg4ff7gbc57g80b4527556da"
             }
           ],
           "templates": []
@@ -33618,6 +34161,25 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Object.txt › ALCH_Solution_Elixir_Enlarge",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1720,
+              "target": "ALCH_ELIXIR_ENLARGE"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "0aacb1f9-116a-45ec-9b0c-cb436301d4b2",
+              "status": "ALCH_ELIXIR_ENLARGE",
+              "offset": 2623598,
+              "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": [
@@ -33642,6 +34204,17 @@
             {
               "field": "DescriptionParams",
               "line": 7696
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SeluneBlessing_Spear",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "handle": "h02fe9d0fgd894g4e7fgb6e3ga80885a505dc"
             }
           ],
           "templates": []
@@ -34133,6 +34706,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_BASIC",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6668,
+              "target": "ALCH_TOXIN_BASIC_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_Basic_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3234,
+              "target": "ALCH_TOXIN_BASIC_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_Basic",
           "stage": "provider",
           "fields": [
@@ -34143,6 +34740,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_BASIC_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6683,
+              "target": "Toxin_Basic_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5759,
+              "target": "TOXIN_BASIC"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "8b5f7965-6cd1-42c1-8449-c6562a270ad9",
+              "status": "TOXIN_BASIC",
+              "offset": 9896223,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION": [
@@ -34172,6 +34800,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_SERPENTVENOM",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6696,
+              "target": "TOXIN_SERPENTVENOM_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_SerpentVenom_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3244,
+              "target": "ALCH_TOXIN_SERPENTVENOM_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_SerpentVenom",
           "stage": "provider",
           "fields": [
@@ -34182,6 +34834,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_SERPENTVENOM_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6708,
+              "target": "Toxin_SerpentVenom_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5776,
+              "target": "TOXIN_SERPENTVENOM"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "b0385b93-f525-4740-8126-471a76fa31a2",
+              "status": "TOXIN_SERPENTVENOM",
+              "offset": 10760604,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_TOXIN_WYVERN_CONDITION": [
@@ -34211,6 +34894,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_WYVERN",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6722,
+              "target": "TOXIN_WYVERN_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_Wyvern_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3254,
+              "target": "ALCH_TOXIN_WYVERN_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_Wyvern",
           "stage": "provider",
           "fields": [
@@ -34221,6 +34928,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_WYVERN_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6735,
+              "target": "Toxin_Wyvern_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_WyvernPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5787,
+              "target": "TOXIN_WYVERN"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+              "status": "TOXIN_WYVERN",
+              "offset": 4626975,
+              "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:ALCH_TOXIN_PURPLEWORM_CONDITION": [
@@ -34250,6 +34988,30 @@
           "templates": []
         },
         {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_PURPLEWORM",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "OnApplyFunctors",
+              "line": 6748,
+              "target": "TOXIN_PURPLEWORM_DIPPED"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_PurpleWorm_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3264,
+              "target": "ALCH_TOXIN_PURPLEWORM_CONDITION"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Toxin_Destroy_PurpleWorm",
           "stage": "provider",
           "fields": [
@@ -34260,6 +35022,37 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_PURPLEWORM_DIPPED",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 6760,
+              "target": "Toxin_PurpleWorm_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 5798,
+              "target": "TOXIN_PURPLEWORM"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "56e531e9-78e4-430b-bc98-611c1b1ccd08",
+              "status": "TOXIN_PURPLEWORM",
+              "offset": 8647184,
+              "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+            }
+          ]
         }
       ],
       "batch:BLEEDING": [
@@ -36397,6 +37190,18 @@
           "templates": []
         },
         {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MOO_BLOODPOTION_TIEFLING",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 6042,
+              "target": "Zone_MOO_BloodPotion_BurningHands"
+            }
+          ],
+          "templates": []
+        },
+        {
           "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_FieryStrike_Myrmidon_Fire",
           "stage": "provider",
           "fields": [
@@ -36522,6 +37327,17 @@
               "field": "StatsFunctors",
               "line": 827,
               "target": "BURNING"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Zone.txt › Zone_MOO_BloodPotion_BurningHands",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "using",
+              "target": "Zone_BurningHands"
             }
           ],
           "templates": []
@@ -36995,17 +37811,6 @@
         },
         {
           "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Zone.txt › Zone_LOW_MinscHideout_SluiceValve_FireBlast",
-          "stage": "provider",
-          "fields": [
-            {
-              "field": "using",
-              "target": "Zone_BurningHands"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Zone.txt › Zone_MOO_BloodPotion_BurningHands",
           "stage": "provider",
           "fields": [
             {
@@ -37627,6 +38432,25 @@
             }
           ],
           "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › OBJ_BloodPotion_Tiefling",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 428,
+              "target": "MOO_BLOODPOTION_TIEFLING"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "9cd26812-b428-45be-9fa9-8ef55856c52b",
+              "status": "MOO_BLOODPOTION_TIEFLING",
+              "offset": 3245582,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
         },
         {
           "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Gortash_HeavyCrossbow",
@@ -38863,11 +39687,19 @@
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
     ],
     "batch:DIPPED_POISON": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Poison",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _BaseItem",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › _BaseItem"
     ],
     "batch:POISON_SERPENT_VENOM_DIPPED": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED",
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Poison",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _BaseItem",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › _BaseItem"
     ],
     "batch:POISON_WYVERN_DIPPED": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_WYVERN_DIPPED",
@@ -38875,7 +39707,11 @@
     ],
     "batch:POISON_PURPLE_WORM_DIPPED": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_PURPLE_WORM_DIPPED",
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Poison",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _BaseItem",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › _BaseItem"
     ],
     "batch:FANGS_OF_THE_FIRE_SNAKE": [
       "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › FANGS_OF_THE_FIRE_SNAKE"
@@ -39250,7 +40086,11 @@
     ],
     "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": [
       "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY",
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIVINE_FAVOR"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIVINE_FAVOR",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SeluneBlessing_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Spear_2",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
     ],
     "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BLOODFEEDER_SCARLET_REMITTANCE_1",
@@ -39913,16 +40753,19 @@
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_PHB_OfLifestealing_Shortsword"
     ],
     "batch:DIPPED_POISON": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic"
     ],
     "batch:POISON_SERPENT_VENOM_DIPPED": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom"
     ],
     "batch:POISON_WYVERN_DIPPED": [
       "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_WYVERN_DIPPED"
     ],
     "batch:POISON_PURPLE_WORM_DIPPED": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_PURPLE_WORM_DIPPED"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_PURPLE_WORM_DIPPED",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison"
     ],
     "batch:FANGS_OF_THE_FIRE_SNAKE": [
       "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › FANGS_OF_THE_FIRE_SNAKE"
@@ -40175,7 +41018,8 @@
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › ALCH_ELIXIR_ENLARGE"
     ],
     "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": [
-      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY"
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SeluneBlessing_Spear"
     ],
     "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BLOODFEEDER_SCARLET_REMITTANCE_1",
@@ -42128,6 +42972,70 @@
           "field": "Description",
           "handle": "h5eb928ceg541bg41edg8dc6g0f26b72907cd",
           "text": "使用具有<LSTag Tooltip=\"Proficiency\">熟练项</LSTag>的武器发动远程攻击时，其<LSTag Tooltip=\"AttackRoll\">攻击掷骰</LSTag>会受到-[1]减值，但额外造成[2]伤害。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_Basic_Passive": {
+      "code": "new entry \"Toxin_Basic_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h02524745g3faeg4540g8aecg7b5794f4c41a;2\"\r\ndata \"Description\" \"h28f417e6g3ed9g495egb02fg105c2ad12208;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4,Poison)\"\r\ndata \"Properties\" \"IsHidden\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"AttackedWithPassiveSourceWeapon()\"\r\ndata \"StatsFunctors\" \"IF(not SavingThrow(Ability.Constitution, 11)):ApplyStatus(ALCH_TOXIN_BASIC_CONDITION,100,1, AdvantageOnPoisoned())\"",
+      "line": 3226,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h02524745g3faeg4540g8aecg7b5794f4c41a",
+          "text": "简易毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h28f417e6g3ed9g495egb02fg105c2ad12208",
+          "text": "受影响个体在自身回合结束时受到[1]，除非成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_SerpentVenom_Passive": {
+      "code": "new entry \"Toxin_SerpentVenom_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h7531476bgfb94g4e9cg8ab0gd28654b257ed;2\"\r\ndata \"Description\" \"h43726bacg78aeg4095g9bdega832a889aa6a;4\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6,Poison)\"\r\ndata \"Properties\" \"IsHidden\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"AttackedWithPassiveSourceWeapon()\"\r\ndata \"StatsFunctors\" \"IF(not SavingThrow(Ability.Constitution, 13)):ApplyStatus(ALCH_TOXIN_SERPENTVENOM_CONDITION,100,1, AdvantageOnPoisoned())\"",
+      "line": 3236,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h7531476bgfb94g4e9cg8ab0gd28654b257ed",
+          "text": "蛇毒毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h43726bacg78aeg4095g9bdega832a889aa6a",
+          "text": "受影响个体在自身回合结束时受到[1]，若成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>，则受到的伤害减半。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_Wyvern_Passive": {
+      "code": "new entry \"Toxin_Wyvern_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h8756c9d0gdbdeg459egbee0g61ea46ed9b4f;1\"\r\ndata \"Description\" \"h6ecf93d6gab2fg4f96gb2f9gc6139b281b70;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d8,Poison)\"\r\ndata \"Properties\" \"IsHidden\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"AttackedWithPassiveSourceWeapon()\"\r\ndata \"StatsFunctors\" \"IF(not SavingThrow(Ability.Constitution, 15)):ApplyStatus(ALCH_TOXIN_WYVERN_CONDITION,100,1, AdvantageOnPoisoned())\"",
+      "line": 3246,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h8756c9d0gdbdeg459egbee0g61ea46ed9b4f",
+          "text": "翼龙毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h6ecf93d6gab2fg4f96gb2f9gc6139b281b70",
+          "text": "受影响个体在自身回合结束时受到[1]，若成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>，则受到的伤害减半。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › Toxin_PurpleWorm_Passive": {
+      "code": "new entry \"Toxin_PurpleWorm_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"hdc5a159eg5cbbg4466gac36gf63b48e8acb6;2\"\r\ndata \"Description\" \"h25913176g1788g4a81g8990g411aa91f55b5;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d10,Poison)\"\r\ndata \"Properties\" \"IsHidden\"\r\ndata \"StatsFunctorContext\" \"OnDamage\"\r\ndata \"Conditions\" \"AttackedWithPassiveSourceWeapon()\"\r\ndata \"StatsFunctors\" \"IF(not SavingThrow(Ability.Constitution, 19)):ApplyStatus(ALCH_TOXIN_PURPLEWORM_CONDITION,100,1, AdvantageOnPoisoned())\"",
+      "line": 3256,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hdc5a159eg5cbbg4466gac36gf63b48e8acb6",
+          "text": "紫虫毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h25913176g1788g4a81g8990g411aa91f55b5",
+          "text": "受影响个体在自身回合结束时受到[1]，若成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>，则受到的伤害减半。"
         }
       ]
     },
@@ -46375,6 +47283,134 @@
         }
       ]
     },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_BASIC": {
+      "code": "new entry \"TOXIN_BASIC\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WEAPON_COATED_WITH_POISON\"\r\ndata \"DisplayName\" \"h63ab1481g071eg45f2ga3ecg8cf903b3cb71;1\"\r\ndata \"Description\" \"h4bdc2ff6g5c79g40f3g8ba2ga9f2208e7cc5;2\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4,Poison)\"\r\ndata \"Icon\" \"Item_GRN_Poison_vial_A\"\r\ndata \"SoundStart\" \"Misc_Status_SimpleToxin_Start\"\r\ndata \"SoundLoop\" \"Misc_Status_SimpleToxin_Loop\"\r\ndata \"SoundStop\" \"Misc_Status_SimpleToxin_Loop_Stop\"\r\ndata \"StackId\" \"TOXIN_BASIC\"\r\ndata \"TooltipDamage\" \"DealDamage(1d4,Poison)\"\r\ndata \"OnApplyFunctors\" \"AI_IGNORE:IF(WieldingWeapon('Dippable') and not WieldingWeapon('Torch')):ApplyEquipmentStatus(MainHand,ALCH_TOXIN_BASIC_DIPPED,100,10);AI_IGNORE:IF(WieldingWeapon('Dippable',true) and not WieldingWeapon('Torch',true)):ApplyEquipmentStatus(OffHand,ALCH_TOXIN_BASIC_DIPPED,100,10);AI_ONLY:ApplyStatus(SELF,AI_HELPER_DIPWEAPON_TOXIN_BASIC,100,4)\"\r\ndata \"ApplyEffect\" \"ecfb19b9-7bb7-4c2d-81f4-0e5c7981cf7e\"",
+      "line": 6655,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h63ab1481g071eg45f2ga3ecg8cf903b3cb71",
+          "text": "简易毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h4bdc2ff6g5c79g40f3g8ba2ga9f2208e7cc5",
+          "text": "造成一个额外的[1]。<br><br>成功通过一次难度等级11的体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>后，目标依然会受到一半的伤害。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_BASIC_DIPPED": {
+      "code": "new entry \"ALCH_TOXIN_BASIC_DIPPED\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DisplayName\" \"hf8dcbd52g7171g417dgbbfcgd4d0d1ab5a18;1\"\r\ndata \"Description\" \"h963f7342g73cfg42e3g8b5eg88aa3d474592;2\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4,Poison)\"\r\ndata \"Icon\" \"Item_GRN_Poison_vial_A\"\r\ndata \"SoundStart\" \"Misc_Status_SimpleToxin_Start\"\r\ndata \"SoundLoop\" \"Misc_Status_SimpleToxin_Loop\"\r\ndata \"SoundStop\" \"Misc_Status_SimpleToxin_Loop_Stop\"\r\ndata \"Boosts\" \"\"\r\ndata \"Passives\" \"Toxin_Basic_Passive\"\r\ndata \"TooltipDamage\" \"DealDamage(1d4,Poison)\"\r\ndata \"StatusEffect\" \"77346886-90a9-4d61-9114-1e82da750f24\"",
+      "line": 6671,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf8dcbd52g7171g417dgbbfcgd4d0d1ab5a18",
+          "text": "浸染毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h963f7342g73cfg42e3g8b5eg88aa3d474592",
+          "text": "目标在自身的下一回合结束时受到[1]，除非成功通过一次<LSTag Tooltip=\"DifficultyClass\">DC</LSTag>11的体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_SERPENTVENOM": {
+      "code": "new entry \"TOXIN_SERPENTVENOM\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WEAPON_COATED_WITH_POISON\"\r\ndata \"DisplayName\" \"hf26bf2b3g964eg44dbga2ccgebf64ffc0bcc;2\"\r\ndata \"Description\" \"hce06f665g0a40g4e89ga3ceg7075dc9ef349;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6,Poison)\"\r\ndata \"Icon\" \"Item_CONS_Poison_Serpent_Venom\"\r\ndata \"StackId\" \"TOXIN_SERPENTVENOM\"\r\ndata \"OnApplyFunctors\" \"AI_IGNORE:IF(WieldingWeapon('Dippable') and not WieldingWeapon('Torch')):ApplyEquipmentStatus(MainHand,TOXIN_SERPENTVENOM_DIPPED,100,10);AI_IGNORE:IF(WieldingWeapon('Dippable',true) and not WieldingWeapon('Torch',true)):ApplyEquipmentStatus(OffHand,TOXIN_SERPENTVENOM_DIPPED,100,10);AI_ONLY:ApplyStatus(SELF,AI_HELPER_DIPWEAPON_TOXIN_SERPENTVENOM,100,4)\"\r\ndata \"ApplyEffect\" \"de62d1c4-0747-4740-8aa7-61c17073beea\"",
+      "line": 6687,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf26bf2b3g964eg44dbga2ccgebf64ffc0bcc",
+          "text": "蛇毒毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "hce06f665g0a40g4e89ga3ceg7075dc9ef349",
+          "text": "造成一个额外的[1]。<br><br>成功通过一次难度等级13的体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>后，目标依然会受到一半的伤害。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_SERPENTVENOM_DIPPED": {
+      "code": "new entry \"TOXIN_SERPENTVENOM_DIPPED\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DisplayName\" \"h27f9f7fbg75b0g4772gbd40g64886793381a;3\"\r\ndata \"Description\" \"h95b9010dgfb5ag4945gba5bg6744d73c2cc9;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6,Poison)\"\r\ndata \"Icon\" \"Item_CONS_Poison_Serpent_Venom\"\r\ndata \"Boosts\" \"\"\r\ndata \"Passives\" \"Toxin_SerpentVenom_Passive\"\r\ndata \"TooltipDamage\" \"DealDamage(1d6,Poison)\"\r\ndata \"StatusEffect\" \"3572c6f4-fe19-467b-8107-98cb24fb1f93\"",
+      "line": 6699,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h27f9f7fbg75b0g4772gbd40g64886793381a",
+          "text": "浸染蛇毒毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h95b9010dgfb5ag4945gba5bg6744d73c2cc9",
+          "text": "目标在自身的下一回合结束时受到[1]，除非成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_WYVERN": {
+      "code": "new entry \"TOXIN_WYVERN\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WEAPON_COATED_WITH_POISON\"\r\ndata \"DisplayName\" \"h8dd30c57gd4e1g4908gaf30g376c206dffb0;1\"\r\ndata \"Description\" \"h5274d37bg3e2fg4671ga832g77aa015c7c82;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d8,Poison)\"\r\ndata \"Icon\" \"Item_GRN_Poison_vial_D_Sheathe\"\r\ndata \"SoundStart\" \"Misc_Status_WyvernToxin_Start\"\r\ndata \"StackId\" \"TOXIN_WYVERN\"\r\ndata \"OnApplyFunctors\" \"AI_IGNORE:IF(WieldingWeapon('Dippable') and not WieldingWeapon('Torch')):ApplyEquipmentStatus(MainHand,TOXIN_WYVERN_DIPPED,100,10);AI_IGNORE:IF(WieldingWeapon('Dippable',true) and not WieldingWeapon('Torch',true)):ApplyEquipmentStatus(OffHand,TOXIN_WYVERN_DIPPED,100,10);AI_ONLY:ApplyStatus(SELF,AI_HELPER_DIPWEAPON_TOXIN_WYVERN,100,4)\"\r\ndata \"ApplyEffect\" \"bf82daaa-8ac4-4e63-8fc5-605bc595145c\"",
+      "line": 6712,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h8dd30c57gd4e1g4908gaf30g376c206dffb0",
+          "text": "翼龙毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h5274d37bg3e2fg4671ga832g77aa015c7c82",
+          "text": "造成一个额外的[1]。<br><br>成功通过一次难度等级15的体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>后，目标依然会受到一半的伤害。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_WYVERN_DIPPED": {
+      "code": "new entry \"TOXIN_WYVERN_DIPPED\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DisplayName\" \"hb690ed74gcffdg4c7fgbc74ga5ccc8be3650;2\"\r\ndata \"Description\" \"h4641e47bgf9eeg4827g9772g676ed889fb83;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d8,Poison)\"\r\ndata \"Icon\" \"Item_GRN_Poison_vial_D_Sheathe\"\r\ndata \"StatusEffectOverride\" \"fac77ca7-ab23-4bf8-a767-1bc89bc713e8\"\r\ndata \"Boosts\" \"\"\r\ndata \"Passives\" \"Toxin_Wyvern_Passive\"\r\ndata \"TooltipDamage\" \"DealDamage(1d8,Poison)\"\r\ndata \"StatusEffect\" \"57718387-c137-46c2-95c4-9f2bae52dea6\"",
+      "line": 6725,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb690ed74gcffdg4c7fgbc74ga5ccc8be3650",
+          "text": "浸染翼龙毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h4641e47bgf9eeg4827g9772g676ed889fb83",
+          "text": "目标在自身的下一回合结束时受到[1]，除非成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_PURPLEWORM": {
+      "code": "new entry \"TOXIN_PURPLEWORM\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WEAPON_COATED_WITH_POISON\"\r\ndata \"DisplayName\" \"hf7952da7gee54g48fdg8f17g84ab33e3e4d6;2\"\r\ndata \"Description\" \"hb46fd135g91cfg4143gb6afgd25c0e656f30;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d10,Poison)\"\r\ndata \"Icon\" \"Item_CONS_Poison_Purple_Worm\"\r\ndata \"StackId\" \"TOXIN_PURPLEWORM\"\r\ndata \"OnApplyFunctors\" \"AI_IGNORE:IF(WieldingWeapon('Dippable') and not WieldingWeapon('Torch')):ApplyEquipmentStatus(MainHand,TOXIN_PURPLEWORM_DIPPED,100,10);AI_IGNORE:IF(WieldingWeapon('Dippable',true) and not WieldingWeapon('Torch',true)):ApplyEquipmentStatus(OffHand,TOXIN_PURPLEWORM_DIPPED,100,10);AI_ONLY:IF(not HasStatus('DIPPED_FIRE',GetActiveWeapon())):ApplyStatus(SELF,AI_HELPER_DIPWEAPON_TOXIN_PURPLE_WORM,100,4)\"\r\ndata \"ApplyEffect\" \"262a1738-2c61-4d64-92b4-a3fd683bda55\"",
+      "line": 6739,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf7952da7gee54g48fdg8f17g84ab33e3e4d6",
+          "text": "紫虫毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "hb46fd135g91cfg4143gb6afgd25c0e656f30",
+          "text": "造成一个额外的[1]。<br><br>成功通过一次难度等级19的体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>后，目标依然会受到一半的伤害。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › TOXIN_PURPLEWORM_DIPPED": {
+      "code": "new entry \"TOXIN_PURPLEWORM_DIPPED\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DisplayName\" \"h4b2ac37eged7fg4059g9629g019ff9ec1a4e;3\"\r\ndata \"Description\" \"h7ecc348cgd74eg4d4ag93f7g46eaaba408f3;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d10,Poison)\"\r\ndata \"Icon\" \"Item_CONS_Poison_Purple_Worm\"\r\ndata \"Boosts\" \"\"\r\ndata \"Passives\" \"Toxin_PurpleWorm_Passive\"\r\ndata \"TooltipDamage\" \"DealDamage(1d10,Poison)\"\r\ndata \"StatusEffect\" \"017c39e6-f54d-4b54-a5d2-55631a0cc120\"",
+      "line": 6751,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h4b2ac37eged7fg4059g9629g019ff9ec1a4e",
+          "text": "浸染紫虫毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h7ecc348cgd74eg4d4ag93f7g46eaaba408f3",
+          "text": "目标在自身的下一回合结束时受到[1]，除非成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>。"
+        }
+      ]
+    },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › ALCH_TOXIN_BASIC_CONDITION": {
       "code": "new entry \"ALCH_TOXIN_BASIC_CONDITION\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h61dfe984g54c4g41a5g9e23g16d62f26bede;1\"\r\ndata \"Description\" \"h801b5553g18d9g4061g8883g0f02badd054e;2\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4,Poison)\"\r\ndata \"Icon\" \"Status_Poisoned\"\r\ndata \"SoundStart\" \"Misc_Status_SimpleToxin_Start\"\r\ndata \"SoundLoop\" \"Misc_Status_SimpleToxin_Loop\"\r\ndata \"SoundStop\" \"Misc_Status_SimpleToxin_Loop_Stop\"\r\ndata \"TickType\" \"EndTurn\"\r\ndata \"TickFunctors\" \"DealDamage(1d4,Poison)\"\r\ndata \"StatusPropertyFlags\" \"InitiateCombat\"\r\ndata \"StatusGroups\" \"SG_Condition;SG_Poisoned\"\r\ndata \"ApplyEffect\" \"f9aeb44f-0f1a-4665-abc3-14b8fddb280c\"\r\ndata \"StatusEffect\" \"5d6e5142-05d5-48e5-9628-ea8c09ad7908\"",
       "line": 6764,
@@ -46455,6 +47491,22 @@
         }
       ]
     },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_WYVERN": {
+      "code": "new entry \"POISON_WYVERN\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WEAPON_COATED_WITH_POISON\"\r\ndata \"DisplayName\" \"h12922080g4409g4740gae3fg902f4abba199;1\"\r\ndata \"Description\" \"h06cdfb98gc837g4f72ga862gd8246e66370a;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d8,Poison)\"\r\ndata \"Icon\" \"Item_CONS_Poison_Wyvern\"\r\ndata \"SoundStart\" \"Misc_Status_Poison_MO\"\r\ndata \"OnApplyFunctors\" \"IF(WieldingWeapon('Dippable') and not WieldingWeapon('Torch')):ApplyEquipmentStatus(MainHand,POISON_WYVERN_DIPPED,100,3);IF(WieldingWeapon('Dippable',true) and not WieldingWeapon('Torch',true)):ApplyEquipmentStatus(OffHand,POISON_WYVERN_DIPPED,100,3);AI_ONLY:ApplyStatus(SELF,AI_HELPER_DIPWEAPON,100,1)\"",
+      "line": 6881,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h12922080g4409g4740gae3fg902f4abba199",
+          "text": "翼龙毒素"
+        },
+        {
+          "field": "Description",
+          "handle": "h06cdfb98gc837g4f72ga862gd8246e66370a",
+          "text": "目标必须成功通过一次体质<LSTag Tooltip=\"SavingThrow\">豁免检定</LSTag>，否则会受到[1]。若豁免成功，则目标只会承受一半的普通伤害。"
+        }
+      ]
+    },
     "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED": {
       "code": "new entry \"POISON_SERPENT_VENOM_DIPPED\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DisplayName\" \"h4cd3dad1ge75fg4fbeg8fb3gd72d400a5642;2\"\r\ndata \"Description\" \"h8ce5655dg35d9g42cdgaa9fg3de2d4875815;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6,Poison)\"\r\ndata \"Icon\" \"Item_CONS_Poison_Serpent_Venom\"\r\ndata \"Boosts\" \"WeaponDamage(2d6,Poison)\"",
       "line": 6903,
@@ -46531,6 +47583,22 @@
         {
           "field": "Description",
           "handle": "h8a1c7806ga993g47ebgbf1cg30f2714f7e59",
+          "text": "生物的武器拥有魔力，其攻击投掷和伤害掷骰获得+3加值。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › OIL_OF_SHARPNESS": {
+      "code": "new entry \"OIL_OF_SHARPNESS\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h8f91adc8g4f8cg4111g8f9fg9b492f366610;1\"\r\ndata \"Description\" \"hdf42baf2g567dg4a52g81afge86c86bebf48;2\"\r\ndata \"StackId\" \"OIL_OF_SHARPNESS\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator\"\r\ndata \"OnApplyFunctors\" \"IF(WieldingWeapon('Melee') and WieldingWeapon('Dippable')):ApplyEquipmentStatus(MainHand, OIL_OF_SHARPNESS_MELEE,100,-1);IF(WieldingWeapon('Melee', true) and WieldingWeapon('Dippable', true)):ApplyEquipmentStatus(OffHand, OIL_OF_SHARPNESS_MELEE,100,-1);IF(WieldingWeapon('Ammunition') and WieldingWeapon('Dippable')):ApplyEquipmentStatus(MainHand, OIL_OF_SHARPNESS_RANGED,100,-1);\"\r\ndata \"ApplyEffect\" \"6da6351a-c27c-4905-b3e0-a7f5ca004469\"",
+      "line": 6989,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h8f91adc8g4f8cg4111g8f9fg9b492f366610",
+          "text": "锐利之油"
+        },
+        {
+          "field": "Description",
+          "handle": "hdf42baf2g567dg4a52g81afge86c86bebf48",
           "text": "生物的武器拥有魔力，其攻击投掷和伤害掷骰获得+3加值。"
         }
       ]
@@ -46741,6 +47809,157 @@
           "field": "DisplayName",
           "handle": "h75474c67g2252g4365g95cdgb4c26eafa6d6",
           "text": "雷鸣波卷轴",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Consumable": {
+      "code": "new entry \"_Consumable\"\r\ntype \"Object\"\r\nusing \"_BaseItem\"\r\ndata \"ValueRounding\" \"1\"\r\ndata \"ValueOverride\" \"1\"\r\ndata \"Weight\" \"0.2\"\r\ndata \"Vitality\" \"1\"\r\ndata \"InventoryTab\" \"Consumable\"\r\ndata \"BludgeoningResistance\" \"Vulnerable\"",
+      "line": 3149,
+      "texts": []
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Potion": {
+      "code": "new entry \"_Potion\"\r\ntype \"Object\"\r\nusing \"_Consumable\"\r\ndata \"ValueUUID\" \"1f40e7a6-fb87-41ab-9da9-282a359b7e89\"\r\ndata \"ValueRounding\" \"1\"\r\ndata \"ValueOverride\" \"\"\r\ndata \"Weight\" \"0.1\"\r\ndata \"Vitality\" \"1\"\r\ndata \"InventoryTab\" \"Consumable\"\r\ndata \"UseCosts\" \"BonusActionPoint:1\"\r\ndata \"ItemUseType\" \"Potion\"\r\ndata \"UseConditions\" \"not IsSummonWithoutMouth()\"",
+      "line": 5417,
+      "texts": []
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_Oil_Of_Sharpness": {
+      "code": "new entry \"OBJ_Oil_Of_Sharpness\"\r\ntype \"Object\"\r\nusing \"_Potion\"\r\ndata \"RootTemplate\" \"84eedc44-3b1b-49c4-9417-9e5a99ea6e56\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"MinLevel\" \"7\"",
+      "line": 5609,
+      "templateStatuses": [
+        {
+          "uuid": "84eedc44-3b1b-49c4-9417-9e5a99ea6e56",
+          "status": "OIL_OF_SHARPNESS",
+          "offset": 9758830,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h9009b426g61c0g468bgb975gb42bbcdb594a",
+          "text": "锐利之油",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hbecfc735gb31fg4d5egbfa6ga2094dade542",
+          "text": "微小的银屑为这种清澈的凝胶状物质增添了一些不均匀的闪光。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Poison": {
+      "code": "new entry \"_Poison\"\r\ntype \"Object\"\r\nusing \"_BaseItem\"\r\ndata \"ValueUUID\" \"d6378d27-882e-4b51-aee6-31e999ea1d81\"\r\ndata \"ValueRounding\" \"1\"\r\ndata \"Weight\" \"0.2\"\r\ndata \"Vitality\" \"1\"\r\ndata \"InventoryTab\" \"Magical\"\r\ndata \"UseCosts\" \"BonusActionPoint:1\"\r\ndata \"ItemUseType\" \"Potion\"\r\ndata \"PoisonResistance\" \"Immune\"\r\ndata \"PsychicResistance\" \"Immune\"\r\ndata \"UseConditions\" \"HasCoatableWeapon()\"",
+      "line": 5732,
+      "texts": []
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic": {
+      "code": "new entry \"Solution_Toxin_Basic\"\r\ntype \"Object\"\r\nusing \"_Poison\"\r\ndata \"RootTemplate\" \"8b5f7965-6cd1-42c1-8449-c6562a270ad9\"\r\ndata \"ValueLevel\" \"2\"\r\ndata \"ValueUUID\" \"d6378d27-882e-4b51-aee6-31e999ea1d81\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 5756,
+      "templateStatuses": [
+        {
+          "uuid": "8b5f7965-6cd1-42c1-8449-c6562a270ad9",
+          "status": "TOXIN_BASIC",
+          "offset": 9896223,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h9a28c230ge2f2g4648g8c59g76650186008e",
+          "text": "简易毒素",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h72c8091ega2a0g4ed4g928fgcf3c3d7e8396",
+          "text": "这种毒素的翠绿色调异常鲜艳、凶险万分，宛如阳光照射下的沼泽。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom": {
+      "code": "new entry \"OBJ_SerpentVenom\"\r\ntype \"Object\"\r\nusing \"_Poison\"\r\ndata \"RootTemplate\" \"b0385b93-f525-4740-8126-471a76fa31a2\"\r\ndata \"ValueLevel\" \"4\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 5773,
+      "templateStatuses": [
+        {
+          "uuid": "b0385b93-f525-4740-8126-471a76fa31a2",
+          "status": "TOXIN_SERPENTVENOM",
+          "offset": 10760604,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hcae89a1ag5d66g4a89g8e0cgcd9743d8d8d3",
+          "text": "蛇牙毒素",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h70056913g4386g4a71g837agb9ae1f1d6f01",
+          "text": "从政治暗杀到婚姻关系破裂，这种毒药包你马到成功。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_WyvernPoison": {
+      "code": "new entry \"OBJ_WyvernPoison\"\r\ntype \"Object\"\r\nusing \"_Poison\"\r\ndata \"RootTemplate\" \"eca393b0-3f8e-4862-814b-9e236a0d4129\"\r\ndata \"ValueLevel\" \"6\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 5784,
+      "templateStatuses": [
+        {
+          "uuid": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+          "status": "POISON_WYVERN",
+          "offset": 12170380,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "uuid": "eca393b0-3f8e-4862-814b-9e236a0d4129",
+          "status": "TOXIN_WYVERN",
+          "offset": 4626975,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha23f7c1ag443ag476bg807cg058e02a648c4",
+          "text": "翼龙毒素",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h24228284g8d08g494ega9f7gbe0962d286a3",
+          "text": "小瓶里的毒素就像水银一般变幻莫测，保证能赐予你一个快速又愉快的死亡。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison": {
+      "code": "new entry \"OBJ_PurpleWormPoison\"\r\ntype \"Object\"\r\nusing \"_Poison\"\r\ndata \"RootTemplate\" \"56e531e9-78e4-430b-bc98-611c1b1ccd08\"\r\ndata \"ValueLevel\" \"9\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 5795,
+      "templateStatuses": [
+        {
+          "uuid": "56e531e9-78e4-430b-bc98-611c1b1ccd08",
+          "status": "TOXIN_PURPLEWORM",
+          "offset": 8647184,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha5fba5ccgae1bg4ff7gbc57g80b4527556da",
+          "text": "紫虫毒素",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h8f55ad9fg0bf2g4df4gaa43gd588763d1bef",
+          "text": "这种毒药足够强大，即使是针尖大小的一滴也能让大脑陷入神游，将毛细血管变成枯萎干瘪的管道。",
           "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
         }
       ]
@@ -48713,6 +49932,38 @@
         }
       ]
     },
+    "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SeluneBlessing_Spear": {
+      "code": "new entry \"MAG_SHA_SeluneBlessing_Spear\"\r\ntype \"Weapon\"\r\nusing \"WPN_Spear_2\"\r\ndata \"RootTemplate\" \"2eeabe97-8f29-4f4f-827e-6cfcd8fd1779\"\r\ndata \"ValueUUID\" \"d24c441f-7ebe-4229-8522-cf34c257ff20\"\r\ndata \"Rarity\" \"Legendary\"\r\ndata \"GameSize\" \"Large\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(3);WeaponProperty(Magical)\"\r\ndata \"Boosts\" \"UnlockSpell(Target_SHA_SelunesBlessing_Moonbeam);UnlockSpell(Target_SHA_SeluneBlessing_Moonfire)\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Rush_SpringAttack);UnlockSpell(Target_CripplingStrike)\"\r\ndata \"PassivesOnEquip\" \"MAG_SHA_SeluneBlessing_Spear_Passive;Darkvision\"",
+      "line": 144,
+      "templateStatuses": [
+        {
+          "uuid": "2eeabe97-8f29-4f4f-827e-6cfcd8fd1779",
+          "status": "MAG_SELUNE_SPEAR_MOONBEAM_MAGIC_ITEM",
+          "offset": 2955703,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "uuid": "2eeabe97-8f29-4f4f-827e-6cfcd8fd1779",
+          "status": "MAG_SELUNE_SPEAR_MOONFIRE_MAGIC_ITEM",
+          "offset": 2955740,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h02fe9d0fgd894g4e7fgb6e3ga80885a505dc",
+          "text": "塞伦涅的暗夜短矛",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h633e3006g0051g4141g92c5g67d8c74effb4",
+          "text": "\"塞伦涅女神的其中一个称号，月之少女，经常会在神职人员之中引起辩论。常规的符号学必然会否认童真的假设。说得再直白一点，根据上下文推断，'少女'这个词本身就带有某种含糊的内涵。那月亮女士呢？它也保留了这种头韵。\" —— 玛格丽·亨德普拉姆",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SharBlessing_Spear": {
       "code": "new entry \"MAG_SHA_SharBlessing_Spear\"\r\ntype \"Weapon\"\r\nusing \"WPN_Spear_2\"\r\ndata \"RootTemplate\" \"61f31bf6-47ec-41e1-9385-2f6c26facc87\"\r\ndata \"ValueUUID\" \"d24c441f-7ebe-4229-8522-cf34c257ff20\"\r\ndata \"Rarity\" \"Legendary\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(3);WeaponProperty(Magical)\"\r\ndata \"Boosts\" \"UnlockSpell(Target_SHA_SharsBlessing_Darkness)\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Rush_SpringAttack);UnlockSpell(Target_CripplingStrike);UnlockSpell(Target_SHA_Apprentice_DaggerOfShar_Spell)\"\r\ndata \"PassivesOnEquip\" \"MAG_SHA_SharBlessing_Spear_Passive;MAG_Shadow_BlindImmunity_Ring_Passive\"\r\ndata \"StatusOnEquip\" \"MAG_SHA_SHAR_BLESSING_SAVING_THROW_ADVANTAGE_TECHNICAL\"",
       "line": 156,
@@ -49252,6 +50503,22 @@
         }
       ]
     },
+    "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ALCH_OIL_DAMAGEATTACKBUFF": {
+      "code": "new entry \"ALCH_OIL_DAMAGEATTACKBUFF\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WEAPON_COATED_WITH_POISON\"\r\ndata \"DisplayName\" \"hbab8c0beg6874g48ddgaa1dg59c43c4a5e38;2\"\r\ndata \"Description\" \"ha0f9ff80gac5fg4bd5g9641gc9bce2204dc8;4\"\r\ndata \"DescriptionParams\" \"1\"\r\ndata \"Icon\" \"Item_CONS_Potion_Immortality_A\"\r\ndata \"StackId\" \"ALCH_OIL_DAMAGEATTACKBUFF\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator\"\r\ndata \"OnApplyFunctors\" \"IF(WieldingWeapon('Dippable') and not WieldingWeapon('Torch')):ApplyEquipmentStatus(MainHand,ALCH_OIL_DAMAGEATTACKBUFF_DIPPED,100,10);IF(WieldingWeapon('Dippable',true) and not WieldingWeapon('Torch',true)):ApplyEquipmentStatus(OffHand,ALCH_OIL_DAMAGEATTACKBUFF_DIPPED,100,10);AI_ONLY:ApplyStatus(SELF,AI_HELPER_DIPWEAPON_OIL_DAMAGEATTACKBUFF,100,4)\"\r\ndata \"ApplyEffect\" \"abb6d445-5db6-4b1d-be49-31336506e1de\"\r\ndata \"StatusEffect\" \"\"",
+      "line": 8164,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hbab8c0beg6874g48ddgaa1dg59c43c4a5e38",
+          "text": "魔法珩磨油"
+        },
+        {
+          "field": "Description",
+          "handle": "ha0f9ff80gac5fg4bd5g9641gc9bce2204dc8",
+          "text": "涂抹过这种奥术油的武器造成的伤害以及<LSTag Tooltip=\"AttackRoll\">攻击掷骰</LSTag>获得一个+[1]的加值。武器变为魔法武器，可以对免疫非魔法攻击的生物造成伤害。"
+        }
+      ]
+    },
     "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": {
       "code": "new entry \"ALCH_OIL_DAMAGEATTACKBUFF_DIPPED\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DisplayName\" \"h73c0ef0eg89bdg4654g9366g4ec0e0f05b0a;4\"\r\ndata \"Description\" \"hb45d9c10gd949g4a36ga169g01bd175336c9;3\"\r\ndata \"DescriptionParams\" \"1\"\r\ndata \"Icon\" \"Item_CONS_Potion_Immortality_A\"\r\ndata \"StatusEffectOverride\" \"\"\r\ndata \"Boosts\" \"WeaponEnchantment(1); CharacterWeaponDamage(1);WeaponProperty(Magical)\"\r\ndata \"StatusGroups\" \"SG_WeaponCoating\"\r\ndata \"StatusEffect\" \"640a261b-d2cc-4a66-bbf6-c964bcb18648\"",
       "line": 8178,
@@ -49344,6 +50611,58 @@
           "field": "DisplayName",
           "handle": "h6a1689f8g7dc7g491eg8a47g1ecb063ebda9",
           "text": "心灵遥控卷轴",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/SharedDev/Stats/Generated/Data/Object.txt › ALCH_Solution_Elixir_Enlarge": {
+      "code": "new entry \"ALCH_Solution_Elixir_Enlarge\"\r\ntype \"Object\"\r\nusing \"_Potion\"\r\ndata \"RootTemplate\" \"0aacb1f9-116a-45ec-9b0c-cb436301d4b2\"\r\ndata \"ValueLevel\" \"2\"\r\ndata \"ValueUUID\" \"d6378d27-882e-4b51-aee6-31e999ea1d81\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Priority\" \"1\"\r\ndata \"MinLevel\" \"1\"",
+      "line": 1717,
+      "templateStatuses": [
+        {
+          "uuid": "0aacb1f9-116a-45ec-9b0c-cb436301d4b2",
+          "status": "ALCH_ELIXIR_ENLARGE",
+          "offset": 2623598,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h72d9e31fg5454g48ddga56bgf9de4de61ac7",
+          "text": "巨像灵药",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h18d24aa1g07a9g45c6g95e9gdec3d60b6eca",
+          "text": "吸入这种灵药的一瞬间，你的腹部似乎都胀了起来，就连后背的肌肉似乎也变成了千锤百炼的钢板。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/SharedDev/Stats/Generated/Data/Object.txt › ALCH_Solution_Oil_DamageAttackBuff": {
+      "code": "new entry \"ALCH_Solution_Oil_DamageAttackBuff\"\r\ntype \"Object\"\r\nusing \"_Potion\"\r\ndata \"RootTemplate\" \"955d3880-3d10-4fb5-845b-96b6b52aef9a\"\r\ndata \"ValueLevel\" \"2\"\r\ndata \"ValueUUID\" \"d6378d27-882e-4b51-aee6-31e999ea1d81\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Priority\" \"1\"\r\ndata \"MinLevel\" \"1\"\r\ndata \"UseConditions\" \"HasCoatableWeapon()\"",
+      "line": 1860,
+      "templateStatuses": [
+        {
+          "uuid": "955d3880-3d10-4fb5-845b-96b6b52aef9a",
+          "status": "ALCH_OIL_DAMAGEATTACKBUFF",
+          "offset": 3907537,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h5328ed09g6785g4646gb6ebgdf29afb2ee1a",
+          "text": "稀释的锐利之油",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h955e7e61g57e9g42fbg9d35g899dd8177e28",
+          "text": "闪光的晶体微粒悬浮在浑浊的油脂里，其中潜藏的奥术能量让它发出了嗡嗡声。",
           "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
         }
       ]
@@ -51933,6 +53252,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Gloves": {
       "code": "new entry \"MAG_Monk_Magic_Gloves\"\r\ntype \"Armor\"\r\nusing \"_Hand_Magic\"\r\ndata \"RootTemplate\" \"3e088120-9a4f-4e94-9d1e-23fae8616cd4\"\r\ndata \"ValueUUID\" \"a229f048-70b0-4b0c-88cb-29b5c6bdb2d0\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_Monk_Magic_Gloves_Passive\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"Priority\" \"1\"\r\ndata \"Unique\" \"1\"\r\ndata \"MinLevel\" \"1\"",
       "line": 1253,
+      "templateStatuses": [
+        {
+          "uuid": "3e088120-9a4f-4e94-9d1e-23fae8616cd4",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2572666,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -52185,6 +53512,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › UNI_ARM_OfArchery_Gloves": {
       "code": "new entry \"UNI_ARM_OfArchery_Gloves\"\r\ntype \"Armor\"\r\nusing \"ARM_Gloves_Leather\"\r\ndata \"RootTemplate\" \"6d84b9e5-e9e4-477c-8d5b-a3f232a4415a\"\r\ndata \"ValueUUID\" \"f0e7be35-8be4-483d-afa8-dc9a104ea758\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_OfArchery_Gloves_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 2180,
+      "templateStatuses": [
+        {
+          "uuid": "6d84b9e5-e9e4-477c-8d5b-a3f232a4415a",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 3527304,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53020,6 +54355,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Finesse_Longsword": {
       "code": "new entry \"MAG_Finesse_Longsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"56a7539c-7c5c-4c44-b8e0-5ff2e5beb4e9\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_PommelStrike);UnlockSpell(Target_Slash_New);UnlockSpell(Rush_SpringAttack);UnlockSpell(Zone_Mag_WeaponAction_RazorGale)\"\r\ndata \"Unique\" \"1\"\r\ndata \"Weapon Properties\" \"Versatile;Melee;Dippable;Finesse\"",
       "line": 184,
+      "templateStatuses": [
+        {
+          "uuid": "56a7539c-7c5c-4c44-b8e0-5ff2e5beb4e9",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2772544,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53176,6 +54519,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Githborn_Mindcrusher_Greatsword": {
       "code": "new entry \"MAG_Githborn_Mindcrusher_Greatsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greatsword_Gith\"\r\ndata \"RootTemplate\" \"523a959d-4101-4beb-9a8e-276c3f687c02\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_PommelStrike);UnlockSpell(Target_Slash_New);UnlockSpell(Zone_Cleave);UnlockSpell(Target_MAG_WeaponAction_Mindcrush)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive;MAG_InitiativeBonus_2_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 270,
+      "templateStatuses": [
+        {
+          "uuid": "523a959d-4101-4beb-9a8e-276c3f687c02",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2742355,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53194,6 +54545,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Githborn_TelekineticBolt_HeavyCrossbow": {
       "code": "new entry \"MAG_Githborn_TelekineticBolt_HeavyCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow_1\"\r\ndata \"RootTemplate\" \"b11756a8-519a-406c-be36-c3603c3edae1\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Projectile_PiercingShot);UnlockSpell(Shout_SteadyRangedCrossbow);UnlockSpell(Shout_MAG_WeaponAction_TelekineticBolt)\"\r\ndata \"Unique\" \"1\"",
       "line": 280,
+      "templateStatuses": [
+        {
+          "uuid": "b11756a8-519a-406c-be36-c3603c3edae1",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 3414777,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53662,6 +55021,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Spellbreaker_Battleaxe": {
       "code": "new entry \"MAG_Spellbreaker_Battleaxe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Battleaxe_1\"\r\ndata \"RootTemplate\" \"c77553e2-f192-4835-baa9-bdfb63521532\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Zone_Cleave);UnlockSpell(Target_Slash_New);UnlockSpell(Target_CripplingStrike);UnlockSpell(Target_MAG_WeaponAction_SilencingBlade)\"\r\ndata \"PassivesOnEquip\" \"MAG_Spellbreaker_Battleaxe_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 612,
+      "templateStatuses": [
+        {
+          "uuid": "c77553e2-f192-4835-baa9-bdfb63521532",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 3555634,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53680,6 +55047,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_OfRupture_Rapier": {
       "code": "new entry \"MAG_OfRupture_Rapier\"\r\ntype \"Weapon\"\r\nusing \"WPN_Rapier_1\"\r\ndata \"RootTemplate\" \"2d55309e-52ab-4270-9211-e432e4d8fc59\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_OpeningAttack);UnlockSpell(Target_PiercingThrust);UnlockSpell(Target_HinderingSmash);UnlockSpell(Target_MAG_WeaponAction_SearingBlood)\"\r\ndata \"Unique\" \"1\"",
       "line": 621,
+      "templateStatuses": [
+        {
+          "uuid": "2d55309e-52ab-4270-9211-e432e4d8fc59",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2436849,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53734,6 +55109,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Revitalizing_Warpick": {
       "code": "new entry \"MAG_Revitalizing_Warpick\"\r\ntype \"Weapon\"\r\nusing \"WPN_WarPick_1\"\r\ndata \"RootTemplate\" \"1a0860bf-aa35-4ac4-b98b-2f9fb04426bd\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_CripplingStrike);UnlockSpell(Target_PiercingThrust);UnlockSpell(Target_HinderingSmash);UnlockSpell(Target_MAG_WeaponAction_RevitalizingStrike)\"\r\ndata \"Unique\" \"1\"",
       "line": 663,
+      "templateStatuses": [
+        {
+          "uuid": "1a0860bf-aa35-4ac4-b98b-2f9fb04426bd",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2324084,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53752,6 +55135,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Dawn_Morningstar": {
       "code": "new entry \"MAG_Dawn_Morningstar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Morningstar_1\"\r\ndata \"RootTemplate\" \"907df6ab-93ab-4f51-bf57-ac767d48e382\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"BoostsOnEquipMainHand\" \"UnlockSpell(Target_HeartStopper);UnlockSpell(Target_ConcussiveSmash);UnlockSpell(Target_MAG_WeaponAction_FlashingDawn)\"\r\ndata \"Unique\" \"1\"",
       "line": 679,
+      "templateStatuses": [
+        {
+          "uuid": "907df6ab-93ab-4f51-bf57-ac767d48e382",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 3180555,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -53908,6 +55299,14 @@
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_Harold_HeavyCrossbow": {
       "code": "new entry \"MAG_BG_Harold_HeavyCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow_2\"\r\ndata \"RootTemplate\" \"22bf3680-a37f-4a04-b036-2865805f3d60\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_BG_Harold_HeavyCrossbow_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 791,
+      "templateStatuses": [
+        {
+          "uuid": "22bf3680-a37f-4a04-b036-2865805f3d60",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2378369,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -55535,6 +56934,22 @@
         }
       ]
     },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MOO_BLOODPOTION_TIEFLING": {
+      "code": "new entry \"MOO_BLOODPOTION_TIEFLING\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hc52fa9e3ge034g4256gab78gab26adc24bb3;2\"\r\ndata \"Description\" \"hb1b92c6bgd559g4fc6g9e1cg13afa2921bc2;1\"\r\ndata \"Icon\" \"statIcons_BloodPotion\"\r\ndata \"StackId\" \"MOO_BLOODPOTION_TIEFLING\"\r\ndata \"StackType\" \"Overwrite\"\r\ndata \"Boosts\" \"UnlockSpell(Shout_MOO_BloodPotion_Thaumaturgy);UnlockSpell(Shout_MOO_BloodPotion_HellishRebuke);UnlockSpell(Shout_MOO_BloodPotion_Flameblade);UnlockSpell(Zone_MOO_BloodPotion_BurningHands);\"\r\ndata \"ApplyEffect\" \"bd3c1d13-92f4-40dc-91a0-a8450ec2be75\"",
+      "line": 6034,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hc52fa9e3ge034g4256gab78gab26adc24bb3",
+          "text": "邪魔活力"
+        },
+        {
+          "field": "Description",
+          "handle": "hb1b92c6bgd559g4fc6g9e1cg13afa2921bc2",
+          "text": "受影响个体可以召唤魔鬼的神秘力量，在下一次<LSTag Tooltip=\"LongRest\">长休</LSTag>前各施展一次<LSTag Type=\"Spell\" Tooltip=\"Shout_Thaumaturgy\">奇术</LSTag>、<LSTag Type=\"Spell\" Tooltip=\"Shout_HellishRebuke\">炼狱叱喝</LSTag>、<LSTag Type=\"Spell\" Tooltip=\"Zone_BurningHands\">燃烧之手</LSTag>以及<LSTag Type=\"Spell\" Tooltip=\"Shout_FlameBlade\">火焰刀</LSTag>。"
+        }
+      ]
+    },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_THUNDER_REVERBERATION": {
       "code": "new entry \"MAG_THUNDER_REVERBERATION\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h5f13f6bag4a66g499dga57dg5351662d30b5;2\"\r\ndata \"Description\" \"hc46be560g7bbcg4f89gbfc8g385b958bd8b8;6\"\r\ndata \"DescriptionParams\" \"5;DealDamage(1d4, Thunder)\"\r\ndata \"Icon\" \"GenericIcon_Intent_Debuff\"\r\ndata \"SoundStart\" \"MAG_Status_Boost_Thunder_Reverberation\"\r\ndata \"StackId\" \"MAG_THUNDER_REVERBERATION\"\r\ndata \"StackType\" \"Additive\"\r\ndata \"Boosts\" \"RollBonus(SavingThrow, -1, Strength) ;RollBonus(SavingThrow, -1, Dexterity); RollBonus(SavingThrow, -1, Constitution)\"\r\ndata \"Passives\" \"MAG_Thunder_Reverberation;MAG_Thunder_Reverberation_Blast\"\r\ndata \"TooltipSave\" \"Dexterity\"\r\ndata \"StatusPropertyFlags\" \"MultiplyEffectsByDuration\"\r\ndata \"ApplyEffect\" \"80e5c40d-531d-4aa2-8b2c-3eb4dc645892\"",
       "line": 6142,
@@ -55773,6 +57188,32 @@
       "code": "new entry \"MAG_DIPPED_POISON_BROODMOTHERS_REVENGE\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"DIPPED_POISON\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6,Poison)\"\r\ndata \"Boosts\" \"WeaponDamage(1d6, Poison)\"",
       "line": 13021,
       "texts": []
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › OBJ_BloodPotion_Tiefling": {
+      "code": "new entry \"OBJ_BloodPotion_Tiefling\"\r\ntype \"Object\"\r\nusing \"_Potion\"\r\ndata \"RootTemplate\" \"9cd26812-b428-45be-9fa9-8ef55856c52b\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"UseConditions\" \"not IsSummonWithoutMouth()\"",
+      "line": 425,
+      "templateStatuses": [
+        {
+          "uuid": "9cd26812-b428-45be-9fa9-8ef55856c52b",
+          "status": "MOO_BLOODPOTION_TIEFLING",
+          "offset": 3245582,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h16755796gf7e5g4727gbbdfg3c3d5758b2fb",
+          "text": "提夫林罪恶灵药",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h5da75245gf4c3g4d44g9d22g5c4be3b2b090",
+          "text": "鲜血商贩阿拉吉·欧布罗扎的灵药之一，使用特定种族的血液精制而成，能带来该族的特殊能力。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
     },
     "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Object.txt › _BaseItem": {
       "code": "new entry \"_BaseItem\"\r\ntype \"Object\"\r\ndata \"ValueLevel\" \"1\"\r\ndata \"ValueUUID\" \"91696f37-5a03-4f10-b636-2e5e2096a594\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"ValueRounding\" \"1\"\r\ndata \"Weight\" \"0\"\r\ndata \"Vitality\" \"-1\"\r\ndata \"Armor\" \"0\"\r\ndata \"DefaultBoosts\" \"CriticalHit(AttackTarget,Failure,Never);CriticalHit(AttackTarget,Success,Never)\"\r\ndata \"PersonalStatusImmunities\" \"SG_Condition;BLEEDING\"\r\ndata \"InventoryTab\" \"Auto\"\r\ndata \"MinAmount\" \"1\"\r\ndata \"MaxAmount\" \"1\"\r\ndata \"ItemUseType\" \"None\"\r\ndata \"PiercingResistance\" \"Resistant\"\r\ndata \"NecroticResistance\" \"Resistant\"\r\ndata \"PoisonResistance\" \"Immune\"\r\ndata \"PsychicResistance\" \"Immune\"\r\ndata \"RadiantResistance\" \"Resistant\"\r\ndata \"FallingHitEffect\" \"VFX_Combat_Bludgeoning_Damage_Critical_01\"\r\ndata \"FallingLandEffect\" \"VFX_Combat_Force_Land_01\"\r\ndata \"Sight\" \"0\"\r\ndata \"FOV\" \"0\"\r\ndata \"DarkvisionRange\" \"0\"\r\ndata \"MinimumDetectionRange\" \"0\"",
@@ -56395,6 +57836,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Armor.txt › UNI_ARM_OfArchery_Gloves": {
       "code": "new entry \"UNI_ARM_OfArchery_Gloves\"\r\ntype \"Armor\"\r\nusing \"UNI_ARM_OfArchery_Gloves\"\r\ndata \"ValueLevel\" \"5\"\r\ndata \"ValueScale\" \"1.5\"",
       "line": 93,
+      "templateStatuses": [
+        {
+          "uuid": "6d84b9e5-e9e4-477c-8d5b-a3f232a4415a",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 3527304,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56619,6 +58068,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › DEN_CapturedGoblin_MurderDagger": {
       "code": "new entry \"DEN_CapturedGoblin_MurderDagger\"\r\ntype \"Weapon\"\r\nusing \"DEN_CapturedGoblin_MurderDagger\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical);IF(HasStatus('SLEEPING', context.Target) or HasStatus('SLEEP', context.Target) or HasStatus('SG_Sleeping_Magical', context.Target) or HasStatus('KNOCKED_OUT', context.Target)):WeaponDamage(1d4, Necrotic)\"",
       "line": 1,
+      "templateStatuses": [
+        {
+          "uuid": "520d3f36-af72-4385-89af-f585c8edc9cf",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 903164,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56637,6 +58094,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › DEN_Apprentice_DaggerOfShar": {
       "code": "new entry \"DEN_Apprentice_DaggerOfShar\"\r\ntype \"Weapon\"\r\nusing \"DEN_Apprentice_DaggerOfShar\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical);IF(not IsInSunlight(context.Target)):WeaponDamage(1d6,Necrotic)\"",
       "line": 6,
+      "templateStatuses": [
+        {
+          "uuid": "12f1e6ce-7042-481b-879b-fa81c7688c7d",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2263546,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56655,6 +58120,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe": {
       "code": "new entry \"UND_DuergarRaft_PestKillerAxe\"\r\ntype \"Weapon\"\r\nusing \"UND_DuergarRaft_PestKillerAxe\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical);IF(TargetSizeEqualOrSmaller(Size.Small) or Tagged('PLANT',context.Target) or Tagged('MYCONID',context.Target)):WeaponDamage(1d6, Fire)\"",
       "line": 11,
+      "templateStatuses": [
+        {
+          "uuid": "6e05319b-d8c4-4dbc-b0f4-cea561810fa6",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 962661,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56673,6 +58146,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › UND_Duergar_ShortswordOfFirstBlood": {
       "code": "new entry \"UND_Duergar_ShortswordOfFirstBlood\"\r\ntype \"Weapon\"\r\nusing \"UND_Duergar_ShortswordOfFirstBlood\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical);IF(HasMaxHPWithoutTemporaryHP(context.Target)):WeaponDamage(1d8, Piercing)\"",
       "line": 16,
+      "templateStatuses": [
+        {
+          "uuid": "1e172d76-3433-4ee7-ae1a-9e7d8ae0f12b",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 787601,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56709,6 +58190,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamage_Greataxe": {
       "code": "new entry \"MAG_LowHP_IncreaseDamage_Greataxe\"\r\ntype \"Weapon\"\r\nusing \"MAG_LowHP_IncreaseDamage_Greataxe\"\r\ndata \"DefaultBoosts\" \"WeaponEnchantment(1);WeaponProperty(Magical);IF(HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Source)):WeaponDamage(1d4,Slashing)\"",
       "line": 26,
+      "templateStatuses": [
+        {
+          "uuid": "e1e090ec-ab8c-4db4-a0c3-8b7ab24bb181",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1231655,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56727,6 +58216,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe": {
       "code": "new entry \"MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe\"\r\ntype \"Weapon\"\r\nusing \"MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical);IF(HasStatus('BURNING',context.Target)):WeaponDamage(1d4, Slashing)\"",
       "line": 31,
+      "templateStatuses": [
+        {
+          "uuid": "4f67b6cb-ccc4-497e-b5d3-2804726e8706",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 895299,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -56745,6 +58242,14 @@
     "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow": {
       "code": "new entry \"MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow\"\r\ntype \"Weapon\"\r\nusing \"MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical);IF(HasStatus('BURNING',context.Target)):WeaponDamage(1d4, Piercing)\"",
       "line": 36,
+      "templateStatuses": [
+        {
+          "uuid": "3c9f6e52-1597-4ba6-ae36-d532c0e8bad5",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 858060,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57618,6 +59123,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › FOR_SpiderQueen_Robe": {
       "code": "new entry \"FOR_SpiderQueen_Robe\"\r\ntype \"Armor\"\r\nusing \"ARM_Robe_Body\"\r\ndata \"RootTemplate\" \"0db056b3-23d1-4873-883d-482b5d9337b5\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueLevel\" \"5\"\r\ndata \"ValueUUID\" \"be545ee9-311c-4ab8-ab14-fefcc552cace\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"FOR_SpiderQueen_Robe_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 196,
+      "templateStatuses": [
+        {
+          "uuid": "0db056b3-23d1-4873-883d-482b5d9337b5",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 753570,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57636,6 +59149,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UNI_MartyrAmulet": {
       "code": "new entry \"UNI_MartyrAmulet\"\r\ntype \"Armor\"\r\nusing \"_Amulet_Magic\"\r\ndata \"RootTemplate\" \"c1cb7388-bd2f-4cc7-8305-7d7a0651874f\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"UNI_MartyrAmulet_Passive\"\r\ndata \"ObjectCategory\" \"MagicCleric\"\r\ndata \"Unique\" \"1\"",
       "line": 602,
+      "templateStatuses": [
+        {
+          "uuid": "c1cb7388-bd2f-4cc7-8305-7d7a0651874f",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1149420,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57654,6 +59175,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_LowHP_CounterOnDamage_ChainShirt": {
       "code": "new entry \"MAG_LowHP_CounterOnDamage_ChainShirt\"\r\ntype \"Armor\"\r\nusing \"ARM_ChainShirt_Body\"\r\ndata \"RootTemplate\" \"81cdbea7-3cd5-44a5-baa7-852c930bdf7b\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"be545ee9-311c-4ab8-ab14-fefcc552cace\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_LowHP_CounterOnDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 612,
+      "templateStatuses": [
+        {
+          "uuid": "81cdbea7-3cd5-44a5-baa7-852c930bdf7b",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 9685928,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57672,6 +59201,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_LowHP_IncreasedSpellDamage_Amulet": {
       "code": "new entry \"MAG_LowHP_IncreasedSpellDamage_Amulet\"\r\ntype \"Armor\"\r\nusing \"_Amulet_Magic\"\r\ndata \"RootTemplate\" \"49a3a5ac-4e04-497a-a721-1decf89ea077\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_LowHP_IncreasedSpellDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 670,
+      "templateStatuses": [
+        {
+          "uuid": "49a3a5ac-4e04-497a-a721-1decf89ea077",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 884622,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57690,6 +59227,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Fire_IncreasedDamage_Ring": {
       "code": "new entry \"MAG_Fire_IncreasedDamage_Ring\"\r\ntype \"Armor\"\r\nusing \"_Ring_Magic\"\r\ndata \"RootTemplate\" \"146e88ea-85ca-469b-9ce0-60be52613f2d\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_IncreasedDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 679,
+      "templateStatuses": [
+        {
+          "uuid": "146e88ea-85ca-469b-9ce0-60be52613f2d",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 7058760,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57708,6 +59253,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Fire_ApplyBurningOnFireDamage_Gloves": {
       "code": "new entry \"MAG_Fire_ApplyBurningOnFireDamage_Gloves\"\r\ntype \"Armor\"\r\nusing \"_Hand_Magic\"\r\ndata \"RootTemplate\" \"88225372-376e-42fb-a028-65ac3d0dd864\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_ApplyBurningOnFireDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 688,
+      "templateStatuses": [
+        {
+          "uuid": "88225372-376e-42fb-a028-65ac3d0dd864",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 9832288,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57726,6 +59279,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Fire_BonusActionOnFireSpell_Circlet": {
       "code": "new entry \"MAG_Fire_BonusActionOnFireSpell_Circlet\"\r\ntype \"Armor\"\r\nusing \"ARM_Hat_Wizard_C\"\r\ndata \"RootTemplate\" \"d5e4dce0-4385-4fae-a601-22a11fe0b2af\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"c5ad02e9-b4d4-4df1-a9cd-02b80d017eaa\"\r\ndata \"ValueScale\" \"0.7\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_BonusActionOnFireSpell_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 697,
+      "templateStatuses": [
+        {
+          "uuid": "d5e4dce0-4385-4fae-a601-22a11fe0b2af",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 11636657,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57762,6 +59323,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_MeleeDebuff_AttackDebuff1_OnDamage_Helmet": {
       "code": "new entry \"MAG_MeleeDebuff_AttackDebuff1_OnDamage_Helmet\"\r\ntype \"Armor\"\r\nusing \"_Head_Magic_Metal\"\r\ndata \"RootTemplate\" \"6b1c4d55-e0d1-4b58-a26d-57d807bca488\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"c5ad02e9-b4d4-4df1-a9cd-02b80d017eaa\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"Boosts\" \"CriticalHit(AttackTarget,Success,Never);Resistance(Fire, Resistant);UnlockSpell(Target_MAG_HuntersMark_Grymskull)\"\r\ndata \"Unique\" \"1\"\r\ndata \"Proficiency Group\" \"HeavyArmor\"",
       "line": 874,
+      "templateStatuses": [
+        {
+          "uuid": "6b1c4d55-e0d1-4b58-a26d-57d807bca488",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 953735,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57780,6 +59349,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_ChargedLightning_ElectricSurface_Boots": {
       "code": "new entry \"MAG_ChargedLightning_ElectricSurface_Boots\"\r\ntype \"Armor\"\r\nusing \"_Foot_Magic\"\r\ndata \"RootTemplate\" \"fc9104ab-b61c-4481-8402-cecb13baf30f\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"a229f048-70b0-4b0c-88cb-29b5c6bdb2d0\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_ChargedLightning_ElectrifyWater_Boots_Passive;MAG_ChargedLightning_ElectricSurface_Boots_Passive\"\r\ndata \"StatusOnEquip\" \"MAG_CHARGED_LIGHTNING_ELECTRIC_SURFACE_BOOTS;MAG_CHARGED_LIGHTNING_ELECTRIC_SURFACE_STARTER\"\r\ndata \"Unique\" \"1\"",
       "line": 885,
+      "templateStatuses": [
+        {
+          "uuid": "fc9104ab-b61c-4481-8402-cecb13baf30f",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 4759610,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57798,6 +59375,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_ChargedLightning_Dash_Boots": {
       "code": "new entry \"MAG_ChargedLightning_Dash_Boots\"\r\ntype \"Armor\"\r\nusing \"_Foot_Magic_Metal\"\r\ndata \"RootTemplate\" \"66be4e91-933b-44e8-a73c-3b8a9c6b14a8\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"a229f048-70b0-4b0c-88cb-29b5c6bdb2d0\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_ChargedLightning_Dash_Boots_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 896,
+      "templateStatuses": [
+        {
+          "uuid": "66be4e91-933b-44e8-a73c-3b8a9c6b14a8",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 3463054,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57816,6 +59401,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_ChargedLightning_LightningBlast_Amulet": {
       "code": "new entry \"MAG_ChargedLightning_LightningBlast_Amulet\"\r\ntype \"Armor\"\r\nusing \"_Amulet_Magic\"\r\ndata \"RootTemplate\" \"c2bbb262-34ee-4483-a0f8-f72cb7794ff1\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"UnlockSpell(Shout_MAG_ChargedLightning_LightningBlast)\"\r\ndata \"Unique\" \"1\"",
       "line": 934,
+      "templateStatuses": [
+        {
+          "uuid": "c2bbb262-34ee-4483-a0f8-f72cb7794ff1",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1153007,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57834,6 +59427,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_ChargedLightning_AbilityCheckBoost_Gloves": {
       "code": "new entry \"MAG_ChargedLightning_AbilityCheckBoost_Gloves\"\r\ntype \"Armor\"\r\nusing \"_Hand_Magic_Metal\"\r\ndata \"RootTemplate\" \"a0bbe602-ffc1-45f1-9a09-de7d11575465\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"Boosts\" \"\"\r\ndata \"PassivesOnEquip\" \"MAG_ChargedLightning_Charge_OnUnarmedDamage_Passive;MAG_ChargedLightning_UnarmedAttackAdvantage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 943,
+      "templateStatuses": [
+        {
+          "uuid": "a0bbe602-ffc1-45f1-9a09-de7d11575465",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 4004100,
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57894,6 +59495,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › DEN_Apprentice_DaggerOfShar": {
       "code": "new entry \"DEN_Apprentice_DaggerOfShar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger_1\"\r\ndata \"RootTemplate\" \"12f1e6ce-7042-481b-879b-fa81c7688c7d\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"ValueOverride\" \"270\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"Boosts\" \"UnlockSpell(Target_DEN_Apprentice_DaggerOfShar_Spell)\"\r\ndata \"PassivesOnEquip\" \"DEN_Apprentice_DaggerOfShar_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 23,
+      "templateStatuses": [
+        {
+          "uuid": "12f1e6ce-7042-481b-879b-fa81c7688c7d",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 2263546,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -57948,6 +59557,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › DEN_CapturedGoblin_MurderDagger": {
       "code": "new entry \"DEN_CapturedGoblin_MurderDagger\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger_1\"\r\ndata \"RootTemplate\" \"520d3f36-af72-4385-89af-f585c8edc9cf\"\r\ndata \"PassivesOnEquip\" \"DEN_CapturedGoblin_MurderDagger_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 67,
+      "templateStatuses": [
+        {
+          "uuid": "520d3f36-af72-4385-89af-f585c8edc9cf",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 903164,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58038,6 +59655,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › GOB_PainPriest_Dagger": {
       "code": "new entry \"GOB_PainPriest_Dagger\"\r\ntype \"Weapon\"\r\nusing \"WPN_Dagger_1\"\r\ndata \"RootTemplate\" \"11aa209f-6e42-40bd-a12c-aa33445c21ea\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"ValueOverride\" \"320\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"Boosts\" \"UnlockSpell(Shout_GOB_PainPriest_DaggerSpell) \"\r\ndata \"PassivesOnEquip\" \"GOB_PainPriest_Dagger_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 160,
+      "templateStatuses": [
+        {
+          "uuid": "11aa209f-6e42-40bd-a12c-aa33445c21ea",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 6999374,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58056,6 +59681,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › GOB_PainPriest_Handaxe": {
       "code": "new entry \"GOB_PainPriest_Handaxe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Handaxe_1\"\r\ndata \"RootTemplate\" \"5c996c03-99e9-40c1-8acf-d761550d26f5\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"ValueOverride\" \"280\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"GOB_PainPriest_Axe_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 184,
+      "templateStatuses": [
+        {
+          "uuid": "5c996c03-99e9-40c1-8acf-d761550d26f5",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 8772687,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58110,6 +59743,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › PLA_WPN_SwordOfJustice": {
       "code": "new entry \"PLA_WPN_SwordOfJustice\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greatsword_1\"\r\ndata \"RootTemplate\" \"455383a5-1211-4500-85f9-b71fad3fbf15\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"UnlockSpell(Target_PLA_ShieldOfFaith_SwordOfJustice)\"\r\ndata \"StatusOnEquip\" \"SWORD_OF_JUSTICE_TECHNICAL\"\r\ndata \"Unique\" \"1\"",
       "line": 260,
+      "templateStatuses": [
+        {
+          "uuid": "455383a5-1211-4500-85f9-b71fad3fbf15",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 877554,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58128,6 +59769,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_Duergar_ShortswordOfFirstBlood": {
       "code": "new entry \"UND_Duergar_ShortswordOfFirstBlood\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortsword_1\"\r\ndata \"RootTemplate\" \"1e172d76-3433-4ee7-ae1a-9e7d8ae0f12b\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"UND_Duergar_ShortswordOfFirstBlood_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 285,
+      "templateStatuses": [
+        {
+          "uuid": "1e172d76-3433-4ee7-ae1a-9e7d8ae0f12b",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 787601,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58146,6 +59795,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe": {
       "code": "new entry \"UND_DuergarRaft_PestKillerAxe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greataxe_1\"\r\ndata \"RootTemplate\" \"6e05319b-d8c4-4dbc-b0f4-cea561810fa6\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"UND_DuergarRaft_PestKillerAxe_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 296,
+      "templateStatuses": [
+        {
+          "uuid": "6e05319b-d8c4-4dbc-b0f4-cea561810fa6",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 962661,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58200,6 +59857,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_DuergarBlacksmithHammer": {
       "code": "new entry \"UND_DuergarBlacksmithHammer\"\r\ntype \"Weapon\"\r\nusing \"WPN_LightHammer_1\"\r\ndata \"RootTemplate\" \"733a70a1-2e0f-46f4-aca1-037c0335dc72\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"UnlockSpell(Target_UND_Smite_Searing_DuergarBlacksmithHammer)\"\r\ndata \"Unique\" \"1\"",
       "line": 363,
+      "templateStatuses": [
+        {
+          "uuid": "733a70a1-2e0f-46f4-aca1-037c0335dc72",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 974631,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58218,6 +59883,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_Nere_Sword": {
       "code": "new entry \"UND_Nere_Sword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Rapier_1\"\r\ndata \"RootTemplate\" \"df6698d2-b690-4aea-be83-956d3b2ea97e\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical);WeaponDamage(1d4, Psychic)\"\r\ndata \"Unique\" \"1\"",
       "line": 372,
+      "templateStatuses": [
+        {
+          "uuid": "df6698d2-b690-4aea-be83-956d3b2ea97e",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1224404,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58254,6 +59927,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_SwordInStone": {
       "code": "new entry \"UND_SwordInStone\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"6d0d3206-50b5-48ed-af92-a146ed6b98f2\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"Boosts\" \"Skill(Performance, 1);UnlockSpell(Shout_MAG_Harpers_SingingSword_Container)\"\r\ndata \"StatusOnEquip\" \"MAG_SWORD_IN_STONE_TECHNICAL\"\r\ndata \"Unique\" \"1\"\r\ndata \"Weapon Properties\" \"Versatile;Melee;Dippable;Magical;Finesse\"",
       "line": 392,
+      "templateStatuses": [
+        {
+          "uuid": "6d0d3206-50b5-48ed-af92-a146ed6b98f2",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 958480,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58313,6 +59994,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UNI_RepeatStaff": {
       "code": "new entry \"UNI_RepeatStaff\"\r\ntype \"Weapon\"\r\nusing \"WPN_Quarterstaff_1\"\r\ndata \"RootTemplate\" \"48b4f49b-2937-4664-ac87-7db2c64d09c9\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_UnarmedEnchantment_1_Passive;UNI_RepeatStaff_Passive\"\r\ndata \"ObjectCategory\" \"MagicArcane\"\r\ndata \"Unique\" \"1\"",
       "line": 464,
+      "templateStatuses": [
+        {
+          "uuid": "48b4f49b-2937-4664-ac87-7db2c64d09c9",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 881715,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58332,6 +60021,12 @@
       "code": "new entry \"MAG_Cold_IncreaseColdDamageOnCast_Staff\"\r\ntype \"Weapon\"\r\nusing \"WPN_Quarterstaff_1\"\r\ndata \"RootTemplate\" \"cab10a42-8c85-459a-9d68-b4836388c022\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"81764c3c-c7a9-49a7-b145-d31ffd5aebe1\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"Boosts\" \"UnlockSpell(Projectile_MAG_RayOfFrost_Staff)\"\r\ndata \"PassivesOnEquip\" \"MAG_Cold_IncreaseColdDamageOnCast_Passive;MAG_Cold_ChilledOnSpellDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 476,
       "templateStatuses": [
+        {
+          "uuid": "cab10a42-8c85-459a-9d68-b4836388c022",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1169686,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        },
         {
           "uuid": "cab10a42-8c85-459a-9d68-b4836388c022",
           "status": "MAG_FROST_FROST_WEAPON",
@@ -58357,6 +60052,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamage_Greataxe": {
       "code": "new entry \"MAG_LowHP_IncreaseDamage_Greataxe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greataxe_1\"\r\ndata \"RootTemplate\" \"e1e090ec-ab8c-4db4-a0c3-8b7ab24bb181\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_LowHP_IncreaseDamage_Passive\"\r\ndata \"ObjectCategory\" \"MagicWeapons\"\r\ndata \"Unique\" \"1\"",
       "line": 487,
+      "templateStatuses": [
+        {
+          "uuid": "e1e090ec-ab8c-4db4-a0c3-8b7ab24bb181",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1231655,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58375,6 +60078,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithShortsword": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithShortsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortsword_1\"\r\ndata \"RootTemplate\" \"824a370a-5fc6-4435-b58f-33a0d91f5b08\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 498,
+      "templateStatuses": [
+        {
+          "uuid": "824a370a-5fc6-4435-b58f-33a0d91f5b08",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1003543,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58393,6 +60104,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithLongsword": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithLongsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longsword_1\"\r\ndata \"RootTemplate\" \"0553ced5-00b0-4c39-8ee4-519f6401f44a\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 508,
+      "templateStatuses": [
+        {
+          "uuid": "0553ced5-00b0-4c39-8ee4-519f6401f44a",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 727661,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58411,6 +60130,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithGreatsword": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithGreatsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greatsword_1\"\r\ndata \"RootTemplate\" \"769adbf8-d3bf-48f7-8c2b-21fb892b1d33\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 518,
+      "templateStatuses": [
+        {
+          "uuid": "769adbf8-d3bf-48f7-8c2b-21fb892b1d33",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 9413168,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58429,6 +60156,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamagePsychic_GithHeavyCrossbow": {
       "code": "new entry \"MAG_LowHP_IncreaseDamagePsychic_GithHeavyCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow_1\"\r\ndata \"RootTemplate\" \"765dd845-e71c-4a96-bff2-b4ecb08478dc\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_Mindcrusher_Greatsword_Passive\"",
       "line": 527,
+      "templateStatuses": [
+        {
+          "uuid": "765dd845-e71c-4a96-bff2-b4ecb08478dc",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 977739,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58447,6 +60182,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe": {
       "code": "new entry \"MAG_Fire_IncreaseSlashingDamageToBurning_Handaxe\"\r\ntype \"Weapon\"\r\nusing \"WPN_Handaxe_1\"\r\ndata \"RootTemplate\" \"4f67b6cb-ccc4-497e-b5d3-2804726e8706\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_IncreaseSlashingDamageToBurning_Passive\"\r\ndata \"ObjectCategory\" \"MagicWeapons\"\r\ndata \"Unique\" \"1\"",
       "line": 537,
+      "templateStatuses": [
+        {
+          "uuid": "4f67b6cb-ccc4-497e-b5d3-2804726e8706",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 895299,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58465,6 +60208,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow": {
       "code": "new entry \"MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HandCrossbow_1\"\r\ndata \"RootTemplate\" \"3c9f6e52-1597-4ba6-ae36-d532c0e8bad5\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Fire_IncreasePiercingDamageToBurning_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 549,
+      "templateStatuses": [
+        {
+          "uuid": "3c9f6e52-1597-4ba6-ae36-d532c0e8bad5",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 858060,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58484,6 +60235,12 @@
       "code": "new entry \"MAG_Fire_AlwaysDippedInFire_Greatsword\"\r\ntype \"Weapon\"\r\nusing \"WPN_Greatsword_1\"\r\ndata \"RootTemplate\" \"660483f6-8eb3-45be-88a4-327f9d417026\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"WeaponFunctors\" \"GROUND:IF(HasStatus('BURNING',context.Source)):SurfaceChange(Ignite)\"\r\ndata \"DefaultBoosts\" \"HiddenDuringCinematic();WeaponProperty(Magical)\"\r\ndata \"Unique\" \"1\"\r\ndata \"Weapon Properties\" \"Twohanded;Heavy;Melee\"",
       "line": 560,
       "templateStatuses": [
+        {
+          "uuid": "660483f6-8eb3-45be-88a4-327f9d417026",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 939322,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        },
         {
           "uuid": "660483f6-8eb3-45be-88a4-327f9d417026",
           "status": "MAG_FIRE_ALWAYS_DIPPED_FIRE",
@@ -58527,6 +60284,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_Mobility_MomentumOnAttack_Scimitar": {
       "code": "new entry \"MAG_Mobility_MomentumOnAttack_Scimitar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar_1\"\r\ndata \"RootTemplate\" \"4456e2ec-ba1f-4f53-aab8-847249cabc09\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"86e7e503-a225-4b48-819e-2e24de1f904a\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_Mobility_MomentumOnDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 593,
+      "templateStatuses": [
+        {
+          "uuid": "4456e2ec-ba1f-4f53-aab8-847249cabc09",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 874852,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58546,6 +60311,12 @@
       "code": "new entry \"MAG_MeleeDebuff_AttackDebuff1_OnDamage_Scimitar\"\r\ntype \"Weapon\"\r\nusing \"WPN_Scimitar_1\"\r\ndata \"RootTemplate\" \"503b4f8d-da61-4fc1-a4b7-cad124a10c69\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"UNI_Adamantine_CriticalVsItems_Passive;MAG_IgnoreSlashingResistance_Passive\"",
       "line": 613,
       "templateStatuses": [
+        {
+          "uuid": "503b4f8d-da61-4fc1-a4b7-cad124a10c69",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 897681,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        },
         {
           "uuid": "503b4f8d-da61-4fc1-a4b7-cad124a10c69",
           "status": "MAG_BYPASS_SLASHING_RESISTANCE_TECHNICAL",
@@ -58580,6 +60351,12 @@
       "templateStatuses": [
         {
           "uuid": "d116f35c-4399-408c-ba90-b455a5d29a1f",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1190515,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        },
+        {
+          "uuid": "d116f35c-4399-408c-ba90-b455a5d29a1f",
           "status": "MAG_BYPASS_SLASHING_RESISTANCE_TECHNICAL",
           "offset": 1190547,
           "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
@@ -58609,6 +60386,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_MeleeDebuff_AttackDebuff2_OnDamage_HeavyCrossbow": {
       "code": "new entry \"MAG_MeleeDebuff_AttackDebuff2_OnDamage_HeavyCrossbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_HeavyCrossbow_1\"\r\ndata \"RootTemplate\" \"260a44f7-9ce6-4c8c-bcc8-2eb018c00590\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_MeleeDebuff_AttackDebuff2_OnDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 631,
+      "templateStatuses": [
+        {
+          "uuid": "260a44f7-9ce6-4c8c-bcc8-2eb018c00590",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 814127,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58627,6 +60412,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_ChargedLightning_Longbow": {
       "code": "new entry \"MAG_ChargedLightning_Longbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_Longbow_1\"\r\ndata \"RootTemplate\" \"38b80bf8-9cf8-4495-8267-eb84c7779d0c\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_ChargedLightning_Charge_OnDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 641,
+      "templateStatuses": [
+        {
+          "uuid": "38b80bf8-9cf8-4495-8267-eb84c7779d0c",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 849863,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58645,6 +60438,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_ChargedLightning_Trident": {
       "code": "new entry \"MAG_ChargedLightning_Trident\"\r\ntype \"Weapon\"\r\nusing \"WPN_Trident_1\"\r\ndata \"RootTemplate\" \"cfdc8fdc-9f59-415f-8098-70035585eadb\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_ChargedLightning_Charge_OnDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 652,
+      "templateStatuses": [
+        {
+          "uuid": "cfdc8fdc-9f59-415f-8098-70035585eadb",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 1188517,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",
@@ -58663,6 +60464,14 @@
     "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_ChargedLightning_Quarterstaff": {
       "code": "new entry \"MAG_ChargedLightning_Quarterstaff\"\r\ntype \"Weapon\"\r\nusing \"WPN_Quarterstaff_1\"\r\ndata \"RootTemplate\" \"53d6be1b-eac1-4b88-83ab-ba17956eca57\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"9b6a4ab2-323b-4030-89ab-030252bb6214\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"DefaultBoosts\" \"WeaponProperty(Magical)\"\r\ndata \"PassivesOnEquip\" \"MAG_ChargedLightning_Charge_OnSpellDamage_Passive\"\r\ndata \"Unique\" \"1\"",
       "line": 663,
+      "templateStatuses": [
+        {
+          "uuid": "53d6be1b-eac1-4b88-83ab-ba17956eca57",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 905691,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
       "texts": [
         {
           "field": "DisplayName",

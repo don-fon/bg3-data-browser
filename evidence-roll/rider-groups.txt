@@ -45,10 +45,10 @@ bonus | weapon weaponSpell unarmed spellAttack | Psionic_Overload | | TAD_PSIONI
 bonus | weaponSpell spellAttack missile save honour | Ilmater%27s_Aid | 伊尔梅特之助 | MAG_LowHP_IncreasedSpellDamage_Passive MAG_LowHP_IncreasedSpellDamage_Amulet
 passive | weaponSpell spellAttack missile save standard | Ilmater%27s_Aid | 伊尔梅特之助 | MAG_LowHP_IncreasedSpellDamage_Passive MAG_LowHP_IncreasedSpellDamage_Amulet
 passive | weapon weaponSpell | Sword_of_Life_Stealing | 偷生之剑 | MAG_LifeStealingCritical_Passive MAG_PHB_OfLifestealing_Shortsword
-attackBonus | weapon | Basic_Poison | 蘸取毒素 | DIPPED_POISON
-attackBonus | weapon | Serpent_Fang_Toxin | 蛇毒 | POISON_SERPENT_VENOM_DIPPED
+attackBonus | weapon | Basic_Poison | 蘸取毒素 | DIPPED_POISON Solution_Toxin_Basic
+attackBonus | weapon | Serpent_Fang_Toxin | 蛇毒 | POISON_SERPENT_VENOM_DIPPED OBJ_SerpentVenom
 attackBonus | weapon | Wyvern_Toxin | 翼龙毒素 | POISON_WYVERN_DIPPED
-attackBonus | weapon | Purple_Worm_Toxin | 紫虫毒素 | POISON_PURPLE_WORM_DIPPED
+attackBonus | weapon | Purple_Worm_Toxin | 紫虫毒素 | POISON_PURPLE_WORM_DIPPED OBJ_PurpleWormPoison
 attackBonus | weapon unarmed | Fangs_of_the_Fire_Snake | 火蛇利牙 · 后续附伤 | FANGS_OF_THE_FIRE_SNAKE
 attackBonus | weapon unarmed | Balduran%27s_Giantslayer | 博德安的巨人杀手 | MAG_GIANT_SLAYER_STRENGTH_BONUS MAG_GIANT_SLAYER_LEGENDARY_ENLRAGE MAG_Giantslayer_Greatsword MAG_Giantslayer_Passive
 attackBonus | weapon | Everburn_Blade | 永燃之刃 | MAG_FIRE_ALWAYS_DIPPED_FIRE MAG_Fire_AlwaysDippedInFire_Greatsword
@@ -115,7 +115,7 @@ passive | weapon weaponSpell standard | Deep_Delver | 深度挖掘 | UND_KC_Elde
 attackBonus | weapon | Sword_of_Screams | 尖叫之剑 | UND_Nere_Sword
 attackBonus | weapon | Light_of_Creation | 造物之光 | WPN_Tower_AutomatonHalberd
 attackBonus | weapon unarmed | Elixir_of_the_Colossus | 巨像灵药 | ALCH_ELIXIR_ENLARGE
-attackBonus | weapon unarmed | Sel%C3%BBne%27s_Spear_of_Night | 塞伦涅的暗夜短矛 | MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY
+attackBonus | weapon unarmed | Sel%C3%BBne%27s_Spear_of_Night | 塞伦涅的暗夜短矛 | MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY MAG_SHA_SeluneBlessing_Spear
 bonus | all | Rhapsody | 狂想曲 | MAG_BLOODFEEDER_SCARLET_REMITTANCE_1 MAG_BLOODFEEDER_SCARLET_REMITTANCE_2 MAG_BLOODFEEDER_SCARLET_REMITTANCE_3
 bonus | weapon weaponSpell | Harmonic_Dueller | 和谐决斗者 | MAG_HARPERS_HARMONIZING_RAPIER_HARMONY
 status | all | Arcane_Shot:_Bursting_Arrow | 爆裂箭 · 爆炸 | ARCANEBURSTING_DAMAGE Projectile_ArcaneShot_BurstingArrow

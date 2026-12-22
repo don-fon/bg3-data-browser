@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "stats:refresh": "python -X utf8 evidence-roll/scan-riders.py",
+    "sources:classify": "node evidence-roll/classify-sources.mjs",
     "dev": "node build.mjs --serve",
     "build": "node build.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"

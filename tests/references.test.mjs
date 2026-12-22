@@ -68,6 +68,9 @@ for (const [mode, views] of Object.entries(details.traces)) {
             edges.push([id, field.target]);
           }
         }
+        for (const step of steps)
+          if (step.stage === "item" && !step.fields.some((f) => f.target))
+            linked.add(entryId(step.path));
         for (let pass = 0; pass < ids.size; pass++)
           for (const [a, b] of edges)
             if (linked.has(a) || linked.has(b)) {

@@ -71,6 +71,21 @@ def parse(content):
                 depth += 1
             if parent in gameobjects:
                 skills.setdefault(parent, []).append((_text(value), offset - length))
+        elif nodes_by_index[index][0] == "Attributes" and field == "StatsId":
+            parent = nodes_by_index[index][1]
+            depth = 0
+            on_use = False
+            while (
+                parent >= 0
+                and nodes_by_index[parent][0] != "GameObjects"
+                and depth < 5
+            ):
+                if nodes_by_index[parent][0] in ("OnUseActions", "OnUsePeaceActions"):
+                    on_use = True
+                parent = nodes_by_index[parent][1]
+                depth += 1
+            if on_use and parent in gameobjects:
+                statuses.setdefault(parent, []).append((_text(value), offset - length))
     result = []
     for index in gameobjects:
         node = fields.get(index, {})

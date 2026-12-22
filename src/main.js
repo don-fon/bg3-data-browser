@@ -2,16 +2,19 @@ import batchRiders from "./batch-riders.json";
 import { openEntryDetails } from "./entry-details.js";
 import { getGraph } from "./rules.js";
 import { positions, drawEdges } from "./layout.js";
+import { createSidebar } from "./sidebar.js";
 import sources from "./sources.json";
 const board = document.querySelector("#graph");
+const stage = document.querySelector("#stage");
 const viewport = document.querySelector("#viewport");
 const nodes = document.querySelector("#nodes");
 const lines = document.querySelector("svg");
 const buttons = document.querySelectorAll("nav button");
+const sidebar = createSidebar();
 function fit() {
   const scale = Math.max(
     0.56,
-    Math.min(innerWidth / 1280, innerHeight / 1100, 1.35),
+    Math.min(stage.clientWidth / 1280, stage.clientHeight / 1100, 1.35),
   );
   viewport.style.width = 1280 * scale + "px";
   viewport.style.height = 1100 * scale + "px";
@@ -113,20 +116,27 @@ function render(honour) {
     );
   let pinned = null;
   let channel;
-  function pin(id, selected) {
-    pinned = id === pinned && selected === channel ? null : id;
+  let activeKey;
+  function pin(id, selected, key) {
+    const same =
+      id === pinned &&
+      selected === channel &&
+      (key === undefined || key === activeKey);
+    pinned = same ? null : id;
     channel = pinned ? selected : undefined;
-    for (const [key, node] of cards) {
-      node.box.classList.toggle("pinned", key === pinned);
+    activeKey = pinned ? key : undefined;
+    for (const [cardKey, node] of cards) {
+      node.box.classList.toggle("pinned", cardKey === pinned);
       for (const toggle of node.box.querySelectorAll(
         ".toggle, .markers button",
       ))
         toggle.setAttribute(
           "aria-pressed",
-          String(key === pinned && toggle.dataset.channel === channel),
+          String(cardKey === pinned && toggle.dataset.channel === channel),
         );
     }
     highlight(pinned, channel);
+    sidebar.setActive(pinned, channel, activeKey);
   }
   board.onclick = (event) => {
     if (!event.target.closest("article,nav,#other-riders")) pin(null);
@@ -310,6 +320,9 @@ function render(honour) {
       }
     }
   }
+  sidebar.render(honour, graph, (target) =>
+    pin(target.node, target.channel, target.key),
+  );
 }
 for (const button of buttons)
   button.onclick = () => render(button.value === "honour");

@@ -877,13 +877,15 @@
   "batch:DIPPED_POISON": {
     "wiki": "https://bg3.wiki/wiki/Basic_Poison",
     "paths": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › DIPPED_POISON",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › Solution_Toxin_Basic"
     ]
   },
   "batch:POISON_SERPENT_VENOM_DIPPED": {
     "wiki": "https://bg3.wiki/wiki/Serpent_Fang_Toxin",
     "paths": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_SERPENT_VENOM_DIPPED",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_SerpentVenom"
     ]
   },
   "batch:POISON_WYVERN_DIPPED": {
@@ -895,7 +897,8 @@
   "batch:POISON_PURPLE_WORM_DIPPED": {
     "wiki": "https://bg3.wiki/wiki/Purple_Worm_Toxin",
     "paths": [
-      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_PURPLE_WORM_DIPPED"
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › POISON_PURPLE_WORM_DIPPED",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_PurpleWormPoison"
     ]
   },
   "batch:FANGS_OF_THE_FIRE_SNAKE": {
@@ -1310,7 +1313,8 @@
   "batch:MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY": {
     "wiki": "https://bg3.wiki/wiki/Sel%C3%BBne%27s_Spear_of_Night",
     "paths": [
-      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY"
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHA_SELUNE_BLESSING_MOONMOTE_ALLY",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › MAG_SHA_SeluneBlessing_Spear"
     ]
   },
   "batch:MAG_BLOODFEEDER_SCARLET_REMITTANCE_1": {
