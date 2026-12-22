@@ -79,9 +79,10 @@ function attackRules(honour, context) {
         ["Firestoker", "引火者"],
         ["Dragons_Grasp", "巨龙之握"],
         ["Render_of_Mind_and_Body", "身心高歌"],
-        ["Crimson_Mischief", "猩红诡计"],
+        ["Crimson_Mischief_Vicious", "猩红残暴"],
         ["Blooded_Greataxe", "染血巨斧"],
       );
+    else weaponRiders.push(["Crimson_Mischief", "弱肉强食"]);
     add("attackBonus", "bonus", [
       ["WeaponDamage · CharacterWeaponDamage", weaponRiders],
     ]);
@@ -128,7 +129,7 @@ function attackRules(honour, context) {
       ],
     ]);
     add("full", "source", [
-      ["DealDamage()", [["Fangs_of_the_Fire_Snake", "火蛇利牙 · 火焰段"]]],
+      ["DealDamage()", [["Fangs_of_the_Fire_Snake", "火蛇利牙 · 火焰直伤"]]],
     ]);
   } else {
     add("attack", "source", [
@@ -173,7 +174,7 @@ function attackRules(honour, context) {
       ["Firestoker", "引火者"],
       ["Dragons_Grasp", "巨龙之握"],
       ["Render_of_Mind_and_Body", "身心高歌"],
-      ["Crimson_Mischief", "猩红诡计"],
+      ["Crimson_Mischief_Vicious", "猩红残暴"],
       ["Blooded_Greataxe", "染血巨斧"],
     );
   add("passive", "event", [

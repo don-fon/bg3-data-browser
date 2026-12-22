@@ -176,7 +176,9 @@ for (const mode of modesAll) {
   const index = referenceIndex(stats, mode === "honour");
   traces[mode] = {};
   for (const key of Object.keys(primary)) {
-    const seedIds = unique(primary[key].map(entryId));
+    const seedIds = unique(
+      (sources[key]?.seeds?.[mode] ?? primary[key]).map(entryId),
+    );
     const steps = trace(
       index,
       filterModeSeeds(seedIds, index, standardIndex),

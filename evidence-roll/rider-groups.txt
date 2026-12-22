@@ -49,7 +49,7 @@ attackBonus | weapon | Basic_Poison | 蘸取毒素 | DIPPED_POISON
 attackBonus | weapon | Serpent_Fang_Toxin | 蛇毒 | POISON_SERPENT_VENOM_DIPPED
 attackBonus | weapon | Wyvern_Toxin | 翼龙毒素 | POISON_WYVERN_DIPPED
 attackBonus | weapon | Purple_Worm_Toxin | 紫虫毒素 | POISON_PURPLE_WORM_DIPPED
-attackBonus | weapon unarmed | Fangs_of_the_Fire_Snake | 火蛇利牙（后续攻击） | FANGS_OF_THE_FIRE_SNAKE
+attackBonus | weapon unarmed | Fangs_of_the_Fire_Snake | 火蛇利牙 · 后续附伤 | FANGS_OF_THE_FIRE_SNAKE
 attackBonus | weapon unarmed | Balduran%27s_Giantslayer | 博德安的巨人杀手 | MAG_GIANT_SLAYER_STRENGTH_BONUS MAG_GIANT_SLAYER_LEGENDARY_ENLRAGE MAG_Giantslayer_Greatsword MAG_Giantslayer_Passive
 attackBonus | weapon | Everburn_Blade | 永燃之刃 | MAG_FIRE_ALWAYS_DIPPED_FIRE MAG_Fire_AlwaysDippedInFire_Greatsword
 bonus | weapon weaponSpell | Absorb_Elements | 吸收元素 | ABSORB_ELEMENTS_ACID_DAMAGE ABSORB_ELEMENTS_COLD_DAMAGE ABSORB_ELEMENTS_FIRE_DAMAGE ABSORB_ELEMENTS_LIGHTNING_DAMAGE ABSORB_ELEMENTS_THUNDER_DAMAGE

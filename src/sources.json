@@ -249,10 +249,23 @@
   "Crimson_Mischief": {
     "wiki": "https://bg3.wiki/wiki/Crimson_Mischief",
     "paths": [
-      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
-      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
-      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive"
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword"
     ]
+  },
+  "Crimson_Mischief_Vicious": {
+    "wiki": "https://bg3.wiki/wiki/Crimson_Mischief",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive"
+    ],
+    "seeds": {
+      "honour": [
+        "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+        "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword"
+      ]
+    }
   },
   "Blooded_Greataxe": {
     "wiki": "https://bg3.wiki/wiki/Blooded_Greataxe",

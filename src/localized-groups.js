@@ -106,7 +106,9 @@ function statusDuration(data, honour) {
 
 function flatWeaponBonus(list, descriptions) {
   return (list ?? "").split(";").flatMap((part) => {
-    const match = part.trim().match(/^WeaponDamage\((\d+d\d+|\d+),\s*(\w+)\)$/);
+    const match = part
+      .trim()
+      .match(/(?:^|:)WeaponDamage\((\d+d\d+|\d+),\s*(\w+)\)$/);
     if (
       !match ||
       !damageTypes[match[2]] ||

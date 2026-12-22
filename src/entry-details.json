@@ -2650,22 +2650,6 @@
       ],
       "Gaping_Wounds": [
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
-          "stage": "damage",
-          "fields": [
-            {
-              "field": "TickFunctors",
-              "line": 1464
-            },
-            {
-              "field": "Passives",
-              "line": 1462,
-              "target": "GapingWound_Passive"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND_DAMAGE",
           "stage": "damage",
           "fields": [
@@ -2703,6 +2687,18 @@
               "field": "ExtraDescription",
               "line": 204,
               "handle": "h4952fe52g2eaeg4cf9g9c14g17900a256f1f"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 1462,
+              "target": "GapingWound_Passive"
             }
           ],
           "templates": []
@@ -4474,6 +4470,57 @@
       ],
       "Crimson_Mischief": [
         {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "DefaultBoosts",
+              "line": 999
+            },
+            {
+              "field": "PassivesOnEquip",
+              "line": 1000,
+              "target": "MAG_WYR_Orin_Bhaalist_Dagger_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 2560,
+              "handle": "hcaabd317g2323g4756gb131g5d63b7eccc53"
+            },
+            {
+              "field": "Description",
+              "line": 2561,
+              "handle": "hce1e7d3eg549cg4ef8gae48g3f97a7285c3b"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 2562
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Murderous_Dagger",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 942,
+              "target": "MAG_WYR_Orin_Bhaalist_Dagger_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "Crimson_Mischief_Vicious": [
+        {
           "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
           "stage": "damage",
           "fields": [
@@ -4496,12 +4543,8 @@
         },
         {
           "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
-          "stage": "damage",
+          "stage": "item",
           "fields": [
-            {
-              "field": "DefaultBoosts",
-              "line": 999
-            },
             {
               "field": "PassivesMainHand",
               "line": 1001,
@@ -20933,12 +20976,8 @@
         },
         {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
-          "stage": "damage",
+          "stage": "description",
           "fields": [
-            {
-              "field": "TickFunctors",
-              "line": 1464
-            },
             {
               "field": "DisplayName",
               "line": 1455,
@@ -22975,6 +23014,68 @@
         }
       ],
       "Crimson_Mischief": [
+        {
+          "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "DefaultBoosts",
+              "line": 56
+            },
+            {
+              "field": "using",
+              "target": "MAG_TheCrimson_Shortsword"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 2560,
+              "handle": "hcaabd317g2323g4756gb131g5d63b7eccc53"
+            },
+            {
+              "field": "Description",
+              "line": 2561,
+              "handle": "hce1e7d3eg549cg4ef8gae48g3f97a7285c3b"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 2562
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Murderous_Dagger",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 942,
+              "target": "MAG_WYR_Orin_Bhaalist_Dagger_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 1000,
+              "target": "MAG_WYR_Orin_Bhaalist_Dagger_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "Crimson_Mischief_Vicious": [
         {
           "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
           "stage": "damage",
@@ -37780,13 +37881,16 @@
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
     ],
     "Crimson_Mischief": [
-      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
-      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive",
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortsword_2",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortsword",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
+    ],
+    "Crimson_Mischief_Vicious": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive"
     ],
     "Blooded_Greataxe": [
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_LowHP_IncreaseDamage_Passive",
@@ -38963,10 +39067,13 @@
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_Blindside_Shortsword"
     ],
     "Crimson_Mischief": [
-      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
-      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive",
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword"
+    ],
+    "Crimson_Mischief_Vicious": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive"
     ],
     "Blooded_Greataxe": [
       "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_LowHP_IncreaseDamage_Passive",
@@ -39816,6 +39923,9 @@
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_Blindside_Shortsword_Passive"
     ],
     "Crimson_Mischief": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_WYR_Orin_Bhaalist_Dagger_Passive"
+    ],
+    "Crimson_Mischief_Vicious": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive",
       "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › MAG_TheCrimson_Vicious_Passive"
     ],

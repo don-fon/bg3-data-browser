@@ -89,7 +89,62 @@ test("localized entries keep variants together and show only additional attack d
       "轰鸣剑",
     );
     assert.ok(read("Arrow_of_Lightning").every((group) => !group.bonus.length));
+    assert.deepEqual(read("Crimson_Mischief_Vicious"), [
+      {
+        name: "猩红残暴",
+        bonus: [],
+        descriptions: ["发动具有优势的攻击时，目标额外受到7点穿刺伤害。"],
+      },
+    ]);
+    const prey = read("Crimson_Mischief");
+    assert.equal(prey.length, 1);
+    assert.equal(prey[0].name, "弱肉强食");
+    assert.deepEqual(prey[0].bonus, []);
+    assert.match(prey[0].descriptions[0], /50%.*1d4 穿刺伤害/);
   }
+});
+
+test("Crimson Mischief passive 7 and weapon 1d4 are separate abilities", () => {
+  const standardPassive = details.traces.standard.Crimson_Mischief_Vicious;
+  assert.deepEqual(
+    standardPassive
+      .filter((step) => step.stage === "damage")
+      .map((step) => step.path.split(" › ").at(-1)),
+    ["MAG_TheCrimson_Vicious_Passive"],
+  );
+  assert.deepEqual(
+    standardPassive
+      .filter((step) => step.stage === "item")
+      .map((step) => step.path.split(" › ").at(-1)),
+    ["MAG_TheCrimson_Shortsword"],
+  );
+  assert.match(
+    details.records[details.traces.standard.Crimson_Mischief[0].path].code,
+    /WeaponDamage\(1d4, Piercing\)/,
+  );
+  assert.match(
+    details.records[details.traces.honour.Crimson_Mischief_Vicious[0].path]
+      .code,
+    /WeaponDamage\(7, Piercing\)/,
+  );
+  const placement = (honour, key) =>
+    [...getGraph(honour).nodes].flatMap(([node, { groups }]) =>
+      groups.flatMap(([title, items]) =>
+        items
+          .filter(([id]) => id === key)
+          .map(([, label]) => [node, title, label]),
+      ),
+    );
+  assert.deepEqual(placement(false, "Crimson_Mischief_Vicious"), [
+    ["passive", "OnDamage → DealDamage()", "猩红残暴"],
+  ]);
+  assert.deepEqual(placement(false, "Crimson_Mischief"), [
+    ["attackBonus", "WeaponDamage · CharacterWeaponDamage", "弱肉强食"],
+  ]);
+  assert.deepEqual(placement(true, "Crimson_Mischief_Vicious"), [
+    ["attackBonus", "WeaponDamage · CharacterWeaponDamage", "猩红残暴"],
+  ]);
+  assert.deepEqual(placement(true, "Crimson_Mischief"), []);
 });
 
 const pageUrl = new URL("../../bg3-damage-riders.html", import.meta.url).href;
@@ -227,6 +282,11 @@ test("honour overrides drop seeded helpers whose only link was cleared", () => {
     ),
     true,
   );
+  const damageSteps = (mode) =>
+    details.traces[mode].Gaping_Wounds.filter((step) => step.stage === "damage")
+      .map((step) => step.path.split(" › ").at(-1));
+  assert.deepEqual(damageSteps("standard"), ["GAPING_WOUND_DAMAGE"]);
+  assert.deepEqual(damageSteps("honour"), ["GAPING_WOUND"]);
 });
 
 test("only the honour terminal is isolated and every entry has a source", () => {
@@ -845,6 +905,43 @@ test("real pointer and keyboard input across all views", async () => {
           );
           await page.keyboard.press("Escape");
         }
+        const bursting = page
+          .locator(
+            'article a[data-wiki$="/Arcane_Shot:_Bursting_Arrow"]:visible',
+          )
+          .first();
+        assert.ok(await bursting.count());
+        await bursting.click();
+        const burstingDialog = page.getByRole("dialog", {
+          name: "爆裂箭 · 爆炸",
+        });
+        const burstingRefs = await burstingDialog
+          .locator("#entry-code .code-reference")
+          .allTextContents();
+        assert.ok(burstingRefs.some((text) => text.includes("DealDamage(2d6")));
+        assert.ok(
+          !burstingRefs.some(
+            (text) =>
+              text.includes("MainRangedWeapon") ||
+              text.includes("MainRangedWeaponDamageType"),
+          ),
+        );
+        await page.keyboard.press("Escape");
+        const aura = page
+          .locator('article a[data-wiki$="/Aura_of_Hate"]:visible')
+          .first();
+        assert.ok(await aura.count());
+        await aura.click();
+        const auraDialog = page.getByRole("dialog", { name: "仇恨灵光" });
+        const auraRefs = await auraDialog
+          .locator('#entry-code details[data-entry="AURA_OF_HATE"] .code-reference')
+          .allTextContents();
+        assert.ok(
+          auraRefs.some((text) =>
+            text.includes("ApplyStatus(AURA_OF_HATE_BUFF)"),
+          ),
+        );
+        await page.keyboard.press("Escape");
         const arrow = page
           .locator('article a[data-wiki$="/Arrow_of_Lightning"]:visible')
           .first();

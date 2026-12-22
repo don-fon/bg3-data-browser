@@ -265,6 +265,12 @@ const targetOfPart = (part, targets) =>
   tokensOf(part).find((token) => targets.has(token));
 const refersToTarget = (part, targets) =>
   targetOfPart(part, targets) !== undefined;
+const damageCall =
+  /\b(?:DamageBonus|DamageTakenBonus|WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DealDamage)\s*\(/;
+const baseWeaponDamage =
+  /\bDealDamage\(\s*(?:max\([^,]+,\s*)?(?:Main(?:Melee|Ranged)?Weapon|Offhand(?:Melee|Ranged)Weapon|ThrownWeapon|MartialArtsUnarmedDamage|UnarmedDamage)\b/;
+const hasSpecificDamage = (parts) =>
+  parts.some((part) => damageCall.test(part) && !baseWeaponDamage.test(part));
 
 function appendMergedRecord(disclosure, path, step) {
   const id = entryId(path);
@@ -336,6 +342,9 @@ function appendMergedRecord(disclosure, path, step) {
               refersToTarget(part, targets),
           ),
     );
+  const specificDamage = rows.some(
+    (row) => row.active && hasSpecificDamage(row.value.split(";")),
+  );
   const table = document.createElement("table");
   table.className = "stats-fields";
   table.setAttribute("aria-label", id + " 数据字段");
@@ -352,12 +361,14 @@ function appendMergedRecord(disclosure, path, step) {
     const parts = row.value.split(/(?<=;)/);
     for (const [j, part] of parts.entries()) {
       if (j) cell.append("\n");
+      const targetRef = targets.size > 0 && refersToTarget(part, targets);
       const highlight =
         row.active &&
-        (step.stage === "damage"
-          ? isDamageClause(row.field, part) &&
-            (!scoped || refersToTarget(part, targets))
-          : targets.size > 0 && refersToTarget(part, targets));
+        (targetRef ||
+          (step.stage === "damage" &&
+            isDamageClause(row.field, part) &&
+            (!scoped || targetRef) &&
+            (!specificDamage || !baseWeaponDamage.test(part))));
       appendPart(cell, part, highlight, targetOfPart(part, targets));
     }
   }
@@ -382,6 +393,12 @@ function appendRecord(disclosure, record, path, fields, stage) {
               refersToTarget(part, targets),
           ),
     );
+  const specificDamage = lines.some(
+    (row) =>
+      active.has(row.line) &&
+      row.value &&
+      hasSpecificDamage(row.value.split(";")),
+  );
   let pre, table;
   for (const [i, row] of lines.entries()) {
     if (!row.field || i <= boundary || typeFields.has(row.field)) {
@@ -411,12 +428,14 @@ function appendRecord(disclosure, record, path, fields, stage) {
     const parts = row.value.split(/(?<=;)/);
     for (const [j, part] of parts.entries()) {
       if (j) cell.append("\n");
+      const targetRef = targets.size > 0 && refersToTarget(part, targets);
       const highlight =
         active.has(row.line) &&
-        (stage === "damage"
-          ? isDamageClause(row.field, part) &&
-            (!scoped || refersToTarget(part, targets))
-          : targets.size > 0 && refersToTarget(part, targets));
+        (targetRef ||
+          (stage === "damage" &&
+            isDamageClause(row.field, part) &&
+            (!scoped || targetRef) &&
+            (!specificDamage || !baseWeaponDamage.test(part))));
       appendPart(cell, part, highlight, targetOfPart(part, targets));
     }
   }

@@ -44,7 +44,12 @@ const listFields =
 const hit =
   /\b(?:DamageBonus|DamageTakenBonus|WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DealDamage)\s*\(/;
 export function isDamageClause(field, value) {
-  return functorFields.test(field) && hit.test(value);
+  return (
+    functorFields.test(field) &&
+    value
+      .split(";")
+      .some((clause) => !clause.includes("AI_ONLY:") && hit.test(clause))
+  );
 }
 
 const grant =

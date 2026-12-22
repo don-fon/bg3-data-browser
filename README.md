@@ -45,6 +45,10 @@ console.log(spell.inheritanceChain());
 - 荣誉模式中的同 ID 覆盖条目在浮窗内只显示为一个折叠块：折叠行只展示荣誉文件的 PAK 路径，展开后是基础定义与荣誉覆盖合并后的有效字段表。荣誉记录显式声明的字段（包括显式清空的基础字段）按覆盖字段处理，左格使用暖色底加粗样式；其余继承字段保持原有左格样式。荣誉记录与基础定义原本位于不同阶段的步骤也合并到荣誉条目所在阶段，不再出现“荣誉覆盖 / 基础定义（继承）”分块标题。
 - 荣誉模式生成引用链时会过滤因覆盖清空引用字段而失效的种子辅助条目：例如 `GAPING_WOUND` 的荣誉覆盖写入 `Passives ""` 后，`GapingWound_Passive` 与仅由该被动授予的 `GAPING_WOUND_DAMAGE` 不再出现在荣誉引用链中；`Phalar_Aluve_Shriek` 荣誉下清空 `Passives` 后同样不再展示对应的雷鸣被动。非荣誉模式仍保留这些步骤。
 - 浮窗中的“物品定义”阶段超过 10 条时整段隐藏，避免大量同源物品平铺；10 条及以下仍正常展示。
+- 伤害识别忽略 `AI_ONLY:` 前缀的 functor 片段，不再把仅含 AI_ONLY 伤害的字段当作玩家可触发的伤害来源。例如非荣誉的 `GAPING_WOUND` 只在关联步骤中作为挂载 `GapingWound_Passive` 的状态出现，伤害结算从 `GAPING_WOUND_DAMAGE.OnApplyFunctors` 开始；荣誉模式仍由 `Boosts DamageTakenBonus(2)` 作为伤害步骤。
+- 当同一记录还包含非基础武器伤害时，字段高亮会弱化 `DealDamage(MainMeleeWeapon/MainRangedWeapon/...)` 这类基础武器伤害，只加粗该能力的重点伤害，例如爆裂箭只加粗 `DealDamage(2d6,Force...)`。
+- 伤害阶段中，被当前链引用的目标片段也会加粗，例如仇恨灵光 `AURA_OF_HATE` 的 `AuraStatuses "IF(not Self() and (Tagged('UNDEAD') or Tagged('FIEND'))):ApplyStatus(AURA_OF_HATE_BUFF)"` 会高亮，明确 `AURA_OF_HATE_BUFF` 的来源关系。
+- 将猩红诡计的两种伤害拆为独立能力：`Crimson_Mischief_Vicious`（猩红残暴：优势攻击额外 7 穿刺；标准来自被动，荣誉来自武器改写条件）与 `Crimson_Mischief`（弱肉强食：目标生命值 ≤50% 时武器额外 1d4 穿刺，文本来自 `MAG_WYR_Orin_Bhaalist_Dagger_Passive`）。荣誉模式武器 `DefaultBoosts` 被改写后不再包含 1d4，游戏内说明仍展示“弱肉强食”，属于荣誉模式该被动不生效的已知问题（wiki 也有记录）；荣誉图只展示实际生效的“猩红残暴”。
 - [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 `StatusList` 与 `Attributes.SkillID`。配对时同时核对 Stats ID 和 RootTemplate UUID。浮窗中的十六进制偏移相对于解压后的 LSF 文件。
 - 浮窗会高亮所有阶段的关联字段；带目标 ID 的代码片段可点击跳转到同一引用链内对应的目标条目定义并展开它。物品模板证据中的 `StatusList.Status.Object`、`Attributes.SkillID` 等引用目标同样以可点击代码片段呈现；未进入引用图的字段和更复杂 functor 表达式仍按原文展示。
 - [引用检查](tests/references.test.mjs) 核对每组的结算入口、关联字段、原文句柄、代码行号、可达性、继承边及自动文本/来源选择。字段关系只证明存在静态引用，不能验证游戏运行时的伤害结算。
@@ -56,6 +60,11 @@ console.log(spell.inheritanceChain());
 3. 在 `src/layout.js` 配置位置和连线，在 `src/graph.css` 调整样式。保持 SVG 连线层不拦截鼠标。
 4. `src/main.js` 负责视图切换、节点渲染和高亮。选中节点时显示直接上游及所有可达下游。点击标题或卡片空白处固定，再点一次或按 Esc 取消。名称链接可悬停查看路径，点击打开原文和代码浮窗，可从浮窗跳转 Wiki。
 5. 在 `tests/graph.test.mjs` 添加关键联动断言，然后运行 `npm test`。
+
+## TODO · 开放伤口 AI_ONLY 跳伤
+
+- [ ] 验证 `GAPING_WOUND.TickFunctors` 的 `AI_ONLY:DealDamage(1,Piercing)` 触发条件：敌人被玩家挂上开放伤口后，是否会在过回合时跳 1 点穿刺伤害（类似燃烧）。
+- [ ] 若会跳伤，验证该跳伤及其他 `AI_ONLY` 伤害能否触发“生死离别”等其他附伤；再决定是否把这类 AI 侧跳伤纳入引用链展示与来源统计。
 
 ## TODO · 闪电充能满层放电（1d8）
 

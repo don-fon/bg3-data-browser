@@ -209,9 +209,19 @@
 - 荣誉覆盖展示已合并（`src/entry-details.js` / `src/graph.css`）：同一 ID 的荣誉覆盖步骤与基础定义步骤在渲染前合并为单个折叠块，折叠行只展示荣誉文件的 PAK 路径，展开后通过 `stats.get(id, { honour: true })` 展示合并后的有效字段表；荣誉记录显式声明的字段（含显式清空的 `Passives ""`）标记为 `origin-override`，左格使用 `#ffe8cc` 底色、`#8a3f0c` 字色和加粗样式，其余继承字段标记为 `origin-inherited` 并保持原有左格样式。跨阶段的同 ID 基础步骤也并入荣誉条目所在阶段，移除“荣誉覆盖 / 基础定义（继承）”分块标题；测试覆盖了 `GAPING_WOUND`、反应至圣斩与 `Titanstring_Bow` 的合并字段、折叠路径和左格样式差异。
 - 荣誉引用链过滤失效种子（`evidence-roll/export-stats.mjs`）：`filterModeSeeds` 对每个词条比较标准模式与当前模式的 `grant` / `inherit` 可达性，过滤掉标准模式仅靠其他种子可达、但荣誉覆盖清空对应引用字段后失去链接且没有外部授予来源的辅助种子。`Gaping_Wounds` 荣誉下因此不再出现 `GapingWound_Passive` 和 `GAPING_WOUND_DAMAGE`，`Phalar_Aluve_Shriek` 荣誉下不再出现 `MAG_SingingSword_Bane_ThunderDamage_Passive`；两者非荣誉模式仍保留，并已补充断言。
 - 物品定义步骤超过 10 条时整段隐藏（`src/entry-details.js`）：避免 `Gaping_Wounds` 等词条平铺上百个物品定义；10 条及以下保持原展示，已补充浏览器断言。
+- 伤害识别忽略 `AI_ONLY:` 片段（`src/stat-references.js`）：`isDamageClause` 按分号拆分 functor 并跳过带 `AI_ONLY:` 的片段，避免把仅 AI 侧触发的伤害当作玩家伤害来源。非荣誉 `Gaping_Wounds` 的 `damage` 阶段因此只保留 `GAPING_WOUND_DAMAGE`，`GAPING_WOUND` 仅作为提供来源引用中的状态载体出现；荣誉模式仍保留合并后的 `GAPING_WOUND` 伤害步骤。
+- 字段高亮弱化基础武器伤害（`src/entry-details.js`）：同一记录的激活字段若包含非基础武器伤害，则不再高亮 `DealDamage(MainMeleeWeapon/MainRangedWeapon/Offhand...Weapon/ThrownWeapon/...)` 片段，只保留该能力的重点伤害。例如 `Projectile_ArcaneShot_BurstingArrow` 的 `TARGET:DealDamage(MainRangedWeapon, MainRangedWeaponDamageType)` 不再加粗，重点高亮 `ARCANEBURSTING_DAMAGE` 的 `DealDamage(2d6,Force...)`。
+- 伤害阶段同时高亮目标引用片段（`src/entry-details.js`）：例如 `AURA_OF_HATE.AuraStatuses` 的 `IF(not Self() and (Tagged('UNDEAD') or Tagged('FIEND'))):ApplyStatus(AURA_OF_HATE_BUFF)` 会加粗并可跳转到 `AURA_OF_HATE_BUFF`，说明后者是灵光施加的派生状态。
+- 猩红诡计拆分为两个能力：`Crimson_Mischief_Vicious`（猩红残暴 7 穿刺；标准来自 `MAG_TheCrimson_Vicious_Passive.StatsFunctors`，荣誉来自 `Honour/Weapon.txt` 中 `DefaultBoosts` 的改写条件）与 `Crimson_Mischief`（弱肉强食：标准为 `DefaultBoosts` 中目标生命 ≤50% 时的 `WeaponDamage(1d4, Piercing)`，名称与描述来自 `MAG_WYR_Orin_Bhaalist_Dagger_Passive`，来源挂在武器 `PassivesOnEquip`）。荣誉模式 `Honour/Weapon.txt › MAG_TheCrimson_Shortsword.DefaultBoosts` 被改写为优势时 `WeaponDamage(7, Piercing)`，原 1d4 腿被整段覆盖；该被动在荣誉模式不生效（bg3.wiki 的 `Crimson_Mischief` 页面也记录为已知 bug），因此荣誉图只展示实际生效的“猩红残暴”。`sources.json` 支持可选的按模式 `seeds`，让荣誉 `Crimson_Mischief_Vicious` 通过武器种子把被动文本与荣誉武器伤害组合在一起；`flatWeaponBonus` 支持匹配带条件前缀的 `WeaponDamage(...)`。标准/荣誉图上的“攻击加成”与标准“被动”分别挂载对应能力，测试覆盖两者不再混在同一条引用链。
 - 界面已接入所有阶段的关联字段高亮（`trace-field`）与目标 ID 代码片段点击跳转，可展开并定位同一引用链内的目标条目定义；只对引用图已识别的阶段和字段生效。
 - 模板证据的结构化引用目标（`StatusList.Status.Object`、`Attributes.SkillID`，以及后续可通过 `relations` 数组扩展的其他模板字段）也会高亮并可跳转到链内目标；根模板解析器目前仍只产出已支持字段的引用。
-- 剩余已知缺口（不影响大部分词条展示）：9 / 12 个多伤害词条尚未自动识别为变体（`Gaping_Wounds`、`Crimson_Mischief`、`ForcefulSneak`、`AURA_OF_HATE_BUFF`、`CRUSADERS_MANTLE_AURA`、`MAG_GIANT_SLAYER_STRENGTH_BONUS`、`MAG_CQC_ARCANE_CHARGE`、`ARCANEBURSTING_DAMAGE`、`Divine_Strike` 等，多为多效果链；荣誉下另有 `Thunderous_Smite`、`BanishingSmiteMelee`、`Target_Smite_Blinding`、`Target_BoomingBlade_ClassSpell` 的层级重复），3 个词条仍有未高亮字段的 `link` 连接步骤，完整 functor 语法解析与根模板引用覆盖未完成，`sources.json` 的种子目录与 `rider-groups.txt` 仍是手工词条清单，黄金链测试未补齐。
+- 剩余已知缺口（不影响大部分词条展示）：多伤害词条中，标准模式有 6 个、荣誉模式有 10 个尚未自动识别为变体或合并（标准：`Divine_Strike`、`ForcefulSneak`、`CRUSADERS_MANTLE_AURA`、`MAG_GIANT_SLAYER_STRENGTH_BONUS`、`MAG_CQC_ARCANE_CHARGE`、`ARCANEBURSTING_DAMAGE`；荣誉模式另含 `Thunderous_Smite`、`BanishingSmiteMelee`、`Target_Smite_Blinding`、`Target_BoomingBlade_ClassSpell` 等层级重复），3 个词条仍有未高亮字段的 `link` 连接步骤，完整 functor 语法解析与根模板引用覆盖未完成，`sources.json` 的种子目录与 `rider-groups.txt` 仍是手工词条清单，黄金链测试未补齐。
+  - `AURA_OF_HATE_BUFF` 属于特例：`AURA_OF_HATE` 与 `AURA_OF_HATE_BUFF` 是同一技能面向自身与附近邪魔/不死生物的两个状态，增伤机制完全相同（均为 `CharacterWeaponDamage(max(1, Cause.CharismaModifier))`），不是多效果或变体关系；当前保留两个伤害卡并通过 `AuraStatuses` 目标引用加粗/跳转说明派生关系，不纳入多效果链改造。
 - 目标标准澄清：
   - 引用链不强求把同一条目的伤害代码和文本描述拆成两个阶段；同一条目的文本直接并入该段并标注“含文本描述”即可。
   - 荣誉覆盖层与基础层允许同 ID 重复展示，`using` 继承步骤本身也是有效引用链。
+
+## 待验证 TODO
+
+- [ ] 开放伤口 `GAPING_WOUND.TickFunctors` 的 `AI_ONLY:DealDamage(1,Piercing)` 是否表示敌人被玩家挂上该 debuff 后，会在过回合时跳 1 点额外穿刺伤害（类似燃烧）。
+- [ ] 若会跳伤，验证该额外伤害能否触发生死离别等其他附伤；再决定这类 AI 侧跳伤是否应纳入引用链展示与来源统计。
