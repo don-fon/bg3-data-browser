@@ -59,7 +59,7 @@ console.log(spell.inheritanceChain());
 
 1. 在 `src/sources.json` 维护来源 ID、游戏数据路径和 Wiki 地址。以游戏数据为分类依据，Wiki 只用于跳转。
 2. 在 `src/rules.js` 的 `attackRules` 中按规则和攻击方式维护数据。`getGraph` 汇总三种攻击方式，保留各条目的适用范围，再按直接前置和后置集合合并节点。边的顺序为触发方、被触发方。新增节点应至少参与一条边。
-3. 在 `src/layout.js` 配置位置和连线，在 `src/graph.css` 调整样式。保持 SVG 连线层不拦截鼠标。
+3. `src/layout.js` 使用 ELK.js 自动计算有向图节点位置与正交连线路径，并按每张卡片的左右端口分配连接点；`ResizeObserver` 检测单张卡片尺寸变化后自动重排并重绘箭头。在 `src/graph.css` 调整样式，保持 SVG 连线层不拦截鼠标。
 4. `src/main.js` 负责视图切换、节点渲染和高亮。选中节点时显示直接上游及所有可达下游。点击标题或卡片空白处固定，再点一次或按 Esc 取消。名称链接可悬停查看路径，点击打开原文和代码浮窗，可从浮窗跳转 Wiki。
 5. 在 `tests/graph.test.mjs` 添加关键联动断言，然后运行 `npm test`。
 

@@ -24,6 +24,9 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(pageUrl);
+    await page.waitForFunction(
+      () => document.documentElement.dataset.layoutReady === "true",
+    );
 
     const panel = page.locator("#search-panel");
     assert.equal(await panel.isVisible(), true);
@@ -347,6 +350,9 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     );
 
     await page.locator('button[value="standard"]').click();
+    await page.waitForFunction(
+      () => document.documentElement.dataset.layoutReady === "true",
+    );
     assert.deepEqual(await visibleCategories(), rootCategories);
     assert.ok((await names("melee")).includes("弱肉强食"));
     assert.ok((await names("spell0")).includes("轰鸣剑"));

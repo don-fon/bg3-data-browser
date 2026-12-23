@@ -451,8 +451,14 @@ test("real pointer and keyboard input across all views", async () => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(pageUrl);
+    const waitLayout = () =>
+      page.waitForFunction(
+        () => document.documentElement.dataset.layoutReady === "true",
+      );
+    await waitLayout();
     for (const rule of ["standard", "honour"]) {
       await page.locator("button[value=" + rule + "]").click();
+      await waitLayout();
       {
         const graph = getGraph(rule === "honour");
         if (process.env.PREVIEW) await page.screenshot({ path: rule + ".png" });
@@ -1074,6 +1080,63 @@ test("real pointer and keyboard input across all views", async () => {
           await page.locator("path.edge").count(),
           graph.links.length,
         );
+        const columns = await page.evaluate(() =>
+          Object.fromEntries(
+            [...document.querySelectorAll("article")].map((card) => [
+              card.dataset.node,
+              { x: card.offsetLeft, y: card.offsetTop },
+            ]),
+          ),
+        );
+        assert.equal(columns.attack.x, columns.full.x);
+        assert.equal(columns.attack.x, columns.restricted.x);
+        assert.equal(columns.attackBonus.x, columns.bonus.x);
+        assert.ok(
+          columns.attack.x < columns.passive.x &&
+            columns.passive.x < columns.attackBonus.x,
+        );
+        assert.ok(
+          columns.attack.y < columns.full.y &&
+            columns.full.y < columns.restricted.y,
+        );
+        assert.ok(columns.attackBonus.y < columns.bonus.y);
+        if (rule === "honour") {
+          assert.equal(columns.terminal.x, columns.attack.x);
+          assert.ok(columns.terminal.y > columns.restricted.y);
+        }
+        const spans = await page.evaluate((rule) => {
+          const cards = [...document.querySelectorAll("article")];
+          const span = (ids) => {
+            const selected = ids
+              .map((id) => cards.find((card) => card.dataset.node === id))
+              .filter(Boolean);
+            const top = Math.min(
+              ...selected.map((card) => card.offsetTop - card.offsetHeight / 2),
+            );
+            const bottom = Math.max(
+              ...selected.map((card) => card.offsetTop + card.offsetHeight / 2),
+            );
+            return { top, bottom, height: bottom - top };
+          };
+          return {
+            left: span(
+              rule === "honour"
+                ? ["attack", "full", "restricted", "terminal"]
+                : ["attack", "full", "restricted"],
+            ),
+            right: span(["attackBonus", "bonus"]),
+          };
+        }, rule);
+        const leftCenter = (spans.left.top + spans.left.bottom) / 2;
+        const rightCenter = (spans.right.top + spans.right.bottom) / 2;
+        assert.ok(
+          Math.abs(leftCenter - rightCenter) < 30,
+          rule + " left/right vertical centers differ",
+        );
+        assert.ok(
+          Math.abs(spans.left.height - spans.right.height) < 200,
+          rule + " left/right column heights differ too much",
+        );
         const issues = await page.evaluate(() => {
           const cards = [...document.querySelectorAll("article")];
           const issues = [];
@@ -1091,6 +1154,25 @@ test("real pointer and keyboard input across all views", async () => {
           for (const edge of document.querySelectorAll("path.edge")) {
             const length = edge.getTotalLength();
             const name = edge.dataset.from + " → " + edge.dataset.to;
+            const start = edge.getPointAtLength(0);
+            const end = edge.getPointAtLength(length);
+            const matrix = edge.ownerSVGElement.getScreenCTM();
+            const startScreen = new DOMPoint(start.x, start.y).matrixTransform(matrix);
+            const endScreen = new DOMPoint(end.x, end.y).matrixTransform(matrix);
+            const fromCard = document.querySelector(
+              'article[data-node="' + edge.dataset.from + '"]',
+            );
+            const toCard = document.querySelector(
+              'article[data-node="' + edge.dataset.to + '"]',
+            );
+            const startGap =
+              startScreen.x - fromCard.getBoundingClientRect().right;
+            const endGap =
+              toCard.getBoundingClientRect().left - endScreen.x;
+            if (startGap < 0.5 || startGap > 14)
+              issues.push(name + " detached from source " + startGap);
+            if (endGap < 0.5 || endGap > 14)
+              issues.push(name + " detached from target " + endGap);
             let previous = -Infinity;
             for (let i = 0; i <= 100; i++) {
               const { x, y } = edge.getPointAtLength((length * i) / 100);
@@ -1170,6 +1252,7 @@ test("real pointer and keyboard input across all views", async () => {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("button[value=honour]").click();
+    await waitLayout();
     const smite = page.locator("article[data-node=restricted] .toggle");
     await smite.press("Enter");
     assert.equal(await page.locator("article.pinned").count(), 1);

@@ -1,7 +1,7 @@
 import batchRiders from "./batch-riders.json";
 import { openEntryDetails } from "./entry-details.js";
 import { getGraph } from "./rules.js";
-import { positions, drawEdges } from "./layout.js";
+import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
 import sources from "./sources.json";
 const board = document.querySelector("#graph");
@@ -11,13 +11,19 @@ const nodes = document.querySelector("#nodes");
 const lines = document.querySelector("svg");
 const buttons = document.querySelectorAll("nav button");
 const sidebar = createSidebar();
+let graphWidth = 1280;
+let graphHeight = 1100;
 function fit() {
   const scale = Math.max(
     0.56,
-    Math.min(stage.clientWidth / 1280, stage.clientHeight / 1100, 1.35),
+    Math.min(
+      stage.clientWidth / graphWidth,
+      stage.clientHeight / graphHeight,
+      1.35,
+    ),
   );
-  viewport.style.width = 1280 * scale + "px";
-  viewport.style.height = 1100 * scale + "px";
+  viewport.style.width = graphWidth * scale + "px";
+  viewport.style.height = graphHeight * scale + "px";
   board.style.transform = "scale(" + scale + ")";
 }
 const types = {
@@ -106,7 +112,14 @@ function renderOtherRiders(honour) {
   return panel;
 }
 
-function render(honour) {
+let renderId = 0;
+let activeResizeObserver = null;
+async function render(honour) {
+  const currentRender = ++renderId;
+  activeResizeObserver?.disconnect();
+  activeResizeObserver = null;
+  document.documentElement.dataset.layoutReady = "false";
+  board.style.visibility = "hidden";
   nodes.replaceChildren();
   lines.replaceChildren();
   for (const button of buttons)
@@ -146,13 +159,10 @@ function render(honour) {
   };
   const cards = new Map();
   const graph = getGraph(honour);
-  const coords = positions(honour);
-  function card(id, x, y, kind, groups) {
+  function card(id, kind, groups) {
     const box = document.createElement("article");
     box.className = kind;
     box.dataset.node = id;
-    box.style.left = x + "px";
-    box.style.top = y + "px";
     for (const [formula, items] of groups) {
       const group = document.createElement("section");
       const channels = new Set(items.flatMap(([, , scopes]) => [...scopes]));
@@ -247,7 +257,7 @@ function render(honour) {
         box.append(renderOtherRiders(honour));
     }
     nodes.append(box);
-    cards.set(id, { box, x, y, kind });
+    cards.set(id, { box, kind });
 
     box.onmouseleave = box.onfocusout = () => highlight(pinned, channel);
     box.onclick = (event) => {
@@ -259,8 +269,62 @@ function render(honour) {
     };
   }
   for (const [id, { kind, groups }] of graph.nodes)
-    card(id, ...coords[id], kind, groups);
-  const edges = drawEdges(lines, cards, graph.links, honour);
+    card(id, kind, groups);
+  const layout = await layoutGraph(cards, graph.links);
+  if (currentRender !== renderId) return;
+  let edges = [];
+  function applyLayout(nextLayout) {
+    for (const [id, node] of cards) {
+      const position = nextLayout.positions.get(id);
+      if (!position) continue;
+      node.box.style.left = position.x + position.width / 2 + "px";
+      node.box.style.top = position.y + position.height / 2 + "px";
+    }
+    graphWidth = nextLayout.width;
+    graphHeight = nextLayout.height;
+    board.style.width = graphWidth + "px";
+    board.style.height = graphHeight + "px";
+    lines.setAttribute("viewBox", "0 0 " + graphWidth + " " + graphHeight);
+    fit();
+    lines.replaceChildren();
+    edges = drawEdges(lines, cards, graph.links, nextLayout);
+    if (pinned) highlight(pinned, channel);
+  }
+  applyLayout(layout);
+
+  const sizes = new Map();
+  for (const [id, node] of cards)
+    sizes.set(id, { width: node.box.offsetWidth, height: node.box.offsetHeight });
+  let resizeFrame = 0;
+  let resizeRunning = false;
+  const relayout = () => {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(async () => {
+      resizeFrame = 0;
+      if (resizeRunning || currentRender !== renderId) return;
+      resizeRunning = true;
+      const nextLayout = await layoutGraph(cards, graph.links);
+      resizeRunning = false;
+      if (currentRender !== renderId) return;
+      applyLayout(nextLayout);
+    });
+  };
+  activeResizeObserver = new ResizeObserver((entries) => {
+    let changed = false;
+    for (const entry of entries) {
+      const id = entry.target.dataset.node;
+      const width = entry.target.offsetWidth;
+      const height = entry.target.offsetHeight;
+      const previous = sizes.get(id);
+      if (!previous || previous.width !== width || previous.height !== height) {
+        sizes.set(id, { width, height });
+        changed = true;
+      }
+    }
+    if (changed) relayout();
+  });
+  for (const { box } of cards.values()) activeResizeObserver.observe(box);
+
   function highlight(id, selected) {
     const scope = selected
       ? new Set(selected.split(" "))
@@ -323,6 +387,8 @@ function render(honour) {
   sidebar.render(honour, graph, (target) =>
     pin(target.node, target.channel, target.key),
   );
+  board.style.visibility = "";
+  document.documentElement.dataset.layoutReady = "true";
 }
 for (const button of buttons)
   button.onclick = () => render(button.value === "honour");
