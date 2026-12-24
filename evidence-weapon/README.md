@@ -1,0 +1,48 @@
+# 武器伤害段与 ExecuteWeaponFunctors
+
+对象为本机 bin/bg3_dx11.exe，RVA 均为十六进制，基址 0x140000000。见 [校验结果](verify.log) 与 [PAK 原始条目](pak.txt)。以下是从 x64 手工还原的控制流，函数和局部变量名按用途命名。未恢复厂商源文件，未在游戏中逐段计数。
+
+## DealDamage 的来源
+
+[1040910](01040910.asm) 从第一个参数取表达式，1040AE5–1040C7E 用 [103DC30](0103DC30.asm) 的 1–10 号字符串查找来源并写入 +49。第十一个参数在 1040982–104098E 经 [103DA10](0103DA10.asm) 写入 +4A。第二参数的类型另行解析到 +4B 或 +48。因而只看伤害类型或紧邻函数无法分类。实际例子见 Target_PolearmMaster_BonusAttack。
+
+[36EA45A](036E9FD0.asm) 优先取 +4A，若为零则取 +49，传给 [36E7B40](036E7B40.asm)。[36E8D9A](036E8AF0.asm) 另行计算标志，不能把两个过程合成同一个条件。
+
+~~~cpp
+auto source = explicitSource != 0 ? explicitSource : expressionSource;
+auto weapon = [](int x) { return (x >= 1 && x <= 7) || x == 9 || x == 10; };
+if (weapon(expressionSource) || weapon(explicitSource)) flags |= 0x40;
+if (expressionSource == 8) flags |= 0x200;
+~~~
+
+第一张表位于 36E9404，第二张在 [103DEF0](0103DEF0.asm) 内的 103DF14。36E8DC7 设置 0x40，36E8DE8–36E8DF7 设置 0x200。36E9381–36E93B2 将标志传给 [1070E50](01070E50.asm)。表值见 [verify.py](verify.py)。这证明来源区分，尚未证明单个位就足以让某个 Boost 生效。第七、第八参数处理与来源区分相互独立。
+
+## ExecuteWeaponFunctors
+
+[108F1B0](0108F1B0.asm) 的类型注册，5542220 名称表索引 17 对应 5542DA0 的 0x0E。构造分支 [103A26E](01039840.asm) 调用 [1039230](01039230.asm)，初始手位为 0。虚表第二项指向 [1041120](01041120.asm)。单参数匹配 MainHand、OffHand、BothHands 得到 0、1、2，未知单参数写 3 并返回失败。非单参数分支保持初值返回成功。
+
+[36D7374](036D6940.asm) 用类型值减一索引 36D9598。DealDamage 走 36D86B8，ExecuteWeaponFunctors 走 36D881C。后者调用 [37DB2C0](037DB2C0.asm)。以下省略临时对象管理、异常清理与结果复制。
+
+~~~cpp
+result = copyInitialResult(context);
+for (hand : [MainHand, OffHand]) {
+    if (mode != hand && mode != BothHands) continue;
+    handle = hand == MainHand ? lookup1105190(context) : lookup1105260(context);
+    if (!valid(handle)) continue;
+    component = lookupB08E10(world, handle);
+    if (!component || !component->list_28) continue;
+    if (hand == OffHand) prepareSecondPass(context, result);
+    context->field_48 = handle;
+    partial = dispatchList36D96A0(component->list_28, context);
+    result = merge36E6D20(functor, result, partial);
+}
+return result;
+~~~
+
+37DB3F8 和 37DB4E3 选手位，37DB476 和 37DB574 检查列表。37DB48E、37DB61A 进入 [36D96A0](036D96A0.asm)，36D983D 又调回 36D6940 分发子项。[36E6D20](036E6D20.asm) 在 36E6E21–36E6E41 按键累加数值。另一个分发入口 [36D9E30](036D9E30.asm) 调用 [37DBBA0](037DBBA0.asm)，使用 [36DB850](036DB850.asm)。不推断所有事件都走同一个入口。
+
+该函数执行武器携带的函数列表。不能据此推断同一段脚本里的所有 DealDamage 都获得 CharacterWeaponDamage。图上的箭头是同渠道具备触发路径，不保证每个装备都会生效。投掷和徒手还要分别核对 EntityThrowDamage 与 CharacterUnarmedDamage。
+
+## 复核
+
+在本目录依次用 Python 运行 dispatch.py、handler.py、weapon.py、nested.py、expr.py、tokens.py、parse.py、proof.py、verify.py。core.py 固定检查 EXE 哈希。每个 asm 有对应的 bin 指令字节。运行 node pak.mjs 可从本机索引导出 PAK 例子。

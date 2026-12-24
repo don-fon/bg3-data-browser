@@ -1,0 +1,854 @@
+{
+  "standard": {
+    "Target_SneakAttack": [
+      "游荡者"
+    ],
+    "Projectile_SneakAttack": [
+      "游荡者"
+    ],
+    "AgonizingBlast": [
+      "邪术师"
+    ],
+    "Projectile_ArcaneShot_BurstingArrow": [
+      "战士（魔射手）"
+    ],
+    "ArcaneShot": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_BeguilingArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_ShadowArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_EnfeeblingArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_GraspingArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_SeekingArrow": [
+      "战士（魔射手）"
+    ],
+    "AURA_OF_HATE_BUFF": [
+      "圣武士（弃誓者）"
+    ],
+    "AURA_OF_HATE": [
+      "圣武士（弃誓者）"
+    ],
+    "Shout_AuraOf_Hate": [
+      "圣武士（弃誓者）"
+    ],
+    "ELEMENTAL_CLEAVER_ACID": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_COLD": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_FIRE": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_LIGHTNING": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_THUNDER": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Acid": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Cold": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Fire": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Lightning": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Thunder": [
+      "野蛮人（巨人）"
+    ],
+    "FANGS_OF_THE_FIRE_SNAKE": [
+      "武僧（四象宗）"
+    ],
+    "Projectile_FangsOfTheFireSnake": [
+      "武僧（四象宗）"
+    ],
+    "FightingStyle_Dueling": [
+      "战士",
+      "圣武士",
+      "游侠",
+      "吟游诗人（剑刃学院）"
+    ],
+    "GRASPINGARROW_DAMAGE": [
+      "战士（魔射手）"
+    ],
+    "GraspingArrow_Movement": [
+      "战士（魔射手）"
+    ],
+    "GRASPINGARROW": [
+      "战士（魔射手）"
+    ],
+    "HolyRebuke": [
+      "圣武士（奉献之誓）"
+    ],
+    "HOLY_REBUKE": [
+      "圣武士（奉献之誓）"
+    ],
+    "Target_HolyRebuke": [
+      "圣武士（奉献之誓）"
+    ],
+    "ImprovedDivineSmite": [
+      "圣武士"
+    ],
+    "INQUISITORS_MIGHT": [
+      "圣武士（复仇之誓）"
+    ],
+    "Target_InquisitorsMight": [
+      "圣武士（复仇之誓）"
+    ],
+    "Interrupt_ChannelDivinity_TouchOfDeath": [
+      "牧师（死亡领域）"
+    ],
+    "Interrupt_DivineStrike_Cold": [
+      "牧师（自然领域）"
+    ],
+    "Interrupt_DivineStrike_Fire": [
+      "牧师（自然领域）"
+    ],
+    "Interrupt_DivineStrike_Lightning": [
+      "牧师（自然领域）"
+    ],
+    "Interrupt_DivineStrike_MeleeWeapon": [
+      "牧师（战争领域）"
+    ],
+    "Interrupt_DivineStrike_Necrotic": [
+      "牧师（死亡领域）"
+    ],
+    "Interrupt_DivineStrike_Poison": [
+      "牧师（诡术领域）"
+    ],
+    "Interrupt_DivineStrike_Radiant": [
+      "牧师（生命领域）"
+    ],
+    "Interrupt_DivineStrike_RangedWeapon": [
+      "牧师（战争领域）"
+    ],
+    "Interrupt_DivineStrike_Thunder": [
+      "牧师（风暴领域）"
+    ],
+    "Lifedrinker": [
+      "邪术师"
+    ],
+    "Manifestation_of_Body": [
+      "武僧（散打宗）"
+    ],
+    "Manifestation_of_Mind": [
+      "武僧（散打宗）"
+    ],
+    "Manifestation_of_Soul": [
+      "武僧（散打宗）"
+    ],
+    "RAGE_GIANT": [
+      "野蛮人（巨人）"
+    ],
+    "RAGE_GIANT_2": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_Rage_Giant": [
+      "野蛮人（巨人）"
+    ],
+    "Rage_Rage_Boosts": [
+      "野蛮人"
+    ],
+    "Rage_Rage_Boosts_2": [
+      "野蛮人"
+    ],
+    "RAGE_2": [
+      "野蛮人"
+    ],
+    "RAGE": [
+      "野蛮人"
+    ],
+    "Shout_Rage": [
+      "野蛮人"
+    ],
+    "Shout_Rage_WildMagic": [
+      "野蛮人（狂野魔法）"
+    ],
+    "RAGE_FRENZY": [
+      "野蛮人（狂战士）"
+    ],
+    "Shout_Rage_Frenzy": [
+      "野蛮人（狂战士）"
+    ],
+    "SYMBIOTIC_ENTITY": [
+      "德鲁伊（孢子结社）"
+    ],
+    "Shout_SymbioticEntity": [
+      "德鲁伊（孢子结社）"
+    ],
+    "ColossusSlayer": [
+      "游侠（猎人）"
+    ],
+    "Target_DivineStrike_Melee_Death": [
+      "牧师（死亡领域）"
+    ],
+    "Target_DivineStrike_Death_Container": [
+      "牧师（死亡领域）"
+    ],
+    "Target_Smite_Divine": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_2": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_3": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_4": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_5": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_6": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_2": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_3": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_4": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_5": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_6": [
+      "圣武士"
+    ],
+    "ELEMENTALAFFINITY_ACID_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_COLD_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_FIRE_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_LIGHTNING_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_POISON_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ElementalAffinity_Damage": [
+      "术士（龙族血脉）"
+    ],
+    "EmpoweredEvocation": [
+      "法师（塑能学派）"
+    ],
+    "Target_FlurryOfBlows": [
+      "武僧"
+    ],
+    "FlurryOfBlowsUnlock": [
+      "武僧"
+    ],
+    "HexbladesCurse": [
+      "邪术师（咒剑士）"
+    ],
+    "HEXBLADES_CURSE": [
+      "邪术师"
+    ],
+    "Target_HexbladesCurse": [
+      "邪术师（咒剑士）"
+    ],
+    "PotentSpellcasting": [
+      "牧师（知识领域）",
+      "牧师（光明领域）"
+    ],
+    "Projectile_DisarmingAttack": [
+      "战士（战斗大师）"
+    ],
+    "DisarmingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_DistractingStrike": [
+      "战士（战斗大师）"
+    ],
+    "DistractingStrike": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_DivineStrike_Ranged_War": [
+      "牧师（战争领域）"
+    ],
+    "Target_DivineStrike_War_Container": [
+      "牧师（战争领域）"
+    ],
+    "Projectile_DreadAmbusher": [
+      "游侠（阴影追猎者）"
+    ],
+    "Projectile_GoadingAttack": [
+      "战士（战斗大师）"
+    ],
+    "GoadingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_ManeuveringAttack": [
+      "战士（战斗大师）"
+    ],
+    "ManeuveringAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_MenacingAttack": [
+      "战士（战斗大师）"
+    ],
+    "MenacingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_PushingAttack": [
+      "战士（战斗大师）"
+    ],
+    "PushingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_TripAttack": [
+      "战士（战斗大师）"
+    ],
+    "TripAttack": [
+      "战士（战斗大师）"
+    ],
+    "Interrupt_SneakAttack": [
+      "游荡者"
+    ],
+    "Interrupt_SneakAttack_Rakish": [
+      "游荡者（风流剑客）"
+    ],
+    "Interrupt_SneakAttack_Critical": [
+      "游荡者"
+    ],
+    "Interrupt_SneakAttack_Rakish_Critical": [
+      "游荡者（风流剑客）"
+    ],
+    "Interrupt_GatheredSwarm_Bee_Attack": [
+      "游侠（集群牧者）"
+    ],
+    "Interrupt_GatheredSwarm_Jellyfish_Attack": [
+      "游侠（集群牧者）"
+    ],
+    "Interrupt_GatheredSwarm_Moth_Attack": [
+      "游侠（集群牧者）"
+    ],
+    "Target_DisarmingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_DistractingStrike": [
+      "战士（战斗大师）"
+    ],
+    "Target_DivineStrike_Melee_War": [
+      "牧师（战争领域）"
+    ],
+    "Target_DreadAmbusher": [
+      "游侠（阴影追猎者）"
+    ],
+    "Target_FeintingAttack": [
+      "战士（战斗大师）"
+    ],
+    "FeintingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_GoadingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_ManeuveringAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_MenacingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_PushingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_Riposte": [
+      "战士（战斗大师）"
+    ],
+    "Target_TripAttack": [
+      "战士（战斗大师）"
+    ],
+    "Interrupt_CombatInspiration_Damage": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Interrupt_CombatInspiration_Damage_d8": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Interrupt_CombatInspiration_Damage_d10": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Interrupt_BardicInspiration_Attack": [
+      "吟游诗人"
+    ],
+    "Interrupt_CombatInspiration_Attack": [
+      "吟游诗人（勇气学院）"
+    ],
+    "BARDIC_INSPIRATION_COMBAT": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Target_BardicInspiration_Combat": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Zone_ArcaneShot_PiercingArrow": [
+      "战士（魔射手）"
+    ],
+    "Zone_ConjureBarrage_Melee": [
+      "游侠"
+    ],
+    "Zone_ConjureBarrage": [
+      "游侠"
+    ],
+    "Zone_ConjureBarrage_Ranged": [
+      "游侠"
+    ],
+    "Zone_SweepingAttack": [
+      "战士（战斗大师）"
+    ],
+    "SweepingAttack": [
+      "战士（战斗大师）"
+    ]
+  },
+  "honour": {
+    "Target_SneakAttack": [
+      "游荡者"
+    ],
+    "Projectile_SneakAttack": [
+      "游荡者"
+    ],
+    "AgonizingBlast": [
+      "邪术师"
+    ],
+    "Projectile_ArcaneShot_BurstingArrow": [
+      "战士（魔射手）"
+    ],
+    "ArcaneShot": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_BeguilingArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_ShadowArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_EnfeeblingArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_GraspingArrow": [
+      "战士（魔射手）"
+    ],
+    "Projectile_ArcaneShot_SeekingArrow": [
+      "战士（魔射手）"
+    ],
+    "AURA_OF_HATE_BUFF": [
+      "圣武士（弃誓者）"
+    ],
+    "AURA_OF_HATE": [
+      "圣武士（弃誓者）"
+    ],
+    "Shout_AuraOf_Hate": [
+      "圣武士（弃誓者）"
+    ],
+    "ELEMENTAL_CLEAVER_ACID": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_COLD": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_FIRE": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_LIGHTNING": [
+      "野蛮人（巨人）"
+    ],
+    "ELEMENTAL_CLEAVER_THUNDER": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Acid": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Cold": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Fire": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Lightning": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_ElementalCleaver_Thunder": [
+      "野蛮人（巨人）"
+    ],
+    "FANGS_OF_THE_FIRE_SNAKE": [
+      "武僧（四象宗）"
+    ],
+    "Projectile_FangsOfTheFireSnake": [
+      "武僧（四象宗）"
+    ],
+    "FightingStyle_Dueling": [
+      "战士",
+      "圣武士",
+      "游侠",
+      "吟游诗人（剑刃学院）"
+    ],
+    "GRASPINGARROW_DAMAGE": [
+      "战士（魔射手）"
+    ],
+    "GraspingArrow_Movement": [
+      "战士（魔射手）"
+    ],
+    "GRASPINGARROW": [
+      "战士（魔射手）"
+    ],
+    "HolyRebuke": [
+      "圣武士（奉献之誓）"
+    ],
+    "HOLY_REBUKE": [
+      "圣武士（奉献之誓）"
+    ],
+    "Target_HolyRebuke": [
+      "圣武士（奉献之誓）"
+    ],
+    "ImprovedDivineSmite": [
+      "圣武士"
+    ],
+    "INQUISITORS_MIGHT": [
+      "圣武士（复仇之誓）"
+    ],
+    "Target_InquisitorsMight": [
+      "圣武士（复仇之誓）"
+    ],
+    "Interrupt_ChannelDivinity_TouchOfDeath": [
+      "牧师（死亡领域）"
+    ],
+    "Interrupt_DivineStrike_Cold": [
+      "牧师（自然领域）"
+    ],
+    "Interrupt_DivineStrike_Fire": [
+      "牧师（自然领域）"
+    ],
+    "Interrupt_DivineStrike_Lightning": [
+      "牧师（自然领域）"
+    ],
+    "Interrupt_DivineStrike_MeleeWeapon": [
+      "牧师（战争领域）"
+    ],
+    "Interrupt_DivineStrike_Necrotic": [
+      "牧师（死亡领域）"
+    ],
+    "Interrupt_DivineStrike_Poison": [
+      "牧师（诡术领域）"
+    ],
+    "Interrupt_DivineStrike_Radiant": [
+      "牧师（生命领域）"
+    ],
+    "Interrupt_DivineStrike_RangedWeapon": [
+      "牧师（战争领域）"
+    ],
+    "Interrupt_DivineStrike_Thunder": [
+      "牧师（风暴领域）"
+    ],
+    "Lifedrinker": [
+      "邪术师"
+    ],
+    "Manifestation_of_Body": [
+      "武僧（散打宗）"
+    ],
+    "Manifestation_of_Mind": [
+      "武僧（散打宗）"
+    ],
+    "Manifestation_of_Soul": [
+      "武僧（散打宗）"
+    ],
+    "RAGE_GIANT": [
+      "野蛮人（巨人）"
+    ],
+    "RAGE_GIANT_2": [
+      "野蛮人（巨人）"
+    ],
+    "Shout_Rage_Giant": [
+      "野蛮人（巨人）"
+    ],
+    "Rage_Rage_Boosts": [
+      "野蛮人"
+    ],
+    "Rage_Rage_Boosts_2": [
+      "野蛮人"
+    ],
+    "RAGE_2": [
+      "野蛮人"
+    ],
+    "RAGE": [
+      "野蛮人"
+    ],
+    "Shout_Rage": [
+      "野蛮人"
+    ],
+    "Shout_Rage_WildMagic": [
+      "野蛮人（狂野魔法）"
+    ],
+    "RAGE_FRENZY": [
+      "野蛮人（狂战士）"
+    ],
+    "Shout_Rage_Frenzy": [
+      "野蛮人（狂战士）"
+    ],
+    "SYMBIOTIC_ENTITY": [
+      "德鲁伊（孢子结社）"
+    ],
+    "Shout_SymbioticEntity": [
+      "德鲁伊（孢子结社）"
+    ],
+    "ColossusSlayer": [
+      "游侠（猎人）"
+    ],
+    "Target_DivineStrike_Melee_Death": [
+      "牧师（死亡领域）"
+    ],
+    "Target_DivineStrike_Death_Container": [
+      "牧师（死亡领域）"
+    ],
+    "Target_Smite_Divine": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_2": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_3": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_4": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_5": [
+      "圣武士"
+    ],
+    "Target_Smite_Divine_6": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_2": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_3": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_4": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_5": [
+      "圣武士"
+    ],
+    "Interrupt_Smite_Divine_6": [
+      "圣武士"
+    ],
+    "ELEMENTALAFFINITY_ACID_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_COLD_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_FIRE_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_LIGHTNING_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ELEMENTALAFFINITY_POISON_EXTRA_DAMAGE_TECHNICAL": [
+      "术士（龙族血脉）"
+    ],
+    "ElementalAffinity_Damage": [
+      "术士（龙族血脉）"
+    ],
+    "EmpoweredEvocation": [
+      "法师（塑能学派）"
+    ],
+    "Target_FlurryOfBlows": [
+      "武僧"
+    ],
+    "FlurryOfBlowsUnlock": [
+      "武僧"
+    ],
+    "HexbladesCurse": [
+      "邪术师（咒剑士）"
+    ],
+    "HEXBLADES_CURSE": [
+      "邪术师"
+    ],
+    "Target_HexbladesCurse": [
+      "邪术师（咒剑士）"
+    ],
+    "PotentSpellcasting": [
+      "牧师（知识领域）",
+      "牧师（光明领域）"
+    ],
+    "Projectile_DisarmingAttack": [
+      "战士（战斗大师）"
+    ],
+    "DisarmingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_DistractingStrike": [
+      "战士（战斗大师）"
+    ],
+    "DistractingStrike": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_DivineStrike_Ranged_War": [
+      "牧师（战争领域）"
+    ],
+    "Target_DivineStrike_War_Container": [
+      "牧师（战争领域）"
+    ],
+    "Projectile_DreadAmbusher": [
+      "游侠（阴影追猎者）"
+    ],
+    "Projectile_GoadingAttack": [
+      "战士（战斗大师）"
+    ],
+    "GoadingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_ManeuveringAttack": [
+      "战士（战斗大师）"
+    ],
+    "ManeuveringAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_MenacingAttack": [
+      "战士（战斗大师）"
+    ],
+    "MenacingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_PushingAttack": [
+      "战士（战斗大师）"
+    ],
+    "PushingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Projectile_TripAttack": [
+      "战士（战斗大师）"
+    ],
+    "TripAttack": [
+      "战士（战斗大师）"
+    ],
+    "Interrupt_SneakAttack": [
+      "游荡者"
+    ],
+    "Interrupt_SneakAttack_Critical": [
+      "游荡者"
+    ],
+    "Interrupt_SneakAttack_Rakish": [
+      "游荡者（风流剑客）"
+    ],
+    "Interrupt_SneakAttack_Rakish_Critical": [
+      "游荡者（风流剑客）"
+    ],
+    "Interrupt_GatheredSwarm_Bee_Attack": [
+      "游侠（集群牧者）"
+    ],
+    "Interrupt_GatheredSwarm_Jellyfish_Attack": [
+      "游侠（集群牧者）"
+    ],
+    "Interrupt_GatheredSwarm_Moth_Attack": [
+      "游侠（集群牧者）"
+    ],
+    "Target_DisarmingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_DistractingStrike": [
+      "战士（战斗大师）"
+    ],
+    "Target_DivineStrike_Melee_War": [
+      "牧师（战争领域）"
+    ],
+    "Target_DreadAmbusher": [
+      "游侠（阴影追猎者）"
+    ],
+    "Target_FeintingAttack": [
+      "战士（战斗大师）"
+    ],
+    "FeintingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_GoadingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_ManeuveringAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_MenacingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_PushingAttack": [
+      "战士（战斗大师）"
+    ],
+    "Target_Riposte": [
+      "战士（战斗大师）"
+    ],
+    "Target_TripAttack": [
+      "战士（战斗大师）"
+    ],
+    "Interrupt_CombatInspiration_Damage": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Interrupt_CombatInspiration_Damage_d8": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Interrupt_CombatInspiration_Damage_d10": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Interrupt_BardicInspiration_Attack": [
+      "吟游诗人"
+    ],
+    "Interrupt_CombatInspiration_Attack": [
+      "吟游诗人（勇气学院）"
+    ],
+    "BARDIC_INSPIRATION_COMBAT": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Target_BardicInspiration_Combat": [
+      "吟游诗人（勇气学院）"
+    ],
+    "Zone_ArcaneShot_PiercingArrow": [
+      "战士（魔射手）"
+    ],
+    "Zone_ConjureBarrage_Melee": [
+      "游侠"
+    ],
+    "Zone_ConjureBarrage": [
+      "游侠"
+    ],
+    "Zone_ConjureBarrage_Ranged": [
+      "游侠"
+    ],
+    "Zone_SweepingAttack": [
+      "战士（战斗大师）"
+    ],
+    "SweepingAttack": [
+      "战士（战斗大师）"
+    ]
+  }
+}

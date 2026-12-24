@@ -1,0 +1,243 @@
+{
+  "categories": {
+    "batch:MAG_DEATH_DO_SHADOW_POSSESION": "status",
+    "batch:MAG_DRUID_SHILLELAGH_SUPPORT": "status",
+    "batch:MAG_FIRE_DIPPED_HELLFIRE": "status",
+    "batch:MAG_FORCE_FORCE_WEAPON": "status",
+    "batch:MAG_FROST_FROST_WEAPON": "status",
+    "batch:MAG_HIDING_NECROTIC_DAMAGE_BONUS": "status",
+    "batch:MAG_INFERNAL_WEAPON": "status",
+    "batch:MAG_NECROTIC_NECROTIC_WEAPON": "status",
+    "batch:MAG_THUNDER_THUNDER_WEAPON": "status",
+    "batch:MAG_WEAPON_ACTION_TELEKINETIC_BOLT": "status",
+    "Dip": "status",
+    "Dolor_Amarus": "melee",
+    "HuntersMarkThrow": "spell1",
+    "Projectile_OffhandAttack": "general",
+    "Rush_Charger_Attack": "feat",
+    "Rush_SpringAttack": "general",
+    "Target_CripplingStrike": "general",
+    "Target_DisarmingStrike": "general",
+    "Target_HeartStopper": "general",
+    "Target_HinderingSmash": "general",
+    "Target_OffhandAttack": "general",
+    "Target_OpeningAttack": "general",
+    "Target_PolearmMaster_BonusAttack": "feat",
+    "Target_PommelStrike": "general",
+    "Target_PostureBreaker": "general",
+    "Target_Topple": "general",
+    "Zone_ConjureBarrage_Melee": "class",
+    "Zone_ConjureBarrage_Ranged": "class"
+  },
+  "names": {
+    "ActiveSneak": [
+      "偷袭"
+    ],
+    "Arrow_of_Lightning": [
+      "火焰箭",
+      "寒冰箭",
+      "酸液箭",
+      "闪电箭"
+    ],
+    "BanishingSmiteMelee": [
+      "放逐斩"
+    ],
+    "BanishingSmiteRanged": [
+      "放逐斩"
+    ],
+    "batch:ABSORB_ELEMENTS_ACID_DAMAGE": [
+      "元素吸收披风",
+      "魔网斗篷"
+    ],
+    "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED": [
+      "稀释的锐利之油"
+    ],
+    "batch:COL_MYRKULITE_BLESSING": null,
+    "batch:COL_NECROMANCERCAGE_DRAIN": null,
+    "batch:CRE_MAG_LATHANDER_PUZZLE_BOON": null,
+    "batch:ENSNARING_STRIKE": [
+      "诱捕攻击"
+    ],
+    "batch:LOW_Astarion_VampireAscendant": null,
+    "batch:MAG_DEATH_DO_SHADOW_POSSESION": null,
+    "batch:MAG_DRUID_SHILLELAGH_SUPPORT": null,
+    "batch:MAG_FIRE_DIPPED_HELLFIRE": null,
+    "batch:MAG_FORCE_FORCE_WEAPON": null,
+    "batch:MAG_FROST_FROST_WEAPON": null,
+    "batch:MAG_HARPERS_HARMONIZING_RAPIER_HARMONY": [
+      "和声决斗者"
+    ],
+    "batch:MAG_HIDING_NECROTIC_DAMAGE_BONUS": null,
+    "batch:MAG_INFERNAL_WEAPON": null,
+    "batch:MAG_NECROTIC_NECROTIC_WEAPON": null,
+    "batch:MAG_RADIANT_RADIANCE_WEAPON": null,
+    "batch:MAG_SPELLBLADE_ACID_ENERGY": [
+      "元素注能戒指"
+    ],
+    "batch:MAG_THUNDER_THUNDER_WEAPON": null,
+    "batch:MAG_WEAPON_ACTION_TELEKINETIC_BOLT": null,
+    "batch:Projectile_ArrowOfSmokepowder": [
+      "烟粉箭"
+    ],
+    "batch:SPIKE_GROWTH": null,
+    "batch:Target_HeatMetal_Reapply": null,
+    "batch:Target_MAG_WeaponAction_FlashingDawn": [
+      "坚韧日出",
+      "圣星"
+    ],
+    "batch:Target_MAG_WeaponAction_GiantSubjugation": [
+      "博德安的巨人杀手"
+    ],
+    "batch:Target_MAG_WeaponAction_Mindcrush": [
+      "碎魂者巨剑",
+      "星界银剑"
+    ],
+    "batch:Target_MAG_WeaponAction_UndyingSubjugation": [
+      "不死灾祸"
+    ],
+    "batch:Target_Smite_Branding": [
+      "印记斩"
+    ],
+    "batch:VOID_START": null,
+    "Branding_Smite": [
+      "印记斩"
+    ],
+    "Chain_Lightning": null,
+    "Crimson_Mischief": [
+      "猩红诡计"
+    ],
+    "Crimson_Mischief_Vicious": [
+      "猩红诡计"
+    ],
+    "Destructive_Wave": null,
+    "Dolor_Amarus": [
+      "多洛的凄凉"
+    ],
+    "Flame_Strike": null,
+    "Ice_Knife": null,
+    "Ice_Storm": null,
+    "Projectile_DisarmingAttack": [
+      "缴械攻击"
+    ],
+    "Projectile_DistractingStrike": [
+      "分神攻击"
+    ],
+    "Projectile_DivineStrike_Ranged_War": [
+      "神圣打击：武器"
+    ],
+    "Projectile_GoadingAttack": [
+      "挑衅攻击"
+    ],
+    "Projectile_MAG_Victory_Longbow_RoaringShot": [
+      "锻神旋涡"
+    ],
+    "Projectile_MAG_WeaponAction_BlindingShot": [
+      "出敌不意"
+    ],
+    "Projectile_ManeuveringAttack": [
+      "策动攻击"
+    ],
+    "Projectile_MenacingAttack": [
+      "恐吓攻击"
+    ],
+    "Projectile_OffhandAttack": [
+      "副手攻击"
+    ],
+    "Projectile_PushingAttack": [
+      "推撞攻击"
+    ],
+    "Projectile_TripAttack": [
+      "摔绊攻击"
+    ],
+    "Target_CommanderStrike_Attack_D8": [
+      "雷文伽德的鞭笞",
+      "雷文伽德公爵的长剑"
+    ],
+    "Target_DisarmingAttack": [
+      "缴械攻击"
+    ],
+    "Target_DistractingStrike": [
+      "分神攻击"
+    ],
+    "Target_DivineStrike_Melee_War": [
+      "神圣打击：武器"
+    ],
+    "Target_GoadingAttack": [
+      "挑衅攻击"
+    ],
+    "Target_MAG_WeaponAction_Bonesaw": [
+      "骨锯"
+    ],
+    "Target_MAG_WeaponAction_CorrosiveStrike": [
+      "腐蚀链枷"
+    ],
+    "Target_MAG_WeaponAction_Fleshrend": [
+      "血肉裁决者"
+    ],
+    "Target_MAG_WeaponAction_GrandSlam": [
+      "绞尸机"
+    ],
+    "Target_MAG_WeaponAction_Leech": [
+      "人工吸血器"
+    ],
+    "Target_MAG_WeaponAction_MoonlightButterfly": [
+      "月光"
+    ],
+    "Target_MAG_WeaponAction_PoisonMist": [
+      "争端解决者"
+    ],
+    "Target_MAG_WeaponAction_RevitalizingStrike": [
+      "跳跳"
+    ],
+    "Target_MAG_WeaponAction_ShadowBlade": [
+      "阴影之握",
+      "暗夜法官弯刀"
+    ],
+    "Target_MAG_WeaponAction_SilencingBlade": [
+      "巫术破除"
+    ],
+    "Target_MAG_WeaponAction_SteadfastStrike": [
+      "坚毅巨锤"
+    ],
+    "Target_MAG_WeaponAction_Syringe": [
+      "注射器"
+    ],
+    "Target_MAG_WeaponAction_Taxblade": [
+      "扭转命运"
+    ],
+    "Target_MAG_WeaponAction_Trepan": [
+      "环锯"
+    ],
+    "Target_ManeuveringAttack": [
+      "策动攻击"
+    ],
+    "Target_MenacingAttack": [
+      "恐吓攻击"
+    ],
+    "Target_OffhandAttack": [
+      "副手攻击"
+    ],
+    "Target_PushingAttack": [
+      "推撞攻击"
+    ],
+    "Target_TripAttack": [
+      "摔绊攻击"
+    ],
+    "TWN_RatCatcher": [
+      "卑劣短棒"
+    ],
+    "Witch_Bolt": null,
+    "Zone_ConjureBarrage_Melee": [
+      "召唤箭雨"
+    ],
+    "Zone_ConjureBarrage_Ranged": [
+      "召唤箭雨"
+    ],
+    "Zone_Mag_WeaponAction_GiantBlade": [
+      "乔戈拉尔的巨剑"
+    ],
+    "Zone_Mag_WeaponAction_RazorGale": [
+      "拉瑞斯安之怒"
+    ]
+  }
+}

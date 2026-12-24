@@ -1,0 +1,822 @@
+{
+ "ALCH_Extract_Air_Fey_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Air_Fire_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Earth_Shadow_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Earth_Water_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Fey_Earth_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Fey_Water_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Fire_Earth_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Fire_Fey_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Shadow_Air_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Shadow_Fire_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Water_Air_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Extract_Water_Shadow_Passive": [
+  "炼金术萃取物",
+  "被动"
+ ],
+ "ALCH_Ingredient_Air_Passive": [
+  "炼金术原料",
+  "被动"
+ ],
+ "ALCH_Ingredient_Earth_Passive": [
+  "炼金术原料",
+  "被动"
+ ],
+ "ALCH_Ingredient_Fey_Passive": [
+  "炼金术原料",
+  "被动"
+ ],
+ "ALCH_Ingredient_Fire_Passive": [
+  "炼金术原料",
+  "被动"
+ ],
+ "ALCH_Ingredient_Shadow_Passive": [
+  "炼金术原料",
+  "被动"
+ ],
+ "ALCH_Ingredient_Water_Passive": [
+  "炼金术原料",
+  "被动"
+ ],
+ "ARM_Ambusher_1_Passive": [
+  "伏击",
+  "被动"
+ ],
+ "ARM_Ambusher_2_Passive": [
+  "伏击",
+  "被动"
+ ],
+ "ARM_Balance_1_Passive": [
+  "平衡",
+  "被动"
+ ],
+ "ARM_BodyAid_1_Passive": [
+  "身体援助",
+  "被动"
+ ],
+ "ARM_MagicalPlate_1_Passive": [
+  "魔法板甲",
+  "被动"
+ ],
+ "ARM_MagicalPlate_2_Passive": [
+  "魔法板甲",
+  "被动"
+ ],
+ "ARM_MartialArtsLethality_1_Passive": [
+  "致命拳脚",
+  "被动"
+ ],
+ "ARM_MartialArtsLethality_2_Passive": [
+  "致命拳脚",
+  "被动"
+ ],
+ "ARM_Stealthy_1_Passive": [
+  "隐匿",
+  "被动"
+ ],
+ "ARM_SuperiorMaterial_1_Passive": [
+  "卓越材料",
+  "被动"
+ ],
+ "ARM_SuperiorPadding_1_Passive": [
+  "卓越填料",
+  "被动"
+ ],
+ "ARM_SuperiorPlate_1_Passive": [
+  "卓越板甲",
+  "被动"
+ ],
+ "Absorb_Elements_Passive": [
+  "吸收元素",
+  "被动"
+ ],
+ "Ethereal": [
+  "虚无形态",
+  "被动"
+ ],
+ "FOR_WebStaff_Passive": [
+  "蜘蛛步伐",
+  "被动"
+ ],
+ "GapingWound_Passive": [
+  "开放伤口",
+  "被动"
+ ],
+ "Interrupt_DivineStrike_Cold": [
+  "神圣打击：寒冷",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Cold_Critical": [
+  "重击神圣打击：寒冷",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Fire": [
+  "神圣打击：火焰",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Fire_Critical": [
+  "重击神圣打击：火焰",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Lightning": [
+  "神圣打击：闪电",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Lightning_Critical": [
+  "重击神圣打击：闪电",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_MeleeWeapon": [
+  "神圣打击：武器（近战）",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_MeleeWeapon_Critical": [
+  "重击神圣打击：武器（近战）",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Necrotic": [
+  "神圣打击：黯蚀",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Necrotic_Critical": [
+  "重击神圣打击：黯蚀",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Poison": [
+  "神圣打击：毒素",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Poison_Critical": [
+  "重击神圣打击：毒素",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Radiant": [
+  "神圣打击：光耀",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Radiant_Critical": [
+  "重击神圣打击：光耀",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_RangedWeapon": [
+  "神圣打击：武器（远程）",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_RangedWeapon_Critical": [
+  "重击神圣打击：武器（远程）",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Thunder": [
+  "神圣打击：雷鸣",
+  "反应"
+ ],
+ "Interrupt_DivineStrike_Thunder_Critical": [
+  "重击神圣打击：雷鸣",
+  "反应"
+ ],
+ "Interrupt_Smite_Divine_Critical": [
+  "重击至圣斩",
+  "反应"
+ ],
+ "Target_SneakAttack_Rakish": [
+  "潇洒偷袭（近战）",
+  "技能"
+ ],
+ "Interrupt_SongOfDefense_6": [
+  "守御之歌：6",
+  "反应"
+ ],
+ "Interrupt_TidesOfChaos": [
+  "混沌之潮",
+  "反应"
+ ],
+ "LOW_Astarion_VampireAscendant": [
+  "飞升吸血鬼",
+  "被动"
+ ],
+ "MAG_ArcaneEnchantment_Lesser_Passive": [
+  "奥术增强",
+  "被动"
+ ],
+ "MAG_BoundToBeBonded_Passive": [
+  "心仪武器",
+  "被动"
+ ],
+ "MAG_ChargedLightning_Charge_OnDamage_Passive": [
+  "闪电之血",
+  "被动"
+ ],
+ "MAG_ChargedLightning_LightningDischarge_Passive": [
+  "闪电爆发",
+  "被动"
+ ],
+ "MAG_DarkJusticiar_Armor_Stealth_Passive": [
+  "莎尔的暗影",
+  "被动"
+ ],
+ "MAG_ExoticMaterial_MediumArmor_Passive": [
+  "特制材料",
+  "被动"
+ ],
+ "MAG_Fire_HeatOnWeaponDamage_Passive": [
+  "热力充沛",
+  "被动"
+ ],
+ "MAG_FlexibleArmor_Defense_Passive": [
+  "防御",
+  "被动"
+ ],
+ "MAG_Githborn_Mindcrusher_Greatsword_Passive": [
+  "吉斯灵能武器",
+  "被动"
+ ],
+ "MAG_Heightened_Necromancy_Passive": [
+  "高强死灵法术",
+  "被动"
+ ],
+ "MAG_HomingWeapon_Passive": [
+  "归巢武器",
+  "被动"
+ ],
+ "MAG_IgnoreBludgeoningResistance_Passive": [
+  "无坚不摧",
+  "被动"
+ ],
+ "MAG_IgnoreSlashingResistance_Passive": [
+  "无坚不摧",
+  "被动"
+ ],
+ "MAG_InfernalWeapon_Lesser_WeaponBoost_Passive": [
+  "地狱武器",
+  "被动"
+ ],
+ "MAG_Infernal_Weapon_Passive": [
+  "恶囊毒刺",
+  "被动"
+ ],
+ "MAG_InitiativeBonus_1_Passive": [
+  "鲜为人知",
+  "被动"
+ ],
+ "MAG_InitiativeBonus_2_Passive": [
+  "鲜为人知",
+  "被动"
+ ],
+ "MAG_InitiativeWeapon_Passive": [
+  "智能武器",
+  "被动"
+ ],
+ "MAG_JumpBoost_Passive": [
+  "灵巧跳跃",
+  "被动"
+ ],
+ "MAG_LC_Cyric_FearImmunity_Amulet_Passive": [
+  "无所畏惧",
+  "被动"
+ ],
+ "MAG_LC_MonsterHunter_Passive": [
+  "猎兽",
+  "被动"
+ ],
+ "MAG_LC_Umberlee_Regeneration_Boots_Passive": [
+  "水之疗愈",
+  "被动"
+ ],
+ "MAG_LesserFlamingDispersion_Passive": [
+  "火之耐力",
+  "被动"
+ ],
+ "MAG_MagicalDurability_Passive": [
+  "魔法耐受",
+  "被动"
+ ],
+ "MAG_MeleeCaster_Passive": [
+  "近战施法",
+  "被动"
+ ],
+ "MAG_PHB_Sentinel_Shield_Passive": [
+  "加强感知",
+  "被动"
+ ],
+ "MAG_Shadow_BlindImmunity_Ring_Passive": [
+  "目盲免疫",
+  "被动"
+ ],
+ "MAG_Shadow_CriticalBoostWhileObscured_Helmet_Passive": [
+  "隐蔽重击",
+  "被动"
+ ],
+ "MAG_ShieldRiposte_Passive": [
+  "盾牌猛击",
+  "被动"
+ ],
+ "MAG_SingingSword_Bane_ThunderDamage_Passive": [
+  "生离死别：尖啸",
+  "被动"
+ ],
+ "MAG_SpellResistance_Passive": [
+  "法术抗性",
+  "被动"
+ ],
+ "MAG_SpellSaveDC_Enchantment_Lesser_Passive": [
+  "高阶施法",
+  "被动"
+ ],
+ "MAG_TheClover_Mainhand_Passive": [
+  "利用弱点",
+  "被动"
+ ],
+ "MAG_TheClover_OffHand_Passive": [
+  "克敌还击",
+  "被动"
+ ],
+ "MAG_TheClover_Rearrangement_Passive": [
+  "开膛破肚",
+  "被动"
+ ],
+ "MAG_Vicious_Weapon_Passive": [
+  "悲惨痛击",
+  "被动"
+ ],
+ "MAG_WYR_Orin_Bhaalist_Dagger_ImprovedCritical_Passive": [
+  "精通重击",
+  "被动"
+ ],
+ "MAG_WYR_Orin_Bhaalist_Dagger_Passive": [
+  "弱肉强食",
+  "被动"
+ ],
+ "Overwhelm": [
+  "韧性",
+  "被动"
+ ],
+ "Projectile_ALCHEMY_PROJECTILES": [
+  "炼金火焰",
+  "技能"
+ ],
+ "Projectile_AiHelper_HungerOfHadar": [
+  "远程攻击",
+  "技能"
+ ],
+ "Projectile_Belch_Fire_Brewer": [
+  "火焰回流",
+  "技能"
+ ],
+ "Projectile_Dipped_Fire": [
+  "火焰箭",
+  "技能"
+ ],
+ "Projectile_FireballRetaliate_Dragon": [
+  "火焰之息",
+  "技能"
+ ],
+ "Projectile_Fireball_Dragon": [
+  "火焰之息",
+  "技能"
+ ],
+ "Projectile_Fly_Spell": [
+  "飞行",
+  "技能"
+ ],
+ "Projectile_Fly_WrithingTide_Bee": [
+  "翻腾浪涌",
+  "技能"
+ ],
+ "Projectile_Fly_WrithingTide_Jellyfish": [
+  "翻腾浪涌",
+  "技能"
+ ],
+ "Projectile_Fly_WrithingTide_Moth": [
+  "翻腾浪涌",
+  "技能"
+ ],
+ "Projectile_HamstringShot": [
+  "腿筋射击",
+  "技能"
+ ],
+ "Projectile_Headcrack": [
+  "裂颅碎击",
+  "技能"
+ ],
+ "Projectile_HeartOfTheStorm_Lightning": [
+  "风暴之心：闪电",
+  "技能"
+ ],
+ "Projectile_HeartOfTheStorm_Thunder": [
+  "风暴之心：雷鸣",
+  "技能"
+ ],
+ "Projectile_MAG_Automaton_FireballShot_Recreate": [
+  "重复火热射击",
+  "技能"
+ ],
+ "Projectile_MainHandAttack": [
+  "远程攻击",
+  "技能"
+ ],
+ "Projectile_MobileShooting": [
+  "移动射击",
+  "技能"
+ ],
+ "Target_OffhandAttack": [
+  "副手攻击（近战）",
+  "技能"
+ ],
+ "Projectile_PiercingShot": [
+  "穿刺射击",
+  "技能"
+ ],
+ "Projectile__ArrowOfXSlaying": [
+  "远程攻击",
+  "技能"
+ ],
+ "Rush_SpringAttack": [
+  "突进攻击",
+  "技能"
+ ],
+ "ShadowBlade_Passive": [
+  "破影利刃",
+  "被动"
+ ],
+ "Shout_Dash_BonusAction": [
+  "疾走：附赠动作",
+  "技能"
+ ],
+ "Shout_DiamondScalesBurst_Bulette": [
+  "撕裂鳞片",
+  "技能"
+ ],
+ "Shout_ElementalCleaver_Acid": [
+  "元素战刃",
+  "技能"
+ ],
+ "Shout_EndRage": [
+  "结束狂暴",
+  "技能"
+ ],
+ "Shout_FullSwing": [
+  "准备",
+  "技能"
+ ],
+ "Shout_MAG_ChargedLightning_Discharge": [
+  "放电",
+  "技能"
+ ],
+ "Shout_MF_PsionicOverload": [
+  "灵能过载",
+  "技能"
+ ],
+ "Shout_MindFlayerForm": [
+  "蜕变",
+  "技能"
+ ],
+ "Shout_MixChangeExplosion_Fire_Brewer": [
+  "燃烧满溢",
+  "技能"
+ ],
+ "Shout_PactOfTheBlade_Battleaxe": [
+  "刃之魔契：战斧",
+  "技能"
+ ],
+ "Shout_PactOfTheBlade_Hexblade_Battleaxe": [
+  "刃之魔契：战斧",
+  "技能"
+ ],
+ "Shout_Rage": [
+  "狂暴",
+  "技能"
+ ],
+ "Shout_Rage_Totem_Bear": [
+  "狂暴：蛮熊之心",
+  "技能"
+ ],
+ "Shout_Rage_Totem_Eagle": [
+  "狂暴：飞鹰之心",
+  "技能"
+ ],
+ "Shout_Rage_Totem_Elk": [
+  "狂暴：麋鹿之心",
+  "技能"
+ ],
+ "Shout_Rage_Totem_Tiger": [
+  "狂暴：猛虎之心",
+  "技能"
+ ],
+ "Shout_Rage_Totem_Wolf": [
+  "狂暴：狂狼之心",
+  "技能"
+ ],
+ "Shout_Steady": [
+  "备战（近战）",
+  "技能"
+ ],
+ "Shout_SteadyRanged": [
+  "备战（远程）",
+  "技能"
+ ],
+ "Shout_SteadyRangedCrossbow": [
+  "备战（远程）",
+  "技能"
+ ],
+ "Shout_TAD_PsionicOverload": [
+  "灵能过载",
+  "技能"
+ ],
+ "Shout_WildMagic_EnlargeReduce": [
+  "狂野魔法：变巨术/缩小术",
+  "技能"
+ ],
+ "Shout_WildShape_Combat_Heal_1": [
+  "月光修复：1环",
+  "技能"
+ ],
+ "Shout_WildShape_Dismiss": [
+  "解除荒野形态",
+  "技能"
+ ],
+ "TAD_Displace": [
+  "移位",
+  "被动"
+ ],
+ "TWN_Hospital_Nurse_WeaponBoosts": [
+  "传染打击",
+  "被动"
+ ],
+ "Target_ArmorOfHexes": [
+  "诅咒护甲",
+  "技能"
+ ],
+ "Target_BendLuck_AbilityCheck_Bonus": [
+  "扭曲幸运：属性检定加值",
+  "技能"
+ ],
+ "Target_Bite_Cloaker": [
+  "啃咬",
+  "技能"
+ ],
+ "Target_BloodBath_Slayer": [
+  "血浴盛宴",
+  "技能"
+ ],
+ "Target_ConcussiveSmash": [
+  "震荡猛击",
+  "技能"
+ ],
+ "Target_ControlledChaos": [
+  "受控混沌",
+  "技能"
+ ],
+ "Target_CosmicOmen_AbilityCheck": [
+  "宇宙预兆：属性检定",
+  "技能"
+ ],
+ "Target_CripplingStrike": [
+  "跛足打击",
+  "技能"
+ ],
+ "Target_CuttingWords": [
+  "语出惊人",
+  "技能"
+ ],
+ "Target_Dip": [
+  "蘸取",
+  "技能"
+ ],
+ "Target_Dipped_Fire": [
+  "火焰近战武器攻击",
+  "技能"
+ ],
+ "Target_DisarmingStrike": [
+  "缴械打击",
+  "技能"
+ ],
+ "Target_DivineAllegiance": [
+  "神圣誓忠",
+  "技能"
+ ],
+ "Target_Fiendish_Resilience_Acid": [
+  "邪魔体魄：强酸",
+  "技能"
+ ],
+ "Target_GatheredSwarm_Bee_Teleport": [
+  "蜜蜂军团：传送",
+  "技能"
+ ],
+ "Target_GatheredSwarm_Jellyfish_Teleport": [
+  "水母云：传送",
+  "技能"
+ ],
+ "Target_GatheredSwarm_Moth_Teleport": [
+  "飞蛾疾风：传送",
+  "技能"
+ ],
+ "Target_HeartStopper": [
+  "惊心打击",
+  "技能"
+ ],
+ "Target_Hex_Reapply_Charisma": [
+  "再度诅咒（魅力）",
+  "技能"
+ ],
+ "Target_Hex_Reapply_Wisdom": [
+  "再度诅咒（感知）",
+  "技能"
+ ],
+ "Target_HinderingSmash": [
+  "弱化打击",
+  "技能"
+ ],
+ "Target_Hook": [
+  "勾爪攻击",
+  "技能"
+ ],
+ "Target_InstinctiveCharm": [
+  "直觉魅惑",
+  "技能"
+ ],
+ "Target_MainHandAttack": [
+  "主手攻击",
+  "技能"
+ ],
+ "Target_MantleOfInspiration_2": [
+  "激励光环",
+  "技能"
+ ],
+ "Target_Multiattack_Cloaker": [
+  "多重攻击",
+  "技能"
+ ],
+ "Target_Multiattack_Dragon": [
+  "多重攻击",
+  "技能"
+ ],
+ "Target_Multiattack_HookHorror": [
+  "多重攻击",
+  "技能"
+ ],
+ "Target_OpenWounds_Redcap": [
+  "开放创口",
+  "技能"
+ ],
+ "Target_OpeningAttack": [
+  "华舞",
+  "技能"
+ ],
+ "Target_PiercingThrust": [
+  "穿刺打击",
+  "技能"
+ ],
+ "Target_PiercingThrust_SpiritualWeapon_Spear": [
+  "穿刺打击",
+  "技能"
+ ],
+ "Target_PommelStrike": [
+  "剑柄打击",
+  "技能"
+ ],
+ "Target_PostureBreaker": [
+  "摔翻打击",
+  "技能"
+ ],
+ "Target_RightBehindYou_Hound": [
+  "在你身后",
+  "技能"
+ ],
+ "Target_Riposte": [
+  "反击",
+  "技能"
+ ],
+ "Target_Slam_BloodSkeleton": [
+  "血骷髅猛击",
+  "技能"
+ ],
+ "Target_Slash": [
+  "挥砍",
+  "技能"
+ ],
+ "Target_Slash_New": [
+  "割裂",
+  "技能"
+ ],
+ "Target_Slash_SpiritualWeapon_Greataxe": [
+  "割裂",
+  "技能"
+ ],
+ "Target_Slash_SpiritualWeapon_Greatsword": [
+  "割裂",
+  "技能"
+ ],
+ "Target_Slash_SpiritualWeapon_Halberd": [
+  "割裂",
+  "技能"
+ ],
+ "Target_SmolderingTouch_Elemental_Fire": [
+  "阴燃之触",
+  "技能"
+ ],
+ "Target_StormsFury": [
+  "风暴之怒",
+  "技能"
+ ],
+ "Target_TAD_PsionicBacklash": [
+  "心灵反冲",
+  "技能"
+ ],
+ "Target_TAD_PsionicDominance": [
+  "灵能统御",
+  "技能"
+ ],
+ "Target_Topple": [
+  "摔绊",
+  "技能"
+ ],
+ "Target_TransmutersStone_Constitution": [
+  "变形术士之石：体质",
+  "技能"
+ ],
+ "Target_UnarmedStrike_Monk": [
+  "徒手打击",
+  "技能"
+ ],
+ "Target_VampireBite_Astarion": [
+  "吸血鬼之噬",
+  "技能"
+ ],
+ "Target_WrathOfTheStorm_Lightning": [
+  "风暴狂怒：闪电",
+  "技能"
+ ],
+ "Target_WrathOfTheStorm_Thunder": [
+  "风暴狂怒：雷鸣",
+  "技能"
+ ],
+ "Throw_ImprovisedWeapon": [
+  "临时近战武器",
+  "技能"
+ ],
+ "Throw_MAG_TheThorns_Throw": [
+  "汹涌投掷",
+  "技能"
+ ],
+ "Throw_MAG_WeaponAction_CometThrow": [
+  "彗星",
+  "技能"
+ ],
+ "Throw_Throw": [
+  "投掷",
+  "技能"
+ ],
+ "UNI_Adamantine_CriticalVsItems_Passive": [
+  "削铁斩金",
+  "被动"
+ ],
+ "Zone_BreathWeapon_Fire_Cone": [
+  "火焰吐息",
+  "技能"
+ ],
+ "Zone_BreathWeapon_Fire_Line": [
+  "火焰吐息",
+  "技能"
+ ],
+ "Zone_Cleave": [
+  "劈砍",
+  "技能"
+ ],
+ "Zone_Slayer_DeathGrowl": [
+  "穿刺咆哮",
+  "技能"
+ ]
+}

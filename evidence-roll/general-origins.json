@@ -1,0 +1,630 @@
+{
+  "templates": {
+    "49673142-eeda-42a3-8773-ca9b58d0d356": [
+      {
+        "skill": "Target_OpenWounds_Redcap",
+        "name": "BASE_Bipedal_Fey_Redcap",
+        "uuid": "49673142-eeda-42a3-8773-ca9b58d0d356",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 8319547
+      }
+    ],
+    "4ab10523-7e35-4a68-9afa-4839c484c579": [
+      {
+        "skill": "Shout_Rage_Boar",
+        "name": "BoarCompanion_Summon_CompanionsBond",
+        "uuid": "4ab10523-7e35-4a68-9afa-4839c484c579",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 8356499
+      }
+    ],
+    "1f18c106-1686-4bf0-b1eb-d5acc83d6e79": [
+      {
+        "skill": "Target_OpenWounds_Redcap",
+        "name": "Redcap_Caster_A",
+        "uuid": "1f18c106-1686-4bf0-b1eb-d5acc83d6e79",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 7291843
+      }
+    ],
+    "b2e7316e-aed6-4867-b897-1a2fbec15cea": [
+      {
+        "skill": "Target_Hook",
+        "name": "[WIP] CINE_UND_MyconidCircle_ServantHookHorror_01",
+        "uuid": "b2e7316e-aed6-4867-b897-1a2fbec15cea",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 10829778
+      },
+      {
+        "skill": "Target_Multiattack_HookHorror",
+        "name": "[WIP] CINE_UND_MyconidCircle_ServantHookHorror_01",
+        "uuid": "b2e7316e-aed6-4867-b897-1a2fbec15cea",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 10829831
+      }
+    ],
+    "bfe9ad10-c5f7-4a08-a2af-acefb296ffcc": [
+      {
+        "skill": "Target_Hook",
+        "name": "HookHorror_A",
+        "uuid": "bfe9ad10-c5f7-4a08-a2af-acefb296ffcc",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 11130796
+      },
+      {
+        "skill": "Target_Multiattack_HookHorror",
+        "name": "HookHorror_A",
+        "uuid": "bfe9ad10-c5f7-4a08-a2af-acefb296ffcc",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "offset": 11130845
+      }
+    ],
+    "b3b9353a-4b03-4599-bcc2-a0b86807f430": [
+      {
+        "skill": "Target_Slash_SpiritualWeapon_Halberd",
+        "name": "Spiritual_Weapon_Halberd",
+        "uuid": "b3b9353a-4b03-4599-bcc2-a0b86807f430",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4161768
+      }
+    ],
+    "ba20ee39-92ed-4aad-830d-4871103f48c2": [
+      {
+        "skill": "Shout_MF_PsionicOverload",
+        "name": "Mindflayer_Form_Player",
+        "uuid": "ba20ee39-92ed-4aad-830d-4871103f48c2",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4202909
+      }
+    ],
+    "d5718e22-445e-4a59-bc5b-cfc239443b01": [
+      {
+        "skill": "Target_ConcussiveSmash_SpiritualWeapon_Maul",
+        "name": "Spiritual_Weapon_Maul",
+        "uuid": "d5718e22-445e-4a59-bc5b-cfc239443b01",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4446999
+      }
+    ],
+    "d5eb4699-64b8-4d07-b045-0b47c73a1751": [
+      {
+        "skill": "Target_UnarmedStrike_Monk",
+        "name": "Githyanki_Male_Gishra_Melee",
+        "uuid": "d5eb4699-64b8-4d07-b045-0b47c73a1751",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4450085
+      }
+    ],
+    "dcb87672-84d5-4d18-9f1d-30ee66a69cc3": [
+      {
+        "skill": "Target_Slash_SpiritualWeapon_Greatsword",
+        "name": "Spiritual_Weapon_Greatsword",
+        "uuid": "dcb87672-84d5-4d18-9f1d-30ee66a69cc3",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4506992
+      }
+    ],
+    "e8d29eff-5c93-4f53-b996-0a769cb4aefd": [
+      {
+        "skill": "Throw_Throw",
+        "name": "CINE_Humans_Female_Strong_NightSong_BothOutfits",
+        "uuid": "e8d29eff-5c93-4f53-b996-0a769cb4aefd",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4601523
+      }
+    ],
+    "38440539-7630-42fd-a163-0a9383e56fd5": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_HouseOfHope_Cambion_Male",
+        "uuid": "38440539-7630-42fd-a163-0a9383e56fd5",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3029644
+      }
+    ],
+    "f283cbf7-2a7d-45d9-8051-2efe0f621e27": [
+      {
+        "skill": "Target_UnarmedStrike_Monk",
+        "name": "Githyanki_Female_Gishra_Melee",
+        "uuid": "f283cbf7-2a7d-45d9-8051-2efe0f621e27",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4672052
+      }
+    ],
+    "f44ca723-5912-4634-93ad-ec5ae178fa1d": [
+      {
+        "skill": "Target_BloodBath_Slayer",
+        "name": "Slayer_A_Player",
+        "uuid": "f44ca723-5912-4634-93ad-ec5ae178fa1d",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4692302
+      }
+    ],
+    "f5643770-a043-428d-bfc9-02bdbc69e53f": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_Poltergeist",
+        "uuid": "f5643770-a043-428d-bfc9-02bdbc69e53f",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4701768
+      }
+    ],
+    "46056850-5aa7-461b-a49e-6599b9c286f9": [
+      {
+        "skill": "Target_Slam_BloodSkeleton",
+        "name": "Undead_Skeleton_Blood",
+        "uuid": "46056850-5aa7-461b-a49e-6599b9c286f9",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3150402
+      }
+    ],
+    "499f0cbf-2549-4502-894f-be3cd3733ab5": [
+      {
+        "skill": "Target_Bite_Cloaker",
+        "name": "Cloaker",
+        "uuid": "499f0cbf-2549-4502-894f-be3cd3733ab5",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3186588
+      },
+      {
+        "skill": "Target_Multiattack_Cloaker",
+        "name": "Cloaker",
+        "uuid": "499f0cbf-2549-4502-894f-be3cd3733ab5",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3186645
+      }
+    ],
+    "49b08d31-3869-426b-b53a-108c9a54f9ed": [
+      {
+        "skill": "Target_BloodBath_Slayer_10",
+        "name": "Slayer_A_DarkUrgePlayer_10",
+        "uuid": "49b08d31-3869-426b-b53a-108c9a54f9ed",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3187657
+      }
+    ],
+    "5cbeda78-32f3-43e9-b120-9189afc3db28": [
+      {
+        "skill": "Target_UnarmedStrike_Monk",
+        "name": "Githyanki_Male_Gishra_Caster",
+        "uuid": "5cbeda78-32f3-43e9-b120-9189afc3db28",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3375044
+      }
+    ],
+    "637e4035-0368-44c9-8bce-53a639594fb7": [
+      {
+        "skill": "Target_PiercingThrust_SpiritualWeapon_Spear",
+        "name": "Spiritual_Weapon_Spear",
+        "uuid": "637e4035-0368-44c9-8bce-53a639594fb7",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3431295
+      }
+    ],
+    "63854225-bfb0-4585-a427-ee47fcaabced": [
+      {
+        "skill": "Target_Slash_SpiritualWeapon_Greataxe",
+        "name": "Spiritual_Weapon_Greataxe",
+        "uuid": "63854225-bfb0-4585-a427-ee47fcaabced",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3431781
+      }
+    ],
+    "6beb5e0e-2557-4be3-854e-e8af7fb7723d": [
+      {
+        "skill": "Target_PiercingThrust_SpiritualWeapon_Trident",
+        "name": "Spiritual_Weapon_Trident",
+        "uuid": "6beb5e0e-2557-4be3-854e-e8af7fb7723d",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3510925
+      }
+    ],
+    "6fdbd358-6040-4c94-9327-fec8bd66c288": [
+      {
+        "skill": "Target_MainHandAttack",
+        "name": "Deva_Male_CursedTome",
+        "uuid": "6fdbd358-6040-4c94-9327-fec8bd66c288",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3550866
+      }
+    ],
+    "71723e6d-28bd-42af-b98d-b7a5840ffd08": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_HouseOfHope_Cambion_Female",
+        "uuid": "71723e6d-28bd-42af-b98d-b7a5840ffd08",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3568845
+      }
+    ],
+    "834f22b8-e28d-44b6-b6f2-1f7f7cf5149b": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "Dog_Ghost",
+        "uuid": "834f22b8-e28d-44b6-b6f2-1f7f7cf5149b",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3744459
+      }
+    ],
+    "88a6c664-877c-4d6e-81ad-dd377df2634e": [
+      {
+        "skill": "Target_SmolderingTouch_Elemental_Fire",
+        "name": "Elemental_Fire_ConjureElemental",
+        "uuid": "88a6c664-877c-4d6e-81ad-dd377df2634e",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3788037
+      }
+    ],
+    "9671ecbb-4030-48ff-b63e-f138e988835f": [
+      {
+        "skill": "Throw_Throw",
+        "name": "Humans_Female_Strong_NightSong",
+        "uuid": "9671ecbb-4030-48ff-b63e-f138e988835f",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 3916471
+      }
+    ],
+    "a4982d64-e544-4470-82d1-5e8d1bfe29f1": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "Imp_Raphael",
+        "uuid": "a4982d64-e544-4470-82d1-5e8d1bfe29f1",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4031059
+      }
+    ],
+    "aa0bc9e6-65db-4471-9c35-8ff3412212d6": [
+      {
+        "skill": "Shout_Rage_Boar",
+        "name": "BoarCompanion_Summon_Final",
+        "uuid": "aa0bc9e6-65db-4471-9c35-8ff3412212d6",
+        "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+        "offset": 4077476
+      }
+    ],
+    "57c030d7-e5a9-445e-ad74-9ed6573d538e": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "Imp_Raphael_BossFight",
+        "uuid": "57c030d7-e5a9-445e-ad74-9ed6573d538e",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 2780643
+      }
+    ],
+    "febf6225-9355-45a9-84ff-40ee4e927fb3": [
+      {
+        "skill": "Throw_Throw",
+        "name": "WYR_UnfortunateGnome",
+        "uuid": "febf6225-9355-45a9-84ff-40ee4e927fb3",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 4010014
+      }
+    ],
+    "b03f4282-ad07-4f6a-8ee5-a56ea3558a14": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "Mephit_Grease_Young",
+        "uuid": "b03f4282-ad07-4f6a-8ee5-a56ea3558a14",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3411806
+      }
+    ],
+    "b2fe9ed6-c6b4-43fe-af6a-e463c5ae33cd": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_OskarsBeloved_KerriSpirit",
+        "uuid": "b2fe9ed6-c6b4-43fe-af6a-e463c5ae33cd",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3433878
+      }
+    ],
+    "5e99fa03-1457-43c0-a8b7-1c9edbbae44c": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_DevilsFee_Imp",
+        "uuid": "5e99fa03-1457-43c0-a8b7-1c9edbbae44c",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 2847809
+      }
+    ],
+    "bf8fb9af-3be8-4a74-9460-c2a7ec9c327a": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_OskarsBeloved_Nurse",
+        "uuid": "bf8fb9af-3be8-4a74-9460-c2a7ec9c327a",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3506095
+      }
+    ],
+    "c00e7115-966b-429d-9098-0baad3fb6570": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_GreaseWizard_FireMephit",
+        "uuid": "c00e7115-966b-429d-9098-0baad3fb6570",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3509208
+      }
+    ],
+    "19262b8d-23fe-4dec-a516-1db18c02882d": [
+      {
+        "skill": "Projectile_MainHandAttack",
+        "name": "LOW_DevilsFee_Imp_Ranged",
+        "uuid": "19262b8d-23fe-4dec-a516-1db18c02882d",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 2316566
+      },
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_DevilsFee_Imp_Ranged",
+        "uuid": "19262b8d-23fe-4dec-a516-1db18c02882d",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 2316629
+      }
+    ],
+    "9d85d943-06ce-4995-858c-5fbff5e41d65": [
+      {
+        "skill": "Target_MainHandAttack",
+        "name": "LOW_DevilsFee_Imp_Melee",
+        "uuid": "9d85d943-06ce-4995-858c-5fbff5e41d65",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3255455
+      },
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_DevilsFee_Imp_Melee",
+        "uuid": "9d85d943-06ce-4995-858c-5fbff5e41d65",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3255514
+      }
+    ],
+    "22309308-6060-42d5-acd3-02e0ab01c2c1": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "LOW_GreaseWizard_FireMephit_Summon",
+        "uuid": "22309308-6060-42d5-acd3-02e0ab01c2c1",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 2377474
+      }
+    ],
+    "ced6bfeb-8f6f-47d0-943f-77833f643318": [
+      {
+        "skill": "Target_BloodBath_Slayer_10",
+        "name": "LOW_Slayer_Orin",
+        "uuid": "ced6bfeb-8f6f-47d0-943f-77833f643318",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3615872
+      },
+      {
+        "skill": "Zone_Slayer_DeathGrowl",
+        "name": "LOW_Slayer_Orin",
+        "uuid": "ced6bfeb-8f6f-47d0-943f-77833f643318",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3616006
+      }
+    ],
+    "53af9627-5afb-4985-a584-3fa532b3078e": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "Mephit_Grease",
+        "uuid": "53af9627-5afb-4985-a584-3fa532b3078e",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 2750763
+      }
+    ],
+    "7ccc7bf1-c781-4c0c-ba9b-22948c593aea": [
+      {
+        "skill": "Target_UnarmedStrike_Monk",
+        "name": "QUEST_END_Thrall_Monk",
+        "uuid": "7ccc7bf1-c781-4c0c-ba9b-22948c593aea",
+        "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+        "offset": 3063363
+      }
+    ],
+    "34f9c38f-9c19-412c-9760-18dfb5a059fd": [
+      {
+        "skill": "Projectile_Fly_Spell",
+        "name": "CRE_GithyankiInquisitor_VlaakithsMindSword",
+        "uuid": "34f9c38f-9c19-412c-9760-18dfb5a059fd",
+        "path": "Gustav.pak › Public/Honour/RootTemplates/_merged.lsf",
+        "offset": 10322
+      }
+    ],
+    "a6c79f47-7157-408c-8370-8a4a9d8ea603": [
+      {
+        "skill": "Target_OpenWounds_Redcap",
+        "name": "CINE_S_HAG_ForestIllusion_Redcap_01",
+        "uuid": "a6c79f47-7157-408c-8370-8a4a9d8ea603",
+        "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf",
+        "offset": 1088241
+      }
+    ]
+  },
+  "external": {
+    "TAD_IllithidPersuasion": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_IllithidPersuasion · 2b43bbd0-b3fc-459d-93dd-1cd1a463acee"
+    ],
+    "Shout_TAD_PsionicOverload": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Shout_TAD_PsionicOverload · cd7f4863-33f3-459c-8b91-195e887b0e5c"
+    ],
+    "TAD_PeaceBreaker": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_PeaceBreaker · 912163db-fdd0-4877-940c-13551d116936"
+    ],
+    "Rush_ForceTunnel": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Rush_ForceTunnel · 9471096e-3a9b-4edd-9606-16d213739320"
+    ],
+    "Target_TAD_ConcentratedBlast": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_ConcentratedBlast · 323c1b03-557f-4009-91ab-5bf86dc7805f"
+    ],
+    "Target_TAD_TransfuseHealth": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_TransfuseHealth · 5b831911-c337-4b65-89fd-34661f152eb4"
+    ],
+    "Target_StageFright": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_StageFright · c2d00830-7887-4da6-90b7-432f38055a56"
+    ],
+    "TAD_DrainAbility": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_DrainAbility · fb6731ce-6fee-4ada-b359-fb4fe6a57dc0"
+    ],
+    "TAD_LuckOfTheFarRealms": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_LuckOfTheFarRealms · 528481ec-e767-41d0-9863-9b304ccc3dfe"
+    ],
+    "TAD_Charm": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_Charm · 3cf98085-8809-4536-aa93-07a261c8332d"
+    ],
+    "TAD_Displace": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_Displace · c5a2c921-c40e-4945-ad5a-fe4b6dd0acdd"
+    ],
+    "Shout_Repulsor": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Shout_Repulsor · 7f433b3e-fdce-4fde-b829-7b5101415ae6"
+    ],
+    "TAD_CullTheWeak": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_CullTheWeak · 75786ab3-5dbb-468a-bc85-7f56b07c5ab0"
+    ],
+    "TAD_PsionicBacklash": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_PsionicBacklash · dd31337f-9556-4e80-b6d2-3c350558784d"
+    ],
+    "Target_TAD_ShieldOfThralls": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_ShieldOfThralls · ee48ac86-6e3a-42c3-9e60-ba591c046287"
+    ],
+    "Target_TAD_PerilousStakes": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_PerilousStakes · f09f2aca-6272-4e5a-b801-bd6b59c17595"
+    ],
+    "Shout_TAD_DisplacerBeast": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Shout_TAD_DisplacerBeast · 8dfcd0bc-567e-4cb2-b392-9ea095ec001f"
+    ],
+    "Target_TAD_Imperil": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_Imperil · b7d292b9-6440-48d2-a734-c05338c5e735"
+    ],
+    "TAD_Expertise": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_Expertise · b9977b87-b43f-441a-9f19-bc9d15a3711c"
+    ],
+    "TAD_PsionicDominance": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_PsionicDominance · 8396fed0-a9eb-4c19-9315-261a8a5cece1"
+    ],
+    "Target_TAD_BlackHole": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_BlackHole · 41700356-c2dd-4f29-b6ec-305e19529183"
+    ],
+    "Projectile_TAD_Levitate": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Projectile_TAD_Levitate · fcbf91f3-665f-46ea-a5ac-ef6e3e2ec891"
+    ],
+    "Zone_TAD_MindBlast": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Zone_TAD_MindBlast · 15fa64fd-d5f3-4e15-9eb4-b059eaa5ee1e"
+    ],
+    "Target_TAD_MindSanctuary": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_MindSanctuary · bed3e4a9-e726-4213-8e11-75711f9b4d79"
+    ],
+    "TAD_Freecast": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_Freecast · ec068267-28a0-42c6-95e9-1dbf584f6b62"
+    ],
+    "Target_TAD_AbsorbIntellect": [
+      "夺心魔威能",
+      "威能树",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "Target_TAD_AbsorbIntellect · 20cd11f2-2d18-4384-8ca5-d3ab3aad5c06"
+    ],
+    "Shout_DarkUrge_Slayer": [
+      "起源角色",
+      "邪念",
+      "Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/GLO_Origin_DarkUrge.txt",
+      "AddSpell((CHARACTER)_DarkUrge, \"Shout_DarkUrge_Slayer\", 1, 1);"
+    ],
+    "LOW_Astarion_VampireAscendant": [
+      "起源角色",
+      "阿斯代伦",
+      "Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act3b_LOW_CazadorsPalace_RitualRoom.txt",
+      "AddPassive(S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255, \"LOW_Astarion_VampireAscendant\");"
+    ],
+    "Target_VampireBite_Astarion": [
+      "起源角色",
+      "阿斯代伦",
+      "Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/GLO_Origin_Astarion_PostEA.txt",
+      "AddSpell(S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255, \"Target_VampireBite_Astarion\", 0, 0);"
+    ],
+    "Zone_BreathWeapon_Fire_Line": [
+      "种族",
+      "龙裔",
+      "Shared.pak › Public/SharedDev/Progressions/Progressions.lsx · Shared.pak › Public/SharedDev/Lists/SpellLists.lsx",
+      "BrassDragonborn → e7c58828-eb6d-4cdc-bf04-f4cfd7a48e6f → Zone_BreathWeapon_Fire_Line\n"
+    ],
+    "Zone_BreathWeapon_Fire_Cone": [
+      "种族",
+      "龙裔",
+      "Shared.pak › Public/SharedDev/Progressions/Progressions.lsx · Shared.pak › Public/SharedDev/Lists/SpellLists.lsx",
+      "GoldDragonborn → 0be164bb-a9a5-49d9-b9eb-af466bfbcb22 → Zone_BreathWeapon_Fire_Cone\nRedDragonborn → 0be164bb-a9a5-49d9-b9eb-af466bfbcb22 → Zone_BreathWeapon_Fire_Cone\n"
+    ]
+  }
+}

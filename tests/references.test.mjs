@@ -386,6 +386,13 @@ test(
         .referencesOf(from)
         .outgoing.filter((edge) => edge.kind === "grant" && edge.field === field)
         .map((edge) => edge.to);
+    const calls = index.referencesOf("AspectOfTheBeast_HoneyBadger").outgoing;
+    for (const heart of ["Bear", "Eagle", "Elk", "Tiger", "Wolf"]) {
+      const rage = "Shout_Rage_Totem_" + heart;
+      assert.ok(grants("TotemSpirit_" + heart, "Boosts").includes(rage));
+      assert.ok(calls.some(edge => edge.kind === "call" && edge.to === rage));
+    }
+    assert.ok(grants("Interrupt_RedirectAttack", "Properties").includes("Target_UnarmedStrike_Monk"));
     assert.ok(
       grants("MAG_BG_OfTheBanshee_Bow", "WeaponFunctors").includes("FRIGHTENED"),
     );

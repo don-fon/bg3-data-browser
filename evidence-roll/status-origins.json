@@ -1,0 +1,54 @@
+{
+  "surfaces": {
+    "SpikeGrowth": [
+      {
+        "status": "SPIKE_GROWTH",
+        "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+        "uuid": "24d7a21c-2dc0-46d6-b31d-0ed695e012ff",
+        "offset": 7445792
+      }
+    ]
+  },
+  "origins": {
+    "Rage_Armour_Message": [
+      "野蛮人 1 级",
+      "Shared.pak › Public/SharedDev/Progressions/Progressions.lsx",
+      "a2198ee9-ea4c-468e-b6b4-22b32d37806e\nPassivesAdded = RageUnlock;UnarmouredDefence_Barbarian;Rage_Armour_Message;Rage_NoHeavyArmour_VFX"
+    ],
+    "ThirstingBlade_Blade": [
+      "邪术师 5 级",
+      "Shared.pak › Public/Shared/Progressions/Progressions.lsx",
+      "17dbf049-c6ba-44f0-9183-30847d25ea37\nPassivesAdded = ThirstingBlade_Check;ThirstingBlade_Blade;ThirstingBlade_Tome;UnlockedWarlockSpellSlotLevel3"
+    ],
+    "SPIKE_GROWTH": [
+      "荆棘丛生地表",
+      "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+      "SurfaceSpikeGrowth · 24d7a21c-2dc0-46d6-b31d-0ed695e012ff\nStatusData.StatusId = SPIKE_GROWTH @ 7445792"
+    ],
+    "TAD_Displace": [
+      "夺心魔威能",
+      "Shared.pak › Public/SharedDev/TadpolePowers/TadpolePowersTree.lsx",
+      "TAD_Displace · c5a2c921-c40e-4945-ad5a-fe4b6dd0acdd"
+    ],
+    "COL_MYRKULITE_BLESSING": [
+      "夺心魔殖民地 · 兵营祝福",
+      "Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act2_COL_Barracks.txt",
+      "FlagSet(COL_Barracks_Event_MistressBlessesSkullLashers_346bb654-8f80-c2f6-1a42-bc93a0c73c0e,_,_)\nTHEN\nClearFlag(COL_Barracks_Event_MistressBlessesSkullLashers_346bb654-8f80-c2f6-1a42-bc93a0c73c0e);\n\nIF\nFlagSet(COL_Barracks_State_CharacterWasBlessed_090e76da-6bc8-0fbd-115c-1f735879525c,_Character,_)\nTHEN\nApplyStatus(_Character,\"COL_MYRKULITE_BLESSING\",-1.0,0,S_COL_Barracks_MistressOfSouls_6068a46e-bbe4-4fc6-b955-cd8886fa5542);"
+    ],
+    "CRE_MAG_LATHANDER_PUZZLE_BOON": [
+      "瑰晨修道院 · 武器谜题奖励",
+      "Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act1b_CRE_WeaponsPuzzle.txt",
+      "\nPROC\nPROC_CRE_WeaponsPuzzle_GiveReward()\nAND\nDB_Players(_Player)\nTHEN\nPROC_CRE_WeaponsPuzzle_OpenHiddenCompartment();\nApplyStatus(_Player, \"CRE_MAG_LATHANDER_PUZZLE_BOON\", -1.0, 1, NULL_00000000-0000-0000-0000-000000000000);"
+    ],
+    "COL_NECROMANCERCAGE_DRAIN": [
+      "夺心魔殖民地 · 死灵实验室囚笼",
+      "Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act2_COL_NecromancerRoom.txt",
+      "AND\nDB_GlobalFlag(COL_NecromancerLab_State_CagesActive_ea613939-1e70-4641-b575-5287ce5209e2)\nAND\nIsTagged(_Character,(TAG)UNDEAD_33c625aa-6982-4c27-904f-e47029a9b140,0)\nAND\n_Character != S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255 //TODO: remove once Astarion gets UNDEAD tag\nTHEN\nApplyStatus(_Character, \"COL_NECROMANCERCAGE_DRAIN\", -1.0, 0, NULL_00000000-0000-0000-0000-000000000000);"
+    ],
+    "CheekyTipple_Drunk": [
+      "武僧（醉拳宗） 3 级",
+      "GustavX.pak › Public/GustavX/Progressions/Progressions.lsx",
+      "12039e72-c790-4c03-872f-9f23fb37cdab\nPassivesAdded = CheekyTipple;CheekyTipple_Drunk;DrunkenPerformance"
+    ]
+  }
+}

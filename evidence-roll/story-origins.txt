@@ -1,0 +1,32 @@
+Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act2_COL_Barracks.txt › 389
+IF
+FlagSet(COL_Barracks_Event_MistressBlessesSkullLashers_346bb654-8f80-c2f6-1a42-bc93a0c73c0e,_,_)
+THEN
+ClearFlag(COL_Barracks_Event_MistressBlessesSkullLashers_346bb654-8f80-c2f6-1a42-bc93a0c73c0e);
+
+IF
+FlagSet(COL_Barracks_State_CharacterWasBlessed_090e76da-6bc8-0fbd-115c-1f735879525c,_Character,_)
+THEN
+ApplyStatus(_Character,"COL_MYRKULITE_BLESSING",-1.0,0,S_COL_Barracks_MistressOfSouls_6068a46e-bbe4-4fc6-b955-cd8886fa5542);
+
+Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act1b_CRE_WeaponsPuzzle.txt › 179
+PROC_CRE_WeaponsPuzzle_GiveReward();
+
+PROC
+PROC_CRE_WeaponsPuzzle_GiveReward()
+AND
+DB_Players(_Player)
+THEN
+PROC_CRE_WeaponsPuzzle_OpenHiddenCompartment();
+ApplyStatus(_Player, "CRE_MAG_LATHANDER_PUZZLE_BOON", -1.0, 1, NULL_00000000-0000-0000-0000-000000000000);
+
+Gustav.pak › Mods/GustavDev/Story/RawFiles/Goals/Act2_COL_NecromancerRoom.txt › 1110
+NOT DB_COL_NecromancerLab_BeingDrained(_Character)
+AND
+DB_GlobalFlag(COL_NecromancerLab_State_CagesActive_ea613939-1e70-4641-b575-5287ce5209e2)
+AND
+IsTagged(_Character,(TAG)UNDEAD_33c625aa-6982-4c27-904f-e47029a9b140,0)
+AND
+_Character != S_Player_Astarion_c7c13742-bacd-460a-8f65-f864fe41f255 //TODO: remove once Astarion gets UNDEAD tag
+THEN
+ApplyStatus(_Character, "COL_NECROMANCERCAGE_DRAIN", -1.0, 0, NULL_00000000-0000-0000-0000-000000000000);

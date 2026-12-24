@@ -36,7 +36,7 @@ def read_package(package, include):
             yield name, content
 
 
-def collect(data_dir, scan=False):
+def collect(data_dir, scan=False, cache_only=False):
     packages = [data_dir / f"{name}.pak" for name in ("Shared", "Gustav", "GustavX")]
     packages.extend(sorted(data_dir.glob("Patch*.pak"), key=lambda p: [int(n) for n in re.findall(r"\d+", p.stem)]))
     records, latest = {}, {}
@@ -154,6 +154,8 @@ def collect(data_dir, scan=False):
     (cache / "level-maps.json").write_text(json.dumps(maps, ensure_ascii=False), encoding="utf8")
     index = cache / "records.json"
     index.write_text(json.dumps(records, ensure_ascii=False), encoding="utf8")
+    if cache_only:
+        return
     subprocess.run(["node", "evidence-roll/export-stats.mjs", *(["--scan"] if scan else [])],
                    cwd=PROJECT, check=True)
 

@@ -45,6 +45,9 @@ def parse(content):
     fields = {}
     statuses = {}
     skills = {}
+    parameters = {}
+    surface_statuses = {}
+    actor_skills = {}
     offset = values
     for attr, packed, index in struct.iter_unpack("<IIi", content[attrs:values]):
         length = packed >> 6
@@ -53,6 +56,20 @@ def parse(content):
         offset += length
         if index in gameobjects:
             fields.setdefault(index, {})[field] = value
+        elif field == "Skill":
+            owner = nodes_by_index[index][1]
+            while owner > 0 and owner not in gameobjects:
+                owner = nodes_by_index[owner][1]
+            if owner in gameobjects:
+                actor_skills.setdefault(owner, []).append((_text(value),offset-length))
+        elif field == "StatusId" and nodes_by_index[index][0] == "StatusData":
+            parent = nodes_by_index[index][1]
+            if parent >= 0 and nodes_by_index[parent][0] == "StatusData":
+                owner = nodes_by_index[parent][1]
+                if owner in gameobjects:
+                    surface_statuses.setdefault(owner, []).append((_text(value), offset - length))
+        elif nodes_by_index[index][0] == "Parameter" and field in ("MapKey", "Value"):
+            parameters.setdefault(index, {})[field] = (_text(value), offset - length)
         elif nodes_by_index[index][0] == "Status" and field == "Object":
             parent = nodes_by_index[index][1]
             if parent >= 0 and nodes_by_index[parent][0] == "StatusList":
@@ -86,6 +103,18 @@ def parse(content):
                 depth += 1
             if on_use and parent in gameobjects:
                 statuses.setdefault(parent, []).append((_text(value), offset - length))
+    # Script parameters store thrown / destroyed item spells as MapKey + Value.
+    for index, parameter in parameters.items():
+        if parameter.get("MapKey", ("",))[0] != "ProjectileSpell" or "Value" not in parameter:
+            continue
+        parent = nodes_by_index[index][1]
+        for kind in ("Parameters", "Script", "Scripts"):
+            if parent < 0 or nodes_by_index[parent][0] != kind:
+                break
+            parent = nodes_by_index[parent][1]
+        else:
+            if parent in gameobjects and parameter["Value"][0]:
+                skills.setdefault(parent, []).append(parameter["Value"])
     result = []
     for index in gameobjects:
         node = fields.get(index, {})
@@ -97,11 +126,15 @@ def parse(content):
         result.append(
             {
                 "uuid": uuid,
+                "name": _text(node.get("Name",b"")),
+                "actorSkills": actor_skills.get(index, []),
+                "surface": _text(node.get("Name", b"")) if _text(node.get("Type", b"")) == "surface" else "",
+                "surfaceStatuses": surface_statuses.get(index, []),
                 "stats": _text(node.get("Stats", b"")),
                 "parent": _text(node.get("ParentTemplateId", b"")),
                 "fields": {
                     field: node[field]
-                    for field in ("DisplayName", "Description")
+                    for field in ("DisplayName", "Description", "Icon")
                     if field in node
                 },
                 "statuses": statuses.get(index, []),

@@ -7,6 +7,11 @@ const read = (path) => readFileSync(path, "utf8").replace(/^\uFEFF/, "");
 const save = (path, data) =>
   writeFileSync(path, JSON.stringify(data, null, 2) + "\n");
 const sources = JSON.parse(read("src/sources.json"));
+import { unavailable } from "./unavailable.mjs";
+for (const [key, source] of Object.entries(sources)) {
+  if (unavailable.has(key.replace(/^batch:/, ""))) delete sources[key];
+  else source.paths = source.paths.filter(path => !unavailable.has(entryId(path)));
+}
 const scan = process.argv.includes("--scan");
 const groups = [];
 const unique = (values) => [...new Set(values)];
@@ -60,7 +65,9 @@ if (scan) {
     const [node, scope, slug, title, list] = line
       .split("|")
       .map((part) => part.trim());
-    const ids = list.split(/\s+/);
+    const rawIds = list.split(/\s+/);
+    if (unavailable.has(rawIds[0])) continue;
+    const ids = rawIds.filter(id => !unavailable.has(id));
     const key = "batch:" + ids[0];
     const scopes = scope.split(/\s+/);
     let modes = modesAll.filter((mode) => scopes.includes(mode));
@@ -83,7 +90,42 @@ if (scan) {
     }
     if (!label) throw Error("Missing label " + key);
     sources[key] = { wiki: "https://bg3.wiki/wiki/" + slug, paths };
-    groups.push({ key, label, modes, node, contexts });
+    let boost;
+    if (node === "attackBonus") {
+      const found = new Set();
+      for (const mode of modes)
+        for (const id of ids) {
+          const entry = stats.get(id, { honour: mode === "honour" });
+          if (!entry) continue;
+          for (const field of entry.fieldNames()) {
+            const raw = entry.raw(field);
+            if (!raw) continue;
+            for (const name of [
+              "WeaponDamage",
+              "CharacterWeaponDamage",
+              "CharacterUnarmedDamage",
+              "EntityThrowDamage",
+            ]) {
+              const pattern = new RegExp("(?<![A-Za-z])" + name + "\\(");
+              if (pattern.test(raw)) found.add(name);
+            }
+          }
+        }
+      boost = [
+        "WeaponDamage",
+        "CharacterWeaponDamage",
+        "CharacterUnarmedDamage",
+        "EntityThrowDamage",
+      ].filter((name) => found.has(name));
+    }
+    groups.push({
+      key,
+      label,
+      modes,
+      node,
+      contexts,
+      ...(boost ? { boost } : {}),
+    });
   }
 }
 const primary = {},

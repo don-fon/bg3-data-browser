@@ -1,6 +1,7 @@
 import { entryId } from "../src/stats-store.js";
 import { descriptionEntries, isItem } from "../src/stat-references.js";
 
+import { unavailable } from "./unavailable.mjs";
 const stages = ["damage", "link", "description", "provider", "item"];
 
 function inheritanceRoute(index, start, targets) {
@@ -236,11 +237,13 @@ export function trace(index, primary, options = {}) {
     if (isItem(entry)) continue;
     const result = index.sourceRoutes(entry.id);
     for (const [id, path] of result.items) {
+      if (path.some(edge => unavailable.has(edge.from))) continue;
       if (owners.has(id)) continue;
       owners.set(id, true);
       ownRoutes.push({ id, path });
     }
     for (const [id, path] of result.sources) {
+      if (path.some(edge => unavailable.has(edge.from))) continue;
       if (owners.has(id) || sourcePaths.some((route) => route.id === id))
         continue;
       sourcePaths.push({ id, path });

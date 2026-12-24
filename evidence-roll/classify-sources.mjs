@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import reviewed from "./reviewed-categories.json" with { type: "json" };
 import { stats, records } from "./local-stats.mjs";
 import { referenceIndex } from "../src/stat-references.js";
 import { entryId } from "../src/stats-store.js";
@@ -168,7 +169,7 @@ function namesFor(text, trimParen = true) {
   const value = normalize(text);
   if (!value) return [];
   const out = [matchName(value)];
-  const base = value.split(" · ")[0].trim();
+  const base = value.split("·")[0].trim();
   if (base && base !== value) out.push(matchName(base));
   if (trimParen) {
     const noParen = value.replace(/[（(][^）)]*[）)]/g, "").trim();
@@ -243,6 +244,7 @@ function classify(key, name) {
   }
   if (key === "batch:DIPPED_POISON" || /^蘸取毒素$/.test(name))
     return hasItemCode ? "consumable" : "status";
+  if (key === "Overwhelm") return "general";
   const itemCandidates = directItems.length ? [...directItems] : [...routeItems];
   if (itemCandidates.length) {
     const categories = new Set(itemCandidates.map(itemCategory).filter(Boolean));
@@ -298,7 +300,7 @@ function consumableType(key, name) {
 const categoryByKey = {};
 const labelsByKey = new Map();
 for (const item of items) {
-  let category = classify(item.key, item.name);
+  let category = reviewed.categories[item.key] ?? classify(item.key, item.name);
   if (category === "consumable")
     category = consumableType(item.key, item.name);
   if (category === "class" && featKeys.has(item.key)) category = "feat";
@@ -360,6 +362,8 @@ function spellDisplayNames(key, labels) {
   ];
 }
 function displayNames(key, labels, category) {
+  // A reviewed null keeps the graph label instead of adding a sidebar alias.
+  if (Object.hasOwn(reviewed.names, key)) return reviewed.names[key] ?? undefined;
   if (/^spell\d+$/.test(category)) {
     const spellNames = spellDisplayNames(key, labels);
     if (spellNames.length) return spellNames;
