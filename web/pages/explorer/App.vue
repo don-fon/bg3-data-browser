@@ -132,31 +132,48 @@ watch(hidden, (v) => {
 });
 const familyOf = (row?: Entry) =>
   row ? index.value.get(row.family) : undefined;
-const members = computed(() => {
-  const variants = lookup(familyOf(active.value)?.members || []);
-  if (active.value === item.value || !active.value?.owners.length)
-    return variants;
-  return variants.filter(
+const familyMembers = (x?: Entry) => lookup(familyOf(x)?.members || []);
+const parentOptions = computed(() => {
+  const all = familyMembers(item.value);
+  const choices = all.filter((x) => !x.container);
+  return choices.length ? choices : all;
+});
+const containerCode = computed(() => {
+  if (item.value?.container) return [];
+  const containers = familyMembers(item.value).filter((x) => x.container);
+  const direct = containers.filter((x) => x.g.includes(root.value));
+  if (direct.length) return direct;
+  // Some spells have one shared container even for higher slots.
+  return containers.filter(
     (x) =>
-      x === active.value ||
-      x.owners.some(
-        ([id]) => index.value.get(id)?.family === item.value?.family,
-      ) ||
-      item.value?.g.includes(x.id),
+      x.g.some((id) => index.value.get(id)?.family === item.value?.family) &&
+      (containers.length === 1 || x.variant?.[3] === item.value?.variant?.[3]),
   );
 });
-function switchVariant(id: string) {
-  if (active.value === item.value) go(id);
-  else {
-    const sources = index.value.get(id)?.owners || [];
-    const source =
-      sources.find((p) => p[0] === root.value) ||
-      sources.find(
-        (p) => index.value.get(p[0])?.family === item.value?.family,
-      ) ||
-      sources[0];
-    go(source?.[0] || root.value, id);
-  }
+function effects(parent: Entry, effect: Entry) {
+  const options = effect.variant ? familyMembers(effect) : [effect];
+  return options.filter(
+    (x) => allowed(x) && derivation(index.value, parent, x).length > 0,
+  );
+}
+const members = computed(() => {
+  if (!active.value || !item.value || active.value === item.value) return [];
+  return effects(item.value, active.value);
+});
+function switchParent(id: string) {
+  const parent = index.value.get(id),
+    current = active.value;
+  if (!parent || !current || current === item.value) return go(id);
+  const options = effects(parent, current);
+  const match =
+    options.find((x) => x === current) ||
+    options.find(
+      (x) =>
+        x.variant?.[2] === current.variant?.[2] &&
+        x.variant?.[3] === current.variant?.[3],
+    ) ||
+    options[0];
+  go(id, match?.id);
 }
 const abilities = computed(() => {
   const row = item.value;
@@ -190,6 +207,16 @@ const abilities = computed(() => {
     groups.set(active.value.family, active.value);
   return [...groups.values()];
 });
+const showAbilities = computed(
+  () =>
+    abilities.value.length > 0 &&
+    !(
+      abilities.value.length === 1 &&
+      abilities.value[0] === active.value &&
+      active.value?.t === "状态" &&
+      trail.value.length > 0
+    ),
+);
 const inlineEffects = computed(
   () =>
     item.value?.t === "状态" &&
@@ -326,6 +353,20 @@ const compactName = (x: Entry) =>
             <span>{{ item.en }}</span>
           </div>
         </header>
+        <section
+          v-if="
+            parentOptions.length > 1 || (item.container && parentOptions.length)
+          "
+          class="relations"
+          aria-label="技能版本"
+        >
+          <Variants
+            :active="item"
+            :members="parentOptions"
+            :index="index"
+            @select="switchParent"
+          />
+        </section>
         <nav v-if="trail.length" class="trail" aria-label="衍生路径">
           <ol>
             <li v-for="x in trail" :key="x.id">
@@ -343,11 +384,11 @@ const compactName = (x: Entry) =>
           </ol>
         </nav>
         <section
-          v-if="abilities.length || members.length > 1"
+          v-if="showAbilities || members.length > 1"
           class="relations"
           aria-label="词条关系"
         >
-          <div class="relation-row" v-if="abilities.length">
+          <div class="relation-row" v-if="showAbilities">
             <span class="axis">词条</span>
             <div
               class="tabs choices"
@@ -401,7 +442,7 @@ const compactName = (x: Entry) =>
             :active="active"
             :index="index"
             :members="members"
-            @select="switchVariant"
+            @select="go(root, $event)"
           />
         </section>
         <section class="description">
@@ -427,10 +468,20 @@ const compactName = (x: Entry) =>
             v-if="parents.length"
             :key="mode + active.id"
             :parents="parents"
-            @select="go($event)"
+            @select="go($event === item.family ? root : $event)"
           />
         </section>
         <CodeViewer :entry="active" :index="index" :mode="mode" />
+        <details
+          class="linked"
+          v-for="x in containerCode"
+          :key="'container-' + x.id"
+        >
+          <summary>
+            技能组定义 <code>{{ x.id }}</code>
+          </summary>
+          <CodeViewer :entry="x" :index="index" :mode="mode" />
+        </details>
         <template v-if="chain.length"
           ><h2>关联实现</h2>
           <details class="linked" v-for="x of chain" :key="x.id">

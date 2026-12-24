@@ -48,7 +48,7 @@ export function descriptionData(e, idx) {
 }
 
 export function groupVariants(rows, idx, report = []) {
-  function sourceLevel(start) {
+  function sourceLevels(start) {
     const seen = new Set([start]);
     let queue = [start];
     while (queue.length) {
@@ -63,10 +63,14 @@ export function groupVariants(rows, idx, report = []) {
           else if (rows[source].t === "状态" || rows[source].t === "被动")
             next.push(source);
         }
-      if (levels.size) return levels.size === 1 ? [...levels][0] : 0;
+      if (levels.size) return [...levels].sort((a,b)=>a-b);
       queue = next;
     }
-    return 0;
+    return [];
+  }
+  function sourceLevel(start) {
+    const levels = sourceLevels(start);
+    return levels.length === 1 ? levels[0] : 0;
   }
   const candidates = Object.values(rows).filter(
     (r) => r.v && ["技能", "反应", "状态", "被动"].includes(r.t),
@@ -193,6 +197,12 @@ export function groupVariants(rows, idx, report = []) {
       members.some((r) => /近战|远程/.test(r.n)) ||
       (members.some((r) => r.id.startsWith("Target_")) &&
         members.some((r) => r.id.startsWith("Projectile_")));
+    // Shared conditions (e.g. Dash) also appear under many spell levels.
+    // Only infer multi-slot labels in a family with ranked definitions.
+    const statusSlots = new Map(
+      members.filter(x => x.t === "状态").map(x => [x.id, sourceLevels(x.id)]),
+    );
+    const hasRank = [...statusSlots.values()].some(levels => levels.length === 1);
     const variants = members
       .map((r) => {
         const e = idx.get(r.id);
@@ -209,14 +219,26 @@ export function groupVariants(rows, idx, report = []) {
               rows[x.from]?.t === "反应",
           ) &&
           !slot(e);
+        // A single definition may be applied at multiple spell levels.
+        // A numeric suffix is meaningful only with a matching source and base.
+        const slots = hasRank ? statusSlots.get(r.id) || [] : [];
+        const rank = Number(r.id.match(/_([1-6])$/)?.[1]);
+        const base = r.id.slice(0, -2);
+        const ranked =
+          slots.includes(rank) &&
+          statusSlots.has(base) &&
+          e.inheritanceChain().some(p => entryId(p) === base) &&
+          slots.some(n => n !== rank && statusSlots.has(base + "_" + n));
         const level =
           slot(e) ||
-          (r.t === "状态" ||
-          hasConcentration ||
-          reactionEffect ||
-          r.t === "被动"
+          (ranked ? rank : slots[0]) ||
+          (hasConcentration || reactionEffect || r.t === "被动"
             ? sourceLevel(r.id)
             : 0);
+        const label =
+          !ranked && slots.length > 1
+            ? slots.join("、") + "环"
+            : level ? level + "环" : "";
         const parts = [];
         if (hasConcentration && !slot(e)) parts.push("再次施放");
         else if (reactionEffect && reactions) parts.push("反应效果");
@@ -254,7 +276,7 @@ export function groupVariants(rows, idx, report = []) {
           (branch.includes("反应解锁") ? 30 : 0) +
           (branch.includes("重击") ? 5 : 0) +
           (branch.includes("远程") ? 2 : 0);
-        return { r, level, branch, priority };
+        return { r, level, label, branch, priority };
       })
       .sort(
         (a, b) =>
@@ -267,7 +289,7 @@ export function groupVariants(rows, idx, report = []) {
     for (const v of variants) {
       const { r, branch, level } = v;
       const dup = variants.filter(
-        (x) => x.branch === branch && x.level === level,
+        (x) => x.branch === branch && x.label === v.label,
       );
       const suffix =
         dup.length === 1
@@ -279,7 +301,7 @@ export function groupVariants(rows, idx, report = []) {
               : r.id;
       const choice = branch.includes("反应解锁")
         ? "定义 " + (r.id.match(/_(\d+)$/)?.[1] || "1")
-        : [level ? level + "环" : "", suffix].filter(Boolean).join(" · ") ||
+        : [v.label, suffix].filter(Boolean).join(" · ") ||
           branch ||
           "基础";
       const levels = members.map((x) => x.id.match(/_(5|11)(?:_|$)/)?.[1]);

@@ -16,7 +16,11 @@ const branches = computed(() => {
   }
   return map;
 });
-const current = computed(() => props.active.variant?.[2] || "基础");
+const current = computed(() =>
+  props.members.includes(props.active)
+    ? props.active.variant?.[2] || "基础"
+    : "",
+);
 const options = computed(() => branches.value.get(current.value) || []);
 function equivalent(rows: Entry[]) {
   return (
@@ -26,7 +30,7 @@ function equivalent(rows: Entry[]) {
 
 const axis = computed(() => {
   const labels = options.value.map((x) => x.variant![3]);
-  if (labels.every((s) => /^\d+环$/.test(s))) return "环位";
+  if (labels.every((s) => /^\d+(?:、\d+)*环$/.test(s))) return "环位";
   if (labels.every((s) => s.includes("级"))) return "等级";
   if (labels.every((s) => /^d\d+$/.test(s))) return "骰型";
   return "变体";
@@ -46,9 +50,14 @@ function choice(row: Entry) {
 }
 </script>
 <template>
-  <div class="variants" v-if="members.length > 1">
-    <div class="relation-row" v-if="branches.size > 1">
-      <span class="axis">分支</span>
+  <div
+    class="variants"
+    v-if="members.length > 1 || (members.length === 1 && !current)"
+  >
+    <div class="relation-row" v-if="branches.size > 1 || !current">
+      <span class="axis">{{
+        branches.has("近战") && branches.has("远程") ? "施放方式" : "分支"
+      }}</span>
       <div class="tabs" aria-label="施放方式">
         <button
           v-for="[label, rows] of branches"

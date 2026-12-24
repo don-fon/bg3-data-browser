@@ -8,6 +8,9 @@ export function sourcePages(
 ) {
   const pages = new Map<string, { page: Entry; summoned: boolean }>();
   const visited = new Set<string>();
+  // An actual grant from the displayed page is a valid source of a
+  // selected effect. Merely hosting a nested entry is not sufficient.
+  const direct = row.family !== current.family && current.g.includes(row.id);
   function add(id: string, summoned = false) {
     const entry = index.get(id);
     const key = id + "|" + summoned;
@@ -22,7 +25,8 @@ export function sourcePages(
       add(entry.family, summoned);
       return;
     }
-    if (id === current.id || id === current.family || id === row.id) return;
+    if (id === row.family || id === row.id) return;
+    if (!direct && (id === current.id || id === current.family)) return;
     pages.set(id, {
       page: entry,
       summoned: summoned || !!pages.get(id)?.summoned,

@@ -289,7 +289,8 @@ h2 {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 18px;
+  padding: 18px 5px 8px;
+  text-align: center;
   color: #526987;
   background: #f8fafd;
   font-size: 13px;

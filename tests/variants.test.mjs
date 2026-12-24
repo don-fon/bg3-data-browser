@@ -16,6 +16,22 @@ for (const mode of ["honour", "standard"])
         readFileSync(".stats-cache/status-relations-" + mode + ".json", "utf8"),
       );
       const group = (id) => family(id) || id;
+      const captured = byId.get("ENSNARING_STRIKE");
+      assert.deepEqual(
+        captured[17].map((id) => byId.get(id)[16][3]),
+        ["1环", "2环", "3环", "4环", "5环", "6环"],
+      );
+      for (const id of [
+        "MAGIC_WEAPON",
+        "SPIRITUAL_WEAPON",
+        "BANISHING_SMITE",
+      ]) {
+        assert.ok(byId.get(id)[16][3].endsWith("环"), id);
+      }
+      for (const row of rows) {
+        if (row[3] !== "状态" || !row[17]) continue;
+        assert.ok(!row[17].some((id) => row[0].startsWith(id + "_")), row[0]);
+      }
       for (const { groups, paths } of report) {
         for (const path of paths)
           assert.notEqual(group(path[0]), group(path.at(-1)), path.join(" → "));
