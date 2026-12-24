@@ -4,6 +4,7 @@ import EntityIcon from "../../components/EntityIcon.vue";
 import { normalize, type Entry } from "./catalog";
 const props = defineProps<{ parents: { page: Entry; summoned: boolean }[] }>();
 defineEmits<{ select: [id: string] }>();
+const open = defineModel<boolean>("open", { required: true });
 const query = ref("");
 const visible = computed(() =>
   props.parents.filter(({ page }) =>
@@ -24,8 +25,8 @@ const duplicates = computed(() => {
 });
 </script>
 <template>
-  <details class="sources">
-    <summary>
+  <details class="sources" :open="open">
+    <summary @click.prevent="open = !open">
       {{
         parents.length === 1 && parents[0].page.origin
           ? "来源 · " + parents[0].page.origin[0]

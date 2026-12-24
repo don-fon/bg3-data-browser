@@ -32,6 +32,18 @@ test("each definition exposes only its own variants and direct grants", async ()
       if (mode === "standard")
         await page.setViewportSize({ width: 375, height: 780 });
       const search = page.getByRole("searchbox");
+      for (const id of [
+        "Target_TrueStrike",
+        "Projectile_Fireball",
+        "Target_ElementalWeapon",
+      ]) {
+        await open(id);
+        await selected(id);
+        assert.equal(await page.locator(".hero small").textContent(), "技能");
+      }
+      await open("TotemSpirit_Bear");
+      await selected("TotemSpirit_Bear");
+      assert.match(await page.locator(".hero small").textContent(), /野蛮人/);
       await open("Throw_Throw");
       await selected("Throw_Throw");
       const general = page.locator(".category").filter({
@@ -40,6 +52,9 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.group-heading span:text-is("通用")').click();
       await page.locator('.results [title="Throw_Throw"]').waitFor();
       assert.equal(await general.locator(".nested").count(), 0);
+      assert.equal(await general.locator("button[title] > em").count(), 0);
+      assert.equal(await general.locator(".group-heading em").count(), 1);
+      await general.locator('[title="Throw_Throw"] .variant-count').waitFor();
       await search.fill("Shout_Dash_BonusAction");
       for (const owner of ["Shout_ExpeditiousRetreat", "TotemSpirit_Eagle"]) {
         await page.locator('.results [title="' + owner + '"]').click();
@@ -67,6 +82,43 @@ test("each definition exposes only its own variants and direct grants", async ()
       await search.fill("");
       await open("ELEMENTAL_WEAPON_ACID");
       await selected("ELEMENTAL_WEAPON_ACID");
+      const summary = page.locator(".sources summary");
+      if (await page.locator(".sources:not([open])").count())
+        await summary.click();
+      await page
+        .locator('.sources button[title="Target_ElementalWeapon"]')
+        .click();
+      await selected("Target_ElementalWeapon");
+      const labels = page.locator(".trail .crumb-label");
+      const types = page.locator(".trail .crumb-type");
+      assert.deepEqual(await labels.allTextContents(), [
+        "元素武器",
+        "元素武器",
+      ]);
+      assert.deepEqual(await types.allTextContents(), ["状态", "技能"]);
+      await choose("强酸");
+      await selected("Target_ElementalWeapon_Acid");
+      assert.deepEqual(await labels.allTextContents(), [
+        "元素武器",
+        "元素武器：强酸",
+      ]);
+      assert.deepEqual(await types.allTextContents(), ["状态", "技能"]);
+      assert.ok(
+        await page
+          .locator(".crumb-text")
+          .evaluateAll((items) =>
+            items.every(
+              (item) =>
+                item.lastElementChild.getBoundingClientRect().top >=
+                item.firstElementChild.getBoundingClientRect().bottom,
+            ),
+          ),
+      );
+      await page
+        .locator('.trail button[data-id="ELEMENTAL_WEAPON_ACID"]')
+        .click();
+      await selected("ELEMENTAL_WEAPON_ACID");
+      await summary.click();
       await choose("2");
       for (const [label, element] of [
         ["寒冷", "COLD"],
@@ -106,7 +158,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       const source = page.locator(
         '.sources button[title="Target_EnsnaringStrike"]',
       );
-      await page.locator(".sources summary").click();
+      if (await page.locator(".sources:not([open])").count())
+        await page.locator(".sources summary").click();
       await source.waitFor();
       assert.equal(
         await page
@@ -116,12 +169,23 @@ test("each definition exposes only its own variants and direct grants", async ()
           .count(),
         1,
       );
+      await open("Throw_Throw");
+      await selected("Throw_Throw");
+      await open("Target_EnsnaringStrike", "ENSNARING_STRIKE");
+      await selected("ENSNARING_STRIKE");
       await source.click();
       await selected("Target_EnsnaringStrike");
       await page.locator('.tabs [title="ENSNARING_STRIKE"]').click();
       await selected("ENSNARING_STRIKE");
       assert.equal(await page.locator(".choices").count(), 0);
       assert.equal(await page.locator(".variants button").count(), 6);
+      await choose("3环");
+      await selected("ENSNARING_STRIKE_3");
+      await source.waitFor();
+      await page.locator(".sources summary").click();
+      await choose("2环");
+      await selected("ENSNARING_STRIKE_2");
+      assert.equal(await page.locator(".sources:not([open])").count(), 1);
       await choose("3环");
       await selected("ENSNARING_STRIKE_3");
       assert.equal(
@@ -153,7 +217,8 @@ test("each definition exposes only its own variants and direct grants", async ()
         await selected(effect);
         assert.equal(await page.locator(".hero small").textContent(), "状态");
         assert.doesNotMatch(await page.locator(".hero").innerText(), /来自/);
-        await page.locator(".sources summary").click();
+        if (await page.locator(".sources:not([open])").count())
+          await page.locator(".sources summary").click();
         await source.waitFor();
       }
       await open("Projectile_AcidArrow_4", "ACID_ARROW_4");
@@ -558,7 +623,8 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await page
       .locator('.description > code:text-is("COSMICOMEN_WOE")')
       .waitFor();
-    await page.locator(".description details summary").click();
+    if (await page.locator(".sources:not([open])").count())
+      await page.locator(".sources summary").click();
     await page
       .locator('.description details button[title="CosmicOmen_Rest"]')
       .waitFor();
@@ -579,7 +645,8 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
         .locator(".description code")
         .filter({ hasText: /^DISARM$/ })
         .waitFor();
-      await page.locator(".description details summary").click();
+      if (await page.locator(".sources:not([open])").count())
+        await page.locator(".sources summary").click();
       const sources = page.locator(".description details button");
       assert.equal(await sources.filter({ hasText: "命令术" }).count(), 1);
       assert.equal(await sources.filter({ hasText: "灼热金属" }).count(), 1);
@@ -621,7 +688,8 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .locator(".description code")
       .filter({ hasText: "EXTRA_ATTACK_THIRSTING_BLADE" })
       .waitFor();
-    await page.locator(".description details summary").click();
+    if (await page.locator(".sources:not([open])").count())
+      await page.locator(".sources summary").click();
     await page
       .locator('.description button[title="ThirstingBlade_Blade"]')
       .filter({ hasText: "邪术师 5 级" })

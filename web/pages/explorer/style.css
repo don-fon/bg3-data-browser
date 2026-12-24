@@ -290,12 +290,28 @@ h2 {
   white-space: nowrap;
 }
 .crumb .icon {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
   border-radius: 5px;
   font-size: 11px;
 }
+.crumb-text {
+  display: grid;
+  text-align: left;
+  min-width: 0;
+  line-height: 18px;
+}
+.crumb-type {
+  font-size: 11px;
+  line-height: 15px;
+  color: #586d88;
+  font-weight: 400;
+}
+.crumb[aria-current] .crumb-type {
+  color: #4264a3;
+}
 .crumb-label {
+  min-width: 0;
   text-overflow: ellipsis;
   overflow: hidden;
   max-width: 18em;

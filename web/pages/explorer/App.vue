@@ -17,6 +17,7 @@ const mode = ref(""),
   selected = ref(""),
   query = ref(""),
   hidden = ref(false),
+  sourcesOpen = ref(false),
   error = ref("");
 const index = shallowRef(new Map<string, Entry>());
 const panel = ref<HTMLElement>(),
@@ -132,12 +133,7 @@ watch(trail, () => {
 function crumbName(v: Visit) {
   const x = index.value.get(v.selected);
   if (!x) return v.selected;
-  const name = x.id === v.root ? x.n : x.role || x.n;
-  return trail.value.some(
-    (y) => y !== v && index.value.get(y.selected)?.n === name,
-  )
-    ? name + " · " + x.t
-    : name;
+  return x.id === v.root ? x.n : x.role || x.n;
 }
 const lookup = (ids: string[]) =>
   ids.map((id) => index.value.get(id)).filter((x): x is Entry => !!x);
@@ -310,7 +306,12 @@ const parents = computed(() =>
                   v-if="index.get(v.selected)"
                   :item="index.get(v.selected)!"
                 />
-                <span class="crumb-label">{{ crumbName(v) }}</span>
+                <span class="crumb-text">
+                  <span class="crumb-label">{{ crumbName(v) }}</span>
+                  <small class="crumb-type">{{
+                    index.get(v.selected)?.t
+                  }}</small>
+                </span>
               </component>
             </li>
           </ol>
@@ -330,7 +331,11 @@ const parents = computed(() =>
             <EntityIcon :item="active" />
             <div class="identity">
               <small>{{
-                [active.t, ...active.classes, !active.v ? "隐藏内容" : ""]
+                [
+                  active.t,
+                  ...(active.path[0] === "法术" ? [] : active.classes),
+                  !active.v ? "隐藏内容" : "",
+                ]
                   .filter(Boolean)
                   .join(" · ")
               }}</small>
@@ -388,6 +393,7 @@ const parents = computed(() =>
               }}</code>
             </details>
             <Sources
+              v-model:open="sourcesOpen"
               v-if="parents.length"
               :key="mode + active.id"
               :parents="parents"

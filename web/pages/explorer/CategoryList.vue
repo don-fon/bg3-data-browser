@@ -156,7 +156,7 @@ const pageSize = 50;
               ><small v-if="duplicates.has(x.n + '|' + x.t)">{{
                 sourceLabel(x)
               }}</small></span
-            ><em>{{ x.t }}</em>
+            >
           </button>
           <button
             class="more"
