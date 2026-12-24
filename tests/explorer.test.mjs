@@ -15,6 +15,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     page.setDefaultTimeout(5500);
     await page.goto(new URL("../../bg3-explorer.html", import.meta.url).href);
     await page.locator(".hero").waitFor();
+    assert.equal(await page.locator('select[aria-label="类型"]').count(), 0);
     for (const mode of ["standard", "honour"]) {
       const root = "MAG_CHARGED_LIGHTNING";
       const effect = root + "_DISCHARGE_DAMAGE";
@@ -50,10 +51,61 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
               hasText: "MAG_ChargedLightning_LightningDischarge_Passive",
             })
             .waitFor();
-        await page.locator(".base-tab").click();
-        await page.locator(".base-tab[aria-pressed=true]").waitFor();
+        assert.equal(await page.locator(".base-tab").count(), 0);
+        await page.locator('.trail button[title="' + root + '"]').click();
+        await page.locator(".trail").waitFor({ state: "detached" });
       }
+      const crumbs = page.getByRole("navigation", { name: "衍生路径" });
+      await discharge.click();
+      await crumbs
+        .locator('[aria-current="page"][title="' + effect + '"]')
+        .waitFor();
+      assert.deepEqual(
+        await crumbs
+          .locator("[title]")
+          .evaluateAll((nodes) => nodes.map((n) => n.title)),
+        [root, "MAG_ChargedLightning_LightningDischarge_Passive", effect],
+      );
+      await crumbs.locator("button").last().click();
+      await crumbs
+        .locator(
+          '[aria-current="page"][title="MAG_ChargedLightning_LightningDischarge_Passive"]',
+        )
+        .waitFor();
+      await crumbs.locator("button").first().click();
+      await crumbs.waitFor({ state: "detached" });
+      await page.goto(
+        new URL(
+          "../../bg3-explorer.html#mode=" + mode + "&id=Projectile_AcidArrow_4",
+          import.meta.url,
+        ).href,
+      );
+      await page
+        .locator(".description > code")
+        .filter({ hasText: "Projectile_AcidArrow_4" })
+        .waitFor();
+      assert.equal(await crumbs.count(), 0);
     }
+    await page.setViewportSize({ width: 375, height: 780 });
+    await page.goto(
+      new URL(
+        "../../bg3-explorer.html#mode=honour&id=CRE_BloodOfLathander&ability=MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY",
+        import.meta.url,
+      ).href,
+    );
+    const mobileTrail = page.locator(".trail");
+    await mobileTrail.locator('[aria-current="page"]').waitFor();
+    assert.equal(await mobileTrail.locator("button").count(), 4);
+    assert.ok(
+      await mobileTrail.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await mobileTrail.locator('[title="MAG_LATHANDERS_LIGHT"]').click();
+    await mobileTrail
+      .locator('[title="MAG_LATHANDERS_LIGHT"][aria-current="page"]')
+      .waitFor();
+    await mobileTrail.locator("button").first().click();
+    await mobileTrail.waitFor({ state: "detached" });
+    await page.setViewportSize({ width: 1360, height: 900 });
     const search = page.getByRole("searchbox");
     const toggle = page.getByRole("switch", { name: "包含隐藏内容" });
     assert.equal(await toggle.isChecked(), false);

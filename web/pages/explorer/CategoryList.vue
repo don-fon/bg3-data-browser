@@ -9,7 +9,6 @@ const props = defineProps<{
   hits: Map<string, Entry>;
   current?: Entry;
   term: string;
-  kind: string;
 }>();
 defineEmits<{ select: [id: string] }>();
 const order = new Map(
@@ -106,7 +105,7 @@ function sourceLabel(x: Entry) {
 const expanded = ref(new Set<string>()),
   collapsed = ref(new Set<string>()),
   limits = ref<Record<string, number>>({});
-const filtered = computed(() => !!props.term || props.kind !== "全部");
+const filtered = computed(() => !!props.term);
 const open = (key: string) =>
   filtered.value ? !collapsed.value.has(key) : expanded.value.has(key);
 function toggle(key: string) {
@@ -115,7 +114,7 @@ function toggle(key: string) {
   else set.add(key);
 }
 watch(
-  () => [props.term, props.kind],
+  () => props.term,
   () => {
     collapsed.value.clear();
     limits.value = {};

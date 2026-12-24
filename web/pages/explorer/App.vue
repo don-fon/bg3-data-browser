@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch } from "vue";
 import { catalog, normalize, type Entry } from "./catalog";
+import { derivation } from "./derivation";
 import { sourcePages } from "./source-pages";
 import { searchEntries } from "./search";
 import { graph } from "../../shared/display";
@@ -14,7 +15,6 @@ const mode = ref(""),
   root = ref(""),
   selected = ref(""),
   query = ref(""),
-  kind = ref("全部"),
   hidden = ref(false),
   error = ref("");
 const index = shallowRef(new Map<string, Entry>());
@@ -86,6 +86,19 @@ function go(id: string, ability = "", rule = mode.value) {
 }
 const item = computed(() => index.value.get(root.value));
 const active = computed(() => index.value.get(selected.value) || item.value);
+const trail = computed(() => {
+  if (!item.value || !active.value) return [];
+  return derivation(index.value, item.value, active.value).filter(
+    (x) => x === item.value || x === active.value || x.v || hidden.value,
+  );
+});
+function crumbName(x: Entry) {
+  if (x === item.value) return x.n;
+  if (x.role) return x.role;
+  return trail.value.some((y) => y !== x && y.n === x.n && !y.role)
+    ? x.n + " · " + x.t
+    : x.n;
+}
 const allowed = (x: Entry) => hidden.value || x.v;
 const lookup = (ids: string[]) =>
   ids.map((id) => index.value.get(id)).filter((x): x is Entry => !!x);
@@ -98,7 +111,7 @@ const featured = [
   "Interrupt_Smite_Divine",
 ];
 const matches = computed(() =>
-  searchEntries(index.value, query.value, kind.value, hidden.value, featured),
+  searchEntries(index.value, query.value, hidden.value, featured),
 );
 const results = computed(() => matches.value.results);
 function choose(id: string) {
@@ -106,7 +119,7 @@ function choose(id: string) {
   if (hit?.family === index.value.get(id)?.family && hit) go(hit.id);
   else go(id, hit?.id);
 }
-watch([query, kind, hidden], () => {
+watch([query, hidden], () => {
   if (list.value) list.value.scrollTop = 0;
 });
 watch(hidden, (v) => {
@@ -267,24 +280,6 @@ const compactName = (x: Entry) =>
           autofocus
         />
         <div class="filters">
-          <select v-model="kind" aria-label="类型">
-            <option
-              v-for="k of [
-                '全部',
-                '武器',
-                '防具',
-                '物品',
-                '技能',
-                '被动',
-                '反应',
-                '状态',
-                '角色',
-                '其他',
-              ]"
-            >
-              {{ k }}
-            </option>
-          </select>
           <label
             ><input
               type="checkbox"
@@ -292,8 +287,8 @@ const compactName = (x: Entry) =>
               v-model="hidden"
             />包含隐藏内容</label
           >
+          <small>{{ results.length.toLocaleString() }} 条结果</small>
         </div>
-        <small>{{ results.length.toLocaleString() }} 条结果</small>
       </div>
       <div class="results" ref="list">
         <CategoryList
@@ -301,7 +296,6 @@ const compactName = (x: Entry) =>
           :index="index"
           :current="item"
           :term="normalize(query)"
-          :kind="kind"
           :hits="matches.selected"
           @select="choose"
         />
@@ -319,34 +313,46 @@ const compactName = (x: Entry) =>
                 .filter(Boolean)
                 .join(" · ")
             }}</small>
-            <h1>{{ item.variant?.[1] || item.n }}</h1>
+            <h1>
+              <button
+                v-if="active !== item && !trail.length"
+                class="root-name"
+                @click="go(root)"
+              >
+                {{ item.variant?.[1] || item.n }}
+              </button>
+              <template v-else>{{ item.variant?.[1] || item.n }}</template>
+            </h1>
             <span>{{ item.en }}</span>
           </div>
         </header>
+        <nav v-if="trail.length" class="trail" aria-label="衍生路径">
+          <ol>
+            <li v-for="x in trail" :key="x.id">
+              <span v-if="x === active" :title="x.id" aria-current="page">{{
+                crumbName(x)
+              }}</span>
+              <button
+                v-else
+                :title="x.id"
+                @click="go(root, x === item ? '' : x.id)"
+              >
+                {{ crumbName(x) }}
+              </button>
+            </li>
+          </ol>
+        </nav>
         <section
-          v-if="abilities.length || active !== item || members.length > 1"
+          v-if="abilities.length || members.length > 1"
           class="relations"
           aria-label="词条关系"
         >
-          <div class="relation-row" v-if="abilities.length || active !== item">
+          <div class="relation-row" v-if="abilities.length">
             <span class="axis">词条</span>
             <div
               class="tabs choices"
               :class="{ 'status-tabs': !actions.length && statuses.length }"
             >
-              <button
-                class="base-tab"
-                @click="go(root)"
-                :aria-pressed="item === active"
-              >
-                {{
-                  ["物品", "武器", "防具"].includes(item.t)
-                    ? "物品本体"
-                    : item.path[0] === "法术"
-                      ? "法术本体"
-                      : item.t + "本体"
-                }}
-              </button>
               <button
                 v-for="x of actions.length ? [] : statuses"
                 :key="x.id"

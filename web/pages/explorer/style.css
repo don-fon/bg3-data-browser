@@ -11,20 +11,17 @@ body {
   background: #f3f6fb;
 }
 button,
-input,
-select {
+input {
   font: inherit;
   color: inherit;
 }
 button,
-select,
 summary,
 label,
 a {
   cursor: pointer;
 }
-button,
-select {
+button {
   border: 0;
   background: none;
   border-radius: 8px;
@@ -116,10 +113,6 @@ input[type="search"] {
 .filters {
   margin: 14px 0;
   justify-content: space-between;
-}
-select {
-  border: 1px solid #d6dfec;
-  padding: 5px 12px;
 }
 label {
   gap: 6px;
@@ -230,6 +223,50 @@ h2 {
   gap: 8px;
   flex-wrap: wrap;
 }
+.trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  padding: 0;
+  margin: -8px 0 14px;
+  list-style: none;
+  font-size: 14px;
+}
+.trail li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: 6px;
+}
+.trail li + li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid #8798b3;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  flex: none;
+}
+.trail button,
+.trail span {
+  padding: 7px 5px;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.trail button {
+  color: #2857aa;
+}
+.trail button:hover,
+.trail button:focus-visible {
+  background: #eaf1ff;
+  text-decoration: underline;
+}
+.trail span {
+  font-weight: 600;
+}
 .relations {
   --tint: #315eb1;
   --soft: #eaf1ff;
@@ -305,9 +342,12 @@ h2 {
   height: 23px;
   border-radius: 5px;
 }
-.choices .base-tab {
-  --tint: #315eb1;
-  --soft: #eaf1ff;
+.root-name {
+  padding: 0;
+  color: #2857aa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 .status-tabs button small {
   color: #176662;

@@ -2,7 +2,6 @@ import { normalize, type Entry } from "./catalog";
 export function searchEntries(
   index: Map<string, Entry>,
   query: string,
-  kind: string,
   hidden: boolean,
   featured: string[],
 ) {
@@ -23,22 +22,15 @@ export function searchEntries(
   };
   for (const x of index.values()) {
     if (!hidden && (!x.v || x.owners.length)) continue;
-    const ownType = kind === "全部" || x.t === kind;
-    const children = term
-      ? [...x.skills, ...x.statuses].filter(
-          (child) => ownType || child.t === kind,
-        )
-      : [];
-    const includeSkills = children.length > 0;
-    if (!ownType && !includeSkills) continue;
+    const children = term ? [...x.skills, ...x.statuses] : [];
     const words = tokens.filter(
       (t) => !x.path.includes(t) && !x.classes.includes(t),
     );
     const combined = words.length < tokens.length;
-    let best = ownType ? score(x.search) : Infinity;
-    if (ownType && combined && words.every((w) => x.search.includes(w)))
+    let best = score(x.search);
+    if (combined && words.every((w) => x.search.includes(w)))
       best = Math.min(best, 2);
-    if (includeSkills && words.length) {
+    if (children.length && words.length) {
       const needle = combined ? words.join("") : term;
       for (const skill of children) {
         const name = skill.search.split("|", 3);
@@ -88,12 +80,7 @@ export function searchEntries(
     const main = index.get(x.family) ?? x;
     const hit = selected.get(x.id);
     const direct = term && (normalize(x.id) === term || !!hit);
-    const row =
-      direct ||
-      (!hidden && main.owners.length > 0) ||
-      (kind !== "全部" && kind !== main.t)
-        ? x
-        : main;
+    const row = direct || (!hidden && main.owners.length > 0) ? x : main;
     if (row !== x && term && score(x.search) < score(main.search))
       selected.set(row.id, x);
     grouped.set(x.family, row);
