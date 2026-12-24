@@ -1,0 +1,204 @@
+import {
+  createStats,
+  recordLines,
+  isHonour,
+} from "../../../packages/stats/store.js";
+import type { Sprite } from "../../shared/display";
+type Raw = [
+  string,
+  string,
+  string,
+  string,
+  string,
+  number,
+  number,
+  string[],
+  string[],
+  [string, string][],
+  string[],
+  string,
+  string[],
+  boolean,
+  string[],
+  string[][],
+  Entry["variant"],
+  string[],
+  string[][],
+  string,
+  Entry["origin"],
+  Entry["references"],
+];
+type Records = Record<string, { code: string; line: number }>;
+declare global {
+  interface Window {
+    bg3Catalog: Record<string, Raw[]>;
+    bg3Records: Record<number, Records>;
+    bg3Icons: Record<string, Sprite>;
+  }
+}
+export interface Entry {
+  id: string;
+  n: string;
+  en: string;
+  t: string;
+  icon: string;
+  v: number;
+  b: number;
+  g: string[];
+  from: string[];
+  graph: [string, string][];
+  classes: string[];
+  uuid: string;
+  desc: string[];
+  container: boolean;
+  path: string[];
+  owners: string[][];
+  skills: Entry[];
+  statuses: Entry[];
+  role: string;
+  origin: [string, string, string] | null;
+  references: [string[], boolean][];
+  variant: [string, string, string, string] | null;
+  members: string[];
+  family: string;
+  search: string;
+}
+const pending = new Map<string, Promise<void>>();
+function load(name: string) {
+  if (!pending.has(name))
+    pending.set(
+      name,
+      new Promise<void>((ok, fail) => {
+        const s = document.createElement("script");
+        s.src = "./bg3-assets/" + name + ".js";
+        s.onload = () => ok();
+        s.onerror = () => {
+          pending.delete(name);
+          fail(
+            Error(
+              "无法加载 " + name + ".js，请检查同目录下的 bg3-assets 文件夹。",
+            ),
+          );
+        };
+        document.head.append(s);
+      }),
+    );
+  return pending.get(name)!;
+}
+export const normalize = (s: string) =>
+  s.toLowerCase().replace(/[\s_·：:'’!-]/gu, "");
+export async function catalog(mode: string) {
+  await load(mode);
+  const entries = new Map<string, Entry>();
+  for (const [
+    id,
+    n,
+    en,
+    t,
+    icon,
+    v,
+    b,
+    g,
+    from,
+    graph,
+    classes,
+    uuid,
+    desc,
+    container,
+    path,
+    owners,
+    variant,
+    members,
+    statusPaths,
+    role,
+    origin,
+    references,
+  ] of window.bg3Catalog[mode])
+    entries.set(id, {
+      id,
+      n,
+      en,
+      t,
+      icon,
+      v,
+      b,
+      g: g || [],
+      from: from || [],
+      graph: graph || [],
+      classes: classes || [],
+      uuid,
+      desc: desc || [],
+      container,
+      path,
+      owners: statusPaths || owners || [],
+      statuses: [],
+      role,
+      origin,
+      references: references || [],
+      skills: [],
+      variant,
+      members: members || [],
+      family: variant?.[0] || id,
+      search: normalize(
+        [n, en, id, uuid, ...path, ...(classes || [])].join("|"),
+      ),
+    });
+  for (const x of entries.values())
+    for (const owner of new Set(x.owners.map((p) => p[0]))) {
+      const source = entries.get(owner);
+      if (source) (x.t === "状态" ? source.statuses : source.skills).push(x);
+    }
+  return entries;
+}
+export async function definitions(
+  entry: Entry,
+  index: Map<string, Entry>,
+  honour: boolean,
+) {
+  const records: Records = {};
+  const seen = new Set<string>();
+  async function read(id: string) {
+    if (seen.has(id)) return;
+    seen.add(id);
+    const row = index.get(id);
+    if (!row) return;
+    await load("data/" + row.b);
+    for (const [path, r] of Object.entries(window.bg3Records[row.b])) {
+      if (!path.endsWith(" › " + id) || (!honour && isHonour(path))) continue;
+      records[path] = r;
+      const parent = r.code.match(/^\s*using "([^"]+)"/m)?.[1];
+      if (parent) await read(parent);
+    }
+  }
+  await read(entry.id);
+  const data = createStats(records).get(entry.id, { honour });
+  if (!data) throw Error("未找到 " + entry.id + " 的定义");
+  return {
+    missing: data.missingParent,
+    blocks: data.inheritanceChain().map((path: string) => {
+      const lines = Array.from(recordLines(records[path], path));
+      const using = lines.findIndex((r) => /^\s*using /.test(r.source));
+      const top: string[] = [],
+        fields: { name: string; parts: string[] }[] = [];
+      lines.forEach((r, i) => {
+        if (
+          !r.field ||
+          i <= using ||
+          ["SpellType", "StatusType"].includes(r.field)
+        )
+          top.push(r.source);
+        else fields.push({ name: r.field, parts: r.value!.split(";") });
+      });
+      return {
+        path,
+        title: isHonour(path)
+          ? "荣誉覆盖"
+          : path.endsWith(" › " + entry.id)
+            ? "基础定义"
+            : "继承定义",
+        top: top.join("\n"),
+        fields,
+      };
+    }),
+  };
+}
