@@ -1,5 +1,6 @@
 import {
   createStats,
+  entryId,
   recordLines,
   isHonour,
 } from "../../../packages/stats/store.js";
@@ -173,32 +174,46 @@ export async function definitions(
   await read(entry.id);
   const data = createStats(records).get(entry.id, { honour });
   if (!data) throw Error("未找到 " + entry.id + " 的定义");
+  const paths: string[] = data.inheritanceChain();
+  const blocks = paths.map((path, position) => {
+    const id = entryId(path) as string;
+    const inherited = id !== entry.id;
+    const lines = Array.from(recordLines(records[path], path));
+    const using = lines.findIndex((r) => /^\s*using\s+"/.test(r.source));
+    const parent = paths[position + 1] && entryId(paths[position + 1]);
+    const top: { raw: string; link?: string }[] = [];
+    const fields: { name: string; parts: string[] }[] = [];
+    const seen = new Set<string>();
+    lines.forEach((r, i) => {
+      if (inherited) {
+        // Respect explicit empty overrides and the parser's winning layer.
+        if (!r.field || seen.has(r.field)) return;
+        const origin = data.origin(r.field);
+        if (origin?.path !== path || origin.line !== r.line) return;
+        seen.add(r.field);
+      }
+      if (
+        !r.field ||
+        i <= using ||
+        ["SpellType", "StatusType"].includes(r.field)
+      ) {
+        top.push({ raw: r.source, link: i === using ? parent : undefined });
+      } else fields.push({ name: r.field, parts: r.value!.split(";") });
+    });
+    return {
+      path,
+      id,
+      position,
+      inherited,
+      top,
+      fields,
+      title: inherited ? "" : isHonour(path) ? "荣誉覆盖" : "基础定义",
+      count: seen.size,
+    };
+  });
   return {
     missing: data.missingParent,
-    blocks: data.inheritanceChain().map((path: string) => {
-      const lines = Array.from(recordLines(records[path], path));
-      const using = lines.findIndex((r) => /^\s*using /.test(r.source));
-      const top: string[] = [],
-        fields: { name: string; parts: string[] }[] = [];
-      lines.forEach((r, i) => {
-        if (
-          !r.field ||
-          i <= using ||
-          ["SpellType", "StatusType"].includes(r.field)
-        )
-          top.push(r.source);
-        else fields.push({ name: r.field, parts: r.value!.split(";") });
-      });
-      return {
-        path,
-        title: isHonour(path)
-          ? "荣誉覆盖"
-          : path.endsWith(" › " + entry.id)
-            ? "基础定义"
-            : "继承定义",
-        top: top.join("\n"),
-        fields,
-      };
-    }),
+    blocks: blocks.filter((b) => !b.inherited || b.count),
+    inheritedCount: blocks.reduce((total, b) => total + b.count, 0),
   };
 }

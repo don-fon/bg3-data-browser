@@ -13,5 +13,29 @@ export function directRelations(
     if (child && child.family !== row.family && (hidden || child.v))
       result.push(child);
   }
-  return result;
+  if (result.length < 2) return result;
+
+  // Only reduce shortcuts between visible choices. Keep mutually linked
+  // choices together so a cycle cannot remove every way into the group.
+  const children = new Set(result);
+  const downstream = new Map<Entry, Set<Entry>>();
+  for (const start of result) {
+    const seen = new Set([start]);
+    for (const parent of seen) {
+      for (const id of parent.g) {
+        const child = index.get(id);
+        if (child && children.has(child) && child.family !== parent.family)
+          seen.add(child);
+      }
+    }
+    downstream.set(start, seen);
+  }
+  return result.filter(
+    (child) =>
+      !result.some(
+        (other) =>
+          downstream.get(other)!.has(child) &&
+          !downstream.get(child)!.has(other),
+      ),
+  );
 }

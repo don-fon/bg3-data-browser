@@ -80,6 +80,84 @@ test("each definition exposes only its own variants and direct grants", async ()
         0,
       );
       await search.fill("");
+      await open("OBJ_PurpleWormPoison");
+      await selected("OBJ_PurpleWormPoison");
+      const toggleFields = page.locator(
+        "article .content > .code-card .field-toggle",
+      );
+      await toggleFields.waitFor();
+      assert.equal(await page.locator(".code.inherited").count(), 0);
+      await toggleFields.click();
+      const inherited = page.locator(".code.inherited");
+      await inherited.first().waitFor();
+      const card = page.locator("article .content > .code-card");
+      assert.equal(await card.count(), 1);
+      assert.deepEqual(
+        await card
+          .locator(":scope > .code")
+          .evaluateAll((layers) =>
+            layers
+              .slice(1)
+              .map(
+                (layer, i) =>
+                  layer.getBoundingClientRect().top -
+                  layers[i].getBoundingClientRect().bottom,
+              ),
+          ),
+        [0, 0],
+      );
+      assert.deepEqual(
+        await inherited.locator("header .code-id").allTextContents(),
+        ["_Poison", "_BaseItem"],
+      );
+      assert.doesNotMatch(
+        (await inherited.locator("header").allTextContents()).join(""),
+        /继承字段/,
+      );
+      const keys = await inherited.locator("th").allTextContents();
+      assert.equal(new Set(keys).size, keys.length);
+      assert.ok(!keys.includes("ValueLevel"));
+      assert.equal(
+        await inherited
+          .locator("tr")
+          .filter({ hasText: /Weight/ })
+          .locator("td")
+          .textContent(),
+        "0.2",
+      );
+      await toggleFields.click();
+      assert.equal(await inherited.count(), 0);
+      await page.locator(".code pre .code-id").click();
+      await selected("_Poison");
+      await page.locator(".code pre .code-id").click();
+      await selected("_BaseItem");
+      await page
+        .locator('.trail button[data-id="OBJ_PurpleWormPoison"]')
+        .click();
+      await selected("OBJ_PurpleWormPoison");
+      await toggleFields.waitFor();
+      assert.equal(await inherited.count(), 0);
+      await open(
+        "MAG_CHARGED_LIGHTNING",
+        "MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE",
+      );
+      await selected("MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE");
+      await toggleFields.click();
+      await inherited.first().waitFor();
+      const names = await inherited.locator("th").allTextContents();
+      assert.ok(names.includes("DisplayName"));
+      for (const name of ["Boosts", "Passives", "TickFunctors"])
+        assert.ok(!names.includes(name));
+      await open("Interrupt_Smite_Divine");
+      await selected("Interrupt_Smite_Divine");
+      await page.locator(".code header b").first().waitFor();
+      if (mode === "honour") {
+        await page.locator(".code pre .code-id").first().click();
+        assert.equal(
+          await page.locator(".code:focus header b").textContent(),
+          "基础定义",
+        );
+      }
       await open("ELEMENTAL_WEAPON_ACID");
       await selected("ELEMENTAL_WEAPON_ACID");
       const summary = page.locator(".sources summary");
@@ -248,6 +326,16 @@ test("each definition exposes only its own variants and direct grants", async ()
         page
           .locator(".choices button")
           .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
+      await open("OBJ_Antitoxin");
+      await selected("OBJ_Antitoxin");
+      assert.deepEqual(await directIds(), [
+        "Projectile_Potion_Destroy_Antitoxin",
+      ]);
+      await page
+        .locator('.choices [title="Projectile_Potion_Destroy_Antitoxin"]')
+        .click();
+      await selected("Projectile_Potion_Destroy_Antitoxin");
+      assert.deepEqual(await directIds(), ["ANTITOXIN"]);
       await open("DEN_TunnelStaff");
       await selected("DEN_TunnelStaff");
       assert.deepEqual(await directIds(), [

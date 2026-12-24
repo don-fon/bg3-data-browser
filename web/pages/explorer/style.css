@@ -506,7 +506,7 @@ h2 {
   outline-offset: 1px;
 }
 .description,
-.code,
+.code-card,
 .linked {
   border: 1px solid #dce4ef;
   border-radius: 12px;

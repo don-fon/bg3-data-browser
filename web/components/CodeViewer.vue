@@ -9,12 +9,24 @@ const props = defineProps<{
 }>();
 const result = shallowRef<Awaited<ReturnType<typeof definitions>>>();
 const error = ref("");
+const expanded = ref(false);
+const emit = defineEmits<{ select: [id: string] }>();
+function follow(event: MouseEvent, id: string, position: number) {
+  if (id !== props.entry.id) return emit("select", id);
+  const section = (event.currentTarget as HTMLElement).closest(".code");
+  const next = section?.parentElement?.querySelector<HTMLElement>(
+    '[data-layer="' + (position + 1) + '"]',
+  );
+  next?.focus({ preventScroll: true });
+  next?.scrollIntoView({ block: "start" });
+}
 watch(
   () => props.entry,
   async (entry, _, cleanup) => {
     let current = true;
     cleanup(() => (current = false));
     result.value = undefined;
+    expanded.value = false;
     error.value = "";
     try {
       const data = await definitions(
@@ -34,26 +46,103 @@ watch(
   <p v-if="error" role="alert">{{ error }}</p>
   <template v-else-if="result">
     <p v-if="result.missing">缺少继承定义 {{ result.missing }}</p>
-    <section class="code" v-for="block of result.blocks" :key="block.path">
-      <header>
-        <b>{{ block.title }}</b> {{ block.path }}
-      </header>
-      <pre>{{ block.top }}</pre>
-      <table>
-        <tbody>
-          <tr v-for="field of block.fields">
-            <th>{{ field.name }}</th>
-            <td>
-              <span
-                v-for="(part, i) of field.parts"
-                :class="{ hit: isDamageClause(field.name, part) }"
-                >{{ part
-                }}{{ Number(i) + 1 === field.parts.length ? "" : ";" }}</span
-              >
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <div class="code-card">
+      <template v-for="block of result.blocks" :key="block.path">
+        <section
+          v-if="!block.inherited || expanded"
+          class="code"
+          :class="{ inherited: block.inherited }"
+          :data-layer="block.position"
+          tabindex="-1"
+        >
+          <header>
+            <b v-if="block.title">{{ block.title }}</b>
+            <template v-if="block.inherited"
+              >{{ block.path.slice(0, -block.id.length)
+              }}<button class="code-id" @click="emit('select', block.id)">
+                {{ block.id }}
+              </button></template
+            >
+            <template v-else>{{ block.path }}</template>
+          </header>
+          <pre
+            v-if="block.top.length"
+          ><template v-for="(line,i) in block.top" :key="i">{{i ? "\n" : ""}}<template v-if="line.link">using "<button class="code-id" @click="follow($event,line.link,block.position)">{{line.link}}</button>"</template><template v-else>{{line.raw}}</template></template></pre>
+          <table v-if="block.fields.length">
+            <tbody>
+              <tr v-for="field of block.fields">
+                <th>{{ field.name }}</th>
+                <td>
+                  <span
+                    v-for="(part, i) of field.parts"
+                    :class="{ hit: isDamageClause(field.name, part) }"
+                    >{{ part
+                    }}{{
+                      Number(i) + 1 === field.parts.length ? "" : ";"
+                    }}</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button
+            v-if="
+              !block.inherited && result.blocks[block.position + 1]?.inherited
+            "
+            class="field-toggle"
+            :aria-expanded="expanded"
+            @click="expanded = !expanded"
+          >
+            {{ expanded ? "隐藏" : "显示" }}继承字段（{{
+              result.inheritedCount
+            }}）
+          </button>
+        </section>
+      </template>
+    </div>
   </template>
 </template>
+<style scoped>
+.code + .code {
+  border-top: 1px solid #dce4ef;
+}
+.code-id {
+  color: #2457ae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.field-toggle {
+  width: 100%;
+  padding: 12px 20px;
+  border-top: 1px solid #dce4ef;
+  border-radius: 0;
+  color: #2857aa;
+  text-align: left;
+  background: #f7faff;
+  font-size: 13px;
+}
+.field-toggle::before {
+  display: inline-block;
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 12px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.field-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+.field-toggle:hover {
+  background: #ecf3ff;
+}
+.code.inherited header {
+  padding: 9px 20px;
+  font-size: 12px;
+  background: #f4f7fc;
+}
+</style>

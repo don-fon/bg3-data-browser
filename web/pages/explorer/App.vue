@@ -400,7 +400,12 @@ const parents = computed(() =>
               @select="go($event === item.family ? root : $event)"
             />
           </section>
-          <CodeViewer :entry="active" :index="index" :mode="mode" />
+          <CodeViewer
+            :entry="active"
+            :index="index"
+            :mode="mode"
+            @select="go($event)"
+          />
           <details
             class="linked"
             v-for="x in containerCode"
@@ -409,7 +414,12 @@ const parents = computed(() =>
             <summary>
               技能组定义 <code>{{ x.id }}</code>
             </summary>
-            <CodeViewer :entry="x" :index="index" :mode="mode" />
+            <CodeViewer
+              :entry="x"
+              :index="index"
+              :mode="mode"
+              @select="go($event)"
+            />
           </details>
         </div>
       </article>
