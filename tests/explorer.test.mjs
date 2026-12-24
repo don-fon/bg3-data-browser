@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
-test("spell choices follow real status grants across branches and levels", async () => {
+test("each definition exposes only its own variants and direct grants", async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
     const page = await browser.newPage();
@@ -43,6 +43,13 @@ test("spell choices follow real status grants across branches and levels", async
       );
       await page.locator('.tabs [title="ENSNARING_STRIKE"]').click();
       await selected("ENSNARING_STRIKE");
+      assert.equal(await page.locator(".hero h1").textContent(), "捕获");
+      assert.equal(
+        await page.locator(".identity > span").textContent(),
+        "Ensnared",
+      );
+      assert.equal(await page.locator(".hero small").textContent(), "状态");
+      assert.equal(await page.locator(".description h2").count(), 0);
       const source = page.locator(
         '.sources button[title="Target_EnsnaringStrike"]',
       );
@@ -61,45 +68,41 @@ test("spell choices follow real status grants across branches and levels", async
       await page.locator('.tabs [title="ENSNARING_STRIKE"]').click();
       await selected("ENSNARING_STRIKE");
       assert.equal(await page.locator(".choices").count(), 0);
-      assert.equal(await page.locator(".variants button").count(), 8);
+      assert.equal(await page.locator(".variants button").count(), 6);
+      await choose("3环");
+      await selected("ENSNARING_STRIKE_3");
       assert.equal(
-        await page
-          .locator(".variants button")
-          .filter({ hasText: "技能组" })
-          .count(),
+        await page.locator(".variants [aria-label=施放方式]").count(),
         0,
       );
-      for (const [label, root, status] of [
-        ["3环", "Target_EnsnaringStrike_3", "ENSNARING_STRIKE_2"],
-        ["远程", "Projectile_EnsnaringStrike_3", "ENSNARING_STRIKE_3"],
-        ["4环", "Projectile_EnsnaringStrike_4", "ENSNARING_STRIKE_4"],
-        ["近战", "Target_EnsnaringStrike_4", "ENSNARING_STRIKE_2"],
-        ["1环", "Target_EnsnaringStrike", "ENSNARING_STRIKE"],
-      ]) {
-        await choose(label);
-        await selected(status);
-        await page.locator(".sources summary").click();
-        await source.waitFor();
-        await page.locator(".sources summary").click();
-        await page
-          .locator("details.linked summary")
-          .filter({ hasText: "Projectile_EnsnaringStrike_Container" })
-          .waitFor();
-        assert.ok(
-          await page
-            .locator('[aria-label="技能版本"]')
-            .evaluate((el) => el.scrollWidth <= el.clientWidth),
-        );
-        assert.ok(page.url().endsWith("id=" + root + "&ability=" + status));
-        await page
-          .locator('.variants [title="' + root + '"][aria-pressed=true]')
-          .waitFor();
-      }
       await page.reload();
       await page
-        .locator('.trail button[title="Target_EnsnaringStrike"]')
+        .locator('.trail button[data-id="Target_EnsnaringStrike"]')
         .click();
       await selected("Target_EnsnaringStrike");
+      await choose("3环");
+      await selected("Target_EnsnaringStrike_3");
+      assert.equal(
+        await page.locator('.choices [title="ENSNARING_STRIKE_2"]').count(),
+        1,
+      );
+      await choose("远程");
+      await selected("Projectile_EnsnaringStrike_3");
+      assert.equal(
+        await page.locator('.choices [title="ENSNARING_STRIKE_3"]').count(),
+        1,
+      );
+      for (const [id, effect] of [
+        ["Target_EnsnaringStrike_2", "ENSNARING_STRIKE_2"],
+        ["Projectile_EnsnaringStrike_3", "ENSNARING_STRIKE_3"],
+      ]) {
+        await open(id, effect);
+        await selected(effect);
+        assert.equal(await page.locator(".hero small").textContent(), "状态");
+        assert.doesNotMatch(await page.locator(".hero").innerText(), /来自/);
+        await page.locator(".sources summary").click();
+        await source.waitFor();
+      }
       await open("Projectile_AcidArrow_4", "ACID_ARROW_4");
       await selected("ACID_ARROW_4");
       await choose("5环");
@@ -118,11 +121,33 @@ test("spell choices follow real status grants across branches and levels", async
         await page.locator(".variants .tabs:not(:has(button))").count(),
         0,
       );
-      await open("Target_Command_Halt", "COMMAND_HALT");
-      await selected("COMMAND_HALT");
+      await open("Target_Command_Halt");
+      await selected("Target_Command_Halt");
       await choose("丢弃");
       await selected("Target_Command_Drop");
       assert.equal(await page.locator(".trail").count(), 0);
+      const directIds = () =>
+        page
+          .locator(".choices button")
+          .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
+      await open("DEN_TunnelStaff");
+      await selected("DEN_TunnelStaff");
+      assert.deepEqual(await directIds(), [
+        "DEN_TunnelStaff_Passive",
+        "Target_Topple",
+      ]);
+      await page.locator('.choices [title="DEN_TunnelStaff_Passive"]').click();
+      await selected("DEN_TunnelStaff_Passive");
+      assert.deepEqual(await directIds(), ["ENSNARING_STRIKE"]);
+      await page.locator('.choices [title="ENSNARING_STRIKE"]').click();
+      await selected("ENSNARING_STRIKE");
+      assert.deepEqual(await directIds(), []);
+      await page
+        .locator('.trail button[data-id="DEN_TunnelStaff_Passive"]')
+        .click();
+      await page.reload();
+      await selected("DEN_TunnelStaff_Passive");
+      assert.deepEqual(await directIds(), ["ENSNARING_STRIKE"]);
     }
   } finally {
     await browser.close();
@@ -157,55 +182,56 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
         '.relations [title="MAG_ChargedLightning_LightningDamage_Passive"]',
       );
       const discharge = page.locator('.relations [title="' + effect + '"]');
+      const passive = "MAG_ChargedLightning_LightningDischarge_Passive";
       await bonus.waitFor();
-      assert.equal(
-        await page.locator(".variants .tabs:not(:has(button))").count(),
-        0,
-      );
       assert.match(await bonus.innerText(), /附加伤害 \+1/);
+      assert.equal(await discharge.count(), 0);
+      await bonus.click();
+      await page.locator('.trail button[data-id="' + root + '"]').click();
+      await page.locator('.choices [title="' + passive + '"]').click();
+      await discharge.waitFor();
       assert.match(await discharge.innerText(), /满层放电 1d8/);
-      for (const button of [bonus, discharge]) {
-        await button.click();
-        const id = await button.getAttribute("title");
-        await page
-          .locator('.relations [title="' + id + '"][aria-pressed=true]')
-          .waitFor();
-        assert.ok(page.url().endsWith("id=" + root + "&ability=" + id));
-        await page.reload();
-        await page
-          .locator('.relations [title="' + id + '"][aria-pressed=true]')
-          .waitFor();
-        assert.equal(await page.locator(".variants").count(), 0);
-        if (button === discharge)
-          await page
-            .locator(".linked")
-            .filter({
-              hasText: "MAG_ChargedLightning_LightningDischarge_Passive",
-            })
-            .waitFor();
-        assert.equal(await page.locator(".base-tab").count(), 0);
-        await page.locator('.trail button[title="' + root + '"]').click();
-        await page.locator(".trail").waitFor({ state: "detached" });
-      }
-      const crumbs = page.getByRole("navigation", { name: "衍生路径" });
       await discharge.click();
+      await page.reload();
+      const crumbs = page.getByRole("navigation", { name: "词条访问记录" });
       await crumbs
-        .locator('[aria-current="page"][title="' + effect + '"]')
+        .locator('[aria-current=page][data-id="' + effect + '"]')
         .waitFor();
       assert.deepEqual(
         await crumbs
-          .locator("[title]")
-          .evaluateAll((nodes) => nodes.map((n) => n.title)),
-        [root, "MAG_ChargedLightning_LightningDischarge_Passive", effect],
+          .locator("[data-id]")
+          .evaluateAll((nodes) => nodes.map((n) => n.dataset.id)),
+        [root, passive, effect],
       );
-      await crumbs.locator("button").last().click();
+      for (const id of [root, passive, effect]) {
+        const crumb = crumbs.locator('[data-id="' + id + '"]');
+        await crumb.hover();
+        const tip = crumbs.locator("[role=tooltip]:visible");
+        await tip.waitFor();
+        assert.equal(await tip.textContent(), id);
+      }
+      await page.locator(".hero h1").hover();
       await crumbs
-        .locator(
-          '[aria-current="page"][title="MAG_ChargedLightning_LightningDischarge_Passive"]',
-        )
-        .waitFor();
-      await crumbs.locator("button").first().click();
+        .locator("[role=tooltip]:visible")
+        .waitFor({ state: "detached" });
+      await crumbs.locator('[data-id="' + root + '"]').focus();
+      await crumbs.locator("[role=tooltip]:visible").waitFor();
+      await page.keyboard.press("Escape");
+      await crumbs
+        .locator("[role=tooltip]:visible")
+        .waitFor({ state: "detached" });
+      assert.equal(
+        await page.locator("article .trail, .base-tab, .choices").count(),
+        0,
+      );
+      await crumbs.locator('button[data-id="' + passive + '"]').click();
+      await discharge.click();
+      assert.equal(await crumbs.locator("li").count(), 3);
+      await crumbs.locator('button[data-id="' + root + '"]').click();
+      await page.getByRole("searchbox").fill(root);
+      await page.locator('.results [title="' + root + '"]').click();
       await crumbs.waitFor({ state: "detached" });
+      await page.getByRole("searchbox").fill("");
       await page.goto(
         new URL(
           "../../bg3-explorer.html#mode=" + mode + "&id=Projectile_AcidArrow_4",
@@ -226,17 +252,41 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ).href,
     );
     const mobileTrail = page.locator(".trail");
-    await mobileTrail.locator('[aria-current="page"]').waitFor();
-    assert.equal(await mobileTrail.locator("button").count(), 4);
-    assert.ok(
-      await mobileTrail.evaluate((el) => el.scrollWidth <= el.clientWidth),
-    );
-    await mobileTrail.locator('[title="MAG_LATHANDERS_LIGHT"]').click();
-    await mobileTrail
-      .locator('[title="MAG_LATHANDERS_LIGHT"][aria-current="page"]')
+    await page
+      .locator(".description > code")
+      .filter({ hasText: "MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY" })
       .waitFor();
-    await mobileTrail.locator("button").first().click();
-    await mobileTrail.waitFor({ state: "detached" });
+    assert.equal(await mobileTrail.count(), 0);
+    assert.equal(await page.locator(".hero button").count(), 0);
+    await page.goto(
+      new URL(
+        "../../bg3-explorer.html#mode=honour&id=CRE_BloodOfLathander",
+        import.meta.url,
+      ).href,
+    );
+    for (const id of [
+      "CRE_LathandersLight_Passive",
+      "MAG_LATHANDERS_LIGHT",
+      "MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET",
+    ]) {
+      await page.locator('.relations button[title="' + id + '"]').click();
+      await mobileTrail
+        .locator('[aria-current="page"][data-id="' + id + '"]')
+        .waitFor();
+    }
+    assert.ok(
+      await mobileTrail.locator("ol").evaluate((el) => {
+        const visible = el.getBoundingClientRect();
+        const current = el
+          .querySelector("[aria-current]")
+          .getBoundingClientRect();
+        return (
+          el.scrollWidth > el.clientWidth &&
+          current.left >= visible.left - 1 &&
+          current.right <= visible.right + 1
+        );
+      }),
+    );
     await page.setViewportSize({ width: 1360, height: 900 });
     const search = page.getByRole("searchbox");
     const toggle = page.getByRole("switch", { name: "包含隐藏内容" });
@@ -263,7 +313,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ).href,
     );
     await page
-      .locator('.tabs [title="Interrupt_TAD_Charm"][aria-pressed=true]')
+      .locator('.description > code:text-is("Interrupt_TAD_Charm")')
       .waitFor();
     assert.match(page.url(), /id=TAD_Charm&ability=Interrupt_TAD_Charm/);
     await page.goto(
@@ -273,7 +323,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ).href,
     );
     await page
-      .locator('.choices [title="Target_PiercingThrust"][aria-pressed=true]')
+      .locator('.description > code:text-is("Target_PiercingThrust")')
       .waitFor();
     assert.match(page.url(), /id=WPN_Dagger&ability=Target_PiercingThrust/);
     assert.equal(
@@ -309,7 +359,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       await page.locator('.results [title="' + id + '"]').click();
       await page
         .locator(
-          '.choices [title="ARM_MartialArtsLethality_1_Passive"][aria-pressed=true]',
+          '.description > code:text-is("ARM_MartialArtsLethality_1_Passive")',
         )
         .waitFor();
       assert.ok(
@@ -345,13 +395,15 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .filter({ hasText: "Projectile_ArrowOfAcid" })
       .waitFor();
     assert.equal(await result("Projectile_ArrowOfAcid").count(), 0);
-    assert.equal(await page.locator(".hero h1").textContent(), "酸液箭");
+    assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
     await result("Projectile_AcidArrow").waitFor();
     await toggle.check();
     await result("Projectile_ArrowOfAcid").click();
     await page.locator(".hero h1").filter({ hasText: "强酸箭" }).waitFor();
     await toggle.uncheck();
-    await page.locator(".hero h1").filter({ hasText: "酸液箭" }).waitFor();
+    await page.waitForURL(/id=OBJ_ArrowOfAcid&ability=Projectile_ArrowOfAcid/);
+    assert.equal(await page.locator(".hero button").count(), 0);
+    assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
     await search.fill("Target_MAG_WeaponAction_SilencingBlade");
     await result("MAG_Spellbreaker_Battleaxe").click();
     await page
@@ -362,7 +414,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await result("UND_SwordInStone").click();
     await page
       .locator(
-        '.tabs [title="Shout_MAG_Harpers_SingingSword_Shriek"][aria-pressed=true]',
+        '.description > code:text-is("Shout_MAG_Harpers_SingingSword_Shriek")',
       )
       .waitFor();
     await search.fill("马友夫强酸箭");
@@ -393,7 +445,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ).href,
     );
     await page
-      .locator('.status-tabs [title="AURA_OF_HATE_BUFF"][aria-pressed=true]')
+      .locator('.description > code:text-is("AURA_OF_HATE_BUFF")')
       .waitFor();
     assert.match(page.url(), /id=Shout_AuraOf_Hate&ability=AURA_OF_HATE_BUFF/);
     await search.fill("AURA_OF_HATE_BUFF");
@@ -403,35 +455,27 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .filter({ hasText: "AURA_OF_HATE_BUFF" })
       .waitFor();
     assert.equal(await result("AURA_OF_HATE_BUFF").count(), 0);
-    await page
-      .locator(".status-tabs button")
-      .filter({ hasText: "光环" })
-      .click();
-    await page
-      .locator('.status-tabs [title="AURA_OF_HATE"][aria-pressed=true]')
-      .waitFor();
+    await search.fill("Shout_AuraOf_Hate");
+    await result("Shout_AuraOf_Hate").click();
+    await page.locator('.choices [title="AURA_OF_HATE"]').click();
+    await page.locator('.description > code:text-is("AURA_OF_HATE")').waitFor();
     await toggle.check();
+    await search.fill("AURA_OF_HATE_BUFF");
     await result("AURA_OF_HATE_BUFF").click();
     await page.locator(".hero small").filter({ hasText: "状态" }).waitFor();
     await toggle.uncheck();
     await page
-      .locator('.status-tabs [title="AURA_OF_HATE_BUFF"][aria-pressed=true]')
+      .locator('.description > code:text-is("AURA_OF_HATE_BUFF")')
       .waitFor();
     await search.fill("ACID_ARROW_5");
     await result("MAG_TheChromatic_Staff").click();
-    await page
-      .locator('.status-tabs [title="ACID_ARROW_5"][aria-pressed=true]')
-      .waitFor();
-    assert.equal(await page.locator(".variants button").count(), 0);
+    await page.locator('.description > code:text-is("ACID_ARROW_5")').waitFor();
+    assert.equal(await page.locator(".variants button").count(), 5);
     await search.fill("ACID_ARROW_4");
     await result("Projectile_AcidArrow_4").click();
-    await page
-      .locator('.trail [title="ACID_ARROW_4"][aria-current=page]')
-      .waitFor();
+    await page.locator('.description > code:text-is("ACID_ARROW_4")').waitFor();
     await page.locator(".variants button").filter({ hasText: "6环" }).click();
-    await page
-      .locator('.trail [title="ACID_ARROW_6"][aria-current=page]')
-      .waitFor();
+    await page.locator('.description > code:text-is("ACID_ARROW_6")').waitFor();
     assert.match(page.url(), /id=Projectile_AcidArrow_6/);
     for (const [id, root] of [
       ["Shout_Rage_Totem_Bear", "TotemSpirit_Bear"],
@@ -459,7 +503,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ).href,
     );
     await page
-      .locator('.status-tabs [title="COSMICOMEN_WOE"][aria-pressed=true]')
+      .locator('.description > code:text-is("COSMICOMEN_WOE")')
       .waitFor();
     await page.locator(".description details summary").click();
     await page
@@ -495,6 +539,24 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
         .filter({ hasText: /^命令术$/ })
         .waitFor();
       assert.match(page.url(), /id=Target_Command_Container&ability=$/);
+      const historyBar = page.locator(".reader > .trail");
+      await historyBar.locator('button[data-id="DISARM"]').click();
+      await page
+        .locator(".description > code")
+        .filter({ hasText: /^DISARM$/ })
+        .waitFor();
+      await historyBar
+        .locator('button[data-id="Target_Command_Container"]')
+        .click();
+      assert.equal(await historyBar.locator("li").count(), 2);
+      await page.goBack();
+      await historyBar
+        .locator('[aria-current="page"][data-id="DISARM"]')
+        .waitFor();
+      await page.goForward();
+      await historyBar
+        .locator('[aria-current="page"][data-id="Target_Command_Container"]')
+        .waitFor();
     }
     await page.goto(
       new URL(
@@ -520,15 +582,14 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await result("COMMANDERS_STRIKE_D8").count(), 0);
     await page.locator(".variants button").filter({ hasText: "d10" }).click();
     await page
-      .locator(
-        '.status-tabs [title="COMMANDERS_STRIKE_D10"][aria-pressed=true]',
-      )
+      .locator('.description > code:text-is("COMMANDERS_STRIKE_D10")')
       .waitFor();
     await search.fill("简易毒素");
     await result("Solution_Toxin_Basic").click();
     await page
-      .locator('.status-tabs [title="ALCH_TOXIN_BASIC_CONDITION"]')
+      .locator('.choices [title="Projectile_Toxin_Destroy_Basic"]')
       .click();
+    await page.locator('.choices [title="ALCH_TOXIN_BASIC_CONDITION"]').click();
     await page
       .locator(".description code")
       .filter({ hasText: "ALCH_TOXIN_BASIC_CONDITION" })
@@ -541,11 +602,14 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ).href,
     );
     await page
-      .locator('.status-tabs [title="BOOMING_BLADE_DAMAGE"][aria-pressed=true]')
+      .locator('.description > code:text-is("BOOMING_BLADE_DAMAGE")')
       .waitFor();
-    await page
-      .locator('.variants [title="Target_BoomingBlade_ClassSpell"]')
-      .click();
+    assert.equal(
+      await page
+        .locator('.variants [title="Target_BoomingBlade_ClassSpell"]')
+        .count(),
+      0,
+    );
     await page
       .locator(".variants button")
       .filter({ hasText: "11 级起" })
@@ -569,6 +633,9 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("Phalar Aluve");
     await page.locator('.results [title="UND_SwordInStone"]').click();
     await page
+      .locator('.choices [title="Shout_MAG_Harpers_SingingSword_Container"]')
+      .click();
+    await page
       .locator('.tabs [title="Shout_MAG_Harpers_SingingSword_Shriek"]')
       .click();
     await page
@@ -578,7 +645,16 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .waitFor();
     await page.getByRole("button", { name: "非荣誉" }).click();
     await page
-      .locator(".linked pre")
+      .locator('.choices [title="MAG_HARPERS_SINGING_SWORD_SHRIEKING_AURA"]')
+      .click();
+    await page
+      .locator('.choices [title="MAG_HARPERS_SINGING_SWORD_BANE"]')
+      .click();
+    await page
+      .locator('.choices [title="MAG_SingingSword_Bane_ThunderDamage_Passive"]')
+      .click();
+    await page
+      .locator(".code pre")
       .filter({ hasText: "MAG_SingingSword_Bane_ThunderDamage_Passive" })
       .first()
       .waitFor({ state: "attached" });
