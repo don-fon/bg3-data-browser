@@ -1,21 +1,32 @@
-# BG3 附伤触发图
+# BG3 代码查询与附伤触发图
+
+[双页面使用与维护](docs/explorer.md) · 首次构建前请先从本机 PAK 刷新。
 
 建议使用 Node.js 24。首次安装运行 `npm ci`。浏览器测试使用本机安装的 Google Chrome。
 
-- `npm run dev` 启动 http://127.0.0.1:5173/ 。修改源码后刷新页面即可重新构建。
-- `npm run build` 将样式和脚本内联到上级目录的 `bg3-damage-riders.html`，可直接双击打开。请在源码中修改，构建会覆盖该文件。
+- `npm run dev` 启动 http://127.0.0.1:5173/ 。图谱源码刷新即构建，查询页或索引变更后需重启服务。
+- `npm run build` 在上级目录生成 bg3-explorer.html、bg3-assets/ 及 `bg3-damage-riders.html`，可直接双击打开。请在源码中修改，构建会覆盖该文件。
 - `npm test` 先构建，再验证荣誉和非荣誉两张合并图的节点、连线、来源字段和浏览器交互。测试不会访问外部 Wiki，也不会运行游戏验证伤害结算。
+
+查询页左侧支持按物品、装备部位、法术环位、职业和专长等分类浏览。搜索时自动展开命中分组。物品模板的 ProjectileSpell 与状态授予的中间被动参与来源追踪。状态、被动、反应和技能按同名来源或唯一来源归并，升环按一个来源计数，职业和专长等独立入口保留。同源技能和状态合并为可切换的变体，搜索具体 ID 仍可直达。按物品授予的主动、被动能力名或 ID 搜索会列出所有来源物品，点击可查看对应代码，开启「包含隐藏内容」可查看独立技能条目。旧版缓存升级时先运行下方 class-grants.py 命令以生成专长索引。
+
+运行 npm run audit:visibility 导出可达路径和未匹配引用，见[升环与后续效果审计](docs/upcast-audit.md)。
 
 ## 从本机 PAK 刷新
 
-依赖 Python、lz4 和 Node.js。游戏更新后在项目目录执行以下命令。
+收录口径、职业和状态来源、排除清单及局部刷新步骤见 [效果来源与正常游戏可用性](docs/effect-origins.md)。
+
+依赖 Python、lz4、Pillow 和 Node.js。游戏更新后在项目目录执行以下命令。
 
 ```powershell
-npm run stats:refresh -- "D:/SteamLibrary/steamapps/common/Baldurs Gate 3/Data"
+$data = "D:/SteamLibrary/steamapps/common/Baldurs Gate 3/Data"
+npm run stats:refresh -- "$data"
+npm run sources:classify
+python -X utf8 evidence-roll/class-grants.py "$data"
 npm test
 ```
 
-刷新会重建本机全量索引 `.stats-cache/records.json`、图表精简数据 `src/entry-details.json`、批量词条和 [按有效字段扫描的结果](evidence-roll/effective-riders.tsv)。常规网页构建无需游戏文件。手工分类保存在 `evidence-roll/rider-groups.txt` 和 `src/rules.js`，扫描只校验机制字段，不执行游戏条件。
+刷新会重建本机全量索引 `.stats-cache/records.json`、图表精简数据 `src/entry-details.json`、批量词条和 [按有效字段扫描的结果](evidence-roll/effective-riders.tsv)。已有本机缓存和图集后，常规构建无需读取游戏文件。手工分类保存在 `evidence-roll/rider-groups.txt` 和 `packages/damage/rules.js`，扫描只校验机制字段，不执行游戏条件。
 
 ### 从项目根目录的 ES 模块查询
 
@@ -39,7 +50,7 @@ console.log(spell.inheritanceChain());
 
 `npm run stats:refresh` 在全量索引上分别构建两种规则的引用关系。`src/sources.json` 只维护词条 key 到候选 Stats ID 种子及 Wiki 链接的目录；文本条目、变体关系和来源由引用图自动推导，不再使用 `localizationEntries`。候选列表顺序不决定代码区的展示顺序。
 
-- [解析引用](src/stat-references.js) 按有效字段区分授予能力、施加状态、条件检查和 `using` 继承边；继承边与引用边都记录 PAK 文件/行号，可用 `locate` / `codeAt` / `referencesOf` / `path` 双向回查。来源检索只用授予关系反查物品，不把检查某个状态的装备当作提供该状态的物品。
+- [解析引用](packages/references/index.js) 按有效字段区分授予能力、施加状态、条件检查和 `using` 继承边；继承边与引用边都记录 PAK 文件/行号，可用 `locate` / `codeAt` / `referencesOf` / `path` 双向回查。来源检索只用授予关系反查物品，不把检查某个状态的装备当作提供该状态的物品。
 - [生成引用链](evidence-roll/trace-stats.mjs) 先列伤害字段，再列关联定义和说明字段。相同代码只出现一次。若同一条目同时包含结算和说明，二者在首段合并显示。`discoverTexts()` 从种子条目与 `using` 继承边自动选择文本代表、过滤共享通用动作与辅助被动；`sourceRoutes()` 自动收集全部物品归属和法术/技能来源，不再要求唯一物品。
 - [变体标签页](src/variants.js) 自动识别多伤害变体（元素、环位、档位、蜂群、偷袭、奥术箭等）并渲染为详情浮窗顶部的标签栏，同时控制技能描述和引用链内容，默认展示排序后的第一个变体；法术环位按低环优先，元素按 PAK 行号顺序，数字档位按档位升序。标签只展示该变体的伤害及专属步骤，公共来源和公共文本（如奥术射击容器）在各标签中保留。标签名直接使用游戏内 `DisplayName`；同名变体优先用游戏 `Description` 中自动提取的差异文本区分，不自行翻译。每个变体优先使用自身条目的本地化文本、`DescriptionParams` 与 `TooltipDamageList`，因此各环位的基础伤害加成可分别正确显示。
 - 荣誉模式中的同 ID 覆盖条目在浮窗内只显示为一个折叠块：折叠行只展示荣誉文件的 PAK 路径，展开后是基础定义与荣誉覆盖合并后的有效字段表。荣誉记录显式声明的字段（包括显式清空的基础字段）按覆盖字段处理，左格使用暖色底加粗样式；其余继承字段保持原有左格样式。荣誉记录与基础定义原本位于不同阶段的步骤也合并到荣誉条目所在阶段，不再出现“荣誉覆盖 / 基础定义（继承）”分块标题。
@@ -48,7 +59,7 @@ console.log(spell.inheritanceChain());
 - 伤害识别忽略 `AI_ONLY:` 前缀的 functor 片段，不再把仅含 AI_ONLY 伤害的字段当作玩家可触发的伤害来源。例如非荣誉的 `GAPING_WOUND` 只在关联步骤中作为挂载 `GapingWound_Passive` 的状态出现，伤害结算从 `GAPING_WOUND_DAMAGE.OnApplyFunctors` 开始；荣誉模式仍由 `Boosts DamageTakenBonus(2)` 作为伤害步骤。
 - 当同一记录还包含非基础武器伤害时，字段高亮会弱化 `DealDamage(MainMeleeWeapon/MainRangedWeapon/...)` 这类基础武器伤害，只加粗该能力的重点伤害，例如爆裂箭只加粗 `DealDamage(2d6,Force...)`。
 - 伤害阶段中，被当前链引用的目标片段也会加粗，例如仇恨灵光 `AURA_OF_HATE` 的 `AuraStatuses "IF(not Self() and (Tagged('UNDEAD') or Tagged('FIEND'))):ApplyStatus(AURA_OF_HATE_BUFF)"` 会高亮，明确 `AURA_OF_HATE_BUFF` 的来源关系。
-- 左侧新增多级伤害来源侧边栏（`src/sidebar.js`），按最终来源分类并使用 `src/source-categories.json`（由 `npm run sources:classify` / `evidence-roll/classify-sources.mjs` 自动生成）。分类名称优先采用游戏内文本：顶层为 `物品`（子组 `箭矢` / `毒素` / `涂层` / `灵药`）、`装备`（子组 `近战武器` / `远程武器` / `盾牌` / `头部` / `披风` / `护甲` / `手套` / `靴子` / `护符` / `戒指`）、`法术`（子组 `戏法` / `1环` / `2环` / `3环` / `4环` / `5环` / `6环`，不再写“0环”）、`职业`、`专长`、`状态`、`通用`。顶层目录默认折叠，展开 `法术` 后再展开各环；搜索时自动展开匹配分组与环阶。支持按名称 / 英文 ID / 关键词检索，点击条目打开浮窗；浮窗不展示代码段，按伤害起点列出附伤机制（如博德安的巨人杀手展示“巨人杀手”与“巨人形态”）并合并同名来源的多个机制；每个机制各带“高亮”按钮，点击后关闭浮窗并在主图高亮对应链路；例如轰鸣剑会分别列出“移动时雷鸣伤害（1 / 5 / 11 级：1d8 / 2d8 / 3d8）”与“命中时雷鸣伤害（戏法升级，5 / 11 级：1d8 / 2d8）”；侧边栏随荣誉/非荣誉切换同步刷新，并适配窄屏堆叠布局。分类器按 Stats 的 `RootTemplate`/物品槽位、物品消耗类型、法术 `SpellSchool`/`IsSpell`/`Level` 及引用图最终归属判定，且**归入物品/装备类目的词条必须在代码中直接或经引用图包含物品定义**。为此根模板额外解析 `OnUsePeaceActions` / `OnUseActions` 的 `Attributes.StatsId`，把物品使用效果挂回物品定义；缺少直接引用的批处理来源（Basic Poison、Serpent Fang Toxin、Purple Worm Toxin、Selûne's Spear of Night）在 `rider-groups.txt` 中补入对应物品 ID。例如翼龙毒素归入 `物品 › 毒素`，火焰箭归入 `物品 › 箭矢`，锐利之油归入 `物品 › 涂层`，巨像灵药归入 `物品 › 灵药`，火球术归入 `法术 › 3环`，可学戏法归入 `法术 › 戏法`。分类器同时生成 `names` 显示名列表，侧边栏条目只显示游戏内本地化原文（如 `闪电充能`，不再拼接 `+1` 或 `· 满层放电 1d8` 等说明）；同一分类内相同原文只展示一次，多形态条目拆分为各自的游戏原文条目（如 `强力魔法` 与 `奥术蓄能` 分行）。归入 `法术` 分类的条目必须使用可学法术的原文名称（如 `轰鸣剑伤害` 状态归并显示为 `轰鸣剑`、`Enlarge` 显示为 `变巨术`）。
+- 左侧新增多级伤害来源侧边栏（`src/sidebar.js`），按最终来源分类并使用 `src/source-categories.json`（由 `npm run sources:classify` / `evidence-roll/classify-sources.mjs` 自动生成）。分类名称优先采用游戏内文本：顶层为 `物品`（子组 `箭矢` / `毒素` / `涂层` / `灵药`）、`装备`（子组 `近战武器` / `远程武器` / `盾牌` / `头部` / `披风` / `护甲` / `手套` / `靴子` / `护符` / `戒指`）、`法术`（子组 `戏法` / `1环` / `2环` / `3环` / `4环` / `5环` / `6环`，不再写“0环”）、`职业`、`专长`、`状态`、`通用`。顶层目录默认折叠，展开 `法术` 后再展开各环；搜索时自动展开匹配分组与环阶。支持按名称 / 英文 ID / 关键词检索，点击条目打开浮窗；浮窗不展示代码段，按伤害起点列出附伤机制（如博德安的巨人杀手展示“巨人杀手”与“巨人形态”）并合并同名来源的多个机制；每个机制各带“高亮”按钮，点击后关闭浮窗并在主图高亮对应链路；例如轰鸣剑会分别列出“移动时雷鸣伤害（1 / 5 / 11 级：1d8 / 2d8 / 3d8）”与“命中时雷鸣伤害（戏法升级，5 / 11 级：1d8 / 2d8）”；侧边栏随荣誉/非荣誉切换同步刷新，并适配窄屏堆叠布局。分类器按 Stats 的 `RootTemplate`/物品槽位、物品消耗类型、法术 `SpellSchool`/`IsSpell`/`Level` 及引用图最终归属判定，且**归入物品/装备类目的词条必须在代码中直接或经引用图包含物品定义**。为此根模板额外解析 `OnUsePeaceActions` / `OnUseActions` 的 `Attributes.StatsId`，把物品使用效果挂回物品定义；缺少直接引用的批处理来源（Basic Poison、Serpent Fang Toxin、Purple Worm Toxin、Selûne's Spear of Night）在 `rider-groups.txt` 中补入对应物品 ID。例如翼龙毒素归入 `物品 › 毒素`，火焰箭归入 `物品 › 箭矢`，锐利之油归入 `物品 › 涂层`，巨像灵药归入 `物品 › 灵药`，火球术归入 `法术 › 3环`，可学戏法归入 `法术 › 戏法`。分类器同时生成 `names` 显示名列表，侧边栏条目只显示游戏内本地化原文（如 `闪电充能`，不再拼接 `+1` 或 `· 满层放电 1d8` 等说明）；同一分类内相同原文只展示一次，多形态条目拆分为各自的游戏原文条目（如 `强力魔法` 与 `奥术蓄能` 分行）。归入 `法术` 分类的条目必须使用可学法术的原文名称（如 `轰鸣剑伤害` 状态归并显示为 `轰鸣剑`、`Enlarge` 显示为 `变巨术`）。通用武器被动如 `Overwhelm`（韧性）不归入具体装备，而是归入 `通用`。
 - 扩展 functor 字段解析：将 `WeaponFunctors`、`ThrowableSpellSuccess/Properties`、`OnApplySuccess/Fail`、`OnTickSuccess/Fail`、`ToggleOn/OffFunctors`、`OriginSpell*`、`Success`/`Failure` 纳入 grant/check 边解析；因此能追踪女妖之弓→`FRIGHTENED`、灾祸短剑→`BANE`、轻语系列→`SILENCED`、投掷→`PRONE_AFTER_THROW`、心灵遥控→`TELEKINESIS_TECHNICAL`，`MAG_Fire_Heat_Convergence_Passive.ToggleOnFunctors` 也进入 provider 阶段。
 - 将猩红诡计的两种伤害拆为独立能力：`Crimson_Mischief_Vicious`（猩红残暴：优势攻击额外 7 穿刺；标准来自被动，荣誉来自武器改写条件）与 `Crimson_Mischief`（弱肉强食：目标生命值 ≤50% 时武器额外 1d4 穿刺，文本来自 `MAG_WYR_Orin_Bhaalist_Dagger_Passive`）。荣誉模式武器 `DefaultBoosts` 被改写后不再包含 1d4，游戏内说明仍展示“弱肉强食”，属于荣誉模式该被动不生效的已知问题（wiki 也有记录）；荣誉图只展示实际生效的“猩红残暴”。
 - [物品模板](evidence-roll/root-templates.py) 按 LSF 节点父索引读取 GameObjects 下的 `StatusList`、`Attributes.SkillID` 及使用动作中的 `Attributes.StatsId`（`OnUseActions` / `OnUsePeaceActions`），并按 Stats 的 `RootTemplate` UUID 与模板 `MapKey` 配对，同时汇总同一 UUID 的各模板变体引用；模板缺少文本字段时沿 `ParentTemplateId` 继承链解析 `DisplayName` / `Description`，并记录实际提供文本的模板文件。`MAG_TheClover_Scimitar`、`MAG_Surgeon_Bonesaw`、`MAG_JusticiarArmor_Gloves` 等此前缺失文本的物品已补全；浮窗中的十六进制偏移相对于解压后的 LSF 文件。
@@ -57,8 +68,8 @@ console.log(spell.inheritanceChain());
 
 ## 修改图谱
 
-1. 在 `src/sources.json` 维护来源 ID、游戏数据路径和 Wiki 地址。以游戏数据为分类依据，Wiki 只用于跳转。
-2. 在 `src/rules.js` 的 `attackRules` 中按规则和攻击方式维护数据。`getGraph` 汇总三种攻击方式，保留各条目的适用范围，再按直接前置和后置集合合并节点。边的顺序为触发方、被触发方。新增节点应至少参与一条边。
+1. 在 `src/sources.json` 维护来源 ID、游戏数据路径和 Wiki 地址。以游戏数据为分类依据，Wiki 用于跳转和可用性旁证。
+2. 在 `packages/damage/rules.js` 的 `attackRules` 中按规则和攻击方式维护数据。`getGraph` 汇总武器、徒手、投掷、斩击法术、法术攻击、魔法飞弹及豁免七种上下文，保留各条目的适用范围，再按直接前置和后置集合合并节点。边的顺序为触发方、被触发方。新增节点应至少参与一条边。
 3. `src/layout.js` 使用 ELK.js 自动计算有向图节点位置与正交连线路径，并按每张卡片的左右端口分配连接点；`ResizeObserver` 检测单张卡片尺寸变化后自动重排并重绘箭头。在 `src/graph.css` 调整样式，保持 SVG 连线层不拦截鼠标。
 4. `src/main.js` 负责视图切换、节点渲染和高亮。选中节点时显示直接上游及所有可达下游。点击标题或卡片空白处固定，再点一次或按 Esc 取消。名称链接可悬停查看路径，点击打开原文和代码浮窗，可从浮窗跳转 Wiki。
 5. 在 `tests/graph.test.mjs` 添加关键联动断言，然后运行 `npm test`。

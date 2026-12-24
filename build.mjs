@@ -2,6 +2,9 @@ import { build } from "esbuild";
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { createServer } from "node:http";
 
+import { compileExplorer } from "./web/pages/explorer/build.mjs";
+import "./packages/entities/export.mjs";
+await compileExplorer();
 async function compile() {
   const [template, css, bundle] = await Promise.all([
     readFile("index.html", "utf8"),
@@ -23,7 +26,30 @@ async function compile() {
 }
 if (process.argv.includes("--serve")) {
   createServer(async (request, response) => {
-    if (request.url !== "/" && request.url !== "/index.html") {
+    const url = new URL(request.url, "http://localhost").pathname;
+    if (
+      /^\/(bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|icons|standard|honour)\.js|app\.css))$/.test(
+        url,
+      )
+    ) {
+      try {
+        const data = await readFile(".." + url);
+        response
+          .writeHead(200, {
+            "Content-Type": {
+              js: "text/javascript",
+              html: "text/html; charset=utf-8",
+              css: "text/css",
+              webp: "image/webp",
+            }[url.split(".").pop()],
+          })
+          .end(data);
+      } catch {
+        response.writeHead(404).end();
+      }
+      return;
+    }
+    if (!["/", "/index.html", "/bg3-damage-riders.html"].includes(url)) {
       response.writeHead(404).end();
       return;
     }

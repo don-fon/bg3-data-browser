@@ -1,3 +1,5 @@
 node_modules/
 
 .stats-cache/
+
+__pycache__/

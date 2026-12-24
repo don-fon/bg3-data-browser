@@ -3,7 +3,118 @@ import { openEntryDetails } from "./entry-details.js";
 import { getGraph } from "./rules.js";
 import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
+import sourceCatalog from "./source-categories.json";
 import sources from "./sources.json";
+const catalogNames = sourceCatalog.names ?? {};
+const mergedGroups = [
+  {
+    id: "battle-master",
+    label: "战斗大师",
+    keys: [
+      "Target_ManeuveringAttack",
+      "Projectile_ManeuveringAttack",
+      "Target_Riposte",
+      "Target_DistractingStrike",
+      "Projectile_DistractingStrike",
+      "Target_FeintingAttack",
+      "Target_DisarmingAttack",
+      "Projectile_DisarmingAttack",
+      "Target_MenacingAttack",
+      "Projectile_MenacingAttack",
+      "Target_TripAttack",
+      "Projectile_TripAttack",
+      "Target_GoadingAttack",
+      "Projectile_GoadingAttack",
+      "Target_PushingAttack",
+      "Projectile_PushingAttack",
+    ],
+  },
+  {
+    id: "branding-smite",
+    label: "印记斩",
+    keys: ["Branding_Smite", "batch:Target_Smite_Branding"],
+  },
+  {
+    id: "banishing-smite",
+    label: "放逐斩",
+    keys: ["BanishingSmiteRanged", "BanishingSmiteMelee"],
+  },
+  {
+    id: "divine-strike-weapon",
+    label: "神圣打击：武器",
+    keys: [
+      "Target_DivineStrike_Melee_War",
+      "Projectile_DivineStrike_Ranged_War",
+    ],
+  },
+  {
+    id: "conjure-barrage",
+    label: "召唤箭雨",
+    keys: ["Zone_ConjureBarrage_Melee", "Zone_ConjureBarrage_Ranged"],
+  },
+  {
+    id: "offhand-attack",
+    label: "副手攻击",
+    keys: ["Target_OffhandAttack", "Projectile_OffhandAttack"],
+  },
+];
+const mergedGroupByKey = new Map();
+for (const group of mergedGroups)
+  for (const key of group.keys) mergedGroupByKey.set(key, group);
+function displayNameOf(key) {
+  const mapped = catalogNames[key] ?? key;
+  return String(Array.isArray(mapped) ? mapped[0] : mapped).replace(
+    /\s*·\s*(武器|徒手|投掷)$/u,
+    "",
+  );
+}
+function variantLabelOf(key, name) {
+  const suffix =
+    /[（(]([^()（）]+)[）)]\s*$/u.exec(name)?.[1] ??
+    /·\s*([^·]+)$/u.exec(name)?.[1];
+  if (suffix) return suffix.replace(/武器$/u, "");
+  if (/Melee/u.test(key)) return "近战";
+  if (/Ranged/u.test(key)) return "远程";
+  if (/(?:^|:)Target_/u.test(key)) return "近战";
+  if (/Projectile_/u.test(key)) return "远程";
+  const paths = sources[key]?.paths ?? [];
+  if (paths.some((path) => /Projectile/u.test(path))) return "远程";
+  if (paths.some((path) => /Target/u.test(path))) return "近战";
+  return name;
+}
+function mergedMembers(items) {
+  const members = [];
+  const byName = new Map();
+  for (const [key, name] of items) {
+    const base = displayNameOf(key);
+    if (!byName.has(base)) {
+      const member = { name: base, variants: [] };
+      byName.set(base, member);
+      members.push(member);
+    }
+    byName.get(base).variants.push({
+      key,
+      label: variantLabelOf(key, name),
+      source: sources[key],
+    });
+  }
+  return members;
+}
+function mergedEntryLink(group, items, honour) {
+  const firstKey = items[0][0];
+  const link = document.createElement("a");
+  link.href = "#entry-details";
+  link.dataset.wiki = sources[firstKey].wiki;
+  link.textContent = group.label;
+  link.setAttribute("aria-haspopup", "dialog");
+  link.onclick = (event) => {
+    event.preventDefault();
+    openEntryDetails(firstKey, group.label, sources[firstKey], honour, {
+      members: mergedMembers(items),
+    });
+  };
+  return link;
+}
 const board = document.querySelector("#graph");
 const stage = document.querySelector("#stage");
 const viewport = document.querySelector("#viewport");
@@ -74,6 +185,7 @@ function entryLink(key, name, honour) {
   const link = document.createElement("a");
   const source = sources[key];
   link.href = "#entry-details";
+  link.dataset.keys = JSON.stringify([key]);
   link.dataset.wiki = source.wiki;
   link.textContent = name;
   link.setAttribute("aria-haspopup", "dialog");
@@ -88,10 +200,7 @@ function renderOtherRiders(honour) {
   const panel = document.createElement("div");
   panel.id = "other-riders";
   const mode = honour ? "honour" : "standard";
-  for (const [mechanism, heading] of [
-    ["counter", "受击与反击"],
-    ["status", "移动、回合与状态"],
-  ]) {
+  for (const [mechanism, heading] of [["status", "移动、回合与状态"]]) {
     const section = document.createElement("section");
     const title = document.createElement("h2");
     const row = document.createElement("p");
@@ -114,7 +223,10 @@ function renderOtherRiders(honour) {
 
 let renderId = 0;
 let activeResizeObserver = null;
+import { explorer } from "../web/shared/display.ts";
+const query = new URLSearchParams(location.search);
 async function render(honour) {
+  document.querySelector('#explorer-link').href = explorer(honour?'honour':'standard');
   const currentRender = ++renderId;
   activeResizeObserver?.disconnect();
   activeResizeObserver = null;
@@ -163,48 +275,81 @@ async function render(honour) {
     const box = document.createElement("article");
     box.className = kind;
     box.dataset.node = id;
+    let mainSection = null;
     for (const [formula, items] of groups) {
-      const group = document.createElement("section");
+      const isSwap = id === "full" && formula === "DealDamage(SWAP)";
+      const group = document.createElement(isSwap ? "div" : "section");
+      if (isSwap) group.className = "subgroup";
+      else mainSection = group;
       const channels = new Set(items.flatMap(([, , scopes]) => [...scopes]));
       const split =
         kind === "source" || kind === "terminal" || id === "attackBonus";
       if (split) group.dataset.channel = [...channels].join(" ");
-      const title = document.createElement("h2");
-      const toggle = document.createElement("button");
-      toggle.className = "toggle";
-      toggle.textContent = formula.replace(/ · 法术(攻击)?$/u, "");
-      if (split) toggle.dataset.channel = group.dataset.channel;
-      toggle.setAttribute("aria-pressed", "false");
-      title.append(toggle);
+      const title = document.createElement(isSwap ? "h3" : "h2");
+      if (isSwap) {
+        title.className = "subgroup-title";
+        title.textContent = formula;
+      } else {
+        const toggle = document.createElement("button");
+        toggle.className = "toggle";
+        toggle.textContent = formula.replace(/ · 法术(攻击)?$/u, "");
+        if (split) toggle.dataset.channel = group.dataset.channel;
+        toggle.setAttribute("aria-pressed", "false");
+        title.append(toggle);
+      }
       group.append(title);
       const rows = new Map();
-      for (const [key, name, contexts] of items) {
-        const source = sources[key];
-        const a = entryLink(
-          key,
-          name.replace(/ · (武器|徒手|投掷)$/u, ""),
-          honour,
+      const scopedRows = id === "attack" || (id === "full" && !isSwap);
+      const entries = [];
+      const buckets = new Map();
+      for (const item of items) {
+        const mergedGroup = mergedGroupByKey.get(item[0]);
+        if (!mergedGroup) {
+          entries.push([item]);
+          continue;
+        }
+        if (!buckets.has(mergedGroup.id)) {
+          const bucket = { group: mergedGroup, items: [] };
+          buckets.set(mergedGroup.id, bucket);
+          entries.push(bucket);
+        }
+        buckets.get(mergedGroup.id).items.push(item);
+      }
+      for (const entry of entries) {
+        const bucket = entry.group ? entry : null;
+        const entryItems = bucket ? bucket.items : entry;
+        const [key, name, contexts] = entryItems[0];
+        const merged = bucket && entryItems.length > 1;
+        const mergedContexts = new Set(
+          entryItems.flatMap(([, , scopes]) => [...scopes]),
         );
-        a.dataset.contexts = [...contexts].join(" ");
+        const a = merged
+          ? mergedEntryLink(bucket.group, entryItems, honour)
+          : bucket
+            ? entryLink(key, bucket.group.label, honour)
+            : entryLink(
+                key,
+                name.replace(/\s*·\s*(武器|徒手|投掷)$/u, ""),
+                honour,
+              );
+        a.dataset.keys = JSON.stringify(entryItems.map(([id])=>id));
+        a.dataset.contexts = [...mergedContexts].join(" ");
         const sourceRow = kind === "source" || kind === "limit";
-        const [type, roll] = labelFor(contexts, sourceRow);
+        const [type, roll] = isSwap
+          ? ["any", "any"]
+          : labelFor(mergedContexts, sourceRow);
         const rowKey = type + "-" + roll;
         a.dataset.scope = types[type];
         if (!rows.has(rowKey)) {
           const row = document.createElement("p");
           const markers = document.createElement("span");
           markers.className = "markers";
-          const scoped = id === "attack";
-          const marker = badge(type, roll, scoped);
-          if (scoped) {
-            const selected = [...contexts].join(" ");
-            row.dataset.channel = selected;
-            marker.type = "button";
-            marker.dataset.channel = selected;
+          const marker = badge(type, roll, scopedRows);
+          if (scopedRows) {
             marker.setAttribute("aria-pressed", "false");
-            marker.onclick = () => pin(id, selected);
+            marker.onclick = () => pin(id, row.dataset.channel);
             row.onmouseenter = () => {
-              if (!pinned) highlight(id, selected);
+              if (!pinned) highlight(id, row.dataset.channel);
             };
             row.onfocusin = row.onmouseenter;
           }
@@ -212,13 +357,23 @@ async function render(honour) {
           const links = document.createElement("span");
           links.className = "links";
           row.append(markers, links);
-          rows.set(rowKey, links);
+          rows.set(rowKey, { links, row, marker, contexts: new Set() });
           group.append(row);
         }
-        rows.get(rowKey).append(a);
-        a.title = source.paths
+        const slot = rows.get(rowKey);
+        slot.links.append(a);
+        if (scopedRows)
+          for (const scope of mergedContexts) slot.contexts.add(scope);
+        a.title = entryItems
+          .flatMap(([entryKey]) => sources[entryKey].paths)
           .filter((path) => honour || !path.includes("/Honour"))
           .join("\n");
+        if (merged)
+          a.title =
+            "合并显示相同伤害机制的技能：\n" +
+            entryItems.map(([, entryName]) => entryName).join("、") +
+            "\n" +
+            a.title;
         if (key === "ActiveSneak")
           a.title = "偷袭骰并入武器段，不再触发反应偷袭。\n" + a.title;
         if (key === "Sneak_Attack")
@@ -233,20 +388,37 @@ async function render(honour) {
           a.title = "SpellAttackCheck() → DamageBonus(1d8)\n" + a.title;
         if (key === "Lightning_Blast")
           a.title = "OnDamage · IsSpell() → DealDamage()\n" + a.title;
+        if (key === "Overwhelm")
+          a.title =
+            "Interrupt_Overwhelm · 近战武器攻击未命中或重击未命中时消耗反应，造成 max(1,力量调整值) 钝击伤害。\n" +
+            a.title;
+        if (key === "Target_OpeningAttack")
+          a.title =
+            "Target_OpeningAttack · 近战武器动作：DealDamage(ImprovisedWeapon, Bludgeoning)（按目标类型区分非魔法/非致命）+ ExecuteWeaponFunctors(MainHand)。\n" +
+            a.title;
         if (!honour && key === "Phalar_Aluve_Shriek") {
           a.title +=
             "\nbg3_dx11.exe · RVA 0x36EA65D → 0x36EB41C → 0x32BA195\n正伤害、命中且未重定向。独立触发次数未实测。";
         }
       }
-
-      box.append(group);
-      group.onmouseenter = () => {
-        if (!pinned) highlight(id, group.dataset.channel);
-      };
-      group.onfocusin = (event) => {
-        if (!pinned && !event.target.closest("p[data-channel]"))
-          highlight(id, group.dataset.channel);
-      };
+      if (scopedRows)
+        for (const { row, marker, contexts } of rows.values()) {
+          const selected = [...contexts].join(" ");
+          row.dataset.channel = selected;
+          marker.dataset.channel = selected;
+        }
+      if (isSwap) {
+        mainSection?.append(group);
+      } else {
+        box.append(group);
+        group.onmouseenter = () => {
+          if (!pinned) highlight(id, group.dataset.channel);
+        };
+        group.onfocusin = (event) => {
+          if (!pinned && !event.target.closest("p[data-channel]"))
+            highlight(id, group.dataset.channel);
+        };
+      }
     }
     if (id === "full" || id === "spell") {
       if (
@@ -388,10 +560,20 @@ async function render(honour) {
     pin(target.node, target.channel, target.key),
   );
   board.style.visibility = "";
+  const focusKey=query.get('key')
+  const link=focusKey && [...document.querySelectorAll('a[data-keys]')].find(a=>JSON.parse(a.dataset.keys).includes(focusKey))
+  if(link){
+    const node=link.closest('[data-node]')?.dataset.node
+    if(node)pin(node,link.closest('p')?.dataset.channel??link.closest('section')?.dataset.channel,focusKey)
+    link.classList.add('target-entry')
+    link.scrollIntoView({block:'nearest',inline:'nearest'})
+    link.addEventListener('blur',()=>link.classList.remove('target-entry'),{once:true})
+    link.focus({preventScroll:true})
+  }
   document.documentElement.dataset.layoutReady = "true";
 }
 for (const button of buttons)
   button.onclick = () => render(button.value === "honour");
 window.addEventListener("resize", fit);
 fit();
-render(true);
+render(query.get("mode") !== "standard");

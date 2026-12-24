@@ -1,4 +1,6 @@
-import { isDamageClause } from "./stat-references.js";
+import { classOrigin } from "./class-origin.js";
+import catalog from "./source-categories.json";
+import { isDamageClause, isItem } from "./stat-references.js";
 import {
   damageTypes,
   localizedGroups,
@@ -13,16 +15,150 @@ const title = document.querySelector("#entry-title");
 const chinese = document.querySelector("#entry-chinese");
 const code = document.querySelector("#entry-code");
 const codeSection = document.querySelector("#entry-code-section");
+const membersHost = document.querySelector("#entry-members");
 const tabsHost = document.querySelector("#entry-tabs");
 const mechanismsHost = document.querySelector("#entry-mechanisms");
+const notesHost = document.querySelector("#entry-notes");
 const wiki = document.querySelector("#entry-wiki");
+
+const originHost = document.querySelector("#entry-origin");
+const categories = new Map();
+for (const group of catalog.groups) {
+  for (const leaf of group.children ?? [group])
+    categories.set(leaf.id, { group, leaf });
+}
+
+function weaponSummary(steps, honour) {
+  const weapons = new Set();
+  let baseName;
+  const direct = steps.some(
+    (s) => s.stage === "damage" && s.path.includes("/Weapon.txt › "),
+  );
+  for (const step of steps) {
+    // Weapons sharing a tooltip passive may not share the weapon's own damage.
+    if (step.stage !== (direct ? "damage" : "item")) continue;
+    if (!step.path.includes("/Weapon.txt › ")) continue;
+    const weapon = stats.get(entryId(step.path), { honour });
+    const name = weapon?.DisplayName?.trim();
+    if (!name || /^h[0-9a-fg]+(;\d+)?$/i.test(name)) continue;
+    const parent = weapon.inheritanceChain().map(entryId).find(id => id !== weapon.id);
+    if (parent === "_BaseWeapon" && !weapon.Rarity) baseName ??= name;
+    weapons.add(name);
+  }
+  if (weapons.size < 2) return;
+  const example = baseName ?? weapons.values().next().value;
+  return `来自${example}等 ${weapons.size} 种武器`;
+}
+
+// These grants are in Osiris goals, outside the Stats reference graph.
+// See evidence-roll/story-origins.txt for the granting calls and their guards.
+const storyOrigins = new Map([
+  ["COL_MYRKULITE_BLESSING", "剧情 · 夺心魔殖民地兵营的祝福"],
+  ["CRE_MAG_LATHANDER_PUZZLE_BOON", "谜题奖励 · 玫瑰晨曦修道院的仪式武器谜题"],
+  ["COL_NECROMANCERCAGE_DRAIN", "环境 · 死灵实验室的牢笼"],
+]);
+
+function statusOrigin(steps, honour, weaponSource) {
+  const gear = new Set(), objects = new Set(), actions = new Set();
+  for (const { path, stage } of steps) {
+    const id = entryId(path);
+    if (storyOrigins.has(id)) return storyOrigins.get(id);
+    if (stage !== "item" && stage !== "provider") continue;
+    const entry = stats.get(id, { honour });
+    const name = entry?.DisplayName?.trim();
+    if (!name || /^h[0-9a-fg]+(;\d+)?$/i.test(name)) continue;
+    if (stage === "item") {
+      if (path.includes("/Weapon.txt › ") && weaponSource) continue;
+      (path.includes("/Object.txt › ") ? objects : gear).add(name);
+    } else if (path.includes("/Spell_") && !/_NPC\b/.test(id)) {
+      actions.add(name);
+    }
+  }
+  const parts = [];
+  const examples = (set, limit) =>
+    [...set].slice(0, limit).join("、") + (set.size > limit ? "等" : "");
+  // With many providers, show example actions as well as equipment.
+  if (actions.size && (!gear.size && !objects.size || actions.size > 2))
+    parts.push("动作 · " + examples(actions, 2));
+  if (weaponSource) parts.push(weaponSource);
+  if (gear.size) parts.push("装备 · " + examples(gear, 6));
+  if (objects.size) parts.push("物品 · " + examples(objects, 3));
+  return parts.join("；") || "尚未查明";
+}
+
+function renderOrigin(key, steps, honour, variant) {
+  detailLink(key,honour,variant);
+  const category = categories.get(catalog.categories[key]);
+  originHost.hidden = true;
+  if (!category || category.group.id === "other") return;
+  const { group, leaf } = category;
+  const parts = [group.id === "class" ? classOrigin(key, steps, honour) : group.label];
+  if (leaf !== group) parts.push(leaf.label);
+
+  // Learnable spells can also be granted by weapons or scrolls.
+  const summary = ["general", "status", "melee", "ranged"].includes(leaf.id)
+    ? weaponSummary(steps, honour)
+    : null;
+  if (group.id === "status") {
+    parts.splice(0, parts.length, statusOrigin(steps, honour, summary));
+  } else if (summary) {
+    parts.splice(0, parts.length, summary);
+  } else if (group.id === "equipment" || group.id === "item") {
+    const owners = new Set();
+    for (const step of steps) {
+      const entry = stats.get(entryId(step.path), { honour });
+      if (!entry || !isItem(entry)) continue;
+      const name = entry.DisplayName?.trim();
+      if (name && !/^h[0-9a-fg]+(;\d+)?$/i.test(name)) owners.add(name);
+    }
+    // Shared passives can trace back to other items using the same effect.
+    const matches = [...owners].filter((n) => catalog.names[key]?.includes(n));
+    const names = matches.length ? matches : [...owners];
+    if (names.length) parts.push(names.join("、"));
+  } else if (group.id === "spell" && catalog.names[key]?.length === 1) {
+    const spell = catalog.names[key][0];
+    if (!title.textContent.includes(spell)) parts.push(spell);
+  }
+  originHost.querySelector("strong").textContent = parts.join(" · ");
+  originHost.hidden = false;
+}
+
+const crimsonBug = {
+  label: "Bug",
+  text: "荣誉模式下“弱肉强食”的 1d4 穿刺伤害不生效。",
+};
+const entryNotes = {
+  TWN_RatCatcher: [
+    {
+      label: "Bug",
+      text: "武器数据中包含未写入物品描述的 WeaponFunctors：每次主手武器攻击额外造成 1d6 穿刺伤害。",
+    },
+  ],
+  Crimson_Mischief: [crimsonBug],
+  Crimson_Mischief_Vicious: [crimsonBug],
+};
+function renderNotes(key) {
+  const notes = entryNotes[key] ?? [];
+  notesHost.replaceChildren();
+  notesHost.hidden = !notes.length;
+  for (const { label, text } of notes) {
+    const row = document.createElement("div");
+    row.className = "entry-note";
+    const tag = document.createElement("strong");
+    tag.className = "entry-note-label";
+    tag.textContent = label;
+    const copy = document.createElement("span");
+    copy.textContent = text;
+    row.append(tag, copy);
+    notesHost.append(row);
+  }
+}
 
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-export function openEntryDetails(key, name, source, honour, options = {}) {
-  title.textContent = name;
+function renderEntryContent(key, name, source, honour, options) {
   wiki.href = source.wiki;
   chinese.replaceChildren();
   code.replaceChildren();
@@ -30,20 +166,98 @@ export function openEntryDetails(key, name, source, honour, options = {}) {
   tabsHost.hidden = true;
   mechanismsHost.replaceChildren();
   mechanismsHost.hidden = true;
+  renderNotes(key);
   codeSection.hidden = !!options.hideCode;
 
   const view = graphEntries(key, source, honour);
 
   const groups = localizedGroups(key, source, honour, view);
-  const variants = splitVariantTabs(view.steps, honour);
-  if (variants) {
+  const variants = options.variantTabs
+    ? null
+    : splitVariantTabs(view.steps, honour);
+  if (!variants) renderOrigin(key, view.steps, honour);
+  if (options.variantTabs?.length) {
     tabsHost.hidden = false;
-    renderVariants(variants, groups, honour);
+    const current = options.variantIndex ?? 0;
+    for (const [index, variant] of options.variantTabs.entries()) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-selected", String(index === current));
+      button.textContent = variant.label;
+      button.addEventListener("click", () =>
+        renderEntryContent(variant.key, name, variant.source, honour, {
+          ...options,
+          variantIndex: index,
+        }),
+      );
+      tabsHost.append(button);
+    }
+    renderDescription(groups);
+    appendStages(code, view.steps);
+  } else if (variants) {
+    tabsHost.hidden = false;
+    renderVariants(key, variants, groups, honour);
   } else {
     renderDescription(groups);
     appendStages(code, view.steps);
   }
   renderMechanisms(view.steps, variants, honour, options);
+  dialog.querySelector(".entry-body").scrollTop = 0;
+}
+
+export function openEntryDetails(key, name, source, honour, options = {}) {
+  title.textContent = name;
+  membersHost.replaceChildren();
+  membersHost.hidden = true;
+  const baseOptions = { ...options, members: undefined };
+  function showMember(member) {
+    const variants = member.variants?.length
+      ? member.variants
+      : [{ key: member.key, label: member.name, source: member.source }];
+    const first = variants[0];
+    const memberOptions = {
+      ...baseOptions,
+      locate: undefined,
+      target: undefined,
+    };
+    renderEntryContent(
+      first.key,
+      name,
+      first.source,
+      honour,
+      variants.length > 1
+        ? { ...memberOptions, variantTabs: variants, variantIndex: 0 }
+        : memberOptions,
+    );
+  }
+  if (options.members?.length) {
+    if (options.members.length > 1) {
+      membersHost.hidden = false;
+      const buttons = options.members.map((member, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-selected", "false");
+        button.textContent = member.name;
+        button.addEventListener("click", () => select(index));
+        membersHost.append(button);
+        return button;
+      });
+      function select(index) {
+        const member = options.members[index];
+        for (const [i, button] of buttons.entries())
+          button.setAttribute("aria-selected", String(i === index));
+        title.textContent = name;
+        showMember(member);
+      }
+      select(0);
+    } else {
+      showMember(options.members[0]);
+    }
+  } else {
+    renderEntryContent(key, name, source, honour, baseOptions);
+  }
   dialog.showModal();
   dialog.querySelector(".entry-body").scrollTop = 0;
 }
@@ -270,7 +484,7 @@ function groupsForVariant(variant, variants, groups, honour) {
   return index >= 0 ? [groups[index] ?? groups[0]] : [groups[0]];
 }
 
-function renderVariants(variants, groups, honour) {
+function renderVariants(key, variants, groups, honour) {
   const buttons = variants.map((variant, index) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -300,6 +514,7 @@ function renderVariants(variants, groups, honour) {
       button.setAttribute("aria-selected", String(active));
       button.tabIndex = active ? 0 : -1;
     }
+    renderOrigin(key, variants[index].steps, honour, variants[index].id);
     renderDescription(groupsForVariant(variants[index], variants, groups, honour));
     code.replaceChildren();
     appendStages(code, variants[index].steps);
@@ -636,3 +851,5 @@ code.addEventListener("click", (event) => {
   destination.scrollIntoView({ block: "nearest" });
   setTimeout(() => destination.classList.remove("trace-jump-target"), 1200);
 });
+
+import { detailLink } from "../web/pages/damage-graph/links.ts";

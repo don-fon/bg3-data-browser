@@ -30,6 +30,7 @@ const modifiers = {
   WisdomModifier: "感知调整值",
   CharismaModifier: "魅力调整值",
   ConstitutionModifier: "体质调整值",
+  StrengthModifier: "力量调整值",
   ProficiencyBonus: "熟练加值",
   MainMeleeWeapon: "近战主手武器伤害",
   MainRangedWeapon: "远程主手武器伤害",
@@ -92,10 +93,10 @@ function extraDamage(list, descriptions) {
 }
 
 // A status can delegate the duration to an attached passive.
-function statusDuration(data, honour) {
+function statusDuration(data, honour, store) {
   const actions = (data.Passives ?? "")
     .split(";")
-    .map((id) => stats.get(id, { honour })?.StatsFunctors ?? "");
+    .map((id) => store.get(id, { honour })?.StatsFunctors ?? "");
   const durations = actions.flatMap((action) =>
     [...action.matchAll(/\bApplyStatus\(\w+,\s*100,\s*(\d+)\)/g)].map(
       (m) => m[1],
@@ -136,13 +137,13 @@ export function localizedGroups(
   return collectGroups(descriptionEntries(textEntries, ids), primary, honour);
 }
 
-function collectGroups(entries, primary, honour) {
+export function collectGroups(entries, primary, honour, store = stats, includeItems = false) {
   const groups = new Map();
   for (const data of entries) {
     const id = data.id;
     const texts = new Map();
     for (const field of ["DisplayName", "Description", "ExtraDescription"]) {
-      if (isItem(data) && field !== "DisplayName") continue;
+      if (!includeItems && isItem(data) && field !== "DisplayName") continue;
       if (data.origin(field)?.text) texts.set(field, data[field]);
     }
     if (!texts.size) continue;
@@ -156,7 +157,9 @@ function collectGroups(entries, primary, honour) {
         const after = text.slice(offset + token.length);
         let param = formatParam(values[Number(index) - 1]);
         if (!param && after.startsWith("回合"))
-          param = statusDuration(data, honour);
+          param = statusDuration(data, honour, store);
+        if (!param && Number(index) > values.length && values.length)
+          param = formatParam(values[values.length - 1]);
         if (!param) return "（参数 " + index + " 未在本条目定义）";
         return /^(?:额外)?伤害/.test(after)
           ? param.replace(/伤害$/, "")

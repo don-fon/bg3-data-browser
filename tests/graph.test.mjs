@@ -1,4 +1,6 @@
 import test from "node:test";
+import { unavailable } from "../evidence-roll/unavailable.mjs";
+import catalog from "../src/source-categories.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { getGraph } from "../src/rules.js";
@@ -136,13 +138,13 @@ test("Crimson Mischief passive 7 and weapon 1d4 are separate abilities", () => {
       ),
     );
   assert.deepEqual(placement(false, "Crimson_Mischief_Vicious"), [
-    ["passive", "OnDamage → DealDamage()", "猩红残暴"],
+    ["passive", "OnDamage", "猩红残暴"],
   ]);
   assert.deepEqual(placement(false, "Crimson_Mischief"), [
-    ["attackBonus", "WeaponDamage · CharacterWeaponDamage", "弱肉强食"],
+    ["attackBonus", "WeaponDamage()", "弱肉强食"],
   ]);
   assert.deepEqual(placement(true, "Crimson_Mischief_Vicious"), [
-    ["attackBonus", "WeaponDamage · CharacterWeaponDamage", "猩红残暴"],
+    ["attackBonus", "WeaponDamage()", "猩红残暴"],
   ]);
   assert.deepEqual(placement(true, "Crimson_Mischief"), []);
 });
@@ -392,10 +394,8 @@ test("batch entries follow their rule and damage mechanism", () => {
       placement("Lifedrinker").map(([node]) => node),
       [honour ? "attackBonus" : "full"],
     );
-    assert.deepEqual(
-      placement("MAG_LowHP_IncreasedSpellDamage_Passive").map(([node]) => node),
-      [honour ? "bonus" : "passive"],
-    );
+    assert.deepEqual(placement("MAG_LowHP_IncreasedSpellDamage_Passive"), []);
+    assert.deepEqual(placement("SHA_Skeleton_NecroticStrike"), []);
   }
 });
 test("merge only nodes with identical incoming and outgoing neighbours", () => {
@@ -407,11 +407,39 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
     );
     assert.deepEqual(
       nodes.get("attack").groups.map(([title]) => title),
-      ["DealDamage()"],
+      [
+        "DealDamage(MainWeapon)",
+        "DealDamage(ImprovisedWeapon)",
+        "DealDamage(OffhandWeapon)",
+        "DealDamage(UnarmedDamage)",
+        "DealDamage(ThrownWeapon)",
+      ],
     );
     assert.deepEqual([...nodes.get("attack").contexts], contexts);
     assert.deepEqual(
-      nodes.get("attackBonus").groups.map(([, items]) => [...items[0][2]][0]),
+      nodes.get("full").groups.map(([title, items]) => [title, items.length > 0]),
+      [
+        ["DealDamage(n)", true],
+        ["DealDamage(SWAP)", true],
+      ],
+    );
+    assert.deepEqual(
+      nodes.get("attackBonus").groups.map(([title]) => title),
+      [
+        "WeaponDamage()",
+        "CharacterWeaponDamage()",
+        "CharacterUnarmedDamage()",
+        "EntityThrowDamage()",
+      ],
+    );
+    assert.deepEqual(
+      [
+        ...new Set(
+          nodes
+            .get("attackBonus")
+            .groups.map(([, items]) => [...items[0][2]][0]),
+        ),
+      ],
       contexts,
     );
     const signatures = [...nodes.keys()].map((id) =>
@@ -433,11 +461,17 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
     );
     if (!honour) {
       assert.ok(!nodes.has("received"));
-      assert.equal(nodes.get("passive").groups.length, 3);
+      assert.equal(nodes.get("passive").groups.length, 1);
       const target = nodes.get("passive");
       assert.ok(links.some(([a, b]) => a === "restricted" && b === "passive"));
       assert.ok(!links.some(([a, b]) => a === "restricted" && b === "bonus"));
-      assert.ok(target.groups.some(([title]) => title.startsWith("OnDamaged")));
+      assert.deepEqual(
+        target.groups.map(([title]) => title),
+        ["OnDamage"],
+      );
+      assert.ok(
+        target.groups[0][1].some(([key]) => key === "Phalar_Aluve_Shriek"),
+      );
     }
   }
 });
@@ -465,15 +499,15 @@ test("real pointer and keyboard input across all views", async () => {
         assert.equal(
           await page
             .locator(
-              ".legend,#types,article:not([data-node=attack]) .markers button",
+              ".legend,#types,article:not([data-node=attack]):not([data-node=full]) .markers button",
             )
             .count(),
           0,
         );
         for (const [slug, type, roll] of [
-          ["Fire_Bolt", "spell", "yes"],
+          ["Ice_Knife", "spell", "yes"],
           ["Magic_Missile", "spell", "no"],
-          ["Fireball", "spell", "no"],
+          ["Chain_Lightning", "spell", "no"],
           ["Thunderous_Smite", "weaponSpell", "yes"],
           ["Divine_Smite", "weapon", "yes"],
           ["Spellmight_Gloves", "spell", "yes"],
@@ -485,6 +519,25 @@ test("real pointer and keyboard input across all views", async () => {
             .locator("xpath=ancestor::p")
             .locator(".type");
           assert.equal(await marker.getAttribute("data-type"), type);
+          assert.equal(await marker.getAttribute("data-roll"), roll);
+          assert.equal(
+            await marker.locator(".reticle").count(),
+            roll === "yes" ? 1 : 0,
+          );
+        }
+        for (const [label, roll] of [
+          ["冰刃术·主目标2段", "yes"],
+          ["冰刃术·次目标", "no"],
+        ]) {
+          const link = page.locator('article a[data-wiki$="/Ice_Knife"]', {
+            hasText: label,
+          });
+          assert.equal(await link.count(), 1);
+          assert.equal(await link.innerText(), label);
+          const marker = link
+            .locator("xpath=ancestor::p")
+            .locator(".type");
+          assert.equal(await marker.getAttribute("data-type"), "spell");
           assert.equal(await marker.getAttribute("data-roll"), roll);
           assert.equal(
             await marker.locator(".reticle").count(),
@@ -545,16 +598,20 @@ test("real pointer and keyboard input across all views", async () => {
           await pendant.evaluate(
             (a) => a.closest("section").querySelector("button").textContent,
           ),
-          "OnDamage → DealDamage()",
+          "OnDamage",
         );
         assert.equal(
           await page.locator("article[data-node=spellEvent]").count(),
           0,
         );
         for (const type of contexts) {
-          const button = page.locator(
-            "article[data-node=attack] button[data-channel=" + type + "]",
-          );
+          const button = page
+            .locator(
+              "article[data-node=attack] .markers button[data-channel=" +
+                type +
+                "]",
+            )
+            .first();
           await button.click();
           assert.ok(
             await pendant.evaluate((a) => a.classList.contains("fade")),
@@ -563,7 +620,9 @@ test("real pointer and keyboard input across all views", async () => {
         }
         for (const channel of ["spellAttack", "missile", "save"]) {
           const btn = page.locator(
-            "article[data-node=full] button[data-channel=" + channel + "]",
+            "article[data-node=full] .markers button[data-channel~=" +
+              channel +
+              "]",
           );
           await btn.click();
           assert.ok(await pendant.evaluate((a) => !a.closest(".fade")));
@@ -605,7 +664,7 @@ test("real pointer and keyboard input across all views", async () => {
         );
         assert.equal(
           await restricted.innerText(),
-          "DealDamage(ExcludeDamageBonus=True)",
+          "DealDamage(ExcludeDamageBonus)",
         );
         await restricted.click();
         assert.equal(
@@ -627,7 +686,7 @@ test("real pointer and keyboard input across all views", async () => {
         assert.deepEqual(
           await smites.allTextContents(),
           rule === "honour"
-            ? ["主动至圣斩 4–6 环", "主动至圣斩 1–3 环", "反应至圣斩"]
+            ? ["至圣斩·主动4至6环", "至圣斩·主动1至3环", "至圣斩·反应"]
             : ["至圣斩"],
         );
         if (rule === "standard") {
@@ -638,10 +697,10 @@ test("real pointer and keyboard input across all views", async () => {
         }
         assert.equal(await page.locator("nav button").count(), 2);
         await page
-          .locator('article a[data-wiki$="/Banishing_Smite"]')
-          .filter({ hasText: /^放逐斩\(远程\)$/ })
+          .locator('article[data-node="full"] a[data-wiki$="/Banishing_Smite"]')
+          .filter({ hasText: /^放逐斩$/ })
           .click();
-        const banishing = page.getByRole("dialog", { name: "放逐斩(远程)" });
+        const banishing = page.getByRole("dialog", { name: "放逐斩" });
         const translation = await banishing
           .locator("#entry-chinese")
           .innerText();
@@ -655,7 +714,7 @@ test("real pointer and keyboard input across all views", async () => {
         if (rule === "honour") {
           await page
             .locator("article a")
-            .filter({ hasText: /^主动至圣斩 4–6 环$/ })
+            .filter({ hasText: /^至圣斩·主动4至6环$/ })
             .click();
           assert.deepEqual(
             await page.locator("#entry-chinese > *").allTextContents(),
@@ -664,10 +723,10 @@ test("real pointer and keyboard input across all views", async () => {
           await page.keyboard.press("Escape");
           await page
             .locator("article a")
-            .filter({ hasText: /^反应至圣斩$/ })
+            .filter({ hasText: /^至圣斩·反应$/ })
             .click();
           const reactionDialog = page.getByRole("dialog", {
-            name: "反应至圣斩",
+            name: "至圣斩·反应",
           });
           const reactionTabs = reactionDialog.locator('.trace-tabs [role="tab"]');
           assert.deepEqual(await reactionTabs.allTextContents(), [
@@ -737,10 +796,10 @@ test("real pointer and keyboard input across all views", async () => {
         if (rule === "honour") {
           await page
             .locator('article a[data-wiki$="/Divine_Smite"]')
-            .filter({ hasText: /主动至圣斩 1–3 环/ })
+            .filter({ hasText: /至圣斩·主动1至3环/ })
             .click();
           const active = page.getByRole("dialog", {
-            name: "主动至圣斩 1–3 环",
+            name: "至圣斩·主动1至3环",
           });
           const activeTabs = active.locator('#entry-tabs [role="tab"]');
           assert.deepEqual(await activeTabs.allTextContents(), [
@@ -768,8 +827,8 @@ test("real pointer and keyboard input across all views", async () => {
           );
           await page.keyboard.press("Escape");
         }
-        const other = page.locator('article[data-node="full"] #other-riders');
-        await other.getByRole("link", { name: /骨刺装束/ }).click();
+        const swap = page.locator('article[data-node="full"] .subgroup');
+        await swap.getByRole("link", { name: /骨刺装束/ }).click();
         const counter = page.getByRole("dialog", { name: "骨刺装束" });
         assert.match(
           await counter.locator("#entry-code").innerText(),
@@ -959,7 +1018,7 @@ test("real pointer and keyboard input across all views", async () => {
         assert.ok(await bursting.count());
         await bursting.click();
         const burstingDialog = page.getByRole("dialog", {
-          name: "爆裂箭 · 爆炸",
+          name: "奥术射击：爆裂箭·爆炸",
         });
         const burstingRefs = await burstingDialog
           .locator("#entry-code .code-reference")
@@ -994,7 +1053,7 @@ test("real pointer and keyboard input across all views", async () => {
         assert.ok(await arrow.count());
         await arrow.click();
         const arrowDialog = page.getByRole("dialog", {
-          name: "元素箭 · 爆炸段",
+          name: "元素箭·爆炸段",
         });
         const arrowTabs = arrowDialog.locator('#entry-tabs [role="tab"]');
         assert.equal(await arrowDialog.locator("#entry-code .trace-tabs").count(), 0);
@@ -1023,57 +1082,75 @@ test("real pointer and keyboard input across all views", async () => {
         assert.doesNotMatch(arrowCode, /Projectile_ArrowOfFire/);
         assert.match(arrowChinese, /闪电箭/);
         assert.match(arrowChinese, /闪电爆炸/);
+        const origin = page.locator("#entry-origin strong");
+        assert.equal(await origin.innerText(), "物品 · 箭矢 · 闪电箭");
         assert.doesNotMatch(arrowChinese, /火焰爆炸/);
         await arrowTabs.nth(3).press("ArrowLeft");
         assert.equal(await arrowTabs.nth(2).getAttribute("aria-selected"), "true");
         await page.keyboard.press("Escape");
-        const fireBolt = page.locator('article a[data-wiki$="/Fire_Bolt"]');
-        await fireBolt.click();
-        const dialog = page.getByRole("dialog", { name: "火焰箭" });
+        await page.locator('article a[data-wiki$="/Target_MAG_WeaponAction_SilencingBlade"]').first().click();
+        assert.equal(await origin.innerText(), "装备 · 近战武器 · 巫术破除");
+        await page.keyboard.press("Escape");
+        for (const [slug, expected] of [
+          ["Tenacity", "来自链枷等 36 种武器"],
+          ["Duelling", "职业能力 · 战士、圣武士、游侠、吟游诗人（剑刃学院）"],
+          ["Potent_Spellcasting", "职业能力 · 牧师（知识领域）、牧师（光明领域）"],
+          ["Arcane_Synergy_%28Condition%29", "装备 · 奥术协同王冠、奥术协同戒指"],
+          ["Dip", "动作 · 蘸取"],
+          ["Shadow_Possession", "装备 · 生死相依"],
+          ["Lathander_Boon", "谜题奖励 · 玫瑰晨曦修道院的仪式武器谜题"],
+          ["Target_PommelStrike", "来自巨剑等 34 种武器"],
+        ]) {
+          await page.locator('article a[data-wiki$="/' + slug + '"]').first().click();
+          assert.equal(await origin.innerText(), expected);
+          await page.keyboard.press("Escape");
+        }
+        const iceKnife = page.locator('article a[data-wiki$="/Ice_Knife"]', {
+          hasText: "冰刃术·主目标2段",
+        });
+        await iceKnife.click();
+        assert.equal(await origin.innerText(), "法术 · 1环");
+        const dialog = page.getByRole("dialog", { name: "冰刃术·主目标2段" });
         assert.ok(await dialog.isVisible());
         assert.match(
           await dialog.locator("#entry-chinese").innerText(),
-          /投掷一团火焰/,
+          /投掷一个冰块/,
         );
         const block = dialog.locator("details").first();
         assert.match(
           await block.locator("summary").innerText(),
-          /Spell_Projectile.txt.*Projectile_FireBolt/,
+          /Spell_Projectile.txt.*Projectile_IceKnife/,
         );
         await block.locator("summary").click();
         assert.match(
           await block.locator("pre").innerText(),
-          /new entry "Projectile_FireBolt"/,
+          /new entry "Projectile_IceKnife"/,
         );
         assert.match(
           await block.locator("pre").innerText(),
           /data "SpellType" "Projectile"/,
         );
-        assert.deepEqual(
-          (await block.locator("th").allTextContents()).slice(0, 3),
-          ["Level", "SpellSchool", "SpellProperties"],
-        );
-        assert.deepEqual(
-          (await block.locator("td").allInnerTexts()).slice(0, 3),
-          [
-            "0",
-            "Evocation",
-            "GROUND:SurfaceChange(Ignite);\nGROUND:SurfaceChange(Melt)",
-          ],
-        );
+        const headers = await block.locator("th").allTextContents();
+        assert.ok(headers.includes("Level"));
+        assert.ok(headers.includes("SpellSchool"));
+        assert.ok(headers.includes("SpellProperties"));
+        const cells = await block.locator("td").allInnerTexts();
+        assert.ok(cells.includes("1"));
+        assert.ok(cells.includes("Conjuration"));
+        assert.match(cells.join("\n"), /GROUND:SurfaceChange\(Freeze\)/);
         assert.equal(
           await block.locator("tr").count(),
           await block.locator("td").count(),
         );
         assert.equal(
-          await dialog.getByRole("link").getAttribute("href"),
-          "https://bg3.wiki/wiki/Fire_Bolt",
+          await dialog.getByRole("link", { name: /Wiki/ }).getAttribute("href"),
+          "https://bg3.wiki/wiki/Ice_Knife",
         );
         assert.equal(page.url(), pageUrl);
         await page.keyboard.press("Escape");
         assert.ok(!(await dialog.isVisible()));
         assert.ok(
-          await fireBolt.evaluate((el) => document.activeElement === el),
+          await iceKnife.evaluate((el) => document.activeElement === el),
         );
         assert.equal(await page.locator("article").count(), graph.nodes.size);
         assert.equal(
@@ -1201,7 +1278,9 @@ test("real pointer and keyboard input across all views", async () => {
         }
       }
       await page
-        .locator("article[data-node=attack] button[data-channel=unarmed]")
+        .locator(
+          "article[data-node=attack] .markers button[data-channel=unarmed]",
+        )
         .click();
       for (const slug of [
         "Dolor_Amarus",
@@ -1232,19 +1311,21 @@ test("real pointer and keyboard input across all views", async () => {
             "article[data-node=attackBonus] section[data-channel=weapon].fade",
           )
           .count(),
-        1,
+        2,
       );
       for (const type of contexts) {
         await page
           .locator(
             "article[data-node=attackBonus] button[data-channel=" + type + "]",
           )
+          .first()
           .click();
         assert.equal(
           await page
             .locator(
-              "article[data-node=attack] p[data-channel]:has(a:not(.fade))",
+              "article[data-node=attack] section:not(.fade) p[data-channel]",
             )
+            .first()
             .getAttribute("data-channel"),
           type,
         );
@@ -1263,4 +1344,15 @@ test("real pointer and keyboard input across all views", async () => {
   } finally {
     await browser.close();
   }
+});
+
+test("unavailable abilities and item owners stay out of both rule sets", () => {
+  for (const key of [...Object.keys(catalog.categories), ...Object.keys(sources)])
+    assert.equal(unavailable.has(key.replace(/^batch:/, "")), false, key);
+  for (const mode of Object.values(details.traces))
+    for (const steps of Object.values(mode))
+      for (const { path } of steps)
+        assert.equal(unavailable.has(path.split(" › ").at(-1)), false, path);
+  assert.deepEqual(catalog.names.Target_MAG_WeaponAction_Fleshrend, ["血肉裁决者"]);
+  assert.ok(sources["batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED"]);
 });

@@ -9,6 +9,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -21,6 +24,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -33,6 +39,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -45,6 +54,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -57,6 +69,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -69,6 +84,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -81,6 +99,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -94,6 +115,10 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -106,6 +131,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -118,23 +146,14 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
-    ]
-  },
-  {
-    "key": "batch:OIL_OF_SHARPNESS_MELEE",
-    "label": "锐利之油",
-    "modes": [
-      "standard",
-      "honour"
     ],
-    "node": "attackBonus",
-    "contexts": [
-      "weapon"
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
     "key": "batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED",
-    "label": "稀释锐利之油",
+    "label": "稀释的锐利之油",
     "modes": [
       "standard",
       "honour"
@@ -142,6 +161,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -154,6 +176,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -166,6 +191,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -178,6 +206,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -190,6 +221,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -202,6 +236,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -214,6 +251,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -226,6 +266,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -239,6 +282,10 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -252,6 +299,10 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -264,6 +315,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -276,6 +330,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -288,6 +345,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -300,6 +360,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -312,6 +375,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -324,18 +390,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
-    ]
-  },
-  {
-    "key": "batch:MAG_Lightning_UnarmedAttack_Passive",
-    "label": "叉状闪电手指",
-    "modes": [
-      "standard",
-      "honour"
     ],
-    "node": "attackBonus",
-    "contexts": [
-      "unarmed"
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -348,6 +405,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -360,6 +420,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -372,6 +435,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -384,6 +450,9 @@
     "node": "attackBonus",
     "contexts": [
       "throw"
+    ],
+    "boost": [
+      "EntityThrowDamage"
     ]
   },
   {
@@ -398,6 +467,11 @@
       "weapon",
       "unarmed",
       "throw"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage",
+      "EntityThrowDamage"
     ]
   },
   {
@@ -410,6 +484,9 @@
     "node": "attackBonus",
     "contexts": [
       "throw"
+    ],
+    "boost": [
+      "EntityThrowDamage"
     ]
   },
   {
@@ -422,6 +499,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -433,6 +513,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -444,18 +527,6 @@
     "node": "full",
     "contexts": [
       "weapon"
-    ]
-  },
-  {
-    "key": "batch:MAG_Fire_IncreasedDamage_Passive",
-    "label": "火焰戒指",
-    "modes": [
-      "standard",
-      "honour"
-    ],
-    "node": "bonus",
-    "contexts": [
-      "all"
     ]
   },
   {
@@ -524,34 +595,6 @@
     ]
   },
   {
-    "key": "batch:MAG_LowHP_IncreasedSpellDamage_Passive",
-    "label": "伊尔梅特之助",
-    "modes": [
-      "honour"
-    ],
-    "node": "bonus",
-    "contexts": [
-      "weaponSpell",
-      "spellAttack",
-      "missile",
-      "save"
-    ]
-  },
-  {
-    "key": "batch:MAG_LowHP_IncreasedSpellDamage_Passive",
-    "label": "伊尔梅特之助",
-    "modes": [
-      "standard"
-    ],
-    "node": "passive",
-    "contexts": [
-      "weaponSpell",
-      "spellAttack",
-      "missile",
-      "save"
-    ]
-  },
-  {
     "key": "batch:MAG_LifeStealingCritical_Passive",
     "label": "偷生之剑",
     "modes": [
@@ -566,7 +609,7 @@
   },
   {
     "key": "batch:DIPPED_POISON",
-    "label": "蘸取毒素",
+    "label": "简易毒素",
     "modes": [
       "standard",
       "honour"
@@ -574,11 +617,14 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
     "key": "batch:POISON_SERPENT_VENOM_DIPPED",
-    "label": "蛇毒",
+    "label": "蛇牙毒素",
     "modes": [
       "standard",
       "honour"
@@ -586,6 +632,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -598,6 +647,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -610,11 +662,14 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
     "key": "batch:FANGS_OF_THE_FIRE_SNAKE",
-    "label": "火蛇利牙 · 后续附伤",
+    "label": "火蛇利牙·后续附伤",
     "modes": [
       "standard",
       "honour"
@@ -623,6 +678,10 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -636,6 +695,11 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "WeaponDamage",
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -648,6 +712,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -665,7 +732,7 @@
   },
   {
     "key": "batch:MAG_SPELLBLADE_ACID_ENERGY",
-    "label": "元素灌注",
+    "label": "元素注能戒指",
     "modes": [
       "standard",
       "honour"
@@ -678,7 +745,7 @@
   },
   {
     "key": "batch:Interrupt_DivineStrike_Cold",
-    "label": "神圣打击 · 反应",
+    "label": "神圣打击·反应",
     "modes": [
       "honour"
     ],
@@ -689,7 +756,7 @@
   },
   {
     "key": "batch:Interrupt_DivineStrike_Cold",
-    "label": "神圣打击 · 反应",
+    "label": "神圣打击·反应",
     "modes": [
       "standard"
     ],
@@ -708,6 +775,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -720,6 +790,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -732,6 +805,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -744,6 +820,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
     ]
   },
   {
@@ -756,6 +835,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -768,11 +850,14 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
     "key": "batch:MAG_Force_UnarmedAttack_Passive",
-    "label": "黑色之手侍从手套／暴君铁手套",
+    "label": "黑色之手侍从手套",
     "modes": [
       "standard",
       "honour"
@@ -780,6 +865,9 @@
     "node": "attackBonus",
     "contexts": [
       "unarmed"
+    ],
+    "boost": [
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -824,7 +912,7 @@
   },
   {
     "key": "batch:ArcaneShot",
-    "label": "奥术射击 · 命中附伤",
+    "label": "奥术射击·命中附伤",
     "modes": [
       "standard",
       "honour"
@@ -836,7 +924,7 @@
   },
   {
     "key": "batch:Curse_ExtraDamage",
-    "label": "降咒 · 额外伤害",
+    "label": "降咒·额外伤害",
     "modes": [
       "standard",
       "honour"
@@ -865,20 +953,8 @@
     ]
   },
   {
-    "key": "batch:MAG_ImpalerDamageBonus_Passive",
-    "label": "穿刺者",
-    "modes": [
-      "standard"
-    ],
-    "node": "passive",
-    "contexts": [
-      "weapon",
-      "weaponSpell"
-    ]
-  },
-  {
     "key": "batch:Target_Smite_Searing",
-    "label": "灼热斩 · 命中",
+    "label": "炽焰斩·命中",
     "modes": [
       "standard"
     ],
@@ -889,7 +965,7 @@
   },
   {
     "key": "batch:Target_Smite_Searing",
-    "label": "灼热斩 · 命中",
+    "label": "炽焰斩·命中",
     "modes": [
       "honour"
     ],
@@ -1012,7 +1088,7 @@
   },
   {
     "key": "batch:Target_BoomingBlade_ClassSpell",
-    "label": "轰鸣剑 · 命中雷鸣段",
+    "label": "轰鸣剑·命中雷鸣段",
     "modes": [
       "standard"
     ],
@@ -1023,7 +1099,7 @@
   },
   {
     "key": "batch:Target_BoomingBlade_ClassSpell",
-    "label": "轰鸣剑 · 命中雷鸣段",
+    "label": "轰鸣剑·命中雷鸣段",
     "modes": [
       "honour"
     ],
@@ -1046,7 +1122,7 @@
   },
   {
     "key": "batch:FireShield_Chill",
-    "label": "火焰护盾 · 冷焰／暖焰",
+    "label": "火焰护盾·冷焰／暖焰",
     "modes": [
       "standard",
       "honour"
@@ -1105,18 +1181,6 @@
     ]
   },
   {
-    "key": "batch:MAG_LowHP_CounterOnDamage_Passive",
-    "label": "强健链甲衫",
-    "modes": [
-      "standard",
-      "honour"
-    ],
-    "node": "counter",
-    "contexts": [
-      "all"
-    ]
-  },
-  {
     "key": "batch:MAG_Heat_Fire_Robe_Passive",
     "label": "黑曜石花边长袍",
     "modes": [
@@ -1130,7 +1194,7 @@
   },
   {
     "key": "batch:Interrupt_TAD_PsionicBacklash",
-    "label": "心灵反噬",
+    "label": "心灵反冲",
     "modes": [
       "standard",
       "honour"
@@ -1142,7 +1206,7 @@
   },
   {
     "key": "batch:MAG_Thunder_Reverberation",
-    "label": "反响",
+    "label": "残响",
     "modes": [
       "standard",
       "honour"
@@ -1190,7 +1254,7 @@
   },
   {
     "key": "batch:TAD_Displace_FallDamage",
-    "label": "位移 · 坠落附伤",
+    "label": "移位坠落伤害·坠落附伤",
     "modes": [
       "standard",
       "honour"
@@ -1201,19 +1265,8 @@
     ]
   },
   {
-    "key": "batch:MAG_ImpalerDamageBonus_Passive",
-    "label": "穿刺者",
-    "modes": [
-      "honour"
-    ],
-    "node": "attackBonus",
-    "contexts": [
-      "weapon"
-    ]
-  },
-  {
     "key": "batch:SEARING_SMITE",
-    "label": "灼热斩 · 后续灼烧",
+    "label": "炽焰斩·后续灼烧",
     "modes": [
       "standard",
       "honour"
@@ -1232,6 +1285,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1256,6 +1312,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1268,6 +1327,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1280,6 +1342,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1291,6 +1356,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1313,6 +1381,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1336,6 +1407,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1360,6 +1434,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1372,6 +1449,9 @@
     "node": "attackBonus",
     "contexts": [
       "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
     ]
   },
   {
@@ -1385,6 +1465,10 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -1398,6 +1482,10 @@
     "contexts": [
       "weapon",
       "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
     ]
   },
   {
@@ -1414,7 +1502,7 @@
   },
   {
     "key": "batch:MAG_HARPERS_HARMONIZING_RAPIER_HARMONY",
-    "label": "和谐决斗者",
+    "label": "和声决斗者",
     "modes": [
       "standard",
       "honour"
@@ -1427,7 +1515,7 @@
   },
   {
     "key": "batch:ARCANEBURSTING_DAMAGE",
-    "label": "爆裂箭 · 爆炸",
+    "label": "奥术射击：爆裂箭·爆炸",
     "modes": [
       "standard",
       "honour"
@@ -1439,7 +1527,7 @@
   },
   {
     "key": "batch:ENSNARING_STRIKE",
-    "label": "诱捕打击 · 持续伤害",
+    "label": "诱捕攻击·持续伤害",
     "modes": [
       "standard",
       "honour"
@@ -1451,7 +1539,7 @@
   },
   {
     "key": "batch:ACID_ARROW",
-    "label": "马友夫强酸箭 · 后续伤害",
+    "label": "马友夫强酸箭·后续伤害",
     "modes": [
       "standard",
       "honour"
@@ -1463,7 +1551,7 @@
   },
   {
     "key": "batch:ALCH_TOXIN_BASIC_CONDITION",
-    "label": "基础毒素 · 后续伤害",
+    "label": "简易毒素·后续伤害",
     "modes": [
       "standard",
       "honour"
@@ -1475,7 +1563,7 @@
   },
   {
     "key": "batch:ALCH_TOXIN_SERPENTVENOM_CONDITION",
-    "label": "蛇毒 · 后续伤害",
+    "label": "蛇牙毒素·后续伤害",
     "modes": [
       "standard",
       "honour"
@@ -1487,7 +1575,7 @@
   },
   {
     "key": "batch:ALCH_TOXIN_WYVERN_CONDITION",
-    "label": "翼龙毒素 · 后续伤害",
+    "label": "翼龙毒素·后续伤害",
     "modes": [
       "standard",
       "honour"
@@ -1499,7 +1587,7 @@
   },
   {
     "key": "batch:ALCH_TOXIN_PURPLEWORM_CONDITION",
-    "label": "紫虫毒素 · 后续伤害",
+    "label": "紫虫毒素·后续伤害",
     "modes": [
       "standard",
       "honour"
@@ -1547,7 +1635,7 @@
   },
   {
     "key": "batch:Projectile_ArrowOfSmokepowder",
-    "label": "火药箭 · 爆炸",
+    "label": "烟粉箭·爆炸",
     "modes": [
       "standard",
       "honour"
@@ -1572,18 +1660,6 @@
   {
     "key": "batch:Target_MAG_WeaponAction_FlashingDawn",
     "label": "晨爆打击",
-    "modes": [
-      "standard",
-      "honour"
-    ],
-    "node": "castHit",
-    "contexts": [
-      "weapon"
-    ]
-  },
-  {
-    "key": "batch:Target_MAG_WeaponAction_FrigidBlade",
-    "label": "阿兰德拉的浪涛",
     "modes": [
       "standard",
       "honour"
@@ -1619,7 +1695,7 @@
   },
   {
     "key": "batch:Target_MAG_WeaponAction_GiantSubjugation",
-    "label": "博德安的巨人杀手 · 巨物特攻",
+    "label": "博德安的巨人杀手·巨物特攻",
     "modes": [
       "standard",
       "honour"
@@ -1631,7 +1707,7 @@
   },
   {
     "key": "batch:Target_MAG_WeaponAction_UndyingSubjugation",
-    "label": "不死灾祸 · 邪魔与不死生物",
+    "label": "不死灾祸·邪魔与不死生物",
     "modes": [
       "standard",
       "honour"
@@ -1643,7 +1719,267 @@
   },
   {
     "key": "batch:HUNTERS_MARK_SWARM_BEE",
-    "label": "虫群 · 猎人印记追加段",
+    "label": "虫群·猎人印记追加段",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:Target_HeatMetal_Reapply",
+    "label": "灼热金属",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:VOID_START",
+    "label": "哈达之饥渴",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:SPIKE_GROWTH",
+    "label": "荆棘丛生",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "status",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:LOW_Astarion_VampireAscendant",
+    "label": "飞升吸血鬼",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
+    ]
+  },
+  {
+    "key": "batch:COL_MYRKULITE_BLESSING",
+    "label": "米尔寇的礼物",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:CRE_MAG_LATHANDER_PUZZLE_BOON",
+    "label": "晨曦之主的光辉",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_RADIANT_RADIANCE_WEAPON",
+    "label": "永恒光耀",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_THUNDER_THUNDER_WEAPON",
+    "label": "咆哮武器",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_FIRE_DIPPED_HELLFIRE",
+    "label": "地狱火",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_FROST_FROST_WEAPON",
+    "label": "寒霜之刃",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_FORCE_FORCE_WEAPON",
+    "label": "力场增强",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_INFERNAL_WEAPON",
+    "label": "地狱武器",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_NECROTIC_NECROTIC_WEAPON",
+    "label": "枯萎武器",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_HIDING_NECROTIC_DAMAGE_BONUS",
+    "label": "致命隐匿",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_DEATH_DO_SHADOW_POSSESION",
+    "label": "暗影附身",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_WEAPON_ACTION_TELEKINETIC_BOLT",
+    "label": "奥术弹药",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_DRUID_SHILLELAGH_SUPPORT",
+    "label": "硬木调谐",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:COL_NECROMANCERCAGE_DRAIN",
+    "label": "黯蚀吸收",
     "modes": [
       "standard",
       "honour"

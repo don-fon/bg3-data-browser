@@ -6,16 +6,24 @@
   "scripts": {
     "stats:refresh": "python -X utf8 evidence-roll/scan-riders.py",
     "sources:classify": "node evidence-roll/classify-sources.mjs",
+    "audit:visibility": "node packages/entities/export.mjs --audit",
+    "typecheck": "vue-tsc --noEmit",
     "dev": "node build.mjs --serve",
     "build": "node build.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.2",
     "esbuild": "0.28.2",
     "playwright-core": "1.66.1",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "vue-tsc": "^3.4.4"
   },
   "dependencies": {
-    "elkjs": "^0.11.0"
+    "elkjs": "^0.11.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vue": "^3.5.48"
   }
 }

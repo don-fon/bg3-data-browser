@@ -12,7 +12,15 @@ const rootCategories = [
   "status",
   "general",
 ];
-const spellSubcategories = ["spell0", "spell1", "spell2", "spell3", "spell4", "spell5"];
+const spellSubcategories = [
+  "spell0",
+  "spell1",
+  "spell2",
+  "spell3",
+  "spell4",
+  "spell5",
+  "spell6",
+];
 
 test("sidebar groups damage sources by final game source in collapsible levels", async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -106,7 +114,7 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       await page
         .locator('.source-group[data-category="spell"] .subgroup-title')
         .allTextContents(),
-      ["戏法", "1环", "2环", "3环", "4环", "5环"],
+      ["戏法", "1环", "2环", "3环", "4环", "5环", "6环"],
     );
     assert.equal(await rootLabel("class"), "职业");
     assert.equal(await rootLabel("feat"), "专长");
@@ -129,33 +137,62 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     assert.equal(await ringDetails.evaluate((el) => el.open), true);
     assert.equal(await page.locator('[data-category="spell3"] .source-name').first().isVisible(), true);
 
-    for (const arrow of ["火焰箭", "寒冰箭", "强酸箭", "闪电箭", "龙族必杀箭"])
+    for (const arrow of ["火焰箭", "寒冰箭", "酸液箭", "闪电箭", "龙族必杀箭"])
       assert.ok((await names("arrow")).includes(arrow));
     assert.ok((await names("toxin")).includes("翼龙毒素"));
-    assert.ok((await names("coating")).includes("锐利之油"));
-    assert.ok((await names("coating")).includes("涂抹稀释锐利之油"));
+    assert.ok(!(await names("coating")).includes("锐利之油"));
+    assert.ok((await names("coating")).includes("稀释的锐利之油"));
     assert.ok((await names("elixir")).includes("巨像灵药"));
-    assert.ok((await names("melee")).includes("猩红残暴"));
+    assert.ok((await names("melee")).includes("猩红诡计"));
+    assert.ok((await names("melee")).includes("卑劣短棒"));
+    assert.equal((await names("melee")).includes("韧性"), false);
+    assert.ok((await names("general")).includes("韧性"));
+    assert.ok((await names("general")).includes("摔绊"));
+    assert.ok((await names("general")).includes("华舞"));
+    assert.equal((await names("general")).includes("裂颅碎击"), false);
+    assert.equal((await names("general")).filter((name) => name === "副手攻击").length, 1);
+    assert.equal((await names("general")).includes("副手攻击（近战）"), false);
+    assert.equal((await names("general")).includes("副手攻击（远程）"), false);
+    assert.equal((await names("class")).includes("灭族者（近战）"), false);
+    assert.equal((await names("class")).includes("防御华舞（近战）"), false);
+    assert.equal((await names("class")).filter((name) => name === "策动攻击").length, 1);
+    assert.equal((await names("class")).includes("策动攻击（近战）"), false);
+    assert.equal((await names("class")).includes("策动攻击（远程）"), false);
+    assert.ok((await names("class")).includes("惧怖伏兵（近战）"));
+    assert.ok((await names("class")).includes("惧怖伏兵（远程）"));
+    assert.ok((await names("class")).includes("奥术射击：穿刺箭"));
+    assert.ok((await names("class")).includes("召唤箭雨"));
+    assert.ok((await names("class")).includes("神圣打击：武器"));
+    assert.equal((await names("class")).includes("召唤箭雨：近战武器"), false);
+    assert.ok((await names("feat")).includes("长柄重击"));
+    assert.equal((await names("melee")).includes("艰巨火焰刀"), false);
+    assert.ok((await names("melee")).includes("血肉裁决者"));
+    assert.ok((await names("ranged")).includes("锻神旋涡"));
     assert.ok((await names("melee")).includes("博德安的巨人杀手"));
     assert.ok((await names("ranged")).includes("女妖之弓"));
     assert.ok((await names("ranged")).includes("泰坦弦弓"));
     assert.ok((await names("shield")).includes("铁藤盾牌"));
     assert.ok((await names("head")).includes("狂战士的号角"));
-    assert.ok((await names("cloak")).includes("吸收元素"));
+    assert.ok((await names("cloak")).includes("元素吸收披风"));
     assert.ok((await names("body")).includes("孢子守护者护甲"));
     assert.ok((await names("gloves")).includes("暗夜法官手套"));
     assert.ok((await names("boots")).includes("不羁库席戈之靴"));
     assert.ok((await names("amulet")).includes("巢穴之母的复仇"));
     assert.ok((await names("ring")).includes("腐蚀指环"));
-    assert.ok((await names("spell0")).includes("火焰箭"));
+    assert.ok((await names("spell0")).includes("轰鸣剑"));
     assert.ok((await names("spell1")).includes("魔法飞弹"));
     assert.ok((await names("spell1")).includes("猎人印记"));
+    assert.ok((await names("spell1")).includes("冰刃术·主目标2段"));
+    assert.ok((await names("spell1")).includes("冰刃术·次目标"));
     assert.ok((await names("spell2")).includes("变巨术"));
-    assert.ok((await names("spell3")).includes("火球术"));
-    assert.ok((await names("spell4")).includes("火焰护盾"));
-    assert.ok((await names("spell5")).includes("放逐斩(近战)"));
-    assert.ok((await names("class")).includes("偷袭（近战）"));
-    assert.ok((await names("class")).includes("偷袭（远程）"));
+    assert.ok((await names("spell3")).includes("十字军披风"));
+    assert.ok((await names("spell4")).includes("冰风暴"));
+    assert.ok((await names("spell5")).includes("放逐斩"));
+    assert.equal((await names("spell5")).includes("放逐斩·近战"), false);
+    assert.ok((await names("spell2")).includes("印记斩"));
+    assert.ok((await names("class")).includes("偷袭"));
+    assert.equal((await names("class")).includes("偷袭（近战）"), false);
+    assert.equal((await names("class")).includes("偷袭（远程）"), false);
     assert.ok((await names("feat")).includes("巨武器大师：全力一击"));
     assert.ok((await names("feat")).includes("酒馆殴斗者"));
     assert.ok((await names("status")).includes("开放伤口"));
@@ -241,11 +278,11 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       ["奥术蓄能"],
     );
 
-    await input.fill("火球");
+    await input.fill("冰风暴");
     assert.match(await panel.locator("#search-status").innerText(), /^匹配 1 \//);
     assert.deepEqual(await visibleCategories(), ["spell"]);
-    assert.deepEqual(await visibleSubcategories("spell"), ["spell3"]);
-    assert.equal(await page.locator(".source-row .source-name").innerText(), "火球术");
+    assert.deepEqual(await visibleSubcategories("spell"), ["spell4"]);
+    assert.equal(await page.locator(".source-row .source-name").innerText(), "冰风暴");
     assert.equal(await page.locator(".scope-tag").count(), 0);
     await page.locator(".source-row .source-main").click();
     assert.equal(
@@ -268,7 +305,7 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     assert.equal(await page.locator(".source-row.active").count(), 0);
 
     await page.locator(".source-row .source-main").click();
-    const dialog = page.getByRole("dialog", { name: "火球术" });
+    const dialog = page.getByRole("dialog", { name: "冰风暴" });
     assert.equal(await dialog.isVisible(), true);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#entry-details").evaluate((el) => el.open), false);
@@ -288,11 +325,11 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     assert.equal(await page.locator("#entry-title").innerText(), "博德安的巨人杀手");
     assert.deepEqual(
       await page.locator("#entry-mechanisms .mechanism-name").allTextContents(),
-      ["巨人杀手", "巨人形态"],
+      ["巨人杀手", "巨人形态", "推翻大个"],
     );
     assert.equal(
       await page.locator("#entry-mechanisms .mechanism-highlight").count(),
-      2,
+      3,
     );
     await page
       .locator("#entry-mechanisms .mechanism-highlight")
@@ -335,7 +372,65 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     );
     assert.equal(await page.locator("article.pinned").count(), 1);
     await page.keyboard.press("Escape");
+
+    await input.fill("华舞");
+    const danceNames = await page
+      .locator(".source-row .source-name")
+      .allTextContents();
+    assert.deepEqual(danceNames, ["华舞"]);
+
+    for (const query of ["火炎剑", "黯蚀攻击", "枯萎之刃", "突刺攻击", "SHA_Skeleton_NecroticStrike"]) {
+      await input.fill(query);
+      assert.equal(await page.locator(".source-row").count(), 0, query);
+    }
     await input.fill("");
+
+    await input.fill("卑劣短棒");
+    assert.deepEqual(
+      await page.locator(".source-row .source-name").allTextContents(),
+      ["卑劣短棒"],
+    );
+    await page.locator(".source-row .source-main").click();
+    assert.equal(await page.locator("#entry-title").innerText(), "卑劣短棒");
+    assert.deepEqual(
+      await page.locator("#entry-notes .entry-note-label").allTextContents(),
+      ["Bug"],
+    );
+    assert.match(
+      await page.locator("#entry-notes").innerText(),
+      /1d6 穿刺伤害/,
+    );
+    await page.keyboard.press("Escape");
+
+    await input.fill("猩红诡计");
+    await page.locator(".source-row .source-main").click();
+    assert.equal(await page.locator("#entry-title").innerText(), "猩红诡计");
+    assert.deepEqual(
+      await page.locator("#entry-notes .entry-note-label").allTextContents(),
+      ["Bug"],
+    );
+    assert.match(
+      await page.locator("#entry-notes").innerText(),
+      /荣誉模式下“弱肉强食”的 1d4 穿刺伤害不生效/,
+    );
+    await page.keyboard.press("Escape");
+
+    await input.fill("韧性");
+    assert.deepEqual(
+      await page.locator(".source-row .source-name").allTextContents(),
+      ["韧性"],
+    );
+    await page.locator(".source-row .source-main").click();
+    assert.equal(await page.locator("#entry-title").innerText(), "韧性");
+    assert.match(
+      await page.locator("#entry-chinese").innerText(),
+      /未命中.*力量调整值.*钝击伤害/,
+    );
+    assert.equal(
+      await page.locator("#entry-mechanisms .mechanism-name").innerText(),
+      "韧性",
+    );
+    await page.keyboard.press("Escape");
 
     await input.fill("DivineSmiteHigh");
     assert.deepEqual(
@@ -354,12 +449,121 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       () => document.documentElement.dataset.layoutReady === "true",
     );
     assert.deepEqual(await visibleCategories(), rootCategories);
-    assert.ok((await names("melee")).includes("弱肉强食"));
+    assert.ok((await names("melee")).includes("猩红诡计"));
     assert.ok((await names("spell0")).includes("轰鸣剑"));
     assert.ok((await names("spell0")).includes("轰鸣剑伤害") === false);
     assert.ok((await names("spell2")).includes("变巨术"));
     assert.ok((await names("spell1")).includes("至圣斩") === false);
     assert.ok((await names("class")).includes("至圣斩"));
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
+
+test("battle master maneuvers merge in graph nodes and container skills collapse in sidebar", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1366, height: 900 },
+    });
+    page.setDefaultTimeout(3000);
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(pageUrl);
+    await page.waitForFunction(
+      () => document.documentElement.dataset.layoutReady === "true",
+    );
+
+    const attack = page.locator('article[data-node="attack"]');
+    const attackNames = await attack.locator(".links a").allTextContents();
+    assert.deepEqual(
+      attackNames.filter((name) => name.startsWith("战斗大师")),
+      ["战斗大师"],
+    );
+    for (const label of [
+      "策动攻击",
+      "反击",
+      "分神攻击",
+      "诡诈攻击",
+      "缴械攻击",
+      "恐吓攻击",
+      "摔绊攻击",
+      "挑衅攻击",
+      "突刺攻击",
+      "推撞攻击",
+      "策动攻击（近战）",
+      "策动攻击（远程）",
+    ])
+      assert.equal(attackNames.includes(label), false, label);
+    assert.deepEqual(
+      await attack
+        .locator(".links a")
+        .evaluateAll((links) =>
+          links
+            .map((link) => link.textContent)
+            .filter((text) => text.startsWith("副手攻击")),
+        ),
+      ["副手攻击"],
+    );
+
+    const masters = attack.locator(".links a", {
+      hasText: /^战斗大师$/,
+    });
+    await masters.click();
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      true,
+    );
+    assert.equal(await page.locator("#entry-title").innerText(), "战斗大师");
+    const memberTabs = page.locator("#entry-members [role=tab]");
+    assert.deepEqual(await memberTabs.allTextContents(), [
+      "策动攻击",
+      "反击",
+      "分神攻击",
+      "诡诈攻击",
+      "缴械攻击",
+      "恐吓攻击",
+      "摔绊攻击",
+      "挑衅攻击",
+      "推撞攻击",
+    ]);
+    assert.equal(await memberTabs.first().getAttribute("aria-selected"), "true");
+    const variantTabs = page.locator("#entry-tabs [role=tab]");
+    assert.deepEqual(await variantTabs.allTextContents(), ["近战", "远程"]);
+    await memberTabs.nth(1).click();
+    assert.equal(await memberTabs.nth(1).getAttribute("aria-selected"), "true");
+    assert.equal(await memberTabs.first().getAttribute("aria-selected"), "false");
+    assert.equal(
+      await page.locator("#entry-tabs").evaluate((el) => el.hidden),
+      true,
+    );
+    assert.match(await page.locator("#entry-chinese").innerText(), /反击/);
+    await page.keyboard.press("Escape");
+    assert.equal(
+      await page.locator("#entry-details").evaluate((el) => el.open),
+      false,
+    );
+
+    const input = page.locator("#search-input");
+    const rows = () => page.locator(".source-row .source-name").allTextContents();
+    for (const [query, expected] of [
+      ["印记斩", ["印记斩"]],
+      ["放逐斩", ["放逐斩"]],
+      ["神圣打击：武器", ["神圣打击：武器"]],
+      ["召唤箭雨", ["召唤箭雨"]],
+      ["副手攻击", ["副手攻击"]],
+      ["分神攻击", ["分神攻击"]],
+      ["分神攻击（远程）", ["分神攻击"]],
+      ["召唤箭雨·远程武器", ["召唤箭雨"]],
+      ["放逐斩·远程", ["放逐斩"]],
+      ["策动攻击", ["策动攻击"]],
+      ["策动攻击（远程）", ["策动攻击"]],
+      ["惧怖伏兵", ["惧怖伏兵（近战）", "惧怖伏兵（远程）"]],
+    ]) {
+      await input.fill(query);
+      assert.deepEqual(await rows(), expected, query);
+    }
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

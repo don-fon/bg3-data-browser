@@ -16,7 +16,7 @@ function safeDecode(text) {
 }
 
 function detailName(name) {
-  return name.replace(/ · (武器|徒手|投掷)$/u, "");
+  return name.replace(/\s*·\s*(武器|徒手|投掷)$/u, "");
 }
 
 function searchTextFor(item) {
@@ -31,15 +31,17 @@ function searchTextFor(item) {
     slug.replace(/_/g, " "),
     item.groupLabel,
     item.formula,
+    item.alias,
   ]
     .join(" ")
     .toLowerCase();
 }
 
-function makeItem(key, name, scopes, node, groupLabel, formula) {
+function makeItem(key, name, scopes, node, groupLabel, formula, alias) {
   const item = {
     key,
     name,
+    alias,
     node,
     groupLabel,
     formula,
@@ -91,11 +93,31 @@ function buildCatalog(honour, graph) {
       const existing = seenNames.get(seenName);
       if (existing) {
         seen.add(seenKey);
-        if (existing.key !== key) existing.related.push(key);
+        if (existing.key !== key) {
+          existing.related.push(key);
+          const skipped = makeItem(
+            key,
+            displayName,
+            scopes,
+            node,
+            groupLabel,
+            formula,
+            name,
+          );
+          existing.searchText += " " + skipped.searchText;
+        }
         continue;
       }
       seen.add(seenKey);
-      const item = makeItem(key, displayName, scopes, node, groupLabel, formula);
+      const item = makeItem(
+        key,
+        displayName,
+        scopes,
+        node,
+        groupLabel,
+        formula,
+        name,
+      );
       item.related = [];
       seenNames.set(seenName, item);
       leaf.items.push(item);
@@ -110,7 +132,7 @@ function buildCatalog(honour, graph) {
     }
   }
   for (const rider of batchRiders) {
-    if (rider.node !== "counter" && rider.node !== "status") continue;
+    if (rider.node !== "status") continue;
     if (!rider.modes.includes(mode)) continue;
     add(rider.key, rider.label, new Set(), null, "");
   }
@@ -267,7 +289,7 @@ export function createSidebar() {
     const name = document.createElement("span");
     name.className = "source-name";
     name.textContent = item.name;
-    main.append(name);
+    main.append(entryIcon(item.key,state.honour), name);
     main.onclick = () => openDetails(item);
     row.append(main);
     return row;
@@ -316,3 +338,5 @@ export function createSidebar() {
 
   return { render, setActive };
 }
+
+import { entryIcon } from "../web/pages/damage-graph/links.ts";

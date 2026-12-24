@@ -372,6 +372,24 @@ p:has(.type[data-type="weaponThrow"]) {
 .entry-body section + section {
   margin-top: 22px;
 }
+#entry-origin:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#entry-origin span {
+  flex: none;
+  color: #586984;
+  font-size: 13px;
+}
+#entry-origin strong {
+  color: #254f94;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
 #entry-chinese {
   display: grid;
   gap: 6px;
@@ -495,6 +513,33 @@ p:has(.type[data-type="weaponThrow"]) {
 .entry-mechanisms[hidden] {
   display: none;
 }
+.entry-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0d39a;
+  border-left: 4px solid #b9781a;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #61410f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.entry-notes[hidden] {
+  display: none;
+}
+.entry-note {
+  display: flex;
+  gap: 6px;
+}
+.entry-note-label {
+  flex-shrink: 0;
+  color: #8a4b00;
+}
+.entry-note-label::after {
+  content: "：";
+}
 .mechanism-title {
   color: #56647e;
   font-size: 12px;
@@ -565,11 +610,31 @@ article[data-node="passive"] .links {
   align-content: start;
 }
 
+.subgroup {
+  border-top: 1px solid var(--border);
+  background: #f8faff;
+}
+.subgroup-title {
+  margin: 0;
+  padding: 6px 5px 0;
+  color: var(--ink);
+  font:
+    600 13px/1.4 Consolas,
+    monospace;
+  letter-spacing: -0.3px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+article[data-node="attack"],
 article[data-node="full"],
 article[data-node="restricted"],
 article[data-node="terminal"] {
   overflow-y: auto;
   scrollbar-width: thin;
+}
+article[data-node="attack"] {
+  max-height: 300px;
 }
 article[data-node="full"] {
   max-height: 450px;
@@ -780,3 +845,12 @@ article[data-node="terminal"] {
   }
 }
 
+
+#explorer-link,#entry-explorer{color:#305da9;text-decoration:none;font-size:14px;cursor:pointer}
+#explorer-link{float:right;padding:4px}
+.game-icon{display:block;width:24px;height:24px;flex:none;border-radius:5px;background-color:#263449}
+.game-icon.missing{background:radial-gradient(circle,#8d9fbc 16%,#e9eef6 19%)}
+#entry-icon .game-icon{width:40px;height:40px}
+#entry-title,.source-name{flex:1}
+#search-panel .source-main{flex-wrap:nowrap}
+#graph a.target-entry{outline:2px solid #4770da;background:#ebf0ff;border-radius:4px}

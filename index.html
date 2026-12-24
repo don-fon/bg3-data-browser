@@ -10,7 +10,7 @@
     <main>
       <aside id="search-panel" aria-label="伤害来源分类与检索">
         <div class="search-head">
-          <h1>伤害来源</h1>
+          <a id="explorer-link">代码查询 ↗</a><h1>伤害来源</h1>
           <input
             id="search-input"
             type="search"
@@ -38,17 +38,34 @@
     </main>
     <dialog id="entry-details" aria-labelledby="entry-title">
       <header>
-        <h2 id="entry-title"></h2>
+        <span id="entry-icon"></span><h2 id="entry-title"></h2>
         <form method="dialog">
           <button aria-label="关闭详情" autofocus>×</button>
         </form>
       </header>
       <div class="entry-body">
         <div
+          id="entry-members"
+          class="trace-tabs"
+          role="tablist"
+          aria-label="变体技能"
+          hidden
+        ></div>
+        <div
           id="entry-tabs"
           class="trace-tabs"
           role="tablist"
           aria-label="变体"
+          hidden
+        ></div>
+        <div id="entry-origin" hidden>
+          <span>效果来源</span>
+          <strong></strong>
+        </div>
+        <div
+          id="entry-notes"
+          class="entry-notes"
+          aria-label="备注"
           hidden
         ></div>
         <div
@@ -65,7 +82,7 @@
           <div id="entry-code"></div>
         </section>
       </div>
-      <footer>
+      <footer><a id="entry-explorer">查看完整代码 ↗</a>
         <a id="entry-wiki" target="_blank" rel="noopener noreferrer"
           >查看 Wiki ↗</a
         >
