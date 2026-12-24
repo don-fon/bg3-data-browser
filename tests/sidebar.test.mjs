@@ -211,14 +211,14 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     await input.fill("翼龙");
     assert.match(await panel.locator("#search-status").innerText(), /^匹配 1 \//);
     assert.deepEqual(await visibleCategories(), ["item"]);
-    assert.deepEqual(await visibleSubcategories("item"), ["toxin"]);
+    assert.deepEqual(await visibleSubcategories("item"), []);
     assert.equal(
       await page.locator('.source-group[data-category="item"] > details').evaluate((el) => el.open),
       true,
     );
     assert.equal(
-      await page.locator('[data-category="toxin"] > details').evaluate((el) => el.open),
-      true,
+      await page.locator('[data-category="item"] .source-row').count(),
+      1,
     );
     const wyvernNames = await page
       .locator(".source-row .source-name")
@@ -281,7 +281,7 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     await input.fill("冰风暴");
     assert.match(await panel.locator("#search-status").innerText(), /^匹配 1 \//);
     assert.deepEqual(await visibleCategories(), ["spell"]);
-    assert.deepEqual(await visibleSubcategories("spell"), ["spell4"]);
+    assert.deepEqual(await visibleSubcategories("spell"), []);
     assert.equal(await page.locator(".source-row .source-name").innerText(), "冰风暴");
     assert.equal(await page.locator(".scope-tag").count(), 0);
     await page.locator(".source-row .source-main").click();

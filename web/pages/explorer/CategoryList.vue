@@ -43,32 +43,13 @@ type Group = {
 const sort = (a: Group, b: Group) =>
   (order.get(a.label) ?? 999) - (order.get(b.label) ?? 999) ||
   a.label.localeCompare(b.label, "zh-CN");
-// Use the full catalog so filtering to one spell level keeps its heading.
-const singleBranch = computed(() => {
-  const branches = new Map<string, Set<string>>();
-  for (const {
-    path: [root, child],
-  } of props.index.values()) {
-    if (!child) continue;
-    if (!branches.has(root)) branches.set(root, new Set());
-    branches.get(root)!.add(child);
-  }
-  return new Set(
-    [...branches]
-      .filter(([, children]) => children.size === 1)
-      .map(([root]) => root),
-  );
-});
 const groups = computed(() => {
   const roots: Group[] = [],
     byPath = new Map<string, Group>();
   for (const row of props.results) {
     let siblings = roots,
       key = "";
-    const path = singleBranch.value.has(row.path[0])
-      ? row.path.slice(0, 1)
-      : row.path;
-    for (const label of path) {
+    for (const label of row.path) {
       key += "/" + label;
       let g = byPath.get(key);
       if (!g) {
@@ -81,7 +62,13 @@ const groups = computed(() => {
     }
     byPath.get(key)!.items.push(row);
   }
-  for (const group of roots) group.children.sort(sort);
+  // Count only categories that survived visibility, grouping and search.
+  for (const group of roots) {
+    if (group.children.length === 1) {
+      group.items = group.items.concat(group.children[0].items);
+      group.children = [];
+    } else group.children.sort(sort);
+  }
   return roots.sort(sort);
 });
 const duplicates = computed(() => {

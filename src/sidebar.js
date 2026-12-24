@@ -223,22 +223,26 @@ export function createSidebar() {
         const details = document.createElement("details");
         details.open = searching;
         details.append(summaryFor(group.label, total));
-        const subgroups = document.createElement("div");
-        subgroups.className = "source-subgroups";
-        for (const child of children) {
-          const leaf = document.createElement("div");
-          leaf.className = "source-subgroup";
-          leaf.dataset.category = child.id;
-          const leafDetails = document.createElement("details");
-          leafDetails.open = searching;
-          leafDetails.append(
-            summaryFor(child.label, child.items.length, "subgroup-title"),
-            listFor(child.items, visibleKeys),
-          );
-          leaf.append(leafDetails);
-          subgroups.append(leaf);
+        if (children.length === 1) {
+          details.append(listFor(children[0].items, visibleKeys));
+        } else {
+          const subgroups = document.createElement("div");
+          subgroups.className = "source-subgroups";
+          for (const child of children) {
+            const leaf = document.createElement("div");
+            leaf.className = "source-subgroup";
+            leaf.dataset.category = child.id;
+            const leafDetails = document.createElement("details");
+            leafDetails.open = searching;
+            leafDetails.append(
+              summaryFor(child.label, child.items.length, "subgroup-title"),
+              listFor(child.items, visibleKeys),
+            );
+            leaf.append(leafDetails);
+            subgroups.append(leaf);
+          }
+          details.append(subgroups);
         }
-        details.append(subgroups);
         section.append(details);
         fragment.append(section);
       } else {

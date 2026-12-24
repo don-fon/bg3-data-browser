@@ -17,6 +17,29 @@ const title = (n) =>
     .replace(/[（(](近战|远程|重击|暴击|反应)[）)]/g, "")
     .replace(/(?:重击)?[:：]反应$/, "")
     .trim();
+// Resolve labels within a single branch and slot, independently of the
+// representative chosen for the whole catalog family.
+function optionSuffix(row, peers) {
+  if (peers.length === 1) return "";
+  const base = peers.find(x =>
+    peers.every(y => y === x || y.id.startsWith(x.id + "_")),
+  );
+  if (base) return row === base ? "基础" : row.id.slice(base.id.length + 1);
+  const numbered = row.id.match(/^(.*_)(\d+)$/);
+  if (numbered && peers.every(x => x.id.match(/^(.*_)\d+$/)?.[1] === numbered[1]))
+    return numbered[2];
+  if (new Set(peers.map(x => x.n)).size === peers.length)
+    return row.n;
+  // Some PAK IDs differ only by trailing whitespace. Preserve both IDs
+  // without presenting visually identical buttons.
+  if (new Set(peers.map(x => x.id.trim())).size < peers.length)
+    return "定义 " + (peers.indexOf(row) + 1);
+  const prefix = row.id.split("_");
+  while (prefix.length && !peers.every(x => x.id.startsWith(prefix.join("_") + "_")))
+    prefix.pop();
+  return prefix.length ? row.id.slice(prefix.join("_").length + 1) : row.id;
+}
+
 const dice = (s) =>
   [
     ...(s || "").matchAll(/\bDealDamage\(\s*(\d+d\d+(?:\+\d+)?)\s*,\s*(\w+)/g),
@@ -258,6 +281,13 @@ export function groupVariants(rows, idx, report = []) {
         const sub = namedChoice(r.n, container?.n) || sources.get(r.id);
         if (sub && !r.container) parts.push(sub);
         const element = !sub && r.id.split("_").find((k) => damageTypes[k]);
+        if (!sub && !element && r.t === "状态") {
+          const types = Object.keys(damageTypes);
+          const typeFor = x => types.find(t => x.id.split("_").includes(t.toUpperCase()));
+          const typesInGroup = new Set(members.map(typeFor));
+          if (!typesInGroup.has(undefined) && typesInGroup.size > 1)
+            parts.push(damageTypes[typeFor(r)]);
+        }
         if (element && members.some((x) => !x.id.split("_").includes(element)))
           parts.push(damageTypes[element]);
         if (
@@ -291,14 +321,7 @@ export function groupVariants(rows, idx, report = []) {
       const dup = variants.filter(
         (x) => x.branch === branch && x.label === v.label,
       );
-      const suffix =
-        dup.length === 1
-          ? ""
-          : r.id === main.id
-            ? "基础"
-            : r.id.startsWith(main.id + "_")
-              ? r.id.slice(main.id.length + 1)
-              : r.id;
+      const suffix = optionSuffix(r, dup.map(x => x.r));
       const choice = branch.includes("反应解锁")
         ? "定义 " + (r.id.match(/_(\d+)$/)?.[1] || "1")
         : [v.label, suffix].filter(Boolean).join(" · ") ||

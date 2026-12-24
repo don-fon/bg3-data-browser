@@ -52,20 +52,14 @@ export function reviewGeneral(rows, routes, independent, mode) {
     )
       continue;
     const paths = pathsFor(x, rows, routes);
-    const ids = destinations(paths, rows);
-    if (
-      ids.size &&
-      new Set([...ids].map((id) => rows[id].variant?.[1] || rows[id].n))
-        .size === 1
-    ) {
-      if (
-        paths.some(
-          (p) => rows[p[0]].path[0] === "通用" && !independent.has(p[0]),
-        )
-      )
-        continue;
-      x.statusPaths = paths;
-    }
+    // Multiple unrelated granting pages are all valid search destinations.
+    if (paths.length) x.statusPaths = paths;
+  }
+  // Exact-ID hits render the variant itself, not the family representative.
+  // Keep its category consistent with the page shown when browsing.
+  for (const x of general()) {
+    const main = rows[family(x)];
+    if (main.path[0] !== "通用" && !owners(main)) x.path = main.path;
   }
   const pages = new Map();
   for (const x of general()) {

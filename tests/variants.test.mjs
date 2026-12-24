@@ -16,6 +16,18 @@ for (const mode of ["honour", "standard"])
         readFileSync(".stats-cache/status-relations-" + mode + ".json", "utf8"),
       );
       const group = (id) => family(id) || id;
+      const elements = byId
+        .get("ELEMENTAL_WEAPON_ACID")[17]
+        .map((id) => byId.get(id)[16]);
+      assert.equal(new Set(elements.map((v) => v[2])).size, 5);
+      for (const branch of new Set(elements.map((v) => v[2]))) {
+        assert.deepEqual(
+          elements.filter((v) => v[2] === branch).map((v) => v[3]),
+          ["基础", "2"],
+        );
+      }
+      for (const x of rows.filter((x) => x[16]))
+        assert.ok(!x[16][3].includes(x[0]), x[0]);
       const captured = byId.get("ENSNARING_STRIKE");
       assert.deepEqual(
         captured[17].map((id) => byId.get(id)[16][3]),

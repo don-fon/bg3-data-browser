@@ -31,6 +31,59 @@ test("each definition exposes only its own variants and direct grants", async ()
           .click();
       if (mode === "standard")
         await page.setViewportSize({ width: 375, height: 780 });
+      const search = page.getByRole("searchbox");
+      await open("Throw_Throw");
+      await selected("Throw_Throw");
+      const general = page.locator(".category").filter({
+        has: page.locator('.group-heading span:text-is("通用")'),
+      });
+      await page.locator('.group-heading span:text-is("通用")').click();
+      await page.locator('.results [title="Throw_Throw"]').waitFor();
+      assert.equal(await general.locator(".nested").count(), 0);
+      await search.fill("Shout_Dash_BonusAction");
+      for (const owner of ["Shout_ExpeditiousRetreat", "TotemSpirit_Eagle"]) {
+        await page.locator('.results [title="' + owner + '"]').click();
+        await selected("Shout_Dash_BonusAction");
+        assert.ok(
+          page
+            .url()
+            .includes("id=" + owner + "&ability=Shout_Dash_BonusAction"),
+        );
+      }
+      assert.equal(
+        await page.locator('.results [title="Shout_Dash_BonusAction"]').count(),
+        0,
+      );
+      await search.fill("Interrupt_Counterspell");
+      await page.locator('.results [title="Interrupt_Counterspell"]').click();
+      await selected("Interrupt_Counterspell");
+      assert.equal(
+        await page
+          .locator(".group-heading")
+          .filter({ hasText: "通用" })
+          .count(),
+        0,
+      );
+      await search.fill("");
+      await open("ELEMENTAL_WEAPON_ACID");
+      await selected("ELEMENTAL_WEAPON_ACID");
+      await choose("2");
+      for (const [label, element] of [
+        ["寒冷", "COLD"],
+        ["火焰", "FIRE"],
+        ["雷鸣", "THUNDER"],
+        ["闪电", "LIGHTNING"],
+        ["强酸", "ACID"],
+      ]) {
+        await choose(label);
+        await selected("ELEMENTAL_WEAPON_" + element + "_2");
+        assert.deepEqual(
+          await page
+            .locator('.variants [aria-label="变体"] button')
+            .allTextContents(),
+          ["基础", "2"],
+        );
+      }
       await open("Target_EnsnaringStrike");
       await selected("Target_EnsnaringStrike");
       assert.deepEqual(
@@ -382,7 +435,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await heading("近战武器").click();
     await page.locator('.results [title="UND_SwordInStone"]').waitFor();
     await search.fill("法术 火球术");
-    await heading("3环").waitFor();
+    assert.equal(await heading("3环").count(), 0);
     await page.locator('.results [title="Projectile_Fireball"]').waitFor();
     await search.fill("");
     await page.locator('.results [title="UND_SwordInStone"]').waitFor();
