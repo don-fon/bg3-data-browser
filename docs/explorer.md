@@ -67,6 +67,8 @@ packages/entities/status-sources.mjs 从状态沿实际授予关系反查，经�
 
 例如仇恨灵光的 Shout_AuraOf_Hate 先施加 AURA_OF_HATE，再通过 AuraStatuses 施加 AURA_OF_HATE_BUFF。详情中将两者分别标为「光环」与「范围效果」。
 
+物品、武器和防具在自身描述下方紧接着展示直接相关的技能原文。技能代码仅在技能页展示。已展示的技能（含未选中的标签）不在「相关词条」重复列出，剩余列表为空时隐藏该区域。多个技能按直接引用顺序排列，默认显示首个，切换标签不改变访问记录。点击「查看技能页」进入当前技能并可通过面包屑返回物品。此区域不递归展开技能的下级效果。
+
 物品代码下方默认展开第二张 RootTemplate 表，可独立收起。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。此表只列本模板的上述节点，不展开 ParentTemplateId 指向的父模板。同一 UUID 对应多个文件时按路径分开展示，未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
 
 物品模板还会从 Scripts 下的 Parameter 节点按同一节点的 MapKey 和 Value 读取 ProjectileSpell，并保留模板 UUID、来源文件及偏移。简易毒素通过物品破碎技能或涂层被动施加目标状态。地表蘸取仍在蘸取技能下展示。轰鸣剑的移动与移动法术触发分开保留，轰鸣剑伤害在技能详情切换等级。此前版本的缓存需重新运行 stats:refresh 后才能包含模板参数。

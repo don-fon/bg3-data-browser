@@ -221,7 +221,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       );
       await toggleFields.click();
       assert.equal(await inherited.count(), 0);
-      await page.locator(".code pre .code-id").click();
+      await page.locator(".content > .code-card .code pre .code-id").click();
       await selected("_Poison");
       await page.locator(".code pre .code-id").click();
       await selected("_BaseItem");
@@ -420,15 +420,47 @@ test("each definition exposes only its own variants and direct grants", async ()
         page
           .locator(".choices button")
           .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
+      const preview = page.getByRole("region", { name: "物品技能" });
+      await open("OBJ_PurpleWormPoison");
+      await selected("OBJ_PurpleWormPoison");
+      await page.locator(".description > p + .item-skills").waitFor();
+      assert.equal(await preview.locator("code, .code-card").count(), 0);
+      assert.match(await preview.locator("p").first().innerText(), /涂抹/);
+      assert.equal(await preview.locator(".tabs").count(), 0);
+      await preview.locator(".open-skill").click();
+      await selected("Projectile_Toxin_Destroy_PurpleWorm");
+      assert.equal(await preview.count(), 0);
+      await page.locator('.trail [data-id="OBJ_PurpleWormPoison"]').click();
+      await selected("OBJ_PurpleWormPoison");
+      await open("CRE_BloodOfLathander");
+      await selected("CRE_BloodOfLathander");
+      assert.match(await preview.locator("p").first().innerText(), /光束/);
+      assert.equal(await preview.locator(".tabs button").count(), 2);
+      const passives = [
+        "CRE_LathandersBlessing_Passive",
+        "CRE_LathandersLight_Passive",
+      ];
+      assert.deepEqual(await directIds(), passives);
+      await preview.locator('[title="Target_ConcussiveSmash"]').click();
+      assert.equal(await preview.locator("code, .code-card").count(), 0);
+      assert.match(await preview.locator("p").first().innerText(), /眩晕/);
+      await selected("CRE_BloodOfLathander");
+      assert.deepEqual(await directIds(), passives);
+      await preview.locator(".open-skill").click();
+      await selected("Target_ConcussiveSmash");
+      await page
+        .locator(".code pre")
+        .filter({ hasText: "Target_ConcussiveSmash" })
+        .first()
+        .waitFor();
+      await open("OBJ_Scroll_AcidArrow");
+      await selected("OBJ_Scroll_AcidArrow");
+      await preview.waitFor();
+      assert.equal(await page.locator(".relations").count(), 0);
       await open("OBJ_Antitoxin");
       await selected("OBJ_Antitoxin");
-      assert.deepEqual(await directIds(), [
-        "ANTITOXIN",
-        "Projectile_Potion_Destroy_Antitoxin",
-      ]);
-      await page
-        .locator('.choices [title="Projectile_Potion_Destroy_Antitoxin"]')
-        .click();
+      assert.deepEqual(await directIds(), ["ANTITOXIN"]);
+      await preview.locator(".open-skill").click();
       await selected("Projectile_Potion_Destroy_Antitoxin");
       assert.deepEqual(await directIds(), ["ANTITOXIN"]);
       await open("OBJ_PurpleWormPoison");
@@ -439,10 +471,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("TOXIN_PURPLEWORM");
       await open("DEN_TunnelStaff");
       await selected("DEN_TunnelStaff");
-      assert.deepEqual(await directIds(), [
-        "DEN_TunnelStaff_Passive",
-        "Target_Topple",
-      ]);
+      assert.deepEqual(await directIds(), ["DEN_TunnelStaff_Passive"]);
       await page.locator('.choices [title="DEN_TunnelStaff_Passive"]').click();
       await selected("DEN_TunnelStaff_Passive");
       assert.deepEqual(await directIds(), ["ENSNARING_STRIKE"]);
@@ -896,9 +925,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .waitFor();
     await search.fill("简易毒素");
     await result("Solution_Toxin_Basic").click();
-    await page
-      .locator('.choices [title="Projectile_Toxin_Destroy_Basic"]')
-      .click();
+    await page.locator(".item-skills .open-skill").click();
     await page.locator('.choices [title="ALCH_TOXIN_BASIC_CONDITION"]').click();
     await page
       .locator(".description code")
@@ -943,8 +970,11 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("Phalar Aluve");
     await page.locator('.results [title="UND_SwordInStone"]').click();
     await page
-      .locator('.choices [title="Shout_MAG_Harpers_SingingSword_Container"]')
+      .locator(
+        '.item-skills [title="Shout_MAG_Harpers_SingingSword_Container"]',
+      )
       .click();
+    await page.locator(".item-skills .open-skill").click();
     await page
       .locator('.tabs [title="Shout_MAG_Harpers_SingingSword_Shriek"]')
       .click();

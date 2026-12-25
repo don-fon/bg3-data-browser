@@ -8,6 +8,7 @@ import { searchEntries } from "./search";
 import { graph } from "../../shared/display";
 import EntityIcon from "../../components/EntityIcon.vue";
 import Sources from "./Sources.vue";
+import ItemSkills from "./ItemSkills.vue";
 import Variants from "./Variants.vue";
 import CategoryList from "./CategoryList.vue";
 import CodeViewer from "../../components/CodeViewer.vue";
@@ -183,11 +184,19 @@ const containerCode = computed(() => {
       )
     : [];
 });
-const related = computed(() => {
+const direct = computed(() => {
   const row = active.value;
   if (!row) return [];
   return directRelations(index.value, row, hidden.value);
 });
+const itemSkills = computed(() =>
+  active.value && ["物品", "武器", "防具"].includes(active.value.t)
+    ? direct.value.filter((x) => x.t === "技能")
+    : [],
+);
+const related = computed(() =>
+  direct.value.filter((entry) => !itemSkills.value.includes(entry)),
+);
 function openEntry(x: Entry, variant = false) {
   const context = item.value;
   const action = variant ? "variant" : "open";
@@ -380,6 +389,12 @@ const parents = computed(() =>
           <section class="description">
             <code>{{ active.id }}</code>
             <p v-for="line of active.desc">{{ line }}</p>
+            <ItemSkills
+              v-if="itemSkills.length"
+              :key="mode + active.id"
+              :skills="itemSkills"
+              @open="openEntry"
+            />
             <div class="actions" v-if="active.graph.length">
               <a v-for="[key, name] of active.graph" :href="graph(mode, key)"
                 >联动图 · {{ name }} ↗</a
