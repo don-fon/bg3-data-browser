@@ -1,3 +1,5 @@
+import { isStrictOrProportionalWeaponDamage } from "../packages/damage/match.js";
+export { isStrictOrProportionalWeaponDamage };
 import { unavailable } from "./unavailable.mjs";
 import { stats } from "./local-stats.mjs";
 
@@ -85,11 +87,6 @@ export function damageAmounts(id) {
 }
 
 // 只把“伤害值严格等于主手武器”或“主手武器按比例缩放”的调用视为没有额外伤害机制
-export function isStrictOrProportionalWeaponDamage(amount) {
-  if (!/\b(?:MainMeleeWeapon|MainRangedWeapon|MainWeapon)\b/.test(amount)) return false;
-  return !/[+-]/.test(amount);
-}
-
 export function isDifferentDamageMechanism(id) {
   if (unavailable.has(id) || WEAPON_SKILL_EXCLUSIONS.has(id)) return false;
   if (WEAPON_SKILL_EXCEPTIONS.has(id)) return true;

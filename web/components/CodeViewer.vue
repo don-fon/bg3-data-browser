@@ -22,6 +22,14 @@ const hasDamage = computed(() =>
     block.fields.some((field) => field.parts.some((part) => part.hit)),
   ),
 );
+const visibleLinks = computed(() => {
+  const keys = new Set(
+    visibleBlocks.value.flatMap((b) =>
+      b.fields.flatMap((f) => f.parts.flatMap((p) => p.keys)),
+    ),
+  );
+  return props.entry.graph.filter(([key]) => keys.has(key));
+});
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
   if (id !== props.entry.id) return emit("select", id);
@@ -57,7 +65,7 @@ watch(
   >
     <slot />
     <div class="actions" v-if="hasDamage">
-      <a v-for="[key, name] in entry.graph" :key="key" :href="graph(mode, key)"
+      <a v-for="[key, name] in visibleLinks" :key="key" :href="graph(mode, key)"
         >联动图 · {{ name }} ↗</a
       >
       <a v-if="!entry.graph.length" :href="graph(mode)">联动图总览 ↗</a>

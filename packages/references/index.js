@@ -1,6 +1,6 @@
 import generalOrigins from "../../evidence-roll/general-origins.json" with {type:"json"};
 import extraSources from "../../evidence-roll/status-origins.json" with {type:"json"};
-import { entryId, recordLines } from "../stats/store.js";
+import { effectiveTemplates, entryId, recordLines } from "../stats/store.js";
 
 export const isItem = (entry) =>
   /\/(Weapon|Armor|Object)\.txt › /.test(entry.inheritanceChain()[0]);
@@ -246,11 +246,14 @@ export function referenceIndex(store, honour) {
     }
     if (isItem(entry)) {
       const record = store.record(entry.inheritanceChain()[0]);
+      const active = effectiveTemplates(record.templates ?? [], entry.RootTemplate);
+      const granted = (t) => t.uuid === entry.RootTemplate &&
+        (!active.length || active.some((source) => source.path === t.path));
       for (const template of record.templateSkills ?? [])
-        if (template.uuid === entry.RootTemplate)
+        if (granted(template))
           link(id, template.skill, "RootTemplate", "grant", template);
       for (const template of record.templateStatuses ?? [])
-        if (template.uuid === entry.RootTemplate)
+        if (granted(template))
           link(id, template.status, "RootTemplate", "grant", template);
     }
   }

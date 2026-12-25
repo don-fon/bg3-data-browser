@@ -1,4 +1,4 @@
-import batchRiders from "./batch-riders.json";
+import { statusRiders, visibleEntry } from "./rules.js";
 import { openEntryDetails } from "./entry-details.js";
 import sourceCatalog from "./source-categories.json";
 import sources from "./sources.json";
@@ -52,7 +52,6 @@ function makeItem(key, name, scopes, node, groupLabel, formula, alias) {
 }
 
 function buildCatalog(honour, graph) {
-  const mode = honour ? "honour" : "standard";
   const roots = [];
   const leaves = new Map();
   for (const group of categoryGroups) {
@@ -81,7 +80,7 @@ function buildCatalog(honour, graph) {
     const category = categoryByKey[key] ?? "other";
     const leaf = leaves.get(category);
     if (!leaf) return;
-    const mapped = sourceNames[key] ?? name;
+    const mapped = visibleEntry(key, honour)?.names ?? sourceNames[key] ?? name;
     const displayNames = Array.isArray(mapped) ? mapped : [mapped];
     const groupLabel = leaf.parentLabel
       ? leaf.parentLabel + " " + leaf.label
@@ -131,9 +130,7 @@ function buildCatalog(honour, graph) {
       }
     }
   }
-  for (const rider of batchRiders) {
-    if (rider.node !== "status") continue;
-    if (!rider.modes.includes(mode)) continue;
+  for (const rider of statusRiders(honour)) {
     add(rider.key, rider.label, new Set(), null, "");
   }
   return roots.filter((group) =>

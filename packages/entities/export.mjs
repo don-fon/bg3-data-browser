@@ -4,6 +4,7 @@ import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import { entryId } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { getGraph } from "../damage/rules.js";
+import { damageProof } from "../damage/match.js";
 import details from "../../src/entry-details.json" with { type: "json" };
 import { collectGroups } from "../../src/localized-groups.js";
 import riders from "../../src/batch-riders.json" with { type: "json" };
@@ -25,6 +26,8 @@ const { origins } = read("evidence-roll/status-origins.json");
 const unconfirmed = new Set([
   "DIPPED_POISON",
   "POISON_PURPLE_WORM_DIPPED",
+  "POISON_WYVERN",
+  "POISON_WYVERN_DIPPED",
   "POISON_SERPENT_VENOM_DIPPED",
   "MAG_CQC_ARCANE_CHARGE",
 ]);
@@ -70,11 +73,14 @@ for (const honour of [false, true]) {
   const graph = getGraph(honour);
   const labels = new Map();
   for (const [node, { groups }] of graph.nodes)
-    for (const [, items] of groups)
-      for (const [key, name] of items) labels.set(key, { name, node });
+    for (const [formula, items] of groups)
+      for (const [key, name] of items) {
+        if (!labels.has(key)) labels.set(key, { name, node, formulas: [] });
+        labels.get(key).formulas.push(formula);
+      }
   for (const r of riders)
     if (r.node === "status" && r.modes.includes(mode))
-      labels.set(r.key, { name: r.label, node: "" });
+      labels.set(r.key, { name: r.label, node: "", formulas: ["status"] });
   for (const [key] of labels) {
     const steps = details.traces[mode][key];
     const names = cat.names[key] ?? [];
@@ -166,7 +172,9 @@ for (const honour of [false, true]) {
     )
       seeds.add(id);
   }
+  const routes = applyVisibility(rows, idx, seeds, unavailable, technical);
   const graphIcons = {};
+  const graphLinks = [];
   for (const [key, { keys, id }] of Object.entries(links)) {
     const meta = labels.get(key);
     const steps = details.traces[mode][key];
@@ -202,21 +210,45 @@ for (const honour of [false, true]) {
             (primaryIds.has(k) || linked.has(k)) &&
             steps.some((s) => entryId(s.path) === k && s.stage !== "link"))),
     );
-    for (const k of targets) (rows[k].graph ??= []).push([key, meta.name]);
-    const candidates = [named, id, ...keys].filter((k) => rows[k]);
+    // A named item or tooltip in the trace does not prove that its damage
+    // can run. Technical steps may still implement a visible player's skill.
+    const proofs = targets.filter(k => routes.has(k)).map(k =>
+      [k, damageProof(idx.get(k), steps, meta.formulas)]);
+    if (!proofs.some(([, proof]) => proof.length)) continue;
+    const candidates = [named, id, ...keys].filter(k => rows[k]?.v);
+    if (!candidates.length) continue;
+    const excluded = keys.filter(k => !routes.has(k));
+    const hiddenNames = new Set(excluded.map(k => rows[k]?.n));
+    const names = cat.names[key]?.filter(name =>
+      !hiddenNames.has(name) || candidates.some(k => rows[k].n === name));
+    graphLinks.push({ key, name: meta.name, proofs });
     graphIcons[key] = {
-      id,
+      id: rows[id]?.v ? id : candidates[0],
+      excluded,
+      names: names && names.length !== cat.names[key].length
+        ? (names.length ? names : [rows[candidates[0]].n]) : undefined,
+      visibleIds: [...new Set(candidates)],
       icon: candidates.map((k) => icons[rows[k].icon]).find(Boolean),
       variants: Object.fromEntries(
-        keys.filter((k) => rows[k]?.icon).map((k) => [k, icons[rows[k].icon]]),
+        candidates.filter((k) => rows[k].icon).map((k) => [k, icons[rows[k].icon]]),
       ),
     };
+  }
+  // Disambiguate only against damage entries available in this rule set.
+  for (const { key, name, proofs } of graphLinks) {
+    const base = name.replace(/·后续伤害$/u, "");
+    const unique = base !== name && !graphLinks.some(other =>
+      other.key !== key && (other.name.split("·")[0] === base ||
+        (graphIcons[other.key].names ?? cat.names[other.key])?.includes(base)));
+    const label = unique ? base : name;
+    if (unique) graphIcons[key].label = label;
+    for (const [id, proof] of proofs)
+      (rows[id].graph ??= []).push([key, label, proof]);
   }
   for (const row of Object.values(rows)) {
     if (!row.g) continue;
     for (const id of row.g) if (rows[id]) (rows[id].from ??= []).push(row.id);
   }
-  const routes = applyVisibility(rows, idx, seeds, unavailable, technical);
   if (process.argv.includes("--audit")) {
     const evidence = Object.fromEntries(
       [...routes].map(([id, { previous, edge }]) => [

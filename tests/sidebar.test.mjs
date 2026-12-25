@@ -201,7 +201,7 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       (await names("status")).filter((name) => name === "闪电充能").length,
       1,
     );
-    assert.ok((await names("status")).includes("强力魔法"));
+    assert.ok(!(await names("status")).includes("强力魔法"));
     assert.ok((await names("status")).includes("奥术蓄能"));
     assert.ok((await names("general")).includes("主手攻击"));
     const allNames = await page.locator(".source-name").allTextContents();
@@ -236,17 +236,10 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       await page.locator("#entry-code-section").evaluate((el) => el.hidden),
       true,
     );
-    assert.equal(
-      await page.locator("#entry-mechanisms .mechanism-highlight").count(),
-      1,
-    );
-    await page.locator("#entry-mechanisms .mechanism-highlight").click();
-    assert.equal(
-      await page.locator("#entry-details").evaluate((el) => el.open),
-      false,
-    );
-    assert.equal(await page.locator("article.pinned").count(), 1);
-    assert.equal(await page.locator(".source-row.active").count(), 1);
+    // Turn-end status damage has no direct weapon node to highlight.
+    assert.equal(await wyvernRow.getAttribute("data-key"), "batch:ALCH_TOXIN_WYVERN_CONDITION");
+    assert.match(await page.locator("#entry-details").innerText(), /1d8/i);
+    assert.equal(await page.locator("#entry-mechanisms .mechanism-highlight").count(), 0);
     await page.keyboard.press("Escape");
     assert.equal(await wyvernRow.locator(".source-detail").count(), 0);
     await wyvernRow.locator(".source-main").click();
@@ -270,7 +263,7 @@ test("sidebar groups damage sources by final game source in collapsible levels",
     await input.fill("强力魔法");
     assert.deepEqual(
       await page.locator(".source-row .source-name").allTextContents(),
-      ["强力魔法"],
+      [],
     );
     await input.fill("奥术蓄能");
     assert.deepEqual(

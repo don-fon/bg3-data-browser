@@ -11,6 +11,18 @@ const layers = [
 ];
 const layer = (path) => layers.indexOf(path.split(" › ")[1].split("/")[1]);
 
+/** @template {{ uuid: string, path: string }} T
+ * @param {T[]} templates
+ * @param {string} uuid
+ * @returns {T[]}
+ */
+export function effectiveTemplates(templates, uuid) {
+  const matches = templates.filter((t) => t.uuid === uuid);
+  if (matches.length < 2) return matches;
+  const priority = Math.max(...matches.map((t) => layer(t.path)));
+  return matches.filter((t) => layer(t.path) === priority);
+}
+
 export function* recordLines(record, path) {
   const lines = record.code.split(/\r?\n/);
   for (let offset = 0; offset < lines.length; offset++) {

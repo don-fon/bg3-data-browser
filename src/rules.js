@@ -1,1 +1,33 @@
-export * from "../packages/damage/rules.js";
+import mapping from "../.stats-cache/graph-icons.json" with { type: "json" };
+import riders from "./batch-riders.json" with { type: "json" };
+import { getGraph as candidates } from "../packages/damage/rules.js";
+import { entryId } from "./stats-store.js";
+import { graphEntries } from "./stats.js";
+
+export function visibleEntry(key, honour) {
+  return mapping[honour ? "honour" : "standard"][key];
+}
+
+export function getGraph(honour) {
+  return candidates(honour, (key) => !!visibleEntry(key, honour));
+}
+
+export function statusRiders(honour) {
+  return riders
+    .filter((r) => r.node === "status" && visibleEntry(r.key, honour))
+    .map((r) => ({
+      ...r,
+      label: visibleEntry(r.key, honour).label ?? r.label,
+    }));
+}
+
+export function visiblePaths(key, paths, honour) {
+  const entry = visibleEntry(key, honour);
+  return entry ? paths.filter((p) => !entry.excluded.includes(entryId(p))) : [];
+}
+
+export function visibleGraphEntries(key, source, honour) {
+  const entry = visibleEntry(key, honour);
+  if (!entry) throw new Error("No playable damage source: " + key);
+  return graphEntries(key, source, honour, entry.excluded);
+}

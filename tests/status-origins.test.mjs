@@ -45,6 +45,8 @@ for (const mode of ["honour", "standard"])
     for (const id of [
       "DIPPED_POISON",
       "POISON_PURPLE_WORM_DIPPED",
+      "POISON_WYVERN",
+      "POISON_WYVERN_DIPPED",
       "POISON_SERPENT_VENOM_DIPPED",
       "MAG_CQC_ARCANE_CHARGE",
     ])
@@ -52,6 +54,7 @@ for (const mode of ["honour", "standard"])
     for (const id of [
       "ALCH_TOXIN_BASIC_DIPPED",
       "TOXIN_PURPLEWORM_DIPPED",
+      "TOXIN_WYVERN_DIPPED",
       "TOXIN_SERPENTVENOM_DIPPED",
       "MAG_GISH_ARCANE_CHARGE",
     ])

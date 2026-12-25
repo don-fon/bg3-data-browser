@@ -23,9 +23,17 @@
 
 详情中的「引用此条目的来源」只链接到其他独立详情页。先追溯条目所属的物品或能力，再归并到变体系列本体，按目标页去重并排除自引。若当前页面直接授予所选的另一系列效果，则保留该来源，点击返回原施放方式和环位。只因归属路径间接关联的当前页仍排除。例如「武器掉下」的六个环位的「命令术：丢弃」只列一次「命令术」。装备专属版本仍指向各自的装备。具体施加路径保留在代码和关联实现中。
 
+## 联动图可见性
+
+构建时按荣誉、非荣誉分别复用查询页的授予路径和默认可见词条。联动图要求至少一条可达的实际伤害分句，以及一个默认可见的查询入口。技术状态和实际生效的继承字段可作为玩家能力的执行证据，不能仅靠同名物品或人工收录建立入口。主图、状态列表、侧栏、浮窗、反向链接共用此结果，隐藏变体不会随可见变体一起列出。查询页的「包含隐藏内容」仍可查看原始定义。
+
+两种规则均排除旧涂层 DIPPED_POISON、POISON_SERPENT_VENOM_DIPPED、POISON_PURPLE_WORM_DIPPED、POISON_WYVERN_DIPPED，保留对应的 ALCH_TOXIN 后续伤害。奥术蓄能保留 MAG_GISH_ARCANE_CHARGE，移除不可达的 MAG_CQC_ARCANE_CHARGE 变体。按当前规则的可见联动词条判断重名。只有同名来源还存在另一种伤害时，图谱和查询页的反向链接才保留「·后续伤害」。历史图谱键仅供兼容旧链接。静态可达性不保证物品实际投放，也无法判定同 UUID 的多模板在运行时如何覆盖。
+
 ## 联动图链接
 
-词条内的联动图入口与当前可见定义的伤害加粗共用判断，收起的继承字段不计入。存在加粗代码时，按当前规则的伤害证据链展示定向链接，没有对应节点时显示「联动图总览」。顶部导航始终保留。仅提供名称、说明或 TooltipDamageList 的继承父项不自动获得子项的联动图链接。若父项还在该链中实际授予相关效果，仍保留链接。例如「月光蝴蝶」借用「割裂」的提示字段，后者保留自己的「流血」链接。原始继承代码和图谱证据不受影响。
+联动图与查询页共用 packages/damage/match.js 的伤害函数匹配规则。反向引用仅用于确定候选和搜索排序。定向链接还要求当前模式证据链的 damage 阶段命中实际生效的定义路径、字段和行号，且可见分句符合该节点的公式。多个附伤共用字段时按目标 ID 区分分句。收起继承字段后对应链接同步消失。没有图谱候选的普通伤害仍可打开联动图总览。顶部导航始终保留。
+
+例如 Target_Dip 只提供蘸取入口，GROUND 的主手攻击不能证明蘸取火焰。DIPPED_FIRE 的 Boosts 中 WeaponDamage(1d4, Fire) 才能定位该节点。血钱的额外熟练加值段第七、八参数为 true、false，两套规则均归入 DealDamage(ExcludeDamageBonus)。
 
 ## 夺心魔威能
 
@@ -69,7 +77,7 @@ packages/entities/status-sources.mjs 从状态沿实际授予关系反查，经�
 
 物品、武器和防具在自身描述下方紧接着展示直接相关的技能原文。技能代码仅在技能页展示。已展示的技能（含未选中的标签）不在「相关词条」重复列出，剩余列表为空时隐藏该区域。多个技能按直接引用顺序排列，默认显示首个，切换标签不改变访问记录。点击「查看技能页」进入当前技能并可通过面包屑返回物品。此区域不递归展开技能的下级效果。
 
-物品代码下方默认展开第二张 RootTemplate 表，可独立收起。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。此表只列本模板的上述节点，不展开 ParentTemplateId 指向的父模板。同一 UUID 对应多个文件时按路径分开展示，未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
+物品代码下方默认展开第二张 RootTemplate 表，可独立收起。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。此表只列本模板的上述节点，不展开 ParentTemplateId 指向的父模板。同一 UUID 对应多个文件时，物品表与授予关系均取 Stats 层级最高的模板，同层按路径分开展示。翼龙毒素实测显示「浸染翼龙毒素」且命中后目标豁免失败获得状态，符合 SharedDev 的 TOXIN_WYVERN → TOXIN_WYVERN_DIPPED → Toxin_Wyvern_Passive → ALCH_TOXIN_WYVERN_CONDITION（体质 DC 15，继承 ALCH_TOXIN_BASIC_CONDITION 的 TickType=EndTurn，目标回合结束时由 TickFunctors 结算 1d8 毒素）。Shared 的 POISON_WYVERN_DIPPED（3d6）只保留为历史证据。未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
 
 物品模板还会从 Scripts 下的 Parameter 节点按同一节点的 MapKey 和 Value 读取 ProjectileSpell，并保留模板 UUID、来源文件及偏移。简易毒素通过物品破碎技能或涂层被动施加目标状态。地表蘸取仍在蘸取技能下展示。轰鸣剑的移动与移动法术触发分开保留，轰鸣剑伤害在技能详情切换等级。此前版本的缓存需重新运行 stats:refresh 后才能包含模板参数。
 

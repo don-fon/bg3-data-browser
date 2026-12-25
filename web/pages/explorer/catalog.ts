@@ -1,5 +1,6 @@
 import {
   createStats,
+  effectiveTemplates,
   entryId,
   recordLines,
   isHonour,
@@ -16,7 +17,7 @@ type Raw = [
   number,
   string[],
   string[],
-  [string, string][],
+  Entry["graph"],
   string[],
   string,
   string[],
@@ -62,7 +63,7 @@ export interface Entry {
   g: string[];
   templateGrants: string[];
   from: string[];
-  graph: [string, string][];
+  graph: [string, string, string[]][];
   classes: string[];
   uuid: string;
   desc: string[];
@@ -196,8 +197,10 @@ export async function definitions(
     const using = lines.findIndex((r) => /^\s*using\s+"/.test(r.source));
     const parent = paths[position + 1] && entryId(paths[position + 1]);
     const top: { raw: string; link?: string }[] = [];
-    const fields: { name: string; parts: { text: string; hit: boolean }[] }[] =
-      [];
+    const fields: {
+      name: string;
+      parts: { text: string; hit: boolean; keys: string[] }[];
+    }[] = [];
     const seen = new Set<string>();
     lines.forEach((r, i) => {
       if (inherited) {
@@ -215,11 +218,21 @@ export async function definitions(
         top.push({ raw: r.source, link: i === using ? parent : undefined });
       } else {
         const name = r.field;
+        const origin = data.origin(name);
+        const effective = origin?.path === path && origin.line === r.line;
         fields.push({
           name,
-          parts: r
-            .value!.split(";")
-            .map((text: string) => ({ text, hit: isDamageClause(name, text) })),
+          parts: r.value!.split(";").map((text: string, i: number) => {
+            const keys = effective
+              ? entry.graph
+                  .filter(([, , proof]) => proof.includes(name + "#" + i))
+                  .map(([key]) => key)
+              : [];
+            const hit = entry.graph.length
+              ? keys.length > 0
+              : isDamageClause(name, text);
+            return { text, hit, keys };
+          }),
         });
       }
     });
@@ -235,9 +248,10 @@ export async function definitions(
     };
   });
   return {
-    templates: paths
-      .flatMap((path) => records[path].templates || [])
-      .filter((template) => template.uuid === data.RootTemplate)
+    templates: effectiveTemplates(
+      paths.flatMap((path) => records[path].templates || []),
+      data.RootTemplate,
+    )
       .filter((t, i, all) => all.findIndex((x) => x.path === t.path) === i),
     missing: data.missingParent,
     blocks: blocks.filter((b) => !b.inherited || b.count),

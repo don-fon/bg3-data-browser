@@ -6,7 +6,8 @@ import {
   localizedGroups,
   localizedVariantGroups,
 } from "./localized-groups.js";
-import { graphEntries, levelMaps, stats } from "./stats.js";
+import { levelMaps, stats } from "./stats.js";
+import { visibleGraphEntries as graphEntries } from "./rules.js";
 import { entryId, isHonour, recordLines } from "./stats-store.js";
 import { splitVariantTabs } from "./variants.js";
 

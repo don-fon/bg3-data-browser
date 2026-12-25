@@ -73,6 +73,28 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await links.count(), 1);
       await currentCard.locator(".field-toggle").click();
       assert.equal(await links.count(), 0);
+      await open("Target_Dip");
+      await selected("Target_Dip");
+      await currentCard.waitFor();
+      assert.match(await currentCard.innerText(), /GROUND:DealDamage/);
+      assert.equal(await currentCard.locator(".hit").count(), 0);
+      assert.equal(await links.count(), 0);
+      await open("DIPPED_FIRE");
+      await selected("DIPPED_FIRE");
+      await currentCard.waitFor();
+      assert.match(
+        await currentCard.locator(".hit").first().innerText(),
+        /^WeaponDamage\(/,
+      );
+      assert.match(await links.first().getAttribute("href"), /key=Dip$/);
+      await open("Throw_Throw");
+      await selected("Throw_Throw");
+      await currentCard.waitFor();
+      assert.equal(await links.count(), 4);
+      assert.doesNotMatch(
+        (await currentCard.locator(".hit").allTextContents()).join(";"),
+        /GROUND:|MAG_PROJECTILE_SHOES_TECHNICAL/,
+      );
       await open("TotemSpirit_Bear");
       await selected("TotemSpirit_Bear");
       assert.match(await page.locator(".hero small").textContent(), /野蛮人/);
@@ -507,6 +529,13 @@ test("each definition exposes only its own variants and direct grants", async ()
       await preview.locator(".open-skill").click();
       await selected("Projectile_Potion_Destroy_Antitoxin");
       assert.deepEqual(await directIds(), ["ANTITOXIN"]);
+      await open("OBJ_WyvernPoison");
+      await selected("OBJ_WyvernPoison");
+      await template.first().waitFor();
+      assert.equal(await template.count(), 1);
+      assert.doesNotMatch(await template.innerText(), /POISON_WYVERN/);
+      await template.getByRole("button", { name: "TOXIN_WYVERN", exact: true }).click();
+      await selected("TOXIN_WYVERN");
       await open("OBJ_PurpleWormPoison");
       await selected("OBJ_PurpleWormPoison");
       await template

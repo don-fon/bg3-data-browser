@@ -1,3 +1,4 @@
+import { nodePattern } from "../packages/damage/match.js";
 import { referenceIndex } from "../src/stat-references.js";
 import { discoverTexts, trace } from "./trace-stats.mjs";
 import { stats, records } from "./local-stats.mjs";
@@ -49,13 +50,6 @@ function filterModeSeeds(ids, index, standardIndex) {
 }
 const damage =
   /\b(?:DamageBonus|DamageTakenBonus|WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DealDamage)\(/;
-const expected = {
-  attackBonus:
-    /\b(?:WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage)\(/,
-  bonus: /\bDamageBonus\(/,
-  restricted: /\bDealDamage\([^;]*,\s*true,\s*false\)/,
-  terminal: /\bDealDamage\([^;]*true,\s*true\)/,
-};
 const modesAll = ["standard", "honour"];
 const values = (entry) => entry.fieldNames().map((field) => entry.raw(field));
 if (scan) {
@@ -74,7 +68,7 @@ if (scan) {
     if (!modes.length) modes = modesAll;
     const contexts = scopes.filter((item) => !modes.includes(item));
     const paths = unique(ids.flatMap(stats.versions));
-    const pattern = expected[node] ?? /\bDealDamage\(/;
+    const pattern = nodePattern(node);
     let label = title;
     for (const mode of modes) {
       const active = ids

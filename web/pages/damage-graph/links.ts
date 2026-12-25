@@ -4,7 +4,12 @@ function lookup(key: string, honour: boolean) {
   const mode = honour ? "honour" : "standard";
   const byKey = mapping[mode] as unknown as Record<
     string,
-    { id: string; icon?: Sprite; variants: Record<string, Sprite> }
+    {
+      id: string;
+      visibleIds: string[];
+      icon?: Sprite;
+      variants: Record<string, Sprite>;
+    }
   >;
   return { mode, row: byKey[key] };
 }
@@ -25,6 +30,6 @@ export function detailLink(key: string, honour: boolean, variant?: string) {
     .replaceChildren(entryIcon(key, honour, variant));
   document.querySelector<HTMLAnchorElement>("#entry-explorer")!.href = explorer(
     mode,
-    variant || row?.id,
+    variant && row?.visibleIds.includes(variant) ? variant : row?.id,
   );
 }

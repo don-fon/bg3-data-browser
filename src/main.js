@@ -1,6 +1,5 @@
-import batchRiders from "./batch-riders.json";
 import { openEntryDetails } from "./entry-details.js";
-import { getGraph } from "./rules.js";
+import { getGraph, statusRiders, visiblePaths } from "./rules.js";
 import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
 import sourceCatalog from "./source-categories.json";
@@ -199,7 +198,6 @@ function entryLink(key, name, honour) {
 function renderOtherRiders(honour) {
   const panel = document.createElement("div");
   panel.id = "other-riders";
-  const mode = honour ? "honour" : "standard";
   for (const [mechanism, heading] of [["status", "移动、回合与状态"]]) {
     const section = document.createElement("section");
     const title = document.createElement("h2");
@@ -210,8 +208,7 @@ function renderOtherRiders(honour) {
     markers.className = "markers";
     markers.append(badge("any", "any", false));
     links.className = "links";
-    for (const { key, label, modes, node } of batchRiders) {
-      if (node !== mechanism || !modes.includes(mode)) continue;
+    for (const { key, label } of statusRiders(honour)) {
       links.append(entryLink(key, label, honour));
     }
     row.append(markers, links);
@@ -365,7 +362,7 @@ async function render(honour) {
         if (scopedRows)
           for (const scope of mergedContexts) slot.contexts.add(scope);
         a.title = entryItems
-          .flatMap(([entryKey]) => sources[entryKey].paths)
+          .flatMap(([entryKey]) => visiblePaths(entryKey, sources[entryKey].paths, honour))
           .filter((path) => honour || !path.includes("/Honour"))
           .join("\n");
         if (merged)

@@ -151,13 +151,13 @@ function attackRules(honour, context) {
       ["Projectile_MAG_Victory_Longbow_RoaringShot", "天界光箭"],
       ["Zone_Mag_WeaponAction_RazorGale", "剃刀狂风"],
       ["Target_MAG_WeaponAction_MoonlightButterfly", "月光蝴蝶"],
-      ["Target_MAG_WeaponAction_Taxblade", "血钱"],
       ["Target_MAG_WeaponAction_Fleshrend", "血肉分离"],
       ["Target_MAG_WeaponAction_RevitalizingStrike", "再生打击"],
       ["Projectile_MAG_WeaponAction_BlindingShot", "致盲射击"],
       ["Target_MAG_WeaponAction_Syringe", "注射秘药"],
     ];
     const restricted = [
+      ["Target_MAG_WeaponAction_Taxblade", "血钱"],
       ...(honour
         ? [
             ["DivineSmiteLow", "至圣斩·主动1至3环"],
@@ -167,17 +167,15 @@ function attackRules(honour, context) {
     ];
     if (!honour)
       full.push(
-        ...restricted,
         ["Sneak_Attack", "偷袭·反应"],
         ["ForcefulSneak", "追猎手套"],
         ["Divine_Strike", "神圣打击：黯蚀"],
         ["Swarmkeeper", "虫群·攻击"],
       );
     add("full", "source", [["DealDamage(n)", full]]);
-    if (honour)
-      add("restricted", "limit", [
-        ["DealDamage(ExcludeDamageBonus)", restricted],
-      ]);
+    add("restricted", "limit", [
+      ["DealDamage(ExcludeDamageBonus)", restricted],
+    ]);
   } else if (context === "unarmed") {
     add("attack", "source", [
       ["DealDamage(UnarmedDamage)", [["Flurry_of_Blows", "疾风连击·2段"]]],
@@ -373,7 +371,7 @@ function attackRules(honour, context) {
 }
 
 // Each attack channel is a section in the same source and bonus nodes.
-export function getGraph(honour) {
+export function getGraph(honour, include = () => true) {
   const nodes = new Map(),
     edges = new Map(),
     edgeScopes = new Map();
@@ -387,6 +385,12 @@ export function getGraph(honour) {
     "save",
   ]) {
     const attack = attackRules(honour, context);
+    for (const [id, node] of attack.nodes) {
+      node.groups = node.groups
+        .map(([title, items]) => [title, items.filter(([key]) => include(key))])
+        .filter(([, items]) => items.length);
+      if (!node.groups.length) attack.nodes.delete(id);
+    }
     for (const [id, { kind, groups }] of attack.nodes) {
       if (!nodes.has(id))
         nodes.set(id, { kind, groups: [], contexts: new Set() });
@@ -411,6 +415,7 @@ export function getGraph(honour) {
       }
     }
     for (const pair of attack.links) {
+      if (!pair.every(id => attack.nodes.has(id))) continue;
       const key = pair.join(":");
       edges.set(key, pair);
       if (!edgeScopes.has(key)) edgeScopes.set(key, new Set());
