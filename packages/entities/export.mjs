@@ -71,6 +71,34 @@ function useActions(uuid) {
   }
   return actions;
 }
+// Keep instance-only overrides out of the shared Stats record and graph.
+const placed = read(".stats-cache/placed-items.json");
+function addPlacedContainers(compact, rows) {
+  const names = new Set(compact.filter(r => r[5] && r[22][0][1] === "容器").map(r => r[1]));
+  const ids = new Set(Object.keys(rows));
+  for (const [uuid, [label, handle]] of Object.entries(placed)) {
+    const n = clean(label);
+    if (!n || names.has(n)) continue;
+    const template = withInheritance(templates[uuid][0], templates);
+    const chain = [template, ...template.parents];
+    const field = key => chain.find(t => key in t.tree.fields)?.tree.fields[key];
+    const id = field("Name");
+    const statsId = field("Stats");
+    if (!id || ids.has(id) || !rows[statsId] || field("CanBePickedUp") !== "true" ||
+        !useActions(uuid).has("OpenClose")) continue;
+    const icon = [field("Icon"), itemIcons[field("TemplateName")], rows[statsId].icon].find(k => icons[k]);
+    const row = [id, n, clean(texts[handle]), "物品", icon, 1];
+    row[11] = uuid;
+    row[14] = ["物品", "容器"];
+    // Stats is a code reference only, not a source or grant.
+    row[21] = [statsId];
+    row[22] = [["物品", "容器"]];
+    row[23] = template;
+    compact.push(row);
+    names.add(n);
+    ids.add(id);
+  }
+}
 const chunks = new Map();
 const ids = stats.ids.slice().sort();
 for (let i = 0; i < ids.length; i++) {
@@ -359,6 +387,7 @@ for (const honour of [false, true]) {
       definitionPaths(idx.get(id), t, t === "物品" ? useActions(uuid) : undefined),
     ],
   );
+  addPlacedContainers(compact, rows);
   writeFileSync(
     output + "/" + mode + ".js",
     "window.bg3Catalog." + mode + "=" + JSON.stringify(compact) + ";",

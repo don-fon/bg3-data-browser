@@ -120,6 +120,34 @@ def collect(data_dir, scan=False, cache_only=False):
         fields[path] = sorted(item_text[path.rsplit(" › ", 1)[-1]], key=lambda row: (row[0] != "DisplayName", row[1], row[2]))
     handles = {handle for references in fields.values() for _, handle, *_ in references}
     texts = {}
+    # A placed item can override both the name and actions of a shared Stats object.
+    levels = {}
+    level_items = re.compile(r"/Levels/(?:WLD|CRE|INT|SCL|BGO|CTY|CMP|END|BGH|TUT)_(?!.*(?:CIN_|_ART/|Vista))[^/]+/Items/_merged\.lsf$")
+    for package in packages:
+        for path, content in read_package(package, level_items.search):
+            levels[path] = (package.name, content)
+    placed = {}
+    for path, (package, content) in sorted(levels.items()):
+        for obj in parse_templates(content):
+            obj["parent"] = obj["tree"]["fields"].get("TemplateName")
+            obj["origin"] = f"{package} › {path}"
+            if not obj["parent"] or not obj["name"] or obj["name"].startswith(("CINE_", "DEBUG_", "TEST_")):
+                continue
+            picked = inherited(obj, "CanBePickedUp")
+            if not picked or picked[0] != b"\x01":
+                continue
+            source, seen = obj, set()
+            while source and source["uuid"] not in seen and "OnUsePeaceActions" not in source["groups"]:
+                seen.add(source["uuid"])
+                source = templates_by_uuid.get(source["parent"])
+            if not source or not any(a["fields"].get("ActionType") == "1"
+                for g in source["tree"]["children"] if g["name"] == "OnUsePeaceActions" for a in g["children"]):
+                continue
+            display = inherited(obj, "DisplayName")
+            handle = display and re.search(rb"h[a-f0-9g]{36}", display[0])
+            if handle:
+                handles.add(handle[0].decode())
+                placed[obj["uuid"]] = (obj, handle[0].decode())
     chinese = data_dir / "Localization/Chinese/Chinese.pak"
     for _, content in read_package(chinese, lambda name: name == "Localization/Chinese/chinese.loca"):
         magic, count, offset = struct.unpack_from("<4sII", content)
@@ -153,7 +181,15 @@ def collect(data_dir, scan=False, cache_only=False):
     # Include parents without Stats records. Keep the explorer index separate
     # from the direct grant evidence used by the damage graph.
     template_index = {}
-    pending = set(item_uuid.values())
+    candidates = {}
+    for uid, (obj, handle) in placed.items():
+        name = texts.get(handle)
+        if not name or uid in all_templates_by_uuid:
+            continue
+        all_templates_by_uuid[uid] = [obj]
+        candidates[uid] = [name, handle]
+    (cache / "placed-items.json").write_text(json.dumps(candidates, ensure_ascii=False), encoding="utf8")
+    pending = set(item_uuid.values()) | set(candidates)
     while pending:
         uid = pending.pop()
         if uid in template_index:
@@ -163,6 +199,9 @@ def collect(data_dir, scan=False, cache_only=False):
             tree = t["tree"]
             props = dict(tree["fields"])
             for key, raw in t["fields"].items():
+                if key == "CanBePickedUp":
+                    props[key] = "true" if raw == b"\x01" else "false"
+                    continue
                 handle = re.search(rb"h[a-f0-9g]{36}", raw)
                 props[key] = handle[0].decode() if handle else raw.rstrip(b"\0").decode("utf8", "replace")
             groups = list(tree["children"])

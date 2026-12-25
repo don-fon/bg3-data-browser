@@ -139,13 +139,14 @@ watch(
           </div>
         </section>
       </template>
-      <details
+      <component
+        :is="entry.placed ? 'section' : 'details'"
         v-for="template in result.templates"
         :key="template.path"
-        open
+        :open="entry.placed ? undefined : true"
         class="root-template"
       >
-        <summary class="reference-row">
+        <summary v-if="!entry.placed" class="reference-row">
           <span>RootTemplate</span><span>{{ template.uuid }}</span>
         </summary>
         <header>
@@ -163,14 +164,13 @@ watch(
           :aria-expanded="openTemplates.has(template.path)"
           @click="toggleTemplate(template.path)"
         >
-          <span>ParentTemplateId</span><span>{{ template.parentId }}</span>
+          <span>{{ entry.placed ? "TemplateName" : "ParentTemplateId" }}</span><span>{{ template.parentId }}</span>
         </button>
         <div
           v-else-if="template.parentId !== undefined"
           class="reference-row parent-row static"
         >
-          <span>ParentTemplateId</span
-          ><span>{{ template.parentId || '""' }}</span>
+          <span>{{ entry.placed ? "TemplateName" : "ParentTemplateId" }}</span><span>{{ template.parentId || '""' }}</span>
         </div>
         <template v-if="openTemplates.has(template.path)">
           <section
@@ -189,7 +189,7 @@ watch(
           </section>
         </template>
         <p v-if="template.warning">{{ template.warning }}</p>
-      </details>
+      </component>
     </div>
   </template>
 </template>

@@ -31,6 +31,7 @@ type Raw = [
   Entry["references"],
   string[],
   string[][],
+  RootTemplate?,
 ];
 export type TemplateNode = {
   name: string;
@@ -73,6 +74,7 @@ export interface Entry {
   desc: string[];
   container: boolean;
   paths: string[][];
+  placed?: RootTemplate;
   directoryKey: string;
   owners: string[][];
   origin: [string, string, string] | null;
@@ -133,6 +135,7 @@ export async function catalog(mode: string) {
     references,
     templateGrants,
     paths,
+    placed,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -151,6 +154,7 @@ export async function catalog(mode: string) {
       desc: desc || [],
       container,
       paths,
+      placed,
       // Upcasts share an entry. Other distinct classifications need their own
       // entry even when the detail view can switch between these variants.
       directoryKey: v
@@ -173,6 +177,13 @@ export async function definitions(
   index: Map<string, Entry>,
   honour: boolean,
 ) {
+  if (entry.placed) {
+    const { TemplateName: parentId, ...fields } = entry.placed.tree.fields;
+    return {
+      templates: [{ ...entry.placed, parentId, tree: { ...entry.placed.tree, fields } }],
+      blocks: [], missing: undefined, inheritedCount: 0,
+    };
+  }
   const records: Records = {};
   const seen = new Set<string>();
   async function read(id: string) {

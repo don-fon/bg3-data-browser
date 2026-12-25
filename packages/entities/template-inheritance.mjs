@@ -10,10 +10,11 @@ export function withInheritance(root, index) {
     "MapKey",
     "Name",
     "ParentTemplateId",
+    "TemplateName",
   ]);
   const groups = new Set(tree.children.map((c) => c.name));
   const parents = [];
-  let id = tree.fields.ParentTemplateId;
+  let id = tree.fields.TemplateName || tree.fields.ParentTemplateId;
   let count = 0;
   let warning = "";
   while (id && id !== "00000000-0000-0000-0000-000000000000") {

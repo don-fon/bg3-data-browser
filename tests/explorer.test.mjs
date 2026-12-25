@@ -136,6 +136,17 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.results [title="Interrupt_CounterSpell_MindFlayer"] .unusual').waitFor();
       assert.equal(await page.locator(".hero .unusual").count(), 0);
       await search.fill("");
+      await search.fill("毛绒熊");
+      await page.locator('.results [title="S_HAG_TeddyBear"]').click();
+      await selected("S_HAG_TeddyBear");
+      assert.equal(await page.locator('[aria-label="来源与派生"]').count(), 0);
+      await page.locator("section.root-template > table").waitFor();
+      assert.equal(await page.locator(".root-template > summary").count(), 0);
+      await page.locator(".root-template .action-info").filter({hasText: "OpenClose"}).waitFor();
+      await page.locator(".root-template button.parent-row").click();
+      await page.locator(".parent-template .code-id").filter({hasText: "Toy_TeddyBear_Clean"}).click();
+      await selected("Toy_TeddyBear_Clean");
+      await search.fill("");
       await open("OBJ_PurpleWormPoison");
       await selected("OBJ_PurpleWormPoison");
       const toggleFields = page.locator(

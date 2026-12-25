@@ -18,6 +18,25 @@ for (const mode of ["honour", "standard"]) {
         assert.ok(path.length <= 3 && path.every(Boolean), row[0]);
       }
     }
+    const placed = rows.filter(r => r[23]);
+    assert.equal(new Set(placed.map(r => r[1])).size, placed.length);
+    const byId = new Map(rows.map(r => [r[0], r]));
+    for (const row of placed) {
+      const statsId = [row[23], ...row[23].parents]
+        .find(t => t.tree.fields.Stats)?.tree.fields.Stats;
+      assert.ok(byId.has(statsId), row[0]);
+      assert.deepEqual(row[21], [statsId], row[0]);
+      assert.ok(!row[8]?.includes(statsId), row[0]);
+      assert.ok(!byId.get(statsId)[7]?.includes(row[0]), row[0]);
+      const chain = [row[23], ...row[23].parents];
+      assert.ok(chain.some(p => p.tree.fields.CanBePickedUp === "true"));
+      assert.ok(chain.some(p => p.tree.children.some(g =>
+        g.name === "OnUsePeaceActions" && g.children.some(a => a.fields.ActionType === "1"))));
+      assert.match(row[23].path, /Levels\/.+\/Items\/_merged\.lsf$/);
+    }
+    assert.ok(placed.some(r => r[1] === "一桶鱼" && r[21][0] === "OBJ_Bucket"));
+    assert.ok(placed.some(r => r[0] === "S_HAG_TeddyBear" && r[21][0] === "Toy_TeddyBear_Clean"));
+    assert.deepEqual(byId.get("S_FOR_HoleBook")[21], ["OBJ_Book"]);
     const groups = new Set(
       rows.flatMap((row) => row[22].map((path) => JSON.stringify(path))),
     );
@@ -40,6 +59,10 @@ for (const mode of ["honour", "standard"]) {
       ["CONS_DRINK_Water", "物品", "投掷物"],
       ["BGO_Spoiled_Cabbage", "物品", "其他"],
       ["OBJ_Candle", "物品", "其他"],
+      ["OBJ_Bag", "物品", "容器"],
+      ["S_HAG_TeddyBear", "物品", "容器"],
+      ["Toy_TeddyBear_Clean", "物品", "其他"],
+      ["OBJ_Bucket", "物品", "其他"],
       ["OBJ_Wall_Of_Stone", "物品", "卷轴"],
       ["OBJ_Scroll_AcidArrow", "物品", "卷轴"],
       ["BOOK_Alchemy_AlchemySimplePoison", "物品", "读物", "配方"],

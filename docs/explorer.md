@@ -16,6 +16,10 @@
 | Interrupt | InterruptContext |
 | Status | StatusType |
 
+容器补充收录关卡物品。刷新 Stats 时从 Mods/*/Levels/*/Items/_merged.lsf 沿 TemplateName → ParentTemplateId 查找有效 CanBePickedUp 和 OnUsePeaceActions，要求可拾取且有 OpenClose（1）。扫描范围见 extract-details.py 的 level_items。静态筛选不保证每条剧情路线均可获得。同名优先已有容器，否则保留一个代表实例。关卡实例直接展示表头和字段，不设外层展开按钮。可展开 TemplateName 查看父级，点击 Stats 打开对应定义。关卡实例直接指定或继承的 Stats 仅用于代码跳转，不生成来源或派生关系。更新需刷新 Stats 生成 placed-items.json。
+
+毛绒熊 S_HAG_TeddyBear（0e4de985-41ac-4f39-ae7d-18ac41e6860a）在 Gustav.pak › Mods/Gustav/Levels/WLD_Main_A/Items/_merged.lsf 单独声明 OpenClose，引用 LOOT_GEN_Toy_TeddyBear_A_Clean（1ac45157-d063-4314-8832-c50062a885dd），共用 Toy_TeddyBear_Clean。扫描 Shared、Gustav、GustavX 的关卡 Items，28 个同名实例中仅此一个带 OpenClose。一桶鱼由 DEC_HAR_Bucket_Fish_A 定义动作，Stats 为 OBJ_Bucket。小袋子已有 OBJ_Bag。
+
 在侧栏悬停子分类或用键盘聚焦时显示分类依据，包含上级条件及当前字段、取值或兜底规则。浏览时折叠的唯一子类沿用完整路径的依据，检索时逐层显示。按 Esc、移开指针或滚动可关闭提示。
 
 多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段仅为中英文名称、Stats ID、描述。
