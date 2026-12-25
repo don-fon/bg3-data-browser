@@ -1,7 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { stats } from "../../evidence-roll/local-stats.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
-import actionTypes from "../../web/pages/explorer/action-types.json" with { type: "json" };
 import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { getGraph } from "../damage/rules.js";
@@ -20,7 +19,7 @@ import { reviewGeneral } from "./general-review.mjs";
 import { statusReferences } from "./status-references.mjs";
 import { groupStatuses } from "./status-sources.mjs";
 import { groupItemSkills } from "./item-skills.mjs";
-import { exportItems } from "./item-templates.mjs";
+import { exportItems, templateFacts } from "./item-templates.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
 import { category } from "./categories.mjs";
 import { applyVisibility } from "./visibility.mjs";
@@ -56,21 +55,15 @@ const technical =
 const graphData = {};
 import { withInheritance } from "./template-inheritance.mjs";
 const templates = read(".stats-cache/templates.json");
-function useActions(uuid) {
-  const actions = new Set();
+function objectPaths(entry, uuid, rows) {
+  const use = new Set();
+  let explosive = false;
   for (const root of effectiveTemplates(templates[uuid] ?? [], uuid)) {
-    const template = withInheritance(root, templates);
-    for (const { tree } of [template, ...template.parents]) {
-      for (const group of tree.children) {
-        if (group.name !== "OnUsePeaceActions") continue;
-        for (const action of group.children) {
-          const name = actionTypes[action.fields.ActionType];
-          if (name) actions.add(name);
-        }
-      }
-    }
+    const facts = templateFacts(withInheritance(root, templates), rows);
+    for (const action of facts.use) use.add(action);
+    explosive ||= facts.explosive;
   }
-  return actions;
+  return definitionPaths(entry, "物品", use, false, explosive);
 }
 const chunks = new Map();
 const ids = stats.ids.slice().sort();
@@ -357,7 +350,7 @@ for (const honour of [false, true]) {
         ]),
       rows[id].references,
       rows[id].templateGrants,
-      definitionPaths(idx.get(id), t, t === "物品" ? useActions(uuid) : undefined),
+      t === "物品" ? objectPaths(idx.get(id), uuid, rows) : definitionPaths(idx.get(id), t),
     ],
   );
 

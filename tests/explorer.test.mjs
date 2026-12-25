@@ -120,6 +120,13 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(await basis.innerText(), /Weapon Group = SimpleMeleeWeapon[\s\S]*Proficiency Group.*Quarterstaffs/);
       await club.press("Escape");
       await basis.waitFor({ state: "hidden" });
+      await search.fill("GRN_StrangeLoot_B");
+      await page.locator('.results [title="GRN_StrangeLoot_B"]').waitFor();
+      const explosives = page.locator(".group-heading").filter({ hasText: "爆炸物" });
+      await explosives.hover();
+      await basis.waitFor();
+      assert.match(await basis.innerText(), /ProjectileSpell.*ExplosionProjectile.*ItemProjectileSpell.*ConstellationConfigName = Grenade/);
+      await explosives.press("Escape");
       await search.fill("Shout_Dash_BonusAction");
       await page.locator('.results [title="Shout_Dash_BonusAction"]').click();
       await selected("Shout_Dash_BonusAction");
@@ -556,6 +563,9 @@ test("each definition exposes only its own variants and direct grants", async ()
           .locator(".choices button")
           .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
       const preview = page.getByRole("region", { name: "物品技能" });
+      await open("template:0177208c-b7f1-4bac-8238-4a67686b9f9e");
+      await selected("CONT_Barrel_Alcohol_A_002");
+      assert.equal(await page.locator("summary").filter({ hasText: "脚本参数" }).count(), 0);
       await open("template:10b6acda-aa4e-46b1-aa9a-e45ab914a28d");
       await selected("GRN_StrangeLoot_B");
       await preview.locator('[title="Projectile_VacuumBulb"]').waitFor();

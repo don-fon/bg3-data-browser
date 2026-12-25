@@ -97,8 +97,7 @@ const itemMatchers = {
   卷轴: ({ parents }) => parents.includes("_MagicScroll"),
   魔杖: ({ parents }) => parents.includes("_Wand"),
   箭矢: ({ e }) => e?.ItemUseType === "Arrow",
-  投掷物: ({ e, use }) =>
-    ["Grenade", "Throwable"].includes(e?.ItemUseType) || use.has("Throw"),
+  爆炸物: ({ explosive }) => explosive,
   读物: ({ use }) => use.has("Book"),
   炼金材料: ({ parents, tags }) =>
     parents.some((id) => /^(?:_Ingredient$|_Alchemy_|BASE_ALCH_)/.test(id)) ||
@@ -110,9 +109,9 @@ const itemMatchers = {
 };
 export const itemOrder = Object.keys(itemMatchers);
 
-function objectGroup(e, use, pickable) {
+function objectGroup(e, use, pickable, explosive) {
   const context = {
-    e, use, pickable,
+    e, use, pickable, explosive,
     parents: e?.inheritanceChain().map(entryId) ?? [],
     tags: tokens(e?.ObjectCategory),
   };
@@ -120,10 +119,10 @@ function objectGroup(e, use, pickable) {
   return group === "读物" ? [group, use.has("Recipe") ? "配方" : "普通读物"] : group;
 }
 
-export function definitionPaths(e, type, useActions = new Set(), pickable = false) {
+export function definitionPaths(e, type, useActions = new Set(), pickable = false, explosive = false) {
   switch (type) {
     case "物品":
-      return [[type].concat(objectGroup(e, useActions, pickable))];
+      return [[type].concat(objectGroup(e, useActions, pickable, explosive))];
     case "武器": {
       const prof = tokens(e.raw("Proficiency Group")).find(
         (p) => proficiencies[p],
@@ -193,8 +192,8 @@ const itemRules = {
   卷轴: "Stats 继承链包含 _MagicScroll",
   魔杖: "Stats 继承链包含 _Wand",
   箭矢: "ItemUseType = Arrow",
-  投掷物:
-    "ItemUseType = Grenade 或 Throwable，或 OnUsePeaceActions 含 Throw（32）",
+  爆炸物:
+    "ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade",
   读物: "OnUsePeaceActions 含 ActionType = 11（Book）",
   普通读物: "同组动作不含 Recipe（30）",
   配方: "同组动作还含 Recipe（30）",

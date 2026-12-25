@@ -75,4 +75,6 @@
 - [x] 73. 染料仅按 Stats 继承链中的 _Dyes 分类，包含除色剂。
 - [x] 74. 导出 Constellation 配置参数，识别 Grenade 的 Projectile 引用和脚本默认值。
 - [x] 75. 移除词条详情的联动图总览链接，只保留匹配具体节点的跳转。
+- [x] 76. 反汇编核实同 UUID 脚本空 Parameters 的加载逻辑，区分脚本默认值和空 Scripts，见 [桶类实例核查](barrel-scripts.md)。
+- [x] 77. 代码查询将投掷物改为爆炸物，按有效脚本参数和 Grenade 配置分类。
 - [ ] 后续统一优化移动端交互与布局。

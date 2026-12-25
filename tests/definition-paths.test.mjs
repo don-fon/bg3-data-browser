@@ -12,7 +12,8 @@ test("item conflicts follow sidebar order and tooltips only describe conditions"
   item.inheritanceChain = () => ["Shared.pak › Object.txt › _Dyes"];
   assert.equal(path(["OpenClose"]), "染料");
   assert.equal(path(["OpenClose", "Book"]), "读物");
-  assert.equal(path(["Book", "Throw"]), "投掷物");
+  assert.equal(path(["Book", "Throw"]), "读物");
+  assert.equal(definitionPaths(item, "物品", new Set(["Book"]), true, true)[0][1], "爆炸物");
   assert.ok(itemOrder.indexOf("涂层") < itemOrder.indexOf("药水"));
   assert.equal(categoryBasis(["物品", "药水"]), "ItemUseType = Potion");
   item.ItemUseType = "Potion";
@@ -64,6 +65,25 @@ for (const mode of ["honour", "standard"]) {
     assert.equal(byCode.get("S_CRE_BloodOfLathander").n,"洛山达之血");
     assert.ok(byCode.get("S_CRE_BloodOfLathander").instance);
     assert.equal(byCode.get("S_CRE_BloodOfLathander").v,1);
+    for (const [uuid, spell] of [
+      ["0177208c-b7f1-4bac-8238-4a67686b9f9e", "Projectile_AlcoholBarrel"],
+      ["0204511d-8e94-4bc9-8970-aa825ba432e3", "Projectile_Barrel_Explosion_Smokepowder"],
+      ["23a9f12f-b35f-4751-8e2e-0164c386d91d", "Projectile_Barrel_Explosion"],
+      ["394d6024-4c52-4ed9-b4d8-3cdc36960367", "Projectile_Barrel_Explosion"],
+    ]) {
+      const item = items.find(x => x.uuid === uuid);
+      assert.deepEqual(item.explosionEffects, [spell], uuid);
+      assert.ok(!item.throwEffects.includes(spell));
+    }
+    for (const i of [1,2,3,4])
+      assert.deepEqual(byCode.get("S_CRE_Brewery_KoboldBarrel0" + i).explosionEffects, []);
+    const explosives = items.filter(x=>x.v && x.group===x.id && x.paths[0][1]==="爆炸物");
+    assert.equal(explosives.length, 56);
+    for (const code of ["UNI_WYR_ExplosiveToy", "ALCH_Ingredient_Part_OchreJellySlime",
+      "LOW_Poison_Paralytic_KarabasansGift", "S_LOW_SerialKiller_KarabasanGiftFromDolor"])
+      assert.ok(explosives.some(x=>x.code===code), code);
+    assert.equal(byCode.get("S_CRE_Brewery_KoboldBarrel02").paths[0][1], "容器");
+    assert.equal(byCode.get("Quest_CMB_ThrowingRock").paths[0][1], "其他");
     const wall = items.filter(x=>x.statsId==="OBJ_Wall_Of_Stone");
     assert.ok(wall.length && wall.every(x=>!x.v && x.n!=="石墙术卷轴" && !x.g.includes("Wall_WallOfStone") && x.paths[0][1]!=="卷轴"));
     assert.equal(byCode.get("LOOT_SCROLL_WallOfStone").statsId,"OBJ_Scroll_WallOfStone");
@@ -72,7 +92,7 @@ for (const mode of ["honour", "standard"]) {
     assert.ok(items.some(x=>!x.statsId));
     assert.ok(items.some(x=>x.t==="防具" && x.v));
     for(const item of items) {
-      assert.deepEqual([...new Set([...item.useEffects,...item.throwEffects])],item.templateGrants);
+      assert.deepEqual([...new Set([...item.useEffects,...item.throwEffects,...item.explosionEffects])],item.templateGrants);
       assert.ok(item.templateGrants.every(id=>item.g.includes(id)));
     }
     assert.deepEqual(byCode.get("CONS_Potion_Healing_A").useEffects,["POTION_OF_HEALING"]);
@@ -110,7 +130,7 @@ for (const mode of ["honour", "standard"]) {
       ["OBJ_Camp_Pack_Greater", "物品", "营地补给"],
       ["CONS_DRINK_Beer", "物品", "营地补给"],
       ["CONS_FOOD_Fruit_Goodberry", "物品", "营地补给"],
-      ["CONS_DRINK_Water", "物品", "投掷物"],
+      ["CONS_DRINK_Water", "物品", "爆炸物"],
       ["BGO_Spoiled_Cabbage", "物品", "其他"],
       ["OBJ_Candle", "物品", "其他"],
       ["OBJ_Bag", "物品", "容器"],
@@ -124,10 +144,10 @@ for (const mode of ["honour", "standard"]) {
       ["BOOK_Alchemy_Coatings", "物品", "读物", "普通读物"],
       ["DLC_OBJ_Dye_Larian", "物品", "染料"],
       ["OBJ_Dye_Remover", "物品", "染料"],
-      ["GLO_CursedIronFlask", "物品", "投掷物"],
-      ["WYR_ExplosiveToy", "物品", "投掷物"],
-      ["LOW_RegenerationPrevention_Grenade", "物品", "投掷物"],
-      ["OBJ_Runepowder_Timebomb", "物品", "投掷物"],
+      ["GLO_CursedIronFlask", "物品", "其他"],
+      ["WYR_ExplosiveToy", "物品", "爆炸物"],
+      ["LOW_RegenerationPrevention_Grenade", "物品", "其他"],
+      ["OBJ_Runepowder_Timebomb", "物品", "爆炸物"],
       ["OBJ_Backpack_CampSupplies", "物品", "容器"],
       ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料"],
       ["ARM_Plate_Body", "防具", "身体", "板甲"],

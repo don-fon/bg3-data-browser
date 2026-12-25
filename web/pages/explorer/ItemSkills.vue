@@ -10,7 +10,8 @@ const actions = computed(() =>
     (x) =>
       x.t === "技能" &&
       !props.item.useEffects?.includes(x.id) &&
-      !props.item.throwEffects?.includes(x.id),
+      !props.item.throwEffects?.includes(x.id) &&
+      !props.item.explosionEffects?.includes(x.id),
   ),
 );
 const effects = computed(() =>
@@ -26,6 +27,10 @@ const effects = computed(() =>
       entries: props.skills.filter((x) =>
         props.item.throwEffects?.includes(x.id),
       ),
+    },
+    {
+      label: "爆炸效果",
+      entries: props.skills.filter((x) => props.item.explosionEffects?.includes(x.id)),
     },
   ].filter((group) => group.entries.length),
 );

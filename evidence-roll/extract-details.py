@@ -163,6 +163,7 @@ def collect(data_dir, scan=False, cache_only=False):
             match = value and re.search(rb"h[a-f0-9g]{36}", value[0])
             if match:
                 handles.add(match[0].decode())
+
     grenade_default = None
     for package in packages:
         for path, content in read_package(package, lambda p: p == "Mods/Shared/Scripts/constellations/config/Grenade.clc"):
@@ -262,6 +263,8 @@ def collect(data_dir, scan=False, cache_only=False):
         ]
     cache = PROJECT / ".stats-cache"
     cache.mkdir(exist_ok=True)
+    script_index = runpy.run_path(str(Path(__file__).with_name("item-scripts.py")))["script_index"]
+    (cache / "item-scripts.json").write_text(json.dumps(script_index(packages, read_package, parse_templates), ensure_ascii=False), encoding="utf8")
     # Include parents without Stats records. Keep the explorer index separate
     # from the direct grant evidence used by the damage graph.
     template_index = {}

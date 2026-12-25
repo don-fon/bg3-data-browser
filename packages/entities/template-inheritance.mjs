@@ -1,4 +1,5 @@
 import { effectiveTemplates } from "../stats/store.js";
+import { inheritedScripts } from "./item-scripts.mjs";
 
 // Lists are properties of GameObjects. Keep repeated children together.
 export function withInheritance(root, index) {
@@ -14,6 +15,7 @@ export function withInheritance(root, index) {
   ]);
   const groups = new Set(tree.children.map((c) => c.name));
   const parents = [];
+  let mergeScripts = tree.fields.TemplateName && groups.has("Scripts");
   let id = tree.fields.TemplateName || tree.fields.ParentTemplateId;
   let count = 0;
   let warning = "";
@@ -33,6 +35,13 @@ export function withInheritance(root, index) {
       Object.entries(parent.tree.fields).filter(([key]) => !keys.has(key)),
     );
     const children = parent.tree.children.filter((c) => !groups.has(c.name));
+    if (mergeScripts) {
+      const partial = inheritedScripts(tree, parent.tree);
+      if (partial) {
+        mergeScripts = false;
+        if (partial.children.length) children.push(partial);
+      }
+    }
     Object.keys(fields).forEach((key) => keys.add(key));
     children.forEach((c) => groups.add(c.name));
     count += Object.keys(fields).length + children.length;

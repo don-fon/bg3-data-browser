@@ -8,7 +8,7 @@
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、投掷物（Grenade、Throwable 或 Throw 动作）、读物（Book，有 Recipe 时归配方）、炼金材料（继承链或 ObjectCategory）、染料（继承 _Dyes，含除色剂）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列条件。 |
+| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、炼金材料（继承链或 ObjectCategory）、染料（继承 _Dyes，含除色剂）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列条件。 |
 | Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
@@ -43,6 +43,12 @@
 详情中的「来源」与「派生」共用同一组导航行，空行省略。「来源」只列当前定义的直接上游，按页面 ID 去重并排除自身。来源点击后打开实际授予的具体定义，不跳至系列根、最终物品或职业。相同名称的来源显示代码名以区分环位和分支。经确认的状态路径中，若紧邻的上游是隐藏辅助定义，仍可逐步打开并显示「非常规」。召唤物标记只随直接召唤关系显示。搜索归属、变体切换和面包屑独立于来源列表。
 
 例如从玛科赫什基的马友夫强酸箭逆向查看，依次进入克雷斯卡的强酸浸润、极致灾难、克雷斯卡的恩惠、玛科赫什基。武器掉下先进入具体环位的命令术：丢弃，再查看对应的命令术。
+
+## 物品脚本
+
+刷新 Stats 时，evidence-roll/item-scripts.py 从 Engine、Shared、Gustav、GustavX 和补丁包的 Content 资源中建立 UUID → SourceFile 索引，并保留 itemScript 的 USING 引用、EXTERN 默认值及行号到 .stats-cache/item-scripts.json。资源路径不限于 Assets/Scripts。旧缓存需先运行 npm run stats:refresh。
+
+packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 Parameters 和清空 Scripts，见[读取证据](barrel-scripts.md)。原始树保留本地字段，父模板展开时只补缺少的参数。EXTERN 按当前文件优先、递归访问 USING 的顺序补缺，循环引用只访问一次。此处解析声明和模板绑定，不模拟脚本事件或后续赋值。未经识别的脚本保留 UUID 与显式值。
 
 ## 联动图可见性
 
@@ -117,7 +123,7 @@ RootTemplate 保留 ConstellationConfigName 和 ConstellationConfigGlobalParamet
 
 ## 物品授予的主动和被动能力
 
-普通版、物品专属版和状态分别按实际类型列出。例如「马友夫强酸箭」的普通法术、马友夫初始法杖版和玛科赫什基版均有独立入口。模板的 OnUseActions 和 OnUsePeaceActions 直接引用归入「使用效果」，状态展示游戏说明，缺少说明时只保留名称跳转。Scripts 中 MapKey 为 ProjectileSpell 的参数归入「投掷效果」。技能通过图标和名称跳转。效果名后标注使用或投掷类型，说明另起一行与名称左对齐，原文空行按段间距展示。各组内按 ID 去重，之后展示装备被动、主动和物品自身描述。已展示的定义不重复列入「派生」。
+普通版、物品专属版和状态分别按实际类型列出。例如「马友夫强酸箭」的普通法术、马友夫初始法杖版和玛科赫什基版均有独立入口。模板的 OnUseActions 和 OnUsePeaceActions 直接引用归入「使用效果」，状态展示游戏说明，缺少说明时只保留名称跳转。Scripts 的有效参数中，ProjectileSpell 归入「投掷效果」，ExplosionProjectile 和 ItemProjectileSpell 归入「爆炸效果」。爆炸的触发条件需查具体脚本。技能通过图标和名称跳转。效果名后标注效果类型，说明另起一行与名称左对齐，原文空行按段间距展示。各组内按 ID 去重，之后展示装备被动、主动和物品自身描述。已展示的定义不重复列入「派生」。
 
 ## 使用
 

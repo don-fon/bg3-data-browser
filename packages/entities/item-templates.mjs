@@ -5,6 +5,8 @@ import { definitionPaths } from "./definition-paths.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import actions from "../../web/pages/explorer/action-types.json" with { type: "json" };
 
+import { scriptBindings } from "./item-scripts.mjs";
+const library = JSON.parse(readFileSync(".stats-cache/item-scripts.json"));
 const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
   readFileSync(".stats-cache/item-roots.json"),
 );
@@ -12,19 +14,19 @@ const clean = (s) => s?.replace(/<[^>]+>/g, "").trim();
 const technical =
   /^(CINE|CIN|TEST|DEBUG|VFX|NPC|AI)_|_(NPC|Dummy|Cutscene|DEBUG|TEST)(_|$)/i;
 
-function grants(groups, rows, config) {
+function grants(groups, rows, config, scripts) {
   const use = new Set(),
     thrown = new Set();
+  const explosions = new Set();
+  for (const script of scripts) {
+    for (const { key, value } of script.parameters) {
+      if (rows[value]?.t !== "技能") continue;
+      if (key === "ProjectileSpell") thrown.add(value);
+      if (["ExplosionProjectile", "ItemProjectileSpell"].includes(key)) explosions.add(value);
+    }
+  }
   function visit({ name, fields: f, children }, group) {
     // StatusList belongs to the object itself, not the user.
-    if (
-      group === "Scripts" &&
-      name === "Parameter" &&
-      f.MapKey === "ProjectileSpell" &&
-      rows[f.Value]
-    ) {
-      thrown.add(f.Value);
-    }
     if (
       ["OnUseActions", "OnUsePeaceActions"].includes(group) &&
       name === "Attributes"
@@ -52,7 +54,26 @@ function grants(groups, rows, config) {
       projectileDefault = grenadeDefault;
     }
   }
-  return { useEffects: [...use], throwEffects: [...thrown], projectileDefault };
+  return { explosionEffects: [...explosions], useEffects: [...use], throwEffects: [...thrown], projectileDefault };
+}
+
+export function templateFacts(template, rows) {
+  const chain = [template, ...template.parents];
+  const fields = Object.assign(
+    {},
+    ...chain.map((x) => x.tree.fields).reverse(),
+  );
+  const groups = chain.flatMap((x) => x.tree.children);
+  const use = new Set(
+    groups
+      .filter((x) => x.name === "OnUsePeaceActions")
+      .flatMap((g) => g.children.map((x) => actions[x.fields.ActionType])),
+  );
+  const scripts = scriptBindings(chain, library);
+  const effects = grants(groups, rows, fields.ConstellationConfigName, scripts);
+  const explosive = fields.ConstellationConfigName === "Grenade" ||
+    effects.throwEffects.length > 0 || effects.explosionEffects.length > 0;
+  return { fields, groups, use, explosive, effects };
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
@@ -67,12 +88,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     const [root] = effectiveTemplates(templates[uuid] ?? [], uuid);
     if (!root) continue;
     const template = withInheritance(root, templates);
-    const chain = [template, ...template.parents];
-    const fields = Object.assign(
-      {},
-      ...chain.map((x) => x.tree.fields).reverse(),
-    );
-    const groups = chain.flatMap((x) => x.tree.children);
+    const { fields, groups, use, explosive, effects } = templateFacts(template, rows);
     const code = fields.Name || uuid;
     const row = rows[fields.Stats];
     const stats = row && ["防具", "武器", "物品"].includes(row.t) ? row : null;
@@ -80,14 +96,9 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     const type = stats?.t || "物品";
     const placed = !roots[uuid];
     const canonical = stats?.uuid === uuid;
-    const use = new Set(
-      groups
-        .filter((x) => x.name === "OnUsePeaceActions")
-        .flatMap((g) => g.children.map((x) => actions[x.fields.ActionType])),
-    );
     const paths = definitionPaths(
       stats ? idx.get(stats.id) : undefined, type, use,
-      fields.CanBePickedUp === "true",
+      fields.CanBePickedUp === "true", explosive,
     );
     const proof = placed
       ? overrides[uuid].placement
@@ -100,8 +111,8 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       !technical.test(code) &&
       !unavailable.has(fields.Stats)
     );
-    const { useEffects, throwEffects, projectileDefault } = grants(groups, rows, fields.ConstellationConfigName);
-    const direct = [...new Set([...useEffects, ...throwEffects])];
+    const { useEffects, throwEffects, explosionEffects, projectileDefault } = effects;
+    const direct = [...new Set([...useEffects, ...throwEffects, ...explosionEffects])];
     const granted = [
       ...new Set([
         ...(idx.outgoing.get(stats?.id) ?? [])
@@ -149,6 +160,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       templateGrants: direct,
       useEffects,
       throwEffects,
+      explosionEffects,
       projectileDefault,
       group,
       proof: proof || undefined,

@@ -6,8 +6,8 @@ def _text(value):
     return value.rstrip(b"\0").decode("utf8", "replace")
 
 
-def parse(content):
-    """Return raw GameObjects template nodes from an uncompressed LSF v7 file."""
+def parse(content, resources=False):
+    """Return GameObjects templates or script resource bindings from an uncompressed LSF v7 file."""
     if content[:8] != b"LSOF\x07\0\0\0":
         return []
     sizes = struct.unpack_from("<10I", content, 16)
@@ -40,7 +40,7 @@ def parse(content):
         for name, _, parent in struct.iter_unpack("<Iii", content[nodes:attrs])
     ]
     gameobjects = {
-        index for index, (kind, _) in enumerate(nodes_by_index) if kind == "GameObjects"
+        index for index, (kind, _) in enumerate(nodes_by_index) if kind == ("Resource" if resources else "GameObjects")
     }
     fields = {}
     statuses = {}
@@ -56,6 +56,12 @@ def parse(content):
         if kind == config or parent in config_nodes:
             config_nodes.add(i)
     offset = values
+    # An empty Parameters node still enables same-UUID parent lookup.
+    for i, (kind, parent) in enumerate(nodes_by_index):
+        if kind == "Parameters" and parent >= 0 and nodes_by_index[parent][0] == "Script":
+            group = nodes_by_index[parent][1]
+            if group >= 0 and nodes_by_index[group][0] == "Scripts" and nodes_by_index[group][1] in gameobjects:
+                details.setdefault(nodes_by_index[group][1], {})[i] = {}
     for attr, packed, index in struct.iter_unpack("<IIi", content[attrs:values]):
         length = packed >> 6
         field = names[attr >> 16][attr & 65535]
@@ -132,6 +138,9 @@ def parse(content):
                 depth += 1
             if on_use and parent in gameobjects:
                 statuses.setdefault(parent, []).append((_text(value), offset - length))
+    if resources:
+        return [{k: _text(v) for k, v in fields[i].items() if k in ("ID", "SourceFile")}
+                for i in gameobjects if "ID" in fields.get(i, {})]
     # Script parameters store thrown / destroyed item spells as MapKey + Value.
     for index, parameter in parameters.items():
         if parameter.get("MapKey", ("",))[0] != "ProjectileSpell" or "Value" not in parameter:
