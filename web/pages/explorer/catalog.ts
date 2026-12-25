@@ -30,6 +30,7 @@ type Raw = [
   Entry["origin"],
   Entry["references"],
   string[],
+  string[][],
 ];
 export type TemplateNode = {
   name: string;
@@ -68,10 +69,9 @@ export interface Entry {
   uuid: string;
   desc: string[];
   container: boolean;
-  path: string[];
+  paths: string[][];
+  directoryKey: string;
   owners: string[][];
-  skills: Entry[];
-  statuses: Entry[];
   origin: [string, string, string] | null;
   references: [string[], boolean][];
   variant: [string, string, string, string] | null;
@@ -121,7 +121,7 @@ export async function catalog(mode: string) {
     uuid,
     desc,
     container,
-    path,
+    , // Source classification used by the offline audit.
     owners,
     variant,
     members,
@@ -129,6 +129,7 @@ export async function catalog(mode: string) {
     origin,
     references,
     templateGrants,
+    paths,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -146,12 +147,15 @@ export async function catalog(mode: string) {
       uuid,
       desc: desc || [],
       container,
-      path,
+      paths,
+      // Upcasts share an entry. Other distinct classifications need their own
+      // entry even when the detail view can switch between these variants.
+      directoryKey: v
+        ? (variant?.[0] || id) + "|" + (paths[0][1] === "法术" ? "法术" : JSON.stringify(paths))
+        : "hidden:" + id,
       owners: statusPaths || owners || [],
-      statuses: [],
       origin,
       references: references || [],
-      skills: [],
       variant,
       members: members || [],
       family: variant?.[0] || id,
@@ -159,11 +163,6 @@ export async function catalog(mode: string) {
         [n, en, id, ...(desc || [])].join("|"),
       ),
     });
-  for (const x of entries.values())
-    for (const owner of new Set(x.owners.map((p) => p[0]))) {
-      const source = entries.get(owner);
-      if (source) (x.t === "状态" ? source.statuses : source.skills).push(x);
-    }
   return entries;
 }
 export async function definitions(

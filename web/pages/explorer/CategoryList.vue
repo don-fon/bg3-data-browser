@@ -2,42 +2,71 @@
 import { computed, ref, watch } from "vue";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
-import catalog from "../../../src/source-categories.json";
 const props = defineProps<{
   results: Entry[];
   index: Map<string, Entry>;
-  hits: Map<string, Entry>;
   current?: Entry;
   term: string;
 }>();
 defineEmits<{ select: [id: string] }>();
 const order = new Map(
   [
-    ...catalog.groups.flatMap((group) => [
-      group.label,
-      ...(group.children || []).map((child) => child.label),
-    ]),
+    "物品",
+    "武器",
+    "防具",
+    "动作",
+    "被动",
+    "反应",
+    "状态",
+    "角色",
+    "药水",
     "卷轴",
-    "炼金材料",
+    "箭矢",
+    "投掷物",
+    "手雷",
+    "消耗品",
+    "营地补给",
     "食物与饮品",
     "书籍与信件",
+    "炼金材料",
+    "染料",
     "容器",
-    "其他物品",
+    "简易近战武器",
+    "军用近战武器",
+    "简易远程武器",
+    "军用远程武器",
+    "头部",
+    "身体",
+    "手套",
+    "靴子",
+    "披风",
+    "盾牌",
+    "项链",
+    "戒指",
+    "乐器",
     "营地服装",
     "营地鞋",
     "内衣",
-    "乐器",
-    "技能",
-    "被动",
-    "反应",
-    "角色",
+    "法术",
+    "非法术",
+    "戏法",
+    "1环",
+    "2环",
+    "3环",
+    "4环",
+    "5环",
+    "6环",
+    "常驻被动",
+    "开关被动",
+    "事件触发",
+    "BOOST",
   ].map((name, i) => [name, i]),
 );
 type Group = {
   label: string;
   key: string;
   items: Entry[];
-  count: number;
+  ids: Set<string>;
   children: Group[];
 };
 const sort = (a: Group, b: Group) =>
@@ -47,29 +76,33 @@ const groups = computed(() => {
   const roots: Group[] = [],
     byPath = new Map<string, Group>();
   for (const row of props.results) {
-    let siblings = roots,
-      key = "";
-    for (const label of row.path) {
-      key += "/" + label;
-      let g = byPath.get(key);
-      if (!g) {
-        g = { label, key, count: 0, items: [], children: [] };
-        byPath.set(key, g);
-        siblings.push(g);
+    for (const path of row.paths) {
+      let siblings = roots,
+        key = "";
+      for (const label of path) {
+        key += "/" + label;
+        let g = byPath.get(key);
+        if (!g) {
+          g = { label, key, items: [], children: [], ids: new Set() };
+          byPath.set(key, g);
+          siblings.push(g);
+        }
+        g.ids.add(row.id);
+        siblings = g.children;
       }
-      g.count++;
-      siblings = g.children;
+      byPath.get(key)!.items.push(row);
     }
-    byPath.get(key)!.items.push(row);
   }
-  // Count only categories that survived visibility, grouping and search.
-  for (const group of roots) {
-    if (group.children.length === 1) {
-      group.items = group.items.concat(group.children[0].items);
-      group.children = [];
-    } else group.children.sort(sort);
+  function compact(group: Group) {
+    while (!props.term && !group.items.length && group.children.length === 1) {
+      const child = group.children[0];
+      group.items = child.items;
+      group.children = child.children;
+    }
+    group.children.sort(sort).forEach(compact);
   }
-  return roots.sort(sort);
+  roots.sort(sort).forEach(compact);
+  return roots;
 });
 const duplicates = computed(() => {
   const seen = new Set(),
@@ -108,69 +141,62 @@ watch(
   },
 );
 const pageSize = 50;
+const displayed = computed(() => {
+  const list: { group: Group; depth: number }[] = [];
+  function visit(groups: Group[], depth: number) {
+    for (const group of groups) {
+      list.push({ group, depth });
+      if (open(group.key)) visit(group.children, depth + 1);
+    }
+  }
+  visit(groups.value, 0);
+  return list;
+});
 </script>
 <template>
-  <div v-for="group of groups" :key="group.key" class="category">
+  <div
+    v-for="{ group, depth } of displayed"
+    :key="group.key"
+    class="category"
+    :class="{ nested: depth }"
+    :style="{ marginLeft: depth * 12 + 'px' }"
+  >
     <button
       class="group-heading"
       :aria-expanded="open(group.key)"
       @click="toggle(group.key)"
     >
-      <span>{{ group.label }}</span><em>{{ group.count }}</em>
+      <span>{{ group.label }}</span><em>{{ group.ids.size }}</em>
     </button>
-    <div v-if="open(group.key)" :class="{ nested: group.children.length }">
-      <div
-        v-for="leaf of group.children.length ? group.children : [group]"
-        :key="leaf.key"
+    <template v-if="open(group.key)">
+      <button
+        v-for="x of group.items.slice(0, limits[group.key] || pageSize)"
+        :key="x.id"
+        :aria-pressed="x.directoryKey === current?.directoryKey"
+        @click="$emit('select', x.id)"
+        :title="x.id"
       >
-        <button
-          v-if="leaf !== group"
-          class="group-heading"
-          :aria-expanded="open(leaf.key)"
-          @click="toggle(leaf.key)"
+        <EntityIcon :item="x" /><span
+          ><span class="result-heading">
+            <span class="result-name">{{ x.variant?.[1] || x.n }}</span>
+            <b v-if="!x.v" class="unusual">非常规</b>
+            <b v-if="index.get(x.family)?.members.length" class="variant-count">
+              {{ index.get(x.family)?.members.length }} 变体
+            </b> </span
+          ><small class="row-id">{{ x.id }}</small
+          ><small v-if="duplicates.has(x.n + '|' + x.t) && sourceLabel(x)">{{
+            sourceLabel(x)
+          }}</small></span
         >
-          <span>{{ leaf.label }}</span><em>{{ leaf.count }}</em>
-        </button>
-        <template v-if="open(leaf.key)">
-          <button
-            v-for="x of leaf.items.slice(0, limits[leaf.key] || pageSize)"
-            :key="x.id"
-            :aria-pressed="x.family === current?.family"
-            @click="$emit('select', x.id)"
-            :title="x.id"
-          >
-            <EntityIcon :item="x" /><span
-              ><span class="result-heading">
-                <span class="result-name">{{ x.variant?.[1] || x.n }}</span>
-                <b v-if="!x.v" class="unusual">非常规</b>
-                <b v-if="index.get(x.family)?.members.length" class="variant-count">
-                  {{ index.get(x.family)?.members.length }} 变体
-                </b>
-              </span><small class="matched" v-if="hits.has(x.id)"
-                >{{
-                  hits.get(x.id)?.family === x.family
-                    ? "变体"
-                    : hits.get(x.id)?.t
-                }}
-                · {{ hits.get(x.id)?.n }}</small
-              ><small class="row-id">{{ x.id }}</small
-              ><small v-if="duplicates.has(x.n + '|' + x.t) && sourceLabel(x)">{{
-                sourceLabel(x)
-              }}</small></span
-            >
-          </button>
-          <button
-            class="more"
-            v-if="leaf.count > (limits[leaf.key] || pageSize)"
-            @click="
-              limits[leaf.key] = (limits[leaf.key] || pageSize) + pageSize
-            "
-          >
-            显示更多
-          </button>
-        </template>
-      </div>
-    </div>
+      </button>
+      <button
+        class="more"
+        v-if="group.items.length > (limits[group.key] || pageSize)"
+        @click="limits[group.key] = (limits[group.key] || pageSize) + pageSize"
+      >
+        显示更多
+      </button>
+    </template>
   </div>
 </template>
 <style scoped>

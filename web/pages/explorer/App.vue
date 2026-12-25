@@ -15,7 +15,6 @@ import CategoryList from "./CategoryList.vue";
 import CodeViewer from "../../components/CodeViewer.vue";
 const route = () => new URLSearchParams(location.hash.slice(1));
 const mode = ref(""),
-  root = ref(""),
   selected = ref(""),
   query = ref(""),
   sourcesOpen = ref(false),
@@ -48,42 +47,16 @@ async function sync(action: Navigation = "restore") {
     }
     const id = p.get("id") || home;
     const requested = p.get("ability") || id;
-    const child = index.value.get(requested);
-    const linked = child?.owners.some((path) => path.includes(id));
-    // Old links may point to a power previously nested under a transformation.
-    const power = [child?.id, ...(child?.owners.map((p) => p[0]) || [])].find(
-      (k) => k && index.value.get(k)?.path[0] === "夺心魔威能",
-    );
-    const redirectPower =
-      requested !== id &&
-      !linked &&
-      power &&
-      !index.value.get(id)?.g.includes(requested);
-    const local =
-      requested !== id &&
-      !index.value.get(id)?.owners.length &&
-      (linked || index.value.get(id)?.g.includes(requested));
-    const owner =
-      !local &&
-      child?.v &&
-      (redirectPower
-        ? power
-        : linked
-          ? child?.owners.find((path) => path.includes(id))?.[0]
-          : index.value.get(id)?.owners[0]?.[0]);
-    root.value = owner || id;
-    selected.value = owner && !linked && !redirectPower ? id : requested;
-    const visit = { root: root.value, selected: selected.value };
+    // Legacy links can still specify an attached definition via ability.
+    selected.value = index.value.has(requested) ? requested : id;
+    const visit = { root: selected.value, selected: selected.value };
     const saved = navigate(previous, at, visit, action);
     visits.value = saved.filter(
       (x) => index.value.has(x.root) && index.value.has(x.selected),
     );
-    const hash = owner
-      ? "#" +
-        new URLSearchParams({ mode: rule, id: owner, ability: selected.value })
-      : location.hash;
-    history.replaceState({ visits: visits.value }, "", hash || location.href);
-    if (!index.value.has(id)) error.value = "当前规则下没有此定义 · " + id;
+    const hash = "#" + new URLSearchParams({mode: rule, id: selected.value, ability: ""});
+    history.replaceState({ visits: visits.value }, "", hash);
+    if (!index.value.has(selected.value)) error.value = "当前规则下没有此定义 · " + selected.value;
     if (panel.value) panel.value.scrollTop = 0;
   } catch (e) {
     error.value = String(e);
@@ -104,10 +77,9 @@ function go(
   if (innerWidth <= 760) panel.value?.parentElement?.scrollIntoView();
 }
 function revisit(v: Visit) {
-  go(v.root, v.selected === v.root ? "" : v.selected);
+  go(v.selected);
 }
-const item = computed(() => index.value.get(root.value));
-const active = computed(() => index.value.get(selected.value) || item.value);
+const active = computed(() => index.value.get(selected.value));
 const trail = computed(() => (visits.value.length > 1 ? visits.value : []));
 const visitList = ref<HTMLOListElement>();
 watch(
@@ -141,21 +113,13 @@ const featured = [
   "MAG_Spellbreaker_Battleaxe",
   "Interrupt_Smite_Divine",
 ];
-const matches = computed(() =>
-  searchEntries(index.value, query.value, featured),
-);
-const results = computed(() => matches.value.results);
+const results = computed(() => searchEntries(index.value, query.value, featured));
 function choose(id: string) {
-  const hit = matches.value.selected.get(id);
-  if (hit?.family === index.value.get(id)?.family && hit)
-    go(hit.id, "", mode.value, "reset");
-  else go(id, hit?.id, mode.value, "reset");
+  go(id, "", mode.value, "reset");
 }
 watch(query, () => {
   if (list.value) list.value.scrollTop = 0;
 });
-// A page owner is a search and routing context only. The selected Stats
-// definition alone determines its options and outgoing relationships.
 const members = computed(() => {
   const row = active.value;
   if (!row) return [];
@@ -185,14 +149,7 @@ const related = computed(() =>
   direct.value.filter((entry) => !itemSkills.value.includes(entry)),
 );
 function openEntry(x: Entry, variant = false) {
-  const context = item.value;
-  const action = variant ? "variant" : "open";
-  const local =
-    context &&
-    x !== context &&
-    x.family !== context.family &&
-    (context.g.includes(x.id) || x.owners.some((p) => p[0] === context.id));
-  go(local ? context.id : x.id, local ? x.id : "", mode.value, action);
+  go(x.id, "", mode.value, variant ? "variant" : "open");
 }
 const parents = computed(() =>
   active.value ? sourcePages(index.value, active.value) : [],
@@ -206,7 +163,7 @@ const parents = computed(() =>
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
         :aria-pressed="mode === key"
-        @click="go(root, selected, key, 'variant')"
+        @click="go(selected, '', key, 'variant')"
       >
         {{ name }}
       </button>
@@ -230,9 +187,8 @@ const parents = computed(() =>
         <CategoryList
           :results="results"
           :index="index"
-          :current="item"
+          :current="active"
           :term="normalize(query)"
-          :hits="matches.selected"
           @select="choose"
         />
         <p v-if="!results.length && mode">没有匹配的条目</p>
@@ -300,14 +256,14 @@ const parents = computed(() =>
       </nav>
       <article ref="panel">
         <p v-if="error" role="alert">{{ error }}</p>
-        <div class="content" v-else-if="item && active">
+        <div class="content" v-else-if="active">
           <header class="hero">
             <EntityIcon :item="active" />
             <div class="identity">
               <small>{{
                 [
                   active.t,
-                  ...(active.path[0] === "法术" ? [] : active.classes),
+                  ...(active.paths[0][1] === "法术" ? [] : active.classes),
                 ]
                   .filter(Boolean)
                   .join(" · ")

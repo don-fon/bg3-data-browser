@@ -19,6 +19,7 @@ import { reviewGeneral } from "./general-review.mjs";
 import { statusReferences } from "./status-references.mjs";
 import { groupStatuses } from "./status-sources.mjs";
 import { groupItemSkills } from "./item-skills.mjs";
+import { definitionPaths } from "./definition-paths.mjs";
 import { category } from "./categories.mjs";
 import { applyVisibility } from "./visibility.mjs";
 const { origins } = read("evidence-roll/status-origins.json");
@@ -331,6 +332,7 @@ for (const honour of [false, true]) {
         ]),
       rows[id].references,
       rows[id].templateGrants,
+      definitionPaths(idx.get(id), t),
     ],
   );
   writeFileSync(
