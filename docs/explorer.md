@@ -8,13 +8,15 @@
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | 有效 SupplyValue 大于 0 时优先归入营地补给，其余按 ItemUseType，补充 ObjectCategory、继承链与 InventoryTab |
+| Object | SupplyValue 大于 0 优先归入营地补给。ItemUseType 的 Potion、Scroll、Arrow 分别对应药水、卷轴、箭矢，Grenade 与 Throwable 合并为投掷物。接着按 Book 分读物，兼有 Recipe 的归配方，其余归普通读物。炼金材料沿用继承链及 ObjectCategory，容器继承 _Container，染料按 ObjectCategory 的 Dye 前缀。剩余物品按 LearnSpell 补入卷轴、Throw 补入投掷物，未命中归其他。动作只读有效 RootTemplate 的 OnUsePeaceActions，沿用详情页的整组覆盖规则，显式空组阻断继承。 |
 | Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
 | Passive | Properties 含 IsToggled 优先，其次按 StatsFunctorContext 事件，再区分有 Boosts 的常驻被动和其他被动 |
 | Interrupt | InterruptContext |
 | Status | StatusType |
+
+在侧栏悬停子分类或用键盘聚焦时显示分类依据，包含上级条件及当前字段、取值或兜底规则。浏览时折叠的唯一子类沿用完整路径的依据，检索时逐层显示。按 Esc、移开指针或滚动可关闭提示。
 
 多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段仅为中英文名称、Stats ID、描述。
 

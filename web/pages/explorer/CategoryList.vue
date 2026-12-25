@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, ref, watch, onMounted, onUnmounted } from "vue";
+import { categoryBasis } from "../../../packages/entities/definition-paths.mjs";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
@@ -19,15 +20,14 @@ const order = new Map(
     "反应",
     "状态",
     "角色",
+    "营地补给",
     "药水",
     "卷轴",
     "箭矢",
     "投掷物",
-    "手雷",
-    "消耗品",
-    "营地补给",
-    "食物与饮品",
-    "书籍与信件",
+    "读物",
+    "普通读物",
+    "配方",
     "炼金材料",
     "染料",
     "容器",
@@ -63,6 +63,7 @@ const order = new Map(
   ].map((name, i) => [name, i]),
 );
 type Group = {
+  basis: string;
   label: string;
   key: string;
   items: Entry[];
@@ -79,11 +80,18 @@ const groups = computed(() => {
     for (const path of row.paths) {
       let siblings = roots,
         key = "";
-      for (const label of path) {
+      for (const [level, label] of path.entries()) {
         key += "/" + label;
         let g = byPath.get(key);
         if (!g) {
-          g = { label, key, items: [], children: [], ids: new Set() };
+          g = {
+            basis: categoryBasis(path.slice(0, level + 1)),
+            label,
+            key,
+            items: [],
+            children: [],
+            ids: new Set(),
+          };
           byPath.set(key, g);
           siblings.push(g);
         }
@@ -96,6 +104,7 @@ const groups = computed(() => {
   function compact(group: Group) {
     while (!props.term && !group.items.length && group.children.length === 1) {
       const child = group.children[0];
+      group.basis = child.basis;
       group.items = child.items;
       group.children = child.children;
     }
@@ -140,6 +149,37 @@ watch(
     limits.value = {};
   },
 );
+const hint = ref<{ group: Group; left: number; top: number; above: boolean }>();
+function hideBasis() {
+  hint.value = undefined;
+}
+function showBasis(event: Event, group: Group) {
+  if (!group.basis) return hideBasis();
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const beside = rect.right + 370 < window.innerWidth;
+  const above = rect.top > window.innerHeight / 2;
+  hint.value = {
+    group,
+    above,
+    left: beside ? rect.right + 12 : 12,
+    top: above
+      ? beside
+        ? rect.bottom
+        : rect.top - 6
+      : beside
+        ? rect.top
+        : rect.bottom + 6,
+  };
+}
+watch(groups, hideBasis);
+onMounted(() => {
+  window.addEventListener("scroll", hideBasis, true);
+  window.addEventListener("resize", hideBasis);
+});
+onUnmounted(() => {
+  window.removeEventListener("scroll", hideBasis, true);
+  window.removeEventListener("resize", hideBasis);
+});
 const pageSize = 50;
 const displayed = computed(() => {
   const list: { group: Group; depth: number }[] = [];
@@ -164,6 +204,14 @@ const displayed = computed(() => {
     <button
       class="group-heading"
       :aria-expanded="open(group.key)"
+      :aria-describedby="
+        hint?.group.key === group.key ? 'category-basis' : undefined
+      "
+      @mouseenter="showBasis($event, group)"
+      @mouseleave="hideBasis"
+      @focus="showBasis($event, group)"
+      @blur="hideBasis"
+      @keydown.esc="hideBasis"
       @click="toggle(group.key)"
     >
       <span>{{ group.label }}</span><em>{{ group.ids.size }}</em>
@@ -198,8 +246,40 @@ const displayed = computed(() => {
       </button>
     </template>
   </div>
+  <Teleport to="body">
+    <div
+      v-if="hint"
+      id="category-basis"
+      role="tooltip"
+      :style="{
+        left: hint.left + 'px',
+        top: hint.top + 'px',
+        transform: hint.above ? 'translateY(-100%)' : undefined,
+      }"
+    >
+      {{ hint.group.basis }}
+    </div>
+  </Teleport>
 </template>
 <style scoped>
+#category-basis {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  white-space: pre-line;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 9px 13px;
+  border-radius: 7px;
+  background: #203250;
+  color: #f3f7ff;
+  box-shadow: 0 3px 10px #14254026;
+  font:
+    13px/1.65 Consolas,
+    "Microsoft YaHei",
+    monospace;
+  overflow-wrap: anywhere;
+}
 .result-heading {
   display: flex;
   align-items: center;

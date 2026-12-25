@@ -106,13 +106,20 @@ test("each definition exposes only its own variants and direct grants", async ()
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
       await page.locator('.results [title="Throw_Throw"] .variant-count').waitFor();
       for (const [id, path] of [
-        ["QUEST_HAG_HagHair_Charisma", ["物品", "其他物品"]],
+        ["QUEST_HAG_HagHair_Charisma", ["物品", "其他"]],
         ["MAG_BasicEnchanted_Quarterstaff", ["武器", "简易近战武器", "长棍"]],
       ]) {
         await search.fill(id);
         await page.locator('.results [title="' + id + '"]').waitFor();
         assert.deepEqual(await page.locator(".group-heading span").allTextContents(), path);
       }
+      const club = page.locator(".group-heading").last();
+      await club.hover();
+      const basis = page.locator("#category-basis");
+      await basis.waitFor();
+      assert.match(await basis.innerText(), /Weapon Group = SimpleMeleeWeapon[\s\S]*Proficiency Group.*Quarterstaffs/);
+      await club.press("Escape");
+      await basis.waitFor({ state: "hidden" });
       await search.fill("Shout_Dash_BonusAction");
       await page.locator('.results [title="Shout_Dash_BonusAction"]').click();
       await selected("Shout_Dash_BonusAction");

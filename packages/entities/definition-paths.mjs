@@ -85,7 +85,7 @@ const uses = {
   Potion: "药水",
   Scroll: "卷轴",
   Arrow: "箭矢",
-  Grenade: "手雷",
+  Grenade: "投掷物",
   Throwable: "投掷物",
 };
 const tokens = (value = "") => [
@@ -96,18 +96,13 @@ const tokens = (value = "") => [
       .filter(Boolean),
   ),
 ];
-function objectGroup(e) {
+function objectGroup(e, useActions) {
   if (Number(e.SupplyValue) > 0) return "营地补给";
   if (uses[e.ItemUseType]) return uses[e.ItemUseType];
   const tags = tokens(e.ObjectCategory);
   const parents = e.inheritanceChain().map(entryId);
-  if (
-    tags.some((t) => /Food|Drink|Meat|Alcohol/.test(t)) ||
-    parents.some((id) => ["_Food", "_Drink", "_Supply"].includes(id))
-  )
-    return "食物与饮品";
-  if (tags.some((t) => /^Book/.test(t)) || parents.includes("_Book"))
-    return "书籍与信件";
+  if (useActions.has("Book"))
+    return ["读物", useActions.has("Recipe") ? "配方" : "普通读物"];
   if (
     parents.some((id) => /^(?:_Ingredient$|_Alchemy_|BASE_ALCH_)/.test(id)) ||
     tags.some((t) => /Ingredient/.test(t))
@@ -115,19 +110,15 @@ function objectGroup(e) {
     return "炼金材料";
   if (parents.includes("_Container")) return "容器";
   if (tags.some((t) => /^Dye/.test(t))) return "染料";
-  if (e.ItemUseType === "Consumable" || e.InventoryTab === "Consumable")
-    return "消耗品";
-  return (
-    { BooksAndKeys: "其他书籍与钥匙", Magical: "其他魔法物品" }[
-      e.InventoryTab
-    ] || "其他物品"
-  );
+  if (useActions.has("LearnSpell")) return "卷轴";
+  if (useActions.has("Throw")) return "投掷物";
+  return "其他";
 }
 
-export function definitionPaths(e, type) {
+export function definitionPaths(e, type, useActions = new Set()) {
   switch (type) {
     case "物品":
-      return [[type, objectGroup(e)]];
+      return [[type].concat(objectGroup(e, useActions))];
     case "武器": {
       const prof = tokens(e.raw("Proficiency Group")).find(
         (p) => proficiencies[p],
@@ -183,4 +174,117 @@ export function definitionPaths(e, type) {
     default:
       return [[type]];
   }
+}
+
+// Use the same field dictionaries for directory labels and their explanations.
+function fieldRule(field, labels, label, fallback) {
+  const key = Object.keys(labels).find((id) => labels[id] === label);
+  return key ? field + " = " + key : fallback;
+}
+const itemRules = {
+  营地补给: "SupplyValue > 0，优先归入营地补给",
+  药水: "ItemUseType = Potion",
+  卷轴: "ItemUseType = Scroll\n未归类时也收录OnUsePeaceActions 含 LearnSpell（33）的物品",
+  箭矢: "ItemUseType = Arrow",
+  投掷物:
+    "ItemUseType = Grenade 或 Throwable\n未归类时也收录OnUsePeaceActions 含 Throw（32）的物品",
+  读物: "OnUsePeaceActions 含 ActionType = 11（Book）",
+  普通读物: "同组动作不含 Recipe（30）",
+  配方: "同组动作还含 Recipe（30）",
+  炼金材料:
+    "继承链含 _Ingredient 或以 _Alchemy_、BASE_ALCH_ 开头的定义，或 ObjectCategory 含 Ingredient",
+  染料: "ObjectCategory 中至少一项以 Dye 开头",
+  容器: "继承链包含 _Container",
+  其他: "未匹配营地补给、药水、卷轴、箭矢、投掷物、读物、炼金材料、染料或容器的物品",
+};
+const passiveRules = {
+  开关被动: "Properties 含 IsToggled",
+  事件触发: "Properties 不含 IsToggled，且 StatsFunctorContext 有事件",
+  常驻被动:
+    "Properties 不含 IsToggled，StatsFunctorContext 无事件，且 Boosts 非空",
+  其他: "Properties 不含 IsToggled，StatsFunctorContext 无事件，且 Boosts 为空",
+};
+/** @param {string[]} path */
+export function categoryBasis(path) {
+  const [type, group, child] = path;
+  if (!group) return "";
+  const rules = [];
+  switch (type) {
+    case "物品":
+      rules.push(itemRules[group], itemRules[child]);
+      break;
+    case "武器":
+      rules.push(
+        fieldRule(
+          "Weapon Group",
+          weapons,
+          group,
+          "Weapon Group 为空或未匹配已知武器组",
+        ),
+      );
+      if (child) {
+        const key = Object.keys(proficiencies).find(
+          (id) => proficiencies[id] === child,
+        );
+        rules.push(
+          key
+            ? "Proficiency Group 首个匹配的熟练项为 " + key
+            : "Proficiency Group 无匹配的熟练项",
+        );
+      }
+      break;
+    case "防具":
+      rules.push(fieldRule("Slot", armor, group, "Slot 为空或未匹配已知部位"));
+      if (child)
+        rules.push(
+          fieldRule(
+            "ArmorType",
+            body,
+            child,
+            "ArmorType 为空或未匹配已知护甲类型",
+          ),
+        );
+      break;
+    case "动作":
+      if (group === "法术") {
+        rules.push("SpellFlags 含 IsSpell");
+        if (child)
+          rules.push(
+            child === "戏法"
+              ? "Level = 0 或未填写"
+              : child === "其他环位"
+                ? "Level 不在 0 至 6 之间"
+                : "Level = " + child.slice(0, -1),
+          );
+      } else {
+        rules.push("SpellFlags 不含 IsSpell");
+        if (child)
+          rules.push(
+            fieldRule(
+              "SpellType",
+              actions,
+              child,
+              child === "其他" ? "SpellType 为空" : "SpellType = " + child,
+            ),
+          );
+      }
+      break;
+    case "被动":
+      rules.push(passiveRules[group]);
+      if (child) rules.push("StatsFunctorContext 含 " + child);
+      break;
+    case "反应":
+      rules.push(
+        group === "其他"
+          ? "InterruptContext 无事件"
+          : "InterruptContext 含 " + group,
+      );
+      break;
+    case "状态":
+      rules.push(
+        group === "其他" ? "StatusType 为空" : "StatusType = " + group,
+      );
+      break;
+  }
+  return rules.filter(Boolean).join("\n");
 }

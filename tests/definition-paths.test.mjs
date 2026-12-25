@@ -1,3 +1,4 @@
+import { categoryBasis } from "../packages/entities/definition-paths.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -17,6 +18,18 @@ for (const mode of ["honour", "standard"]) {
         assert.ok(path.length <= 3 && path.every(Boolean), row[0]);
       }
     }
+    const groups = new Set(
+      rows.flatMap((row) => row[22].map((path) => JSON.stringify(path))),
+    );
+    for (const key of groups) {
+      const path = JSON.parse(key);
+      for (let depth = 2; depth <= path.length; depth++) {
+        const basis = categoryBasis(path.slice(0, depth));
+        assert.ok(basis && !basis.includes("undefined"), key);
+        if (depth > 2)
+          assert.notEqual(basis, categoryBasis(path.slice(0, depth - 1)), key);
+      }
+    }
     for (const [id, ...path] of [
       ["OBJ_ArrowOfAcid", "物品", "箭矢"],
       ["OBJ_WyvernPoison", "物品", "药水"],
@@ -24,8 +37,18 @@ for (const mode of ["honour", "standard"]) {
       ["OBJ_Camp_Pack_Greater", "物品", "营地补给"],
       ["CONS_DRINK_Beer", "物品", "营地补给"],
       ["CONS_FOOD_Fruit_Goodberry", "物品", "营地补给"],
-      ["CONS_DRINK_Water", "物品", "食物与饮品"],
-      ["BGO_Spoiled_Cabbage", "物品", "食物与饮品"],
+      ["CONS_DRINK_Water", "物品", "投掷物"],
+      ["BGO_Spoiled_Cabbage", "物品", "其他"],
+      ["OBJ_Candle", "物品", "其他"],
+      ["OBJ_Wall_Of_Stone", "物品", "卷轴"],
+      ["OBJ_Scroll_AcidArrow", "物品", "卷轴"],
+      ["BOOK_Alchemy_AlchemySimplePoison", "物品", "读物", "配方"],
+      ["BOOK_Alchemy_Coatings", "物品", "读物", "普通读物"],
+      ["DLC_OBJ_Dye_Larian", "物品", "染料"],
+      ["GLO_CursedIronFlask", "物品", "投掷物"],
+      ["WYR_ExplosiveToy", "物品", "投掷物"],
+      ["LOW_RegenerationPrevention_Grenade", "物品", "投掷物"],
+      ["OBJ_Runepowder_Timebomb", "物品", "投掷物"],
       ["OBJ_Backpack_CampSupplies", "物品", "容器"],
       ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料"],
       ["ARM_Plate_Body", "防具", "身体", "板甲"],

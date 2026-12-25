@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { stats } from "../../evidence-roll/local-stats.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
-import { entryId } from "../stats/store.js";
+import actionTypes from "../../web/pages/explorer/action-types.json" with { type: "json" };
+import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { getGraph } from "../damage/rules.js";
 import { damageProof } from "../damage/match.js";
@@ -54,6 +55,22 @@ const technical =
 const graphData = {};
 import { withInheritance } from "./template-inheritance.mjs";
 const templates = read(".stats-cache/templates.json");
+function useActions(uuid) {
+  const actions = new Set();
+  for (const root of effectiveTemplates(templates[uuid] ?? [], uuid)) {
+    const template = withInheritance(root, templates);
+    for (const { tree } of [template, ...template.parents]) {
+      for (const group of tree.children) {
+        if (group.name !== "OnUsePeaceActions") continue;
+        for (const action of group.children) {
+          const name = actionTypes[action.fields.ActionType];
+          if (name) actions.add(name);
+        }
+      }
+    }
+  }
+  return actions;
+}
 const chunks = new Map();
 const ids = stats.ids.slice().sort();
 for (let i = 0; i < ids.length; i++) {
@@ -339,7 +356,7 @@ for (const honour of [false, true]) {
         ]),
       rows[id].references,
       rows[id].templateGrants,
-      definitionPaths(idx.get(id), t),
+      definitionPaths(idx.get(id), t, t === "物品" ? useActions(uuid) : undefined),
     ],
   );
   writeFileSync(
