@@ -10,16 +10,18 @@ const props = defineProps<{
 }>();
 const result = shallowRef<Awaited<ReturnType<typeof definitions>>>();
 const error = ref("");
+const statsOpen = ref(true);
 const expanded = ref(false);
 const openTemplates = ref(new Set<string>());
 function toggleTemplate(path: string) {
   if (!openTemplates.value.delete(path)) openTemplates.value.add(path);
 }
-const visibleBlocks = computed(
-  () =>
-    result.value?.blocks.filter(
-      (block) => !block.inherited || expanded.value,
-    ) ?? [],
+const visibleBlocks = computed(() =>
+  !statsOpen.value
+    ? []
+    : (result.value?.blocks.filter(
+        (block) => !block.inherited || expanded.value,
+      ) ?? []),
 );
 const hasDamage = computed(() =>
   visibleBlocks.value.some((block) =>
@@ -36,7 +38,7 @@ const visibleLinks = computed(() => {
 });
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
-  if (id !== props.entry.id) return emit("select", id);
+  if (id !== (props.entry.statsId || props.entry.id)) return emit("select", id);
   const section = (event.currentTarget as HTMLElement).closest(".code");
   const next = section?.parentElement?.querySelector<HTMLElement>(
     '[data-layer="' + (position + 1) + '"]',
@@ -51,6 +53,7 @@ watch(
     cleanup(() => (current = false));
     result.value = undefined;
     expanded.value = false;
+    statsOpen.value = true;
     openTemplates.value.clear();
     error.value = "";
     try {
@@ -80,73 +83,14 @@ watch(
   <template v-else-if="result">
     <p v-if="result.missing">缺少继承定义 {{ result.missing }}</p>
     <div class="code-card">
-      <template v-for="block of visibleBlocks" :key="block.path">
-        <section
-          class="code"
-          :class="{ inherited: block.inherited }"
-          :data-layer="block.position"
-          tabindex="-1"
-        >
-          <header>
-            <button
-              v-if="block.inherited"
-              class="code-id"
-              @click="emit('select', block.id)"
-            >
-              {{ block.id }}
-            </button>
-            <strong v-else>{{ block.id }}</strong>
-            <span>{{ block.path.slice(0, block.path.lastIndexOf(" › ")) }}</span>
-            <b v-if="block.title">{{ block.title }}</b>
-          </header>
-          <pre v-if="block.top.length">{{ block.top.join("\n") }}</pre>
-          <table v-if="block.fields.length">
-            <tbody>
-              <tr v-for="field of block.fields">
-                <th>{{ field.name }}</th>
-                <td>
-                  <span
-                    v-for="(part, i) of field.parts"
-                    :class="{ hit: part.hit }"
-                    >{{ part.text
-                    }}{{
-                      Number(i) + 1 === field.parts.length ? "" : ";"
-                    }}</span
-                  >
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div v-if="block.parent" class="using-row">
-            <button
-              v-if="block.parent !== entry.id && result.inheritedCount"
-              class="reference-row"
-              :aria-expanded="expanded"
-              @click="expanded = !expanded"
-            >
-              <span>using</span><span>{{ block.parent }}</span>
-            </button>
-            <button
-              v-else
-              class="code-id reference-row"
-              :title="'查看定义 ' + block.parent"
-              :aria-label="'查看定义 ' + block.parent"
-              @click="follow($event, block.parent, block.position)"
-            >
-              <span>using</span><span>{{ block.parent }}</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </section>
-      </template>
       <component
-        :is="entry.placed ? 'section' : 'details'"
+        :is="entry.code ? 'section' : 'details'"
         v-for="template in result.templates"
         :key="template.path"
-        :open="entry.placed ? undefined : true"
+        :open="entry.code ? undefined : true"
         class="root-template"
       >
-        <summary v-if="!entry.placed" class="reference-row">
+        <summary v-if="!entry.code" class="reference-row">
           <span>RootTemplate</span><span>{{ template.uuid }}</span>
         </summary>
         <header>
@@ -164,13 +108,17 @@ watch(
           :aria-expanded="openTemplates.has(template.path)"
           @click="toggleTemplate(template.path)"
         >
-          <span>{{ entry.placed ? "TemplateName" : "ParentTemplateId" }}</span><span>{{ template.parentId }}</span>
+          <span>{{
+            entry.instance ? "TemplateName" : "ParentTemplateId"
+          }}</span><span>{{ template.parentId }}</span>
         </button>
         <div
           v-else-if="template.parentId !== undefined"
           class="reference-row parent-row static"
         >
-          <span>{{ entry.placed ? "TemplateName" : "ParentTemplateId" }}</span><span>{{ template.parentId || '""' }}</span>
+          <span>{{
+            entry.instance ? "TemplateName" : "ParentTemplateId"
+          }}</span><span>{{ template.parentId || '""' }}</span>
         </div>
         <template v-if="openTemplates.has(template.path)">
           <section
@@ -190,6 +138,89 @@ watch(
         </template>
         <p v-if="template.warning">{{ template.warning }}</p>
       </component>
+      <button
+        v-if="entry.statsId"
+        class="reference-row"
+        :aria-expanded="statsOpen"
+        @click="statsOpen = !statsOpen"
+      >
+        <span>Stats</span><span>{{ entry.statsId }}</span>
+      </button>
+      <template v-for="block of visibleBlocks" :key="block.path">
+        <section
+          class="code"
+          :class="{ inherited: block.inherited }"
+          :data-layer="block.position"
+          tabindex="-1"
+        >
+          <header>
+            <button
+              v-if="block.inherited || entry.statsId"
+              class="code-id"
+              @click="emit('select', block.id)"
+            >
+              {{ block.id }}
+            </button>
+            <strong v-else>{{ block.id }}</strong>
+            <span>{{
+              block.path.slice(0, block.path.lastIndexOf(" › "))
+            }}</span>
+            <b v-if="block.title">{{ block.title }}</b>
+          </header>
+          <pre v-if="block.top.length">{{ block.top.join("\n") }}</pre>
+          <table v-if="block.fields.length">
+            <tbody>
+              <tr v-for="field of block.fields">
+                <th>{{ field.name }}</th>
+                <td>
+                  <button
+                    v-if="
+                      field.name === 'RootTemplate' &&
+                      index.has('template:' + field.parts[0].text)
+                    "
+                    class="code-id"
+                    @click="emit('select', 'template:' + field.parts[0].text)"
+                  >
+                    {{ field.parts[0].text }}
+                  </button>
+                  <span
+                    v-else
+                    v-for="(part, i) of field.parts"
+                    :class="{ hit: part.hit }"
+                    >{{ part.text
+                    }}{{
+                      Number(i) + 1 === field.parts.length ? "" : ";"
+                    }}</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div v-if="block.parent" class="using-row">
+            <button
+              v-if="
+                block.parent !== (entry.statsId || entry.id) &&
+                result.inheritedCount
+              "
+              class="reference-row"
+              :aria-expanded="expanded"
+              @click="expanded = !expanded"
+            >
+              <span>using</span><span>{{ block.parent }}</span>
+            </button>
+            <button
+              v-else
+              class="code-id reference-row"
+              :title="'查看定义 ' + block.parent"
+              :aria-label="'查看定义 ' + block.parent"
+              @click="follow($event, block.parent, block.position)"
+            >
+              <span>using</span><span>{{ block.parent }}</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+      </template>
     </div>
   </template>
 </template>

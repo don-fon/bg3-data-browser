@@ -174,6 +174,7 @@ def parse(content):
         result.append(
             {
                 "uuid": uuid,
+                "kind": _text(node.get("Type", b"")),
                 "groups": groups.get(index, []),
                 "tree": template_tree(index, {
                     k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId", "TemplateName") if k in node
@@ -186,7 +187,7 @@ def parse(content):
                 "parent": _text(node.get("ParentTemplateId", b"")),
                 "fields": {
                     field: node[field]
-                    for field in ("DisplayName", "Description", "Icon", "CanBePickedUp")
+                    for field in ("DisplayName", "Description", "Icon", "CanBePickedUp", "Equipment", "IsLootable", "IsEquipmentLootable")
                     if field in node
                 },
                 "statuses": statuses.get(index, []),

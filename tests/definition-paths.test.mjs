@@ -18,25 +18,33 @@ for (const mode of ["honour", "standard"]) {
         assert.ok(path.length <= 3 && path.every(Boolean), row[0]);
       }
     }
-    const placed = rows.filter(r => r[23]);
-    assert.equal(new Set(placed.map(r => r[1])).size, placed.length);
-    const byId = new Map(rows.map(r => [r[0], r]));
-    for (const row of placed) {
-      const statsId = [row[23], ...row[23].parents]
-        .find(t => t.tree.fields.Stats)?.tree.fields.Stats;
-      assert.ok(byId.has(statsId), row[0]);
-      assert.deepEqual(row[21], [statsId], row[0]);
-      assert.ok(!row[8]?.includes(statsId), row[0]);
-      assert.ok(!byId.get(statsId)[7]?.includes(row[0]), row[0]);
-      const chain = [row[23], ...row[23].parents];
-      assert.ok(chain.some(p => p.tree.fields.CanBePickedUp === "true"));
-      assert.ok(chain.some(p => p.tree.children.some(g =>
-        g.name === "OnUsePeaceActions" && g.children.some(a => a.fields.ActionType === "1"))));
-      assert.match(row[23].path, /Levels\/.+\/Items\/_merged\.lsf$/);
+    const source = readFileSync(new URL("../../bg3-assets/"+mode+"-items.js",import.meta.url),"utf8");
+    const {items, unlocked} = JSON.parse(source.slice(source.indexOf("=")+1,-1));
+    const byCode = new Map(items.map(x=>[x.code,x]));
+    assert.equal(new Set(items.map(x=>x.id)).size,items.length);
+    for(const x of items) {
+      if(x.v) assert.ok(x.proof,x.code);
+      if(x.statsId) {
+        assert.ok(paths.has(x.statsId),x.code);
+        assert.ok(!x.g.includes(x.statsId),x.code);
+      }
     }
-    assert.ok(placed.some(r => r[1] === "一桶鱼" && r[21][0] === "OBJ_Bucket"));
-    assert.ok(placed.some(r => r[0] === "S_HAG_TeddyBear" && r[21][0] === "Toy_TeddyBear_Clean"));
-    assert.deepEqual(byId.get("S_FOR_HoleBook")[21], ["OBJ_Book"]);
+    for(const [code,id] of [["S_HAG_TeddyBear","Toy_TeddyBear_Clean"],["S_FOR_HoleBook","OBJ_Book"],["DEC_HAR_Bucket_Fish_A","OBJ_Bucket"]]){
+      const x=byCode.get(code);
+      assert.equal(x.statsId,id);
+      assert.equal(x.v,1);
+      assert.deepEqual(x.paths,[["物品","容器"]]);
+    }
+    assert.equal(byCode.get("S_CRE_BloodOfLathander").n,"洛山达之血");
+    assert.ok(byCode.get("S_CRE_BloodOfLathander").instance);
+    assert.equal(byCode.get("S_CRE_BloodOfLathander").v,1);
+    const wall = items.filter(x=>x.statsId==="OBJ_Wall_Of_Stone");
+    assert.ok(wall.length && wall.every(x=>!x.v && x.n!=="石墙术卷轴" && !x.g.includes("Wall_WallOfStone") && x.paths[0][1]!=="卷轴"));
+    assert.equal(byCode.get("LOOT_SCROLL_WallOfStone").statsId,"OBJ_Scroll_WallOfStone");
+    assert.deepEqual(byCode.get("UNI_TWN_TollhousePass_Signed").g,["Target_TWN_Tollhouse_FleshToGold"]);
+    assert.ok(unlocked.includes("Target_TWN_Tollhouse_FleshToGold") || rows.find(x=>x[0]==="Target_TWN_Tollhouse_FleshToGold")[5]);
+    assert.ok(items.some(x=>!x.statsId));
+    assert.ok(items.some(x=>x.t==="防具" && x.v));
     const groups = new Set(
       rows.flatMap((row) => row[22].map((path) => JSON.stringify(path))),
     );
@@ -68,10 +76,8 @@ for (const mode of ["honour", "standard"]) {
       ["BGO_Spoiled_Cabbage", "物品", "其他"],
       ["OBJ_Candle", "物品", "其他"],
       ["OBJ_Bag", "物品", "容器"],
-      ["S_HAG_TeddyBear", "物品", "容器"],
       ["Toy_TeddyBear_Clean", "物品", "其他"],
       ["OBJ_Bucket", "物品", "其他"],
-      ["OBJ_Wall_Of_Stone", "物品", "卷轴"],
       ["OBJ_Scroll_AcidArrow", "物品", "卷轴"],
       ["BOOK_Alchemy_AlchemySimplePoison", "物品", "读物", "配方"],
       ["BOOK_Alchemy_Coatings", "物品", "读物", "普通读物"],

@@ -196,7 +196,7 @@ const itemRules = {
   炼金材料:
     "继承链含 _Ingredient 或以 _Alchemy_、BASE_ALCH_ 开头的定义，或 ObjectCategory 含 Ingredient",
   染料: "ObjectCategory 中至少一项以 Dye 开头",
-  容器: "Stats 继承链包含 _Container，或关卡实例的 CanBePickedUp = true 且 OnUsePeaceActions 含 OpenClose（1）",
+  容器: "Stats 继承链包含 _Container，或有效模板的 CanBePickedUp = true 且 OnUsePeaceActions 含 OpenClose（1）",
   其他: "未匹配营地补给、药水、涂层、卷轴、箭矢、投掷物、读物、炼金材料、染料或容器的物品",
 };
 const passiveRules = {
@@ -212,6 +212,8 @@ export function categoryBasis(path) {
   if (!group) return "";
   const rules = [];
   switch (type) {
+    case "Stats":
+      return "Stats 文件为 " + ({物品:"Object", 武器:"Weapon", 防具:"Armor"})[group] + ".txt";
     case "物品":
       rules.push(itemRules[group], itemRules[child]);
       break;

@@ -223,7 +223,7 @@ const displayed = computed(() => {
         :key="x.id"
         :aria-pressed="x.directoryKey === current?.directoryKey"
         @click="$emit('select', x.id)"
-        :title="x.id"
+        :title="x.code || x.id"
       >
         <EntityIcon :item="x" /><span
           ><span class="result-heading">
@@ -232,7 +232,7 @@ const displayed = computed(() => {
             <b v-if="index.get(x.family)?.members.length" class="variant-count">
               {{ index.get(x.family)?.members.length }} 变体
             </b> </span
-          ><small class="row-id">{{ x.id }}</small
+          ><small v-if="!x.users" class="row-id">{{ x.code || x.id }}</small
           ><small v-if="duplicates.has(x.n + '|' + x.t) && sourceLabel(x)">{{
             sourceLabel(x)
           }}</small></span

@@ -4,11 +4,11 @@
 
 ## 分类浏览
 
-代码查询按 Stats 定义独立列出词条，分类由 packages/entities/definition-paths.mjs 读取相应规则下的有效字段。首页顺序为物品、武器、防具、动作、被动、反应、状态。联动图仍按玩家获得效果的来源分类。
+代码查询按物品模板和非物品 Stats 定义独立列出词条，分类由 packages/entities/definition-paths.mjs 读取相应规则下的有效字段。首页顺序为物品、武器、防具、动作、被动、反应、状态。联动图仍按玩家获得效果的来源分类。
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | SupplyValue 大于 0 优先归入营地补给。随后按有效 UseConditions = HasCoatableWeapon() 归入涂层，包括武器用毒药和涂油。其余物品按 ItemUseType 的 Potion、Scroll、Arrow 分别对应药水、卷轴、箭矢，Grenade 与 Throwable 合并为投掷物。接着按 Book 分读物，兼有 Recipe 的归配方，其余归普通读物。炼金材料沿用继承链及 ObjectCategory，容器继承 _Container，染料按 ObjectCategory 的 Dye 前缀。剩余物品按 LearnSpell 补入卷轴、Throw 补入投掷物，未命中归其他。动作只读有效 RootTemplate 的 OnUsePeaceActions，沿用详情页的整组覆盖规则，显式空组阻断继承。 |
+| Object | SupplyValue 大于 0 优先归入营地补给。随后按有效 UseConditions = HasCoatableWeapon() 归入涂层，包括武器用毒药和涂油。其余物品按 ItemUseType 的 Potion、Scroll、Arrow 分别对应药水、卷轴、箭矢，Grenade 与 Throwable 合并为投掷物。接着按 Book 分读物，兼有 Recipe 的归配方，其余归普通读物。炼金材料沿用继承链及 ObjectCategory，容器优先收录可拾取且有 OpenClose 的物品，另收录继承 _Container 的物品，染料按 ObjectCategory 的 Dye 前缀。剩余物品按 LearnSpell 补入卷轴、Throw 补入投掷物，未命中归其他。动作只读有效 RootTemplate 的 OnUsePeaceActions，沿用详情页的整组覆盖规则，显式空组阻断继承。 |
 | Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
@@ -16,17 +16,21 @@
 | Interrupt | InterruptContext |
 | Status | StatusType |
 
-容器补充收录关卡物品。刷新 Stats 时从 Mods/*/Levels/*/Items/_merged.lsf 沿 TemplateName → ParentTemplateId 查找有效 CanBePickedUp 和 OnUsePeaceActions，要求可拾取且有 OpenClose（1）。扫描范围见 extract-details.py 的 level_items。静态筛选不保证每条剧情路线均可获得。同名优先已有容器，否则保留一个代表实例。关卡实例直接展示表头和字段，不设外层展开按钮。可展开 TemplateName 查看父级，点击 Stats 打开对应定义。关卡实例直接指定或继承的 Stats 仅用于代码跳转，不生成来源或派生关系。更新需刷新 Stats 生成 placed-items.json。
+物品、武器、防具以有效 RootTemplate 的 MapKey 为页面标识，URL 使用 `id=template:<UUID>`。LSF 的 Name 是代码名。中英文名、图标和描述取模板的有效字段。先沿 TemplateName 或 ParentTemplateId 解析继承，再沿 Stats 读取对应规则的定义。没有 Stats 的模板仍可查阅。只有名称、描述、类型、Stats、使用动作、授予内容、分类和可见性相同的记录才在目录去重，各自 UUID 仍可直达。
+
+搜索物品 Stats ID 或打开旧 Stats 链接进入独立的 Stats 代码页。「引用模板」列出所有引用它的模板与实例，包含非常规项。Stats 内的 RootTemplate 只链接原始目标，不能据此推断名称或技能。模板页先展示 LSF 表，底部 Stats 行默认展开，点击代码表头的 ID 打开独立定义。TemplateName 和 ParentTemplateId 默认收起。引用关系不计入来源与派生。装备授予使用 Stats 的直接字段，模板授予使用当前有效动作和脚本。StatusList 是物体自身的状态，不据此给持有者添加技能。
+
+刷新时由 extract-details.py 生成 item-roots.json 和 templates.json。目录依据关卡内可拾取的实例、剧情脚本向玩家直接授予的 TemplateAddTo 和 ToInventory，或双向绑定的 Stats 在宝藏表中的 I_ 引用和关卡内允许搜刮的持有者装备组。排除已知不可用项和技术模板。没有此类证据的仅在搜索和代码跳转中可见，标为「非常规」。静态证据不能保证剧情可达，间接脚本和动态掉落可能漏收。关卡实例覆盖名称、说明、图标、Stats 或动作时保留独立记录。例如 Act1b_CRE_Lance.txt 将 S_CRE_BloodOfLathander 放入玩家背包，实例显示「洛山达之血」，父模板名称单独保留。
 
 毛绒熊 S_HAG_TeddyBear（0e4de985-41ac-4f39-ae7d-18ac41e6860a）在 Gustav.pak › Mods/Gustav/Levels/WLD_Main_A/Items/_merged.lsf 单独声明 OpenClose，引用 LOOT_GEN_Toy_TeddyBear_A_Clean（1ac45157-d063-4314-8832-c50062a885dd），共用 Toy_TeddyBear_Clean。扫描 Shared、Gustav、GustavX 的关卡 Items，28 个同名实例中仅此一个带 OpenClose。一桶鱼由 DEC_HAR_Bucket_Fish_A 定义动作，Stats 为 OBJ_Bucket。小袋子已有 OBJ_Bag。
 
-刷新 Stats 会生成 `.stats-cache/template-audit.json`，按规则记录有效 RootTemplate、正向模板的 Stats、继承链与直接反向候选。见[完整名称对照清单](template-name-audit.md)。校验仅记录差异，标题和关联策略待定。
+刷新 Stats 会生成 `.stats-cache/template-audit.json`，按规则记录有效 RootTemplate、正向模板的 Stats、继承链与直接反向候选。见[完整名称对照清单](template-name-audit.md)。标题及引用依据模板本身解析。
 
-已知误分类：OBJ_Wall_Of_Stone 是石墙术生成墙段的属性定义。Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Wall.txt 的 Wall_WallOfStone 以 ItemWall = WallOfStone 引用 Public/SharedDev/ItemWallTemplates/ItemWallTemplates.lsx。其中 HighLeft 指向 VFX_Static_Wall_Spell_Stone_A_HighLeft_A（12daecf2-d13f-4b61-ae70-728336c6c7dd），模板 Stats = OBJ_Wall_Of_Stone。Object.txt 中该定义继承 OBJ_GenericImmutableObjectHeavy，Vitality 30、Armor 15，力场和雷鸣易伤。其 RootTemplate 与 OBJ_Scroll_WallOfStone 共用 d13587f4-a1f4-4833-bd1e-da1c7951d680，后者才是 LOOT_SCROLL_WallOfStone 的 Stats。仅以 LearnSpell 兜底会把墙段当作卷轴。两套目录另有 OBJ_Scrolls_FindFamiliar、UND_Wand_Fireballs_Snapped、UNI_TWN_Scroll_FleshToGold 的模板 Stats 为空或不同，不能仅凭不一致判错。
+已修正的误分类中，OBJ_Wall_Of_Stone 是石墙术生成墙段的属性定义。Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Wall.txt 的 Wall_WallOfStone 以 ItemWall = WallOfStone 引用 Public/SharedDev/ItemWallTemplates/ItemWallTemplates.lsx。其中 HighLeft 指向 VFX_Static_Wall_Spell_Stone_A_HighLeft_A（12daecf2-d13f-4b61-ae70-728336c6c7dd），模板 Stats = OBJ_Wall_Of_Stone。Object.txt 中该定义继承 OBJ_GenericImmutableObjectHeavy，Vitality 30、Armor 15，力场和雷鸣易伤。其 RootTemplate 与 OBJ_Scroll_WallOfStone 共用 d13587f4-a1f4-4833-bd1e-da1c7951d680，后者才是 LOOT_SCROLL_WallOfStone 的 Stats。仅以 LearnSpell 兜底会把墙段当作卷轴。两套目录另有 OBJ_Scrolls_FindFamiliar、UND_Wand_Fireballs_Snapped、UNI_TWN_Scroll_FleshToGold 的模板 Stats 为空或不同，不能仅凭不一致判错。
 
 在侧栏悬停子分类或用键盘聚焦时显示分类依据，包含上级条件及当前字段、取值或兜底规则。浏览时折叠的唯一子类沿用完整路径的依据，检索时逐层显示。按 Esc、移开指针或滚动可关闭提示。
 
-多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段仅为中英文名称、Stats ID、描述。
+多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段为中英文名称、代码名、描述和物品模板 UUID。
 
 来源与分类独立。职业、种族、专长与威能用于来源核查，不作为目录。保留原始归属路径用于同名提示与数据审计。离线行的第 14 号索引保留来源分类，第 22 号索引是查询目录路径数组。NPC 装备排查见 [装备来源排查](npc-equipment.md)。
 
@@ -36,7 +40,7 @@
 
 同名来源、唯一来源和物品授予路径由生成器保留作审计与同名提示。目录中不再折叠到来源。搜索「七彩喷射」可以分别找到动作与状态，点击任一条目直接查看该定义。
 
-详情中的「来源」与「派生」共用同一组导航行，空行省略。「来源」只列当前定义的直接上游，按 Stats ID 去重并排除自身。来源点击后打开实际授予的具体定义，不跳至系列根、最终物品或职业。相同名称的来源显示代码名以区分环位和分支。经确认的状态路径中，若紧邻的上游是隐藏辅助定义，仍可逐步打开并显示「非常规」。召唤物标记只随直接召唤关系显示。搜索归属、变体切换和面包屑独立于来源列表。
+详情中的「来源」与「派生」共用同一组导航行，空行省略。「来源」只列当前定义的直接上游，按页面 ID 去重并排除自身。来源点击后打开实际授予的具体定义，不跳至系列根、最终物品或职业。相同名称的来源显示代码名以区分环位和分支。经确认的状态路径中，若紧邻的上游是隐藏辅助定义，仍可逐步打开并显示「非常规」。召唤物标记只随直接召唤关系显示。搜索归属、变体切换和面包屑独立于来源列表。
 
 例如从玛科赫什基的马友夫强酸箭逆向查看，依次进入克雷斯卡的强酸浸润、极致灾难、克雷斯卡的恩惠、玛科赫什基。武器掉下先进入具体环位的命令术：丢弃，再查看对应的命令术。
 
@@ -92,7 +96,7 @@
 
 物品、武器和防具先以纯文字展示直接被动的名称与游戏说明，再列出主动技能的图标与名称，省略跳转箭头，最后展示物品自身原文。点击被动名称或主动技能直接进入对应词条，面包屑可返回物品。技能代码仅在技能页展示。已展示的被动和主动不在「派生」重复列出，状态、反应等其他关系仍按原规则展示。不递归展开下级效果。
 
-基础定义末尾的 RootTemplate 行保留生效 UUID，整行可展开或收起模板表格，默认展开。展开后先显示模板 Name（缺失时显示 UUID），再显示来源文件路径，下方为嵌套内容。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。本体与父模板均省略固定的 GameObjects 标题行。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。本级与继承表格中的 ActionType 在原始编号右侧以浅色小标签显示[游戏枚举名](action-types.md)，未知编号只显示原值。RootTemplate 表尾的 ParentTemplateId 行保留直接父模板 UUID，点击整行可展开或收起逐级继承的字段。默认收起，切换词条或规则时重置。无可展开字段时该行只展示原值。继承字段按来源模板名与 PAK 路径展示。MapKey、Name、ParentTemplateId 只标识模板，不继承。普通字段和同名列表按最近声明展示，保留组内所有动作，显式空组显示为 []。缺失、循环或同层多来源的父模板停止追踪并提示。此规则用于查阅定义，不模拟引擎执行。需要刷新 Stats 生成 .stats-cache/templates.json。同一 UUID 对应多个文件时，物品表与授予关系均取 Stats 层级最高的模板，同层按路径分开展示。翼龙毒素实测显示「浸染翼龙毒素」且命中后目标豁免失败获得状态，符合 SharedDev 的 TOXIN_WYVERN → TOXIN_WYVERN_DIPPED → Toxin_Wyvern_Passive → ALCH_TOXIN_WYVERN_CONDITION（体质 DC 15，继承 ALCH_TOXIN_BASIC_CONDITION 的 TickType=EndTurn，目标回合结束时由 TickFunctors 结算 1d8 毒素）。Shared 的 POISON_WYVERN_DIPPED（3d6）只保留为历史证据。未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
+物品详情首先显示模板 Name（缺失时显示 UUID），再显示来源文件路径，下方为嵌套内容。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。本体与父模板均省略固定的 GameObjects 标题行。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。本级与继承表格中的 ActionType 在原始编号右侧以浅色小标签显示[游戏枚举名](action-types.md)，未知编号只显示原值。RootTemplate 表尾的 ParentTemplateId 行保留直接父模板 UUID，点击整行可展开或收起逐级继承的字段。默认收起，切换词条或规则时重置。无可展开字段时该行只展示原值。继承字段按来源模板名与 PAK 路径展示。MapKey、Name、ParentTemplateId 只标识模板，不继承。普通字段和同名列表按最近声明展示，保留组内所有动作，显式空组显示为 []。缺失、循环或同层多来源的父模板停止追踪并提示。此规则用于查阅定义，不模拟引擎执行。需要刷新 Stats 生成 .stats-cache/templates.json。同一 UUID 对应多个文件时，物品表与授予关系均取 Stats 层级最高的模板，同层按文件读取顺序取首项。翼龙毒素实测显示「浸染翼龙毒素」且命中后目标豁免失败获得状态，符合 SharedDev 的 TOXIN_WYVERN → TOXIN_WYVERN_DIPPED → Toxin_Wyvern_Passive → ALCH_TOXIN_WYVERN_CONDITION（体质 DC 15，继承 ALCH_TOXIN_BASIC_CONDITION 的 TickType=EndTurn，目标回合结束时由 TickFunctors 结算 1d8 毒素）。Shared 的 POISON_WYVERN_DIPPED（3d6）只保留为历史证据。未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
 
 物品模板还会从 Scripts 下的 Parameter 节点按同一节点的 MapKey 和 Value 读取 ProjectileSpell，并保留模板 UUID、来源文件及偏移。简易毒素通过物品破碎技能或涂层被动施加目标状态。地表蘸取仍在蘸取技能下展示。轰鸣剑的移动与移动法术触发分开保留，轰鸣剑伤害在技能详情切换等级。此前版本的缓存需重新运行 stats:refresh 后才能包含模板参数。
 

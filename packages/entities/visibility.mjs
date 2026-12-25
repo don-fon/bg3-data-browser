@@ -20,7 +20,7 @@ export function reachableDefinitions(index, seeds, blocked) {
 
 const locationClone =
   /(?:_AnimTest|_Azer|_NPC|_Ogre|_Goblin|_Myrmidon)(?:_|$)|^[^_]+_(?:FOR|LOW|MOO|TWN|SHA|GOB|HAG|END|TUT|WYR|PLA|UND|DEN|CRE|COL|GLO|SCL|BGO|GUS|GOBLIN|NPC|TRAPS?)_/i;
-export function applyVisibility(rows, index, seeds, unavailable, technical) {
+export function applyVisibility(rows, index, seeds, unavailable, technical, directGrants = false) {
   const blocked = (id) => {
     const row = rows[id];
     if (!row || unavailable.has(id) || row.t === "角色" || row.t === "其他")
@@ -33,7 +33,7 @@ export function applyVisibility(rows, index, seeds, unavailable, technical) {
     );
   };
   // A regional clone appearing in a review trace is not itself a player grant.
-  const starts = [...seeds].filter(
+  const starts = directGrants ? seeds : [...seeds].filter(
     (id) =>
       rows[id]?.t !== "技能" || rows[id].classes || !locationClone.test(id),
   );

@@ -156,7 +156,44 @@ def collect(data_dir, scan=False, cache_only=False):
     for package in packages:
         for path, content in read_package(package, level_items.search):
             levels[path] = (package.name, content)
-    placed = {}
+    roots = {uid: {} for uid, t in templates_by_uuid.items() if t["kind"] == "item"}
+    for uid in roots:
+        for field in ("DisplayName", "Description"):
+            value = inherited(templates_by_uuid[uid], field)
+            match = value and re.search(rb"h[a-f0-9g]{36}", value[0])
+            if match:
+                handles.add(match[0].decode())
+    treasure = {}
+    for package in packages:
+        for path, data in read_package(package, lambda p: p.endswith("/Stats/Generated/TreasureTable.txt")):
+            for item in re.findall(rb'object category "I_([^"]+)"', data):
+                treasure[item.decode()] = path
+    # Restrict equipment evidence to placed holders with both loot switches enabled.
+    equipment = {}
+    for package in packages:
+        for path, data in read_package(package, lambda p: p.endswith("/Stats/Generated/Equipment.txt")):
+            for block in data.decode("utf-8-sig").split('new equipment "')[1:]:
+                equipment[block.split('"')[0]] = re.findall(r'add equipment entry "([^"]+)"', block)
+    for package in packages:
+        for path, data in read_package(package, lambda p: level_items.search(p.replace("/Characters/", "/Items/")) and "/Characters/" in p):
+            for actor in parse_templates(data):
+                actor["parent"] = actor["tree"]["fields"].get("TemplateName")
+                actor["origin"] = path
+                if any((inherited(actor, key) or (None,))[0] != b"\x01" for key in ("IsLootable","IsEquipmentLootable")):
+                    continue
+                name = (inherited(actor, "Equipment") or (b"",))[0].rstrip(b"\0").decode()
+                for item in equipment.get(name, []):
+                    treasure.setdefault(item, path + " › " + actor["name"] + " › " + name)
+    rewards = {}
+    grant = re.compile(rb'(?im)^\s*(?:TemplateAddTo|ToInventory)\([^,\n]*?([a-f0-9-]{36}),\s*_(?:Player|Avatar|Hero|PartyMember)\w*\s*,')
+    for package in packages:
+        for path, data in read_package(package, lambda p: "/Story/RawFiles/Goals/" in p and p.endswith(".txt") and not re.search(r"Debug|Test|SavegamePatch", p, re.I)):
+            for key in grant.findall(data):
+                uid = key.decode().lower()
+                rewards[uid] = path
+                if uid in roots:
+                    roots[uid]["reward"] = path
+    overrides = {}
     for path, (package, content) in sorted(levels.items()):
         for obj in parse_templates(content):
             obj["parent"] = obj["tree"]["fields"].get("TemplateName")
@@ -164,20 +201,23 @@ def collect(data_dir, scan=False, cache_only=False):
             if not obj["parent"] or not obj["name"] or obj["name"].startswith(("CINE_", "DEBUG_", "TEST_")):
                 continue
             picked = inherited(obj, "CanBePickedUp")
-            if not picked or picked[0] != b"\x01":
+            reward = rewards.get(obj["uuid"])
+            if not reward and (not picked or picked[0] != b"\x01"):
                 continue
-            source, seen = obj, set()
-            while source and source["uuid"] not in seen and "OnUsePeaceActions" not in source["groups"]:
-                seen.add(source["uuid"])
-                source = templates_by_uuid.get(source["parent"])
-            if not source or not any(a["fields"].get("ActionType") == "1"
-                for g in source["tree"]["children"] if g["name"] == "OnUsePeaceActions" for a in g["children"]):
-                continue
-            display = inherited(obj, "DisplayName")
-            handle = display and re.search(rb"h[a-f0-9g]{36}", display[0])
-            if handle:
-                handles.add(handle[0].decode())
-                placed[obj["uuid"]] = (obj, handle[0].decode())
+            if obj["parent"] in roots:
+                parent = templates_by_uuid[obj["parent"]]
+                changed = any(k in obj["fields"] and obj["fields"][k] != (inherited(parent, k) or (None,))[0]
+                              for k in ("DisplayName", "Description", "Icon"))
+                if changed or obj["stats"] or set(obj["groups"]) & {"OnUsePeaceActions", "OnUseActions", "StatusList", "Scripts"}:
+                    overrides[obj["uuid"]] = {"placement": reward or path}
+                    all_templates_by_uuid[obj["uuid"]] = [obj]
+                    for field in ("DisplayName", "Description"):
+                        found = inherited(obj, field)
+                        handle = found and re.search(rb"h[a-f0-9g]{36}", found[0])
+                        if handle:
+                            handles.add(handle[0].decode())
+                else:
+                    roots[obj["parent"]]["placement"] = reward or path
     chinese = data_dir / "Localization/Chinese/Chinese.pak"
     for _, content in read_package(chinese, lambda name: name == "Localization/Chinese/chinese.loca"):
         magic, count, offset = struct.unpack_from("<4sII", content)
@@ -187,6 +227,14 @@ def collect(data_dir, scan=False, cache_only=False):
             handle = handle.rstrip(b"\0").decode()
             if handle in handles:
                 texts[handle] = content[offset:offset + length].rstrip(b"\0").decode()
+            offset += length
+    english = {}
+    for _, content in read_package(data_dir / "Localization/English.pak", lambda p: p == "Localization/English/english.loca"):
+        offset = struct.unpack_from("<I", content, 8)[0]
+        for key, _, length in struct.iter_unpack("<64sHI", content[12:offset]):
+            key = key.rstrip(b"\0").decode()
+            if key in handles:
+                english[key] = content[offset:offset + length].rstrip(b"\0").decode()
             offset += length
     for path, record in records.items():
         item = path.rsplit(" › ",1)[-1]
@@ -211,15 +259,8 @@ def collect(data_dir, scan=False, cache_only=False):
     # Include parents without Stats records. Keep the explorer index separate
     # from the direct grant evidence used by the damage graph.
     template_index = {}
-    candidates = {}
-    for uid, (obj, handle) in placed.items():
-        name = texts.get(handle)
-        if not name or uid in all_templates_by_uuid:
-            continue
-        all_templates_by_uuid[uid] = [obj]
-        candidates[uid] = [name, handle]
-    (cache / "placed-items.json").write_text(json.dumps(candidates, ensure_ascii=False), encoding="utf8")
-    pending = set(item_uuid.values()) | set(candidates)
+    (cache / "item-roots.json").write_text(json.dumps(dict(roots=roots, overrides=overrides, texts=texts, english=english, treasure=treasure), ensure_ascii=False), encoding="utf8")
+    pending = set(item_uuid.values()) | set(roots) | set(overrides)
     while pending:
         uid = pending.pop()
         if uid in template_index:

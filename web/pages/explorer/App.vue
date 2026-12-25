@@ -45,7 +45,8 @@ async function sync(action: Navigation = "restore") {
       index.value = data;
       mode.value = rule;
     }
-    const id = p.get("id") || home;
+    const key = p.get("id") || index.value.get(home)?.users?.[0] || home;
+    const id = index.value.has(key) ? key : [...index.value.values()].find(x=>x.instance && x.code===key)?.id || key;
     const requested = p.get("ability") || id;
     // Legacy links can still specify an attached definition via ability.
     selected.value = index.value.has(requested) ? requested : id;
@@ -250,7 +251,7 @@ const parents = computed(() =>
             id="visit-code"
             role="tooltip"
             :style="{ '--hint-left': hint.left + 'px', top: hint.top + 'px' }"
-            >{{ hint.id }}</code
+            >{{ index.get(hint.id)?.code || hint.id }}</code
           >
         </div>
       </nav>
@@ -274,7 +275,7 @@ const parents = computed(() =>
                 active.en
               }}</span>
             </div>
-            <CopyId :key="active.id" :id="active.id" />
+            <CopyId :key="active.id" :id="active.code || active.id" />
           </header>
           <section
             v-if="members.length > 1 || (active.container && members.length)"
@@ -287,6 +288,9 @@ const parents = computed(() =>
               :index="index"
               @select="openEntry(index.get($event)!, true)"
             />
+          </section>
+          <section v-if="active.users?.length" class="relations" aria-label="引用模板">
+            <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
           </section>
           <section v-if="parents.length || related.length" class="relations" aria-label="来源与派生">
             <RelationRow

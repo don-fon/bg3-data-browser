@@ -28,7 +28,7 @@ if (process.argv.includes("--serve")) {
   createServer(async (request, response) => {
     const url = new URL(request.url, "http://localhost").pathname;
     if (
-      /^\/(bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|icons|standard|honour)\.js|app\.css))$/.test(
+      /^\/(bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|icons|standard|honour|standard-items|honour-items)\.js|app\.css))$/.test(
         url,
       )
     ) {

@@ -7,7 +7,7 @@ const index = JSON.parse(readFileSync(".stats-cache/templates.json", "utf8"));
 const roots = Object.values(index).flat();
 const resolve = (name) =>
   withInheritance(
-    roots.find((r) => r.tree.fields.Name === name),
+    roots.find((r) => !r.tree.fields.TemplateName && r.tree.fields.Name === name),
     index,
   );
 

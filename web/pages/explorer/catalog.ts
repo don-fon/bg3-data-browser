@@ -31,7 +31,6 @@ type Raw = [
   Entry["references"],
   string[],
   string[][],
-  RootTemplate?,
 ];
 export type TemplateNode = {
   name: string;
@@ -74,7 +73,10 @@ export interface Entry {
   desc: string[];
   container: boolean;
   paths: string[][];
-  placed?: RootTemplate;
+  code?: string;
+  statsId?: string;
+  instance?: boolean;
+  users?: string[];
   directoryKey: string;
   owners: string[][];
   origin: [string, string, string] | null;
@@ -109,7 +111,7 @@ function load(name: string) {
 export const normalize = (s: string) =>
   s.toLowerCase().replace(/[\s_·：:'’!-]/gu, "");
 export async function catalog(mode: string) {
-  await load(mode);
+  await Promise.all([load(mode), load(mode + "-items")]);
   const entries = new Map<string, Entry>();
   for (const [
     id,
@@ -135,7 +137,6 @@ export async function catalog(mode: string) {
     references,
     templateGrants,
     paths,
-    placed,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -154,7 +155,6 @@ export async function catalog(mode: string) {
       desc: desc || [],
       container,
       paths,
-      placed,
       // Upcasts share an entry. Other distinct classifications need their own
       // entry even when the detail view can switch between these variants.
       directoryKey: v
@@ -170,6 +170,58 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
+  const { items, unlocked } = window.bg3Catalog[mode + "Items"] as unknown as {
+    items: (Entry & { group: string })[];
+    unlocked: string[];
+  };
+  for (const id of unlocked) entries.get(id)!.v = 1;
+  for (const x of entries.values()) {
+    if (!["物品", "武器", "防具"].includes(x.t)) continue;
+    x.users = [];
+    x.paths = [["Stats", x.t]];
+    x.t = "Stats";
+    x.n = x.id;
+    x.en = x.icon = "";
+    x.desc = [];
+    x.search = normalize(x.id);
+    x.g = [];
+    x.templateGrants = [];
+    x.from = [];
+  }
+  for (const item of items) {
+    const stats = entries.get(item.statsId || "");
+    const x: Entry = {
+      ...item,
+      family: item.id,
+      directoryKey: item.group,
+      owners: [],
+      classes: [],
+      members: [],
+      variant: null,
+      origin: null,
+      container: false,
+      references: [],
+      from: [],
+      graph: stats?.graph || [],
+      search: normalize(
+        [item.n, item.en, item.code, item.uuid, ...item.desc].join("|"),
+      ),
+    };
+    entries.set(x.id, x);
+    stats?.users?.push(x.id);
+  }
+  for (const x of entries.values()) {
+    if (x.users) {
+      x.users.sort(
+        (a, b) => Number(entries.get(b)?.v) - Number(entries.get(a)?.v),
+      );
+      x.v = Number(x.users.some((id) => entries.get(id)?.v));
+    }
+    x.from = x.from.filter((id) => !entries.get(id)?.users);
+  }
+  for (const item of items) {
+    for (const child of item.g) entries.get(child)?.from.push(item.id);
+  }
   return entries;
 }
 export async function definitions(
@@ -177,13 +229,38 @@ export async function definitions(
   index: Map<string, Entry>,
   honour: boolean,
 ) {
-  if (entry.placed) {
-    const { TemplateName: parentId, ...fields } = entry.placed.tree.fields;
-    return {
-      templates: [{ ...entry.placed, parentId, tree: { ...entry.placed.tree, fields } }],
-      blocks: [], missing: undefined, inheritedCount: 0,
-    };
+  let roots: RootTemplate[] = [];
+  if (entry.code) {
+    await load("data/" + entry.b);
+    roots = window.bg3Records[entry.b][entry.uuid].templates || [];
   }
+  const prepare = (template: RootTemplate) => {
+    const { ParentTemplateId, TemplateName, ...fields } = template.tree.fields;
+    if (entry.statsId) delete fields.Stats;
+    const parents = template.parents
+      .map((p) => {
+        const fields = { ...p.tree.fields };
+        if (entry.statsId) delete fields.Stats;
+        return { ...p, tree: { ...p.tree, fields } };
+      })
+      .filter(
+        (p) => Object.keys(p.tree.fields).length || p.tree.children.length,
+      );
+    return {
+      ...template,
+      parents,
+      parentId: TemplateName || ParentTemplateId,
+      tree: { ...template.tree, fields },
+    };
+  };
+  if (entry.code && !entry.statsId)
+    return {
+      templates: roots.map(prepare),
+      blocks: [],
+      missing: undefined,
+      inheritedCount: 0,
+    };
+  const statsId = entry.statsId || entry.id;
   const records: Records = {};
   const seen = new Set<string>();
   async function read(id: string) {
@@ -199,17 +276,21 @@ export async function definitions(
       if (parent) await read(parent);
     }
   }
-  await read(entry.id);
-  const data = createStats(records).get(entry.id, { honour });
+  await read(statsId);
+  const data = createStats(records).get(statsId, { honour });
   if (!data) throw Error("未找到 " + entry.id + " 的定义");
   const paths: string[] = data.inheritanceChain();
-  const templates = effectiveTemplates(
-    paths.flatMap((path) => records[path].templates || []),
-    data.RootTemplate,
-  ).filter((t, i, all) => all.findIndex((x) => x.path === t.path) === i);
+  const templates = entry.code
+    ? roots
+    : entry.users
+      ? []
+      : effectiveTemplates(
+          paths.flatMap((path) => records[path].templates || []),
+          data.RootTemplate,
+        ).filter((t, i, all) => all.findIndex((x) => x.path === t.path) === i);
   const blocks = paths.map((path, position) => {
     const id = entryId(path) as string;
-    const inherited = id !== entry.id;
+    const inherited = id !== statsId;
     const lines = Array.from(recordLines(records[path], path));
     const using = lines.findIndex((r) => /^\s*using\s+"/.test(r.source));
     const parent = paths[position + 1] && entryId(paths[position + 1]);
@@ -223,6 +304,7 @@ export async function definitions(
       if (i === using && parent) return;
       // The effective UUID is displayed on the template disclosure itself.
       if (
+        !entry.code &&
         templates.length &&
         r.field === "RootTemplate" &&
         data.origin(r.field)?.path === path &&
@@ -275,10 +357,7 @@ export async function definitions(
     };
   });
   return {
-    templates: templates.map((template) => {
-      const { ParentTemplateId: parentId, ...fields } = template.tree.fields;
-      return { ...template, parentId, tree: { ...template.tree, fields } };
-    }),
+    templates: templates.map(prepare),
     missing: data.missingParent,
     blocks: blocks.filter((b) => !b.inherited || b.count),
     inheritedCount: blocks.reduce((total, b) => total + b.count, 0),

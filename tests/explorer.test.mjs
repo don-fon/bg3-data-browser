@@ -106,10 +106,10 @@ test("each definition exposes only its own variants and direct grants", async ()
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
       await page.locator('.results [title="Throw_Throw"] .variant-count').waitFor();
       for (const [id, path] of [
-        ["QUEST_HAG_HagHair_Charisma", ["物品", "其他"]],
+        ["DEC_HAG_Tea_Pot_A", ["物品", "其他"]],
         ["MAG_BasicEnchanted_Quarterstaff", ["武器", "简易近战武器", "长棍"]],
       ]) {
-        await search.fill(id);
+        await search.fill(id==="MAG_BasicEnchanted_Quarterstaff"?"马友夫初始法杖":id);
         await page.locator('.results [title="' + id + '"]').waitFor();
         assert.deepEqual(await page.locator(".group-heading span").allTextContents(), path);
       }
@@ -136,6 +136,28 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.results [title="Interrupt_CounterSpell_MindFlayer"] .unusual').waitFor();
       assert.equal(await page.locator(".hero .unusual").count(), 0);
       await search.fill("");
+      await search.fill("WPN_MagicStaff");
+      await page.locator('.results [title="WPN_MagicStaff"]').click();
+      await selected("WPN_MagicStaff");
+      const refs = page.locator('[aria-label="引用模板"]');
+      assert.equal(await refs.locator("button[title]").count(),3);
+      for (const [code, label] of [
+        ["WPN_HUM_Magicstaff_Lorroakan_A", "洛若坎的法杖"],
+        ["WPN_HUM_Cazador_Staff_A", "卡扎多尔的法杖"],
+      ]) {
+        await refs.locator('button[title="'+code+'"]').click();
+        await selected(code);
+        assert.equal(await page.locator(".hero h1").innerText(),label);
+        await page.locator(".hero .unusual").waitFor();
+        await page.locator(".code > header .code-id").filter({hasText:"WPN_MagicStaff"}).first().click();
+        await selected("WPN_MagicStaff");
+      }
+      await open("OBJ_Wall_Of_Stone");
+      await selected("OBJ_Wall_Of_Stone");
+      assert.doesNotMatch(await refs.innerText(), /石墙术卷轴/);
+      await page.locator(".code td .code-id").filter({hasText:"d13587f4"}).click();
+      await selected("LOOT_SCROLL_WallOfStone");
+      await page.locator(".hero h1").filter({hasText:"石墙术卷轴"}).waitFor();
       await search.fill("毛绒熊");
       await page.locator('.results [title="S_HAG_TeddyBear"]').click();
       await selected("S_HAG_TeddyBear");
@@ -144,11 +166,11 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await page.locator(".root-template > summary").count(), 0);
       await page.locator(".root-template .action-info").filter({hasText: "OpenClose"}).waitFor();
       await page.locator(".root-template button.parent-row").click();
-      await page.locator(".parent-template .code-id").filter({hasText: "Toy_TeddyBear_Clean"}).click();
+      await page.locator(".code > header .code-id").filter({hasText: "Toy_TeddyBear_Clean"}).click();
       await selected("Toy_TeddyBear_Clean");
       await search.fill("");
-      await open("OBJ_PurpleWormPoison");
-      await selected("OBJ_PurpleWormPoison");
+      await open("template:56e531e9-78e4-430b-bc98-611c1b1ccd08");
+      await selected("CONS_Poison_Purple_Worm");
       const toggleFields = page.locator(
         "article .content > .code-card .using-row [aria-expanded]",
       );
@@ -156,13 +178,12 @@ test("each definition exposes only its own variants and direct grants", async ()
       const baseHeader = page.locator(".code > header").last();
       assert.equal(await baseHeader.locator(":scope > :first-child").textContent(), "OBJ_PurpleWormPoison");
       assert.match(await baseHeader.locator("span").textContent(), /Object\.txt$/);
-      const rootRow = page.locator(".root-template > summary");
-      assert.match(await rootRow.innerText(), /RootTemplate\s*[a-f0-9-]{36}/);
+      const statsToggle = page.locator(".code-card > .reference-row");
+      assert.match(await statsToggle.innerText(), /Stats\s*OBJ_PurpleWormPoison/);
       assert.equal(await page.locator(".code pre").filter({hasText:/using "/}).count(), 0);
-      assert.equal(await page.locator(".code > table th").filter({hasText:/^RootTemplate$/}).count(), 0);
-      await rootRow.click();
-      assert.equal(await page.locator(".root-template[open]").count(), 0);
-      await rootRow.press("Enter");
+      await statsToggle.click();
+      assert.equal(await page.locator(".code-card .code").count(), 0);
+      await statsToggle.press("Enter");
       const rootHeader = page.locator(".root-template > header");
       assert.equal(await rootHeader.locator("strong:first-child").textContent(), "CONS_Poison_Purple_Worm");
       assert.match(await rootHeader.locator("span").textContent(), /RootTemplates\/_merged\.lsf$/);
@@ -180,7 +201,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await rootToggle.getAttribute("aria-expanded"), "true");
       await rootToggle.press("Enter");
       assert.equal(await page.locator(".parent-template").count(), 0);
-      const template = page.locator(".root-template[open] > table");
+      const template = page.locator(".root-template > table");
       await template.waitFor();
       assert.equal(
         await template
@@ -330,9 +351,9 @@ test("each definition exposes only its own variants and direct grants", async ()
       await inherited.locator("header .code-id").filter({ hasText: /^_BaseItem$/ }).click();
       await selected("_BaseItem");
       await page
-        .locator('.trail button[data-id="OBJ_PurpleWormPoison"]')
+        .locator('.trail button[data-id="template:56e531e9-78e4-430b-bc98-611c1b1ccd08"]')
         .click();
-      await selected("OBJ_PurpleWormPoison");
+      await selected("CONS_Poison_Purple_Worm");
       await toggleFields.waitFor();
       assert.equal(await inherited.count(), 0);
       await open(
@@ -490,7 +511,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["MAG_TheChromatic_Staff", "Projectile_MAG_Legendary_Chromatic_MelfAcidArrow",
           "MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_ACID", "Shout_MAG_TheChromatic_AcidAttunement",
           "Shout_MAG_TheChromatic_ChromaticAttunement"],
-        ["MAG_EndGameCaster_Cloak", "ABSORB_ELEMENTS_ACTIVE",
+        ["MAG_EndGameCaster_Cape_A", "ABSORB_ELEMENTS_ACTIVE",
           "Interrupt_AbsorbElements", "Absorb_Elements_Passive"],
       ]) {
         await open(owner, effect);
@@ -535,8 +556,8 @@ test("each definition exposes only its own variants and direct grants", async ()
           .locator(".choices button")
           .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
       const preview = page.getByRole("region", { name: "物品技能" });
-      await open("OBJ_PurpleWormPoison");
-      await selected("OBJ_PurpleWormPoison");
+      await open("template:56e531e9-78e4-430b-bc98-611c1b1ccd08");
+      await selected("CONS_Poison_Purple_Worm");
       await page.locator(".description > .item-skills + p").waitFor();
       assert.equal(await preview.locator("code, .code-card").count(), 0);
       assert.doesNotMatch(await preview.innerText(), /涂抹/);
@@ -544,10 +565,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       await preview.locator(".open-skill").click();
       await selected("Projectile_Toxin_Destroy_PurpleWorm");
       assert.equal(await preview.count(), 0);
-      await page.locator('.trail [data-id="OBJ_PurpleWormPoison"]').click();
-      await selected("OBJ_PurpleWormPoison");
-      await open("CRE_BloodOfLathander");
-      await selected("CRE_BloodOfLathander");
+      await page.locator('.trail [data-id="template:56e531e9-78e4-430b-bc98-611c1b1ccd08"]').click();
+      await selected("CONS_Poison_Purple_Worm");
+      await open("template:e26f0c19-6185-43a7-b7f7-7155b936c59c");
+      await selected("S_CRE_BloodOfLathander");
       assert.equal(await preview.locator(".open-skill").count(), 2);
       assert.deepEqual(await preview.locator(".passive button").evaluateAll(
         (nodes) => nodes.map((n) => n.title).sort()
@@ -560,8 +581,8 @@ test("each definition exposes only its own variants and direct grants", async ()
         .filter({ hasText: "Target_ConcussiveSmash" })
         .first()
         .waitFor();
-      await open("OBJ_Scroll_AcidArrow");
-      await selected("OBJ_Scroll_AcidArrow");
+      await open("template:0fa4bdab-9ef1-4575-b063-b3e9d359d593");
+      await selected("LOOT_SCROLL_AcidArrow");
       await preview.waitFor();
       assert.equal(await page.locator(".relations").count(), 0);
       await open("BOOMING_BLADE");
@@ -576,21 +597,21 @@ test("each definition exposes only its own variants and direct grants", async ()
           .allTextContents(),
         ["轰鸣剑", "轰鸣剑"],
       );
-      await open("OBJ_Antitoxin");
-      await selected("OBJ_Antitoxin");
+      await open("template:f0c7d8bb-85e9-4937-96bb-49ba69d28631");
+      await selected("CONS_Potion_Antitoxin");
       assert.deepEqual(await directIds(), ["ANTITOXIN"]);
       await preview.locator(".open-skill").click();
       await selected("Projectile_Potion_Destroy_Antitoxin");
       assert.deepEqual(await directIds(), ["ANTITOXIN"]);
-      await open("OBJ_WyvernPoison");
-      await selected("OBJ_WyvernPoison");
+      await open("template:eca393b0-3f8e-4862-814b-9e236a0d4129");
+      await selected("CONS_Poison_Wyvern");
       await template.first().waitFor();
       assert.equal(await template.count(), 1);
       assert.doesNotMatch(await template.innerText(), /POISON_WYVERN/);
       await template.getByRole("button", { name: "TOXIN_WYVERN", exact: true }).click();
       await selected("TOXIN_WYVERN");
-      await open("OBJ_PurpleWormPoison");
-      await selected("OBJ_PurpleWormPoison");
+      await open("template:56e531e9-78e4-430b-bc98-611c1b1ccd08");
+      await selected("CONS_Poison_Purple_Worm");
       await template
         .getByRole("button", { name: "TOXIN_PURPLEWORM", exact: true })
         .click();
@@ -614,7 +635,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         "状态",
         "被动",
       ]);
-      await open("MAG_BasicEnchanted_Quarterstaff");
+      await open("template:1e8e2d4d-904d-4367-ad28-30012915f458");
       await selected("MAG_BasicEnchanted_Quarterstaff");
       const staffId = "MAG_BasicEnchanted_Quarterstaff";
       assert.match(await page.locator(".hero").innerText(), /Melf's First Staff/);
@@ -629,7 +650,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(await preview.locator(".actions").innerText(), /→/);
       assert.doesNotMatch(await preview.innerText(), /绿色箭矢/);
       assert.match(await page.locator(".item-skills + p").innerText(), /月光骑士/);
-      await open("DEN_TunnelStaff");
+      await open("template:4893bf4e-97e1-48e0-ada8-6bbf115ad68b");
       await selected("DEN_TunnelStaff");
       assert.deepEqual(await directIds(), []);
       await page.locator('.passive [title="DEN_TunnelStaff_Passive"]').click();
@@ -767,7 +788,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.locator(".hero button:not(.copy-id)").count(), 0);
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=CRE_BloodOfLathander",
+        "../../bg3-explorer.html#mode=honour&id=template:e26f0c19-6185-43a7-b7f7-7155b936c59c",
         import.meta.url,
       ).href,
     );
@@ -802,7 +823,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("月光骑士的组织");
     await page.locator('.results [title="MAG_BasicEnchanted_Quarterstaff"]').waitFor();
     await search.fill("1e8e2d4d-904d-4367-ad28-30012915f458");
-    await page.getByText("没有匹配的条目").waitFor();
+    await page.locator('.results [title="MAG_BasicEnchanted_Quarterstaff"]').waitFor();
     await search.fill("");
     const heading = (name) =>
       page.locator(".group-heading").filter({ hasText: name }).first();
@@ -867,12 +888,12 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.locator(".results button[title]").count(), 1);
     await search.fill("");
     for (const name of ["武器", "军用近战武器", "长剑"]) await heading(name).click();
-    await page.locator('.results [title="UND_SwordInStone"]').waitFor();
+    await page.locator('.results [title="UNI_UND_SwordInStone_SwordReward"]').waitFor();
     await search.fill("火球术");
     await heading("3环").waitFor();
     await page.locator('.results [title="Projectile_Fireball"]').waitFor();
     await search.fill("");
-    await page.locator('.results [title="UND_SwordInStone"]').waitFor();
+    await page.locator('.results [title="UNI_UND_SwordInStone_SwordReward"]').waitFor();
     assert.equal(await heading("动作").getAttribute("aria-expanded"), "false");
     const result = (id) => page.locator('.results [title="' + id + '"]');
     await search.fill("强酸箭");
@@ -961,7 +982,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ["Shout_Rage_Totem_Bear", "TotemSpirit_Bear"],
       ["COLOR_SPRAY", "Zone_ColorSpray"],
       ["BLINK_VANISH", "Shout_Blink"],
-      ["Interrupt_AbsorbElements", "MAG_EndGameCaster_Cloak"],
+      ["Interrupt_AbsorbElements", "MAG_EndGameCaster_Cape_A"],
     ]) {
       await page.goto(
         new URL("../../bg3-explorer.html#mode=honour&id=" + id, import.meta.url)
@@ -1117,7 +1138,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await page.locator('.results [title="MAG_Giantslayer_Greatsword"]').click();
     await page.getByRole("button", { name: "巨人形态" }).first().waitFor();
     await search.fill("Phalar Aluve");
-    await page.locator('.results [title="UND_SwordInStone"]').click();
+    await page.locator('.results [title="UNI_UND_SwordInStone_SwordReward"]').click();
     await page
       .locator(
         '.item-skills [title="Shout_MAG_Harpers_SingingSword_Container"]',

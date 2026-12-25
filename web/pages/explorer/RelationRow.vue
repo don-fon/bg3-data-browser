@@ -4,13 +4,13 @@ import { normalize, type Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
-  label: "来源" | "派生";
+  label: "来源" | "派生" | "引用模板";
   entries: { page: Entry; summoned?: boolean }[];
 }>();
 const emit = defineEmits<{ select: [entry: Entry] }>();
 const open = defineModel<boolean>("open", { default: false });
 const query = ref("");
-const collapsible = computed(() => props.label === "来源" && props.entries.length > 3);
+const collapsible = computed(() => props.label !== "派生" && props.entries.length > 3);
 const filterable = computed(() => collapsible.value && props.entries.length > 12);
 const visible = computed(() => {
   const term = normalize(query.value);
@@ -53,13 +53,13 @@ const duplicates = computed(() => {
         <button
           v-for="{ page: x, summoned } of visible"
           :key="x.id"
-          :title="x.id"
+          :title="x.code || x.id"
           @click="emit('select', x)"
         >
           <EntityIcon :item="x" />
-          <span>{{ name(x) }}<em v-if="label === '来源' && duplicates.has(name(x))">{{ x.id }}</em></span>
+          <span>{{ name(x) }}<em v-if="label !== '派生' && duplicates.has(name(x))">{{ x.code || x.id }}</em></span>
           <small v-if="summoned">施加给召唤物</small>
-          <small>{{ x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
+          <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
         </button>
         <small v-if="!visible.length">没有匹配的来源</small>
       </template>

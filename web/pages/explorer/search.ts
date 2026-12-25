@@ -9,8 +9,8 @@ export function searchEntries(
   const rank = new Map<Entry, number>();
   for (const x of index.values()) {
     if (!term) {
-      if (!x.v) continue;
-      const priority = featured.indexOf(x.id);
+      if (!x.v || x.users) continue;
+      const priority = featured.indexOf(x.statsId || x.id);
       rank.set(
         x,
         priority >= 0 ? priority : x.graph.length && x.icon ? 100 : 200,
