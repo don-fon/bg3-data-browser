@@ -24,7 +24,7 @@ function ordinal(child: TemplateNode) {
       <col class="key-column" />
       <col />
     </colgroup>
-    <thead v-if="node.name === 'GameObjects' || isItem(node.name)">
+    <thead v-if="isItem(node.name)">
       <tr>
         <th colspan="2" scope="colgroup">
           {{ node.name }}<small v-if="number">{{ number }}</small>
@@ -35,8 +35,15 @@ function ordinal(child: TemplateNode) {
       <tr v-for="(value, key) in node.fields" :key="key">
         <th scope="row">{{ key }}</th>
         <td>
+          <span
+            v-if="key === 'ActionType' && Object.hasOwn(actions, value)"
+            class="action-value"
+          >
+            <span class="literal">{{ value }}</span>
+            <span class="action-info" title="页面注释">{{ actions[value] }}</span>
+          </span>
           <button
-            v-if="links.includes(value)"
+            v-else-if="links.includes(value)"
             class="code-id"
             @click="$emit('select', value)"
           >
@@ -46,11 +53,6 @@ function ordinal(child: TemplateNode) {
             v-else
             :class="{ literal: /^(true|false|-?\d+(\.\d+)?)$/.test(value) }"
             >{{ value || '""' }}</span
-          >
-          <span
-            v-if="key === 'ActionType' && Object.hasOwn(actions, value)"
-            class="action-info"
-            >{{ actions[value] }}</span
           >
         </td>
       </tr>
@@ -143,9 +145,23 @@ small {
   display: block;
   padding: 6px 10px;
 }
+.action-value {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.action-value .literal {
+  flex: none;
+}
 .action-info {
-  margin-left: 10px;
-  color: #315585;
+  min-width: 0;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #eef3f9;
+  color: #506682;
+  font-size: 12px;
+  line-height: 1.5;
+  user-select: none;
   white-space: normal;
 }
 .literal {

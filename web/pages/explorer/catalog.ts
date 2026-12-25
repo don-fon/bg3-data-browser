@@ -123,8 +123,8 @@ export async function catalog(mode: string) {
     classes,
     uuid,
     desc,
-    container,
-    , // Source classification used by the offline audit.
+    container, // Source classification used by the offline audit.
+    ,
     owners,
     variant,
     members,
@@ -154,7 +154,9 @@ export async function catalog(mode: string) {
       // Upcasts share an entry. Other distinct classifications need their own
       // entry even when the detail view can switch between these variants.
       directoryKey: v
-        ? (variant?.[0] || id) + "|" + (paths[0][1] === "法术" ? "法术" : JSON.stringify(paths))
+        ? (variant?.[0] || id) +
+          "|" +
+          (paths[0][1] === "法术" ? "法术" : JSON.stringify(paths))
         : "hidden:" + id,
       owners: statusPaths || owners || [],
       origin,
@@ -162,9 +164,7 @@ export async function catalog(mode: string) {
       variant,
       members: members || [],
       family: variant?.[0] || id,
-      search: normalize(
-        [n, en, id, ...(desc || [])].join("|"),
-      ),
+      search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
   return entries;
 }
@@ -192,19 +192,32 @@ export async function definitions(
   const data = createStats(records).get(entry.id, { honour });
   if (!data) throw Error("未找到 " + entry.id + " 的定义");
   const paths: string[] = data.inheritanceChain();
+  const templates = effectiveTemplates(
+    paths.flatMap((path) => records[path].templates || []),
+    data.RootTemplate,
+  ).filter((t, i, all) => all.findIndex((x) => x.path === t.path) === i);
   const blocks = paths.map((path, position) => {
     const id = entryId(path) as string;
     const inherited = id !== entry.id;
     const lines = Array.from(recordLines(records[path], path));
     const using = lines.findIndex((r) => /^\s*using\s+"/.test(r.source));
     const parent = paths[position + 1] && entryId(paths[position + 1]);
-    const top: { raw: string; link?: string }[] = [];
+    const top: string[] = [];
     const fields: {
       name: string;
       parts: { text: string; hit: boolean; keys: string[] }[];
     }[] = [];
     const seen = new Set<string>();
     lines.forEach((r, i) => {
+      if (i === using && parent) return;
+      // The effective UUID is displayed on the template disclosure itself.
+      if (
+        templates.length &&
+        r.field === "RootTemplate" &&
+        data.origin(r.field)?.path === path &&
+        data.origin(r.field)?.line === r.line
+      )
+        return;
       if (inherited) {
         // Respect explicit empty overrides and the parser's winning layer.
         if (!r.field || seen.has(r.field)) return;
@@ -217,7 +230,7 @@ export async function definitions(
         i <= using ||
         ["SpellType", "StatusType"].includes(r.field)
       ) {
-        top.push({ raw: r.source, link: i === using ? parent : undefined });
+        top.push(r.source);
       } else {
         const name = r.field;
         const origin = data.origin(name);
@@ -243,18 +256,18 @@ export async function definitions(
       id,
       position,
       inherited,
+      parent: !inherited && using >= 0 ? parent : undefined,
       top,
       fields,
-      title: inherited ? "" : isHonour(path) ? "荣誉覆盖" : "基础定义",
+      title: !inherited && isHonour(path) ? "荣誉覆盖" : "",
       count: seen.size,
     };
   });
   return {
-    templates: effectiveTemplates(
-      paths.flatMap((path) => records[path].templates || []),
-      data.RootTemplate,
-    )
-      .filter((t, i, all) => all.findIndex((x) => x.path === t.path) === i),
+    templates: templates.map((template) => {
+      const { ParentTemplateId: parentId, ...fields } = template.tree.fields;
+      return { ...template, parentId, tree: { ...template.tree, fields } };
+    }),
     missing: data.missingParent,
     blocks: blocks.filter((b) => !b.inherited || b.count),
     inheritedCount: blocks.reduce((total, b) => total + b.count, 0),

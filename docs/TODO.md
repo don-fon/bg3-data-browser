@@ -52,4 +52,12 @@
 - [x] 50. 核对 [ActionType 枚举与物品动作组合](action-types.md)，记录游戏编号表和模板依据。
 - [x] 51. RootTemplate 独立展开继承字段，保留显式空列表与父模板路径。
 - [x] 52. 在 RootTemplate 本级和继承表中显示 ActionType 枚举名。
+- [x] 53. 将 using 与 RootTemplate 移到定义底部，整行控制展开并保留跳转。
+- [x] 54. 用 RootTemplate 表尾的 ParentTemplateId 行展开父模板字段。
+- [x] 55. 移除可展开 using 行的重复跳转入口，保留来源 ID 链接。
+- [x] 56. 统一定义表头的代码名与文件路径顺序。
+- [x] 57. RootTemplate 本体与父模板共用名称在前、路径在后的表头样式。
+- [x] 58. 省略 GameObjects 标题行，保留嵌套节点标题。
+- [x] 59. ActionType 数字与浅色注释标签同行对齐，长名称在右侧折行。
+- [x] 60. 去掉基础定义标记，保留荣誉覆盖标记。
 - [ ] 后续统一优化移动端交互与布局。

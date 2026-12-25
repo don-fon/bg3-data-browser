@@ -68,10 +68,10 @@ test("each definition exposes only its own variants and direct grants", async ()
             id === "ACID_ARROW" ? "batch:ACID_ARROW" : "",
           );
       }
-      await currentCard.locator(".field-toggle").click();
+      await currentCard.locator(".using-row [aria-expanded]").click();
       await currentCard.locator(".inherited .hit").first().waitFor();
       assert.equal(await links.count(), 1);
-      await currentCard.locator(".field-toggle").click();
+      await currentCard.locator(".using-row [aria-expanded]").click();
       assert.equal(await links.count(), 0);
       await open("Target_Dip");
       await selected("Target_Dip");
@@ -132,14 +132,35 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("OBJ_PurpleWormPoison");
       await selected("OBJ_PurpleWormPoison");
       const toggleFields = page.locator(
-        "article .content > .code-card .code > .field-toggle",
+        "article .content > .code-card .using-row [aria-expanded]",
       );
       await toggleFields.waitFor();
-      const rootToggle = page.locator(".root-template > .field-toggle");
+      const baseHeader = page.locator(".code > header").last();
+      assert.equal(await baseHeader.locator(":scope > :first-child").textContent(), "OBJ_PurpleWormPoison");
+      assert.match(await baseHeader.locator("span").textContent(), /Object\.txt$/);
+      const rootRow = page.locator(".root-template > summary");
+      assert.match(await rootRow.innerText(), /RootTemplate\s*[a-f0-9-]{36}/);
+      assert.equal(await page.locator(".code pre").filter({hasText:/using "/}).count(), 0);
+      assert.equal(await page.locator(".code > table th").filter({hasText:/^RootTemplate$/}).count(), 0);
+      await rootRow.click();
+      assert.equal(await page.locator(".root-template[open]").count(), 0);
+      await rootRow.press("Enter");
+      const rootHeader = page.locator(".root-template > header");
+      assert.equal(await rootHeader.locator("strong:first-child").textContent(), "CONS_Poison_Purple_Worm");
+      assert.match(await rootHeader.locator("span").textContent(), /RootTemplates\/_merged\.lsf$/);
+      const rootToggle = page.locator(".root-template > button.parent-row");
+      assert.match(await rootToggle.innerText(), /ParentTemplateId\s*[a-f0-9-]{36}/);
+      assert.equal(await page.locator(".root-template th").filter({hasText: /^ParentTemplateId$/}).count(), 0);
+      assert.equal(await rootToggle.getAttribute("aria-expanded"), "false");
       await rootToggle.click();
       await page.locator(".parent-template").first().waitFor();
+      assert.equal(
+        await page.locator('[data-node="GameObjects"] > thead').count(),
+        0,
+      );
       assert.equal(await toggleFields.getAttribute("aria-expanded"), "false");
-      await rootToggle.click();
+      assert.equal(await rootToggle.getAttribute("aria-expanded"), "true");
+      await rootToggle.press("Enter");
       assert.equal(await page.locator(".parent-template").count(), 0);
       const template = page.locator(".root-template[open] > table");
       await template.waitFor();
@@ -214,6 +235,11 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await actions.count(), 3);
       assert.equal(await actions.first().locator(".action-info").textContent(), "PlaySound");
       assert.match(await actions.first().innerText(), /26\s*PlaySound/);
+      assert.ok(await actions.first().locator(".action-value").evaluate((row) => {
+        const [number, name] = Array.from(row.children, (el) => el.getBoundingClientRect());
+        const middle = (rect) => rect.top + rect.height / 2;
+        return Math.abs(middle(number) - middle(name)) < 1 && number.right < name.left;
+      }));
       assert.deepEqual(
         await actions
           .locator('[data-node="Attributes"]')
@@ -278,9 +304,12 @@ test("each definition exposes only its own variants and direct grants", async ()
       );
       await toggleFields.click();
       assert.equal(await inherited.count(), 0);
-      await page.locator(".content > .code-card .code pre .code-id").click();
+      assert.equal(await page.locator(".using-row .code-id").count(), 0);
+      await toggleFields.click();
+      await inherited.locator("header .code-id").filter({ hasText: /^_Poison$/ }).click();
       await selected("_Poison");
-      await page.locator(".code pre .code-id").click();
+      await toggleFields.click();
+      await inherited.locator("header .code-id").filter({ hasText: /^_BaseItem$/ }).click();
       await selected("_BaseItem");
       await page
         .locator('.trail button[data-id="OBJ_PurpleWormPoison"]')
@@ -301,12 +330,16 @@ test("each definition exposes only its own variants and direct grants", async ()
         assert.ok(!names.includes(name));
       await open("Interrupt_Smite_Divine");
       await selected("Interrupt_Smite_Divine");
-      await page.locator(".code header b").first().waitFor();
+      await page.locator(".code header strong").first().waitFor();
+      assert.deepEqual(
+        await page.locator(".code header b").allTextContents(),
+        mode === "honour" ? ["荣誉覆盖"] : [],
+      );
       if (mode === "honour") {
-        await page.locator(".code pre .code-id").first().click();
-        assert.equal(
-          await page.locator(".code:focus header b").textContent(),
-          "基础定义",
+        await page.locator(".code .using-row .code-id").first().click();
+        assert.match(
+          await page.locator(".code:focus header span").textContent(),
+          /Shared\.pak .*\/Interrupt\.txt$/,
         );
       }
       await open("ELEMENTAL_WEAPON_ACID");

@@ -557,17 +557,6 @@ summary {
   padding: 10px 14px;
   margin: 8px 0;
 }
-.code header {
-  padding: 13px 20px;
-  background: #eaf0f9;
-  color: #516786;
-  font-size: 13px;
-}
-.code header b {
-  color: #244b8d;
-  margin-right: 12px;
-  white-space: nowrap;
-}
 pre {
   margin: 0;
   padding: 15px 20px;

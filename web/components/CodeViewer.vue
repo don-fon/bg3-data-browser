@@ -88,18 +88,18 @@ watch(
           tabindex="-1"
         >
           <header>
-            <b v-if="block.title">{{ block.title }}</b>
-            <template v-if="block.inherited"
-              >{{ block.path.slice(0, -block.id.length)
-              }}<button class="code-id" @click="emit('select', block.id)">
-                {{ block.id }}
-              </button></template
+            <button
+              v-if="block.inherited"
+              class="code-id"
+              @click="emit('select', block.id)"
             >
-            <template v-else>{{ block.path }}</template>
+              {{ block.id }}
+            </button>
+            <strong v-else>{{ block.id }}</strong>
+            <span>{{ block.path.slice(0, block.path.lastIndexOf(" › ")) }}</span>
+            <b v-if="block.title">{{ block.title }}</b>
           </header>
-          <pre
-            v-if="block.top.length"
-          ><template v-for="(line,i) in block.top" :key="i">{{i ? "\n" : ""}}<template v-if="line.link">using "<button class="code-id" @click="follow($event,line.link,block.position)">{{line.link}}</button>"</template><template v-else>{{line.raw}}</template></template></pre>
+          <pre v-if="block.top.length">{{ block.top.join("\n") }}</pre>
           <table v-if="block.fields.length">
             <tbody>
               <tr v-for="field of block.fields">
@@ -117,18 +117,26 @@ watch(
               </tr>
             </tbody>
           </table>
-          <button
-            v-if="
-              !block.inherited && result.blocks[block.position + 1]?.inherited
-            "
-            class="field-toggle"
-            :aria-expanded="expanded"
-            @click="expanded = !expanded"
-          >
-            {{ expanded ? "隐藏" : "显示" }}继承字段（{{
-              result.inheritedCount
-            }}）
-          </button>
+          <div v-if="block.parent" class="using-row">
+            <button
+              v-if="block.parent !== entry.id && result.inheritedCount"
+              class="reference-row"
+              :aria-expanded="expanded"
+              @click="expanded = !expanded"
+            >
+              <span>using</span><span>{{ block.parent }}</span>
+            </button>
+            <button
+              v-else
+              class="code-id reference-row"
+              :title="'查看定义 ' + block.parent"
+              :aria-label="'查看定义 ' + block.parent"
+              @click="follow($event, block.parent, block.position)"
+            >
+              <span>using</span><span>{{ block.parent }}</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         </section>
       </template>
       <details
@@ -137,7 +145,13 @@ watch(
         open
         class="root-template"
       >
-        <summary><b>RootTemplate</b>{{ template.path }}</summary>
+        <summary class="reference-row">
+          <span>RootTemplate</span><span>{{ template.uuid }}</span>
+        </summary>
+        <header>
+          <strong>{{ template.tree.fields.Name || template.uuid }}</strong>
+          <span>{{ template.path }}</span>
+        </header>
         <TemplateTable
           :node="template.tree"
           :links="entry.templateGrants.filter((id) => index.has(id))"
@@ -145,14 +159,19 @@ watch(
         />
         <button
           v-if="template.count"
-          class="field-toggle"
+          class="reference-row parent-row"
           :aria-expanded="openTemplates.has(template.path)"
           @click="toggleTemplate(template.path)"
         >
-          {{ openTemplates.has(template.path) ? "隐藏" : "显示" }}继承字段（{{
-            template.count
-          }}）
+          <span>ParentTemplateId</span><span>{{ template.parentId }}</span>
         </button>
+        <div
+          v-else-if="template.parentId !== undefined"
+          class="reference-row parent-row static"
+        >
+          <span>ParentTemplateId</span
+          ><span>{{ template.parentId || '""' }}</span>
+        </div>
         <template v-if="openTemplates.has(template.path)">
           <section
             v-for="parent in template.parents"
@@ -160,8 +179,7 @@ watch(
             class="parent-template"
           >
             <header>
-              <strong>{{ parent.name || parent.uuid }}</strong
-              >{{ parent.path }}
+              <strong>{{ parent.name || parent.uuid }}</strong>{{ parent.path }}
             </header>
             <TemplateTable
               :node="parent.tree"
@@ -178,10 +196,10 @@ watch(
 <style scoped>
 .root-template {
   margin: 0;
-  border-top: 1px solid #dce4ef;
   overflow-x: auto;
 }
-.parent-template header {
+.code header,
+.root-template header {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
@@ -192,19 +210,69 @@ watch(
   border-top: 1px solid #dce4ef;
   overflow-wrap: anywhere;
 }
-.parent-template strong {
-  color: #244b8d;
+.code header {
+  border-top: 0;
 }
-.root-template summary {
-  background: #eaf0f9;
+.code header b {
+  margin-left: auto;
   color: #516786;
-  padding: 13px 20px;
-  cursor: pointer;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  font-weight: 500;
 }
-.root-template b {
+.code header .code-id {
+  font-weight: 600;
+}
+.code header strong,
+.root-template header strong {
   color: #244b8d;
-  margin: 0 12px 0 5px;
+}
+.code-card .reference-row {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr) 46px;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  color: #2857aa;
+  background: #f4f8fe;
+  border-radius: 0;
+  border-top: 1px solid #dce4ef;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+.reference-row::-webkit-details-marker {
+  display: none;
+}
+.reference-row > span {
+  padding: 10px 20px;
+}
+.reference-row > span:first-child {
+  font-weight: 600;
+}
+.reference-row > span:last-child:not(:nth-child(2)) {
+  padding: 0;
+  text-align: center;
+}
+.reference-row[aria-expanded] > span:first-child::before,
+summary.reference-row > span:first-child::before {
+  display: inline-block;
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.reference-row[aria-expanded="true"] > span:first-child::before,
+details[open] > summary.reference-row > span:first-child::before {
+  transform: rotate(45deg);
+}
+.code-card .reference-row:hover {
+  background: #e9f1ff;
 }
 .code + .code {
   border-top: 1px solid #dce4ef;
@@ -217,35 +285,12 @@ watch(
   font: inherit;
   overflow-wrap: anywhere;
 }
-.field-toggle {
-  width: 100%;
-  padding: 12px 20px;
-  border-top: 1px solid #dce4ef;
-  border-radius: 0;
-  color: #2857aa;
-  text-align: left;
-  background: #f7faff;
-  font-size: 13px;
+.code-card .parent-row {
+  grid-template-columns: max(26%, 200px) minmax(0, 1fr);
 }
-.field-toggle::before {
-  display: inline-block;
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-right: 12px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(-45deg);
-}
-.field-toggle[aria-expanded="true"]::before {
-  transform: rotate(45deg);
-}
-.field-toggle:hover {
-  background: #ecf3ff;
-}
-.code.inherited header {
-  padding: 9px 20px;
-  font-size: 12px;
-  background: #f4f7fc;
+.code-card .parent-row.static {
+  cursor: default;
+  background: #f9fbfe;
+  color: #42536b;
 }
 </style>
