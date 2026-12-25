@@ -152,7 +152,7 @@ const pageSize = 50;
                     : hits.get(x.id)?.t
                 }}
                 · {{ hits.get(x.id)?.n }}</small
-              ><small>{{ x.en || x.id }}</small
+              ><small class="row-id">{{ x.id }}</small
               ><small v-if="duplicates.has(x.n + '|' + x.t)">{{
                 sourceLabel(x)
               }}</small></span

@@ -8,6 +8,7 @@ import { searchEntries } from "./search";
 import { graph } from "../../shared/display";
 import EntityIcon from "../../components/EntityIcon.vue";
 import Sources from "./Sources.vue";
+import CopyId from "./CopyId.vue";
 import ItemSkills from "./ItemSkills.vue";
 import Variants from "./Variants.vue";
 import CategoryList from "./CategoryList.vue";
@@ -186,7 +187,7 @@ const direct = computed(() => {
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
-    ? direct.value.filter((x) => x.t === "技能")
+    ? direct.value.filter((x) => x.t === "技能" || x.t === "被动")
     : [],
 );
 const related = computed(() =>
@@ -335,6 +336,7 @@ const parents = computed(() =>
                 active.en
               }}</span>
             </div>
+            <CopyId :key="active.id" :id="active.id" />
           </header>
           <section
             v-if="members.length > 1 || (active.container && members.length)"
@@ -374,14 +376,13 @@ const parents = computed(() =>
             :mode="mode"
             @select="go($event)"
           >
-            <code>{{ active.id }}</code>
-            <p v-for="line of active.desc">{{ line }}</p>
             <ItemSkills
               v-if="itemSkills.length"
               :key="mode + active.id"
               :skills="itemSkills"
               @open="openEntry"
             />
+            <p v-for="line of active.desc" :class="{ lore: itemSkills.length }">{{ line }}</p>
             <details v-if="active.origin">
               <summary>来源 · {{ active.origin[0] }}</summary>
               <p>{{ active.origin[1] }}</p>

@@ -1,80 +1,72 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
-const props = defineProps<{
-  skills: Entry[];
-}>();
+const props = defineProps<{ skills: Entry[] }>();
 defineEmits<{ open: [skill: Entry] }>();
-const selected = ref("");
-const skill = computed(
-  () => props.skills.find((x) => x.id === selected.value) ?? props.skills[0],
-);
+const passives = computed(() => props.skills.filter((x) => x.t === "被动"));
+const actions = computed(() => props.skills.filter((x) => x.t === "技能"));
 </script>
 <template>
   <section class="item-skills" aria-label="物品技能">
-    <div class="heading">
-      <strong v-if="skills.length > 1">物品技能</strong>
-      <template v-else
-        ><EntityIcon :item="skill" /><strong>{{ skill.n }}</strong></template
-      >
-      <button class="open-skill" @click="$emit('open', skill)">
-        查看技能页 →
+    <div v-for="x in passives" :key="x.id" class="passive">
+      <button :title="x.id" @click="$emit('open', x)">
+        {{ x.n }}
       </button>
+      <span v-for="line in x.desc" :key="line">{{ line }}</span>
     </div>
-    <div
-      class="tabs"
-      v-if="skills.length > 1"
-      role="group"
-      aria-label="切换物品技能"
-    >
+    <div v-if="actions.length" class="actions">
       <button
-        v-for="x in skills"
+        v-for="x in actions"
         :key="x.id"
+        class="open-skill"
         :title="x.id"
-        :aria-pressed="x.id === skill.id"
-        @click="selected = x.id"
+        @click="$emit('open', x)"
       >
-        <EntityIcon :item="x" />{{ x.n
-        }}<small
-          v-if="skills.some((other) => other !== x && other.n === x.n)"
-          >{{ x.id }}</small
-        >
+        <EntityIcon :item="x" />{{ x.n }}
       </button>
     </div>
-    <p v-for="line in skill.desc">{{ line }}</p>
   </section>
 </template>
 <style scoped>
 .item-skills {
-  --tint: #315eb1;
-  --soft: #eaf1ff;
-  border-top: 1px solid #dce4ef;
-  margin-top: 16px;
-  padding-top: 14px;
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
   overflow-wrap: anywhere;
 }
-.heading,
-.tabs {
+.actions {
+  margin-top: 0;
   display: flex;
-  align-items: center;
-  gap: 9px;
   flex-wrap: wrap;
+  gap: 8px;
 }
-.heading {
-  margin-bottom: 12px;
-  font-size: 16px;
-}
-.open-skill {
-  margin-left: auto;
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  vertical-align: middle;
   color: #2859b8;
-  font-size: 13px;
+  font-weight: 600;
   background: #edf3ff;
 }
-.open-skill:hover {
+button:hover {
   background: #dce9ff;
 }
-.tabs {
+.passive {
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.passive button {
   padding: 0;
+  background: transparent;
+  margin-right: 10px;
+  font-size: inherit;
+}
+.passive button:hover {
+  text-decoration: underline;
+}
+.passive > span + span {
+  display: block;
 }
 </style>

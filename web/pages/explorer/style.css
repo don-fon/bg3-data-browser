@@ -347,7 +347,12 @@ h2 {
   outline: 2px solid #4773ce;
   outline-offset: -2px;
 }
+.results .row-id {
+  font: 12px/1.6 Consolas, monospace;
+  color: #586f90;
+}
 .identity {
+  flex: 1;
   min-width: 0;
 }
 .identity small {
@@ -514,8 +519,22 @@ h2 {
   margin-bottom: 18px;
   overflow: hidden;
 }
+.description:empty {
+  display: none;
+}
+.description > :first-child {
+  margin-top: 0;
+}
 .description {
   padding: 17px 22px;
+}
+.item-skills + p {
+  border-top: 1px solid #e4eaf4;
+  margin-top: 15px;
+  padding-top: 12px;
+}
+.description .lore {
+  color: #536784;
 }
 code,
 table,
