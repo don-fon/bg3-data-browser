@@ -78,6 +78,11 @@ for (const mode of ["honour", "standard"]) {
     assert.deepEqual(byCode.get("CONS_Potion_Healing_A").useEffects,["POTION_OF_HEALING"]);
     assert.deepEqual(byCode.get("CONS_Potion_Healing_A").throwEffects,["Projectile_Potion_Destroy_Healing"]);
     assert.deepEqual(byCode.get("CONS_Hag_Heart_Of_Stone").throwEffects,[]);
+    assert.deepEqual(byCode.get("GRN_StrangeLoot_B").throwEffects, ["Projectile_VacuumBulb"]);
+    assert.deepEqual(byCode.get("GRN_StrangeLoot_A").throwEffects, ["Projectile_CausticBulb"]);
+    assert.equal(byCode.get("GRN_Bomb_A").projectileDefault.id,"Projectile_Grenade_Bomb");
+    assert.deepEqual(byCode.get("GRN_UNI_BrilliantRetort").throwEffects, ["Projectile_UNI_BrilliantRetort"]);
+    assert.equal(byCode.get("GRN_Bomb_Orthon").projectileDefault, undefined);
     const groups = new Set(
       rows.flatMap((row) => row[22].map((path) => JSON.stringify(path))),
     );

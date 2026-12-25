@@ -68,6 +68,7 @@ export interface Entry {
   templateGrants: string[];
   useEffects?: string[];
   throwEffects?: string[];
+  projectileDefault?: { id: string; source: string };
   from: string[];
   graph: [string, string, string[]][];
   classes: string[];

@@ -11,7 +11,7 @@ const props = defineProps<{
 defineEmits<{ select: [id: string] }>();
 // Named properties stay in the key column even when their value is a table.
 function isItem(name: string) {
-  return ["Action", "Script", "Parameter", "Status"].includes(name);
+  return ["Action", "Script", "Parameter", "Status", "ConstellationConfigParameter"].includes(name);
 }
 function ordinal(child: TemplateNode) {
   const siblings = props.node.children.filter((x) => x.name === child.name);
@@ -99,6 +99,12 @@ td {
 [data-node="Script"] > colgroup > .key-column,
 [data-node="Parameter"] > colgroup > .key-column {
   width: 124px;
+}
+[data-node="ConstellationConfigParameter"] > colgroup > .key-column,
+[data-node="Scalar"] > colgroup > .key-column,
+[data-node="String"] > colgroup > .key-column,
+[data-node="Value"] > colgroup > .key-column {
+  width: 74px;
 }
 [data-node="GameObjects"] > colgroup > .key-column {
   width: 175px;

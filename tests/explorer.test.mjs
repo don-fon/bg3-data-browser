@@ -58,19 +58,19 @@ test("each definition exposes only its own variants and direct grants", async ()
           ["Projectile_Fireball", "ACID_ARROW"].includes(id),
           id,
         );
-        assert.equal((await links.count()) > 0, hit, id);
-        if (hit)
+        assert.equal((await links.count()) > 0, id === "ACID_ARROW", id);
+        if (id === "ACID_ARROW")
           assert.equal(
             new URL(
               await links.first().getAttribute("href"),
               page.url(),
             ).searchParams.get("key"),
-            id === "ACID_ARROW" ? "batch:ACID_ARROW" : "",
+            "batch:ACID_ARROW",
           );
       }
       await currentCard.locator(".using-row [aria-expanded]").click();
       await currentCard.locator(".inherited .hit").first().waitFor();
-      assert.equal(await links.count(), 1);
+      assert.equal(await links.count(), 0);
       await currentCard.locator(".using-row [aria-expanded]").click();
       assert.equal(await links.count(), 0);
       await open("Target_Dip");
@@ -556,6 +556,17 @@ test("each definition exposes only its own variants and direct grants", async ()
           .locator(".choices button")
           .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
       const preview = page.getByRole("region", { name: "物品技能" });
+      await open("template:10b6acda-aa4e-46b1-aa9a-e45ab914a28d");
+      await selected("GRN_StrangeLoot_B");
+      await preview.locator('[title="Projectile_VacuumBulb"]').waitFor();
+      await page.locator('.root-template tr').filter({hasText:/ConstellationConfigName\s*Grenade/}).first().waitFor();
+      const projectile = page.locator('[data-node="ConstellationConfigParameter"] [data-node="Value"] [data-node="Scalar"] [data-node="Scalar"] [data-node="String"] button');
+      assert.equal(await projectile.innerText(),"Projectile_VacuumBulb");
+      await projectile.click();
+      await selected("Projectile_VacuumBulb");
+      await currentCard.locator(".hit").filter({hasText:"DealDamage(1,Force)"}).waitFor();
+      assert.equal(await links.count(), 0);
+      await page.locator('.sources button[title="GRN_StrangeLoot_B"]').waitFor();
       await open("template:0e54d347-dffa-4d13-92c0-74c82decefba");
       await selected("CONS_Hag_Heart_Of_Stone");
       assert.match(await preview.innerText(), /使用效果[\s\S]*获得毒素伤害抗性/);

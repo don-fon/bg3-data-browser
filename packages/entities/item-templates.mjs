@@ -5,14 +5,14 @@ import { definitionPaths } from "./definition-paths.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import actions from "../../web/pages/explorer/action-types.json" with { type: "json" };
 
-const { roots, overrides, texts, english, treasure } = JSON.parse(
+const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
   readFileSync(".stats-cache/item-roots.json"),
 );
 const clean = (s) => s?.replace(/<[^>]+>/g, "").trim();
 const technical =
   /^(CINE|CIN|TEST|DEBUG|VFX|NPC|AI)_|_(NPC|Dummy|Cutscene|DEBUG|TEST)(_|$)/i;
 
-function grants(groups, rows) {
+function grants(groups, rows, config) {
   const use = new Set(),
     thrown = new Set();
   function visit({ name, fields: f, children }, group) {
@@ -35,7 +35,24 @@ function grants(groups, rows) {
     for (const child of children) visit(child, group);
   }
   for (const group of groups) visit(group, group.name);
-  return { useEffects: [...use], throwEffects: [...thrown] };
+  let projectileDefault;
+  if (config === "Grenade") {
+    const params = groups.filter(g => g.name === "ConstellationConfigGlobalParameters")
+      .flatMap(g => g.children).filter(p => p.name === "ConstellationConfigParameter" && p.fields.Name === "Projectile");
+    for (const param of params) {
+      let node = param;
+      for (const key of ["Value", "Scalar", "Scalar", "String"])
+        node = node?.children.find(c => c.name === key);
+      const id = node?.fields.String;
+      if (rows[id]?.t === "技能") thrown.add(id);
+    }
+    // An explicit parameter or a separate scripted explosion takes precedence.
+    if (!params.length && !thrown.size && grenadeDefault && rows[grenadeDefault.id]?.t === "技能") {
+      thrown.add(grenadeDefault.id);
+      projectileDefault = grenadeDefault;
+    }
+  }
+  return { useEffects: [...use], throwEffects: [...thrown], projectileDefault };
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
@@ -83,7 +100,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       !technical.test(code) &&
       !unavailable.has(fields.Stats)
     );
-    const { useEffects, throwEffects } = grants(groups, rows);
+    const { useEffects, throwEffects, projectileDefault } = grants(groups, rows, fields.ConstellationConfigName);
     const direct = [...new Set([...useEffects, ...throwEffects])];
     const granted = [
       ...new Set([
@@ -105,6 +122,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     const group = JSON.stringify([
       type,
       fields.Stats,
+      fields.ConstellationConfigName,
       name,
       desc,
       granted,
@@ -131,6 +149,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       templateGrants: direct,
       useEffects,
       throwEffects,
+      projectileDefault,
       group,
       proof: proof || undefined,
     });

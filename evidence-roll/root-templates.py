@@ -50,6 +50,11 @@ def parse(content):
     actor_skills = {}
     # Preserve node boundaries so parameters from different actions never mix.
     details = {}
+    config = "ConstellationConfigGlobalParameters"
+    config_nodes = set()
+    for i, (kind, parent) in enumerate(nodes_by_index):
+        if kind == config or parent in config_nodes:
+            config_nodes.add(i)
     offset = values
     for attr, packed, index in struct.iter_unpack("<IIi", content[attrs:values]):
         length = packed >> 6
@@ -57,14 +62,14 @@ def parse(content):
         value = content[offset:offset + length]
         offset += length
         kind = nodes_by_index[index][0]
-        if kind in ("Action", "Attributes", "Status", "Parameter", "Script"):
+        if index in config_nodes or kind in ("Action", "Attributes", "Status", "Parameter", "Script"):
             owner = index
             chain = []
             while owner >= 0 and owner not in gameobjects:
                 name, owner = nodes_by_index[owner]
                 chain.append(name)
             if owner in gameobjects and chain[-1] in (
-                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList"
+                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", config
             ):
                 dtype = packed & 63
                 if dtype in (20, 21, 22, 23):
@@ -160,7 +165,7 @@ def parse(content):
     groups = {}
     for i, (kind, owner) in enumerate(nodes_by_index):
         if owner in gameobjects and kind in (
-            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList"
+            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", config
         ):
             groups.setdefault(owner, []).append(kind)
     result = []
@@ -177,7 +182,7 @@ def parse(content):
                 "kind": _text(node.get("Type", b"")),
                 "groups": groups.get(index, []),
                 "tree": template_tree(index, {
-                    k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId", "TemplateName") if k in node
+                    k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId", "TemplateName", "ConstellationConfigName") if k in node
                 }),
                 "name": _text(node.get("Name",b"")),
                 "actorSkills": actor_skills.get(index, []),

@@ -23,11 +23,6 @@ const visibleBlocks = computed(() =>
         (block) => !block.inherited || expanded.value,
       ) ?? []),
 );
-const hasDamage = computed(() =>
-  visibleBlocks.value.some((block) =>
-    block.fields.some((field) => field.parts.some((part) => part.hit)),
-  ),
-);
 const visibleLinks = computed(() => {
   const keys = new Set(
     visibleBlocks.value.flatMap((b) =>
@@ -68,15 +63,14 @@ watch(
 </script>
 <template>
   <section
-    v-if="$slots.default || hasDamage"
+    v-if="$slots.default || visibleLinks.length"
     :class="{ description: !!$slots.default }"
   >
     <slot />
-    <div class="actions" v-if="hasDamage">
+    <div class="actions" v-if="visibleLinks.length">
       <a v-for="[key, name] in visibleLinks" :key="key" :href="graph(mode, key)"
         >联动图 · {{ name }} ↗</a
       >
-      <a v-if="!entry.graph.length" :href="graph(mode)">联动图总览 ↗</a>
     </div>
   </section>
   <p v-if="error" role="alert">{{ error }}</p>

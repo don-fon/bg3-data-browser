@@ -163,6 +163,11 @@ def collect(data_dir, scan=False, cache_only=False):
             match = value and re.search(rb"h[a-f0-9g]{36}", value[0])
             if match:
                 handles.add(match[0].decode())
+    grenade_default = None
+    for package in packages:
+        for path, content in read_package(package, lambda p: p == "Mods/Shared/Scripts/constellations/config/Grenade.clc"):
+            match = re.search(rb'(?ms)^\s*Projectile\s*=\s*\{[^}]*?default\s*=\s*\[\[(\w+)\]\]', content)
+            grenade_default = {"id": match[1].decode(), "source": f"{package.name} › {path}"} if match else None
     treasure = {}
     for package in packages:
         for path, data in read_package(package, lambda p: p.endswith("/Stats/Generated/TreasureTable.txt")):
@@ -208,7 +213,8 @@ def collect(data_dir, scan=False, cache_only=False):
                 parent = templates_by_uuid[obj["parent"]]
                 changed = any(k in obj["fields"] and obj["fields"][k] != (inherited(parent, k) or (None,))[0]
                               for k in ("DisplayName", "Description", "Icon"))
-                if changed or obj["stats"] or set(obj["groups"]) & {"OnUsePeaceActions", "OnUseActions", "StatusList", "Scripts"}:
+                if (changed or obj["stats"] or "ConstellationConfigName" in obj["tree"]["fields"]
+                        or set(obj["groups"]) & {"OnUsePeaceActions", "OnUseActions", "StatusList", "Scripts", "ConstellationConfigGlobalParameters"}):
                     overrides[obj["uuid"]] = {"placement": reward or path}
                     all_templates_by_uuid[obj["uuid"]] = [obj]
                     for field in ("DisplayName", "Description"):
@@ -259,7 +265,7 @@ def collect(data_dir, scan=False, cache_only=False):
     # Include parents without Stats records. Keep the explorer index separate
     # from the direct grant evidence used by the damage graph.
     template_index = {}
-    (cache / "item-roots.json").write_text(json.dumps(dict(roots=roots, overrides=overrides, texts=texts, english=english, treasure=treasure), ensure_ascii=False), encoding="utf8")
+    (cache / "item-roots.json").write_text(json.dumps(dict(roots=roots, overrides=overrides, grenadeDefault=grenade_default, texts=texts, english=english, treasure=treasure), ensure_ascii=False), encoding="utf8")
     pending = set(item_uuid.values()) | set(roots) | set(overrides)
     while pending:
         uid = pending.pop()

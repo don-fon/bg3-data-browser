@@ -52,7 +52,7 @@
 
 ## 联动图链接
 
-联动图与查询页共用 packages/damage/match.js 的伤害函数匹配规则。反向引用仅用于确定候选和搜索排序。定向链接还要求当前模式证据链的 damage 阶段命中实际生效的定义路径、字段和行号，且可见分句符合该节点的公式。多个附伤共用字段时按目标 ID 区分分句。收起继承字段后对应链接同步消失。没有图谱候选的普通伤害仍可打开联动图总览。顶部导航始终保留。
+联动图与查询页共用 packages/damage/match.js 的伤害函数匹配规则。反向引用仅用于确定候选和搜索排序。定向链接还要求当前模式证据链的 damage 阶段命中实际生效的定义路径、字段和行号，且可见分句符合该节点的公式。多个附伤共用字段时按目标 ID 区分分句。收起继承字段后对应链接同步消失。没有图谱候选的普通伤害只加粗代码。联动图总览入口仅保留在顶部导航。
 
 例如 Target_Dip 只提供蘸取入口，GROUND 的主手攻击不能证明蘸取火焰。DIPPED_FIRE 的 Boosts 中 WeaponDamage(1d4, Fire) 才能定位该节点。血钱的额外熟练加值段第七、八参数为 true、false，两套规则均归入 DealDamage(ExcludeDamageBonus)。
 
@@ -97,6 +97,8 @@
 物品、武器和防具先以纯文字展示直接被动的名称与游戏说明，再列出主动技能的图标与名称，省略跳转箭头，最后展示物品自身原文。点击被动名称或主动技能直接进入对应词条，面包屑可返回物品。技能代码仅在技能页展示。已展示的被动和主动不在「派生」重复列出，状态、反应等其他关系仍按原规则展示。不递归展开下级效果。
 
 物品详情首先显示模板 Name（缺失时显示 UUID），再显示来源文件路径，下方为嵌套内容。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。本体与父模板均省略固定的 GameObjects 标题行。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。本级与继承表格中的 ActionType 在原始编号右侧以浅色小标签显示[游戏枚举名](action-types.md)，未知编号只显示原值。RootTemplate 表尾的 ParentTemplateId 行保留直接父模板 UUID，点击整行可展开或收起逐级继承的字段。默认收起，切换词条或规则时重置。无可展开字段时该行只展示原值。继承字段按来源模板名与 PAK 路径展示。MapKey、Name、ParentTemplateId 只标识模板，不继承。普通字段和同名列表按最近声明展示，保留组内所有动作，显式空组显示为 []。缺失、循环或同层多来源的父模板停止追踪并提示。此规则用于查阅定义，不模拟引擎执行。需要刷新 Stats 生成 .stats-cache/templates.json。同一 UUID 对应多个文件时，物品表与授予关系均取 Stats 层级最高的模板，同层按文件读取顺序取首项。翼龙毒素实测显示「浸染翼龙毒素」且命中后目标豁免失败获得状态，符合 SharedDev 的 TOXIN_WYVERN → TOXIN_WYVERN_DIPPED → Toxin_Wyvern_Passive → ALCH_TOXIN_WYVERN_CONDITION（体质 DC 15，继承 ALCH_TOXIN_BASIC_CONDITION 的 TickType=EndTurn，目标回合结束时由 TickFunctors 结算 1d8 毒素）。Shared 的 POISON_WYVERN_DIPPED（3d6）只保留为历史证据。未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
+
+RootTemplate 保留 ConstellationConfigName 和 ConstellationConfigGlobalParameters 的原始嵌套结构。仅当有效配置名为 Grenade 时，按同一 ConstellationConfigParameter 下的 Name = Projectile 和 Value → Scalar → Scalar → String → String 解析技能。GRN_StrangeLoot_B 指向 Projectile_VacuumBulb，实际效果见 Shared.pak 的 Public/Shared/Stats/Generated/Data/Spell_Projectile.txt 第 3209 行。Mods/Shared/Scripts/constellations/node/Grenade.cln 第 49 行调用 ExplodeProjectileAt。没有显式 Projectile 参数和独立 ProjectileSpell 时，从 Mods/Shared/Scripts/constellations/config/Grenade.clc 读取 Projectile 默认值，标注来源，不回填原始表格。刷新 Stats 后重新构建即可更新。
 
 物品模板还会从 Scripts 下的 Parameter 节点按同一节点的 MapKey 和 Value 读取 ProjectileSpell，并保留模板 UUID、来源文件及偏移。简易毒素通过物品破碎技能或涂层被动施加目标状态。地表蘸取仍在蘸取技能下展示。轰鸣剑的移动与移动法术触发分开保留，轰鸣剑伤害在技能详情切换等级。此前版本的缓存需重新运行 stats:refresh 后才能包含模板参数。
 
