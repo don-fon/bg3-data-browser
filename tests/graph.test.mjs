@@ -1092,7 +1092,7 @@ test("real pointer and keyboard input across all views", async () => {
         assert.equal(await origin.innerText(), "装备 · 近战武器 · 巫术破除");
         await page.keyboard.press("Escape");
         for (const [slug, expected] of [
-          ["Tenacity", "来自链枷等 36 种武器"],
+          ["Tenacity", "来自链枷等 34 种武器"],
           ["Duelling", "职业能力 · 战士、圣武士、游侠、吟游诗人（剑刃学院）"],
           ["Potent_Spellcasting", "职业能力 · 牧师（知识领域）、牧师（光明领域）"],
           ["Arcane_Synergy_%28Condition%29", "装备 · 奥术协同王冠、奥术协同戒指"],

@@ -73,6 +73,26 @@ export const unavailable = new Set([
   // No grant in Stats, templates, progression lists or story scripts checked.
   "SHA_SKELETON_WITHERING_BLADE",
   "Target_LungingAttack",
+  // No confirmed player acquisition for these exact variants (docs/npc-equipment.md).
+  "ARM_WoodWoad_Shield",
+  "WPN_Club_WoodWoad_Conjure",
+  "LOW_RamazithsTower_Nightsong_Silver_Shield",
+  "LOW_RamazithsTower_Nightsong_Silver_Sword",
+  "WPN_Mace_Deva",
+  "WPN_Ogre_Club",
+  "WPN_Gnoll_Bow",
+  "WPN_Gnoll_Spear",
+  "WPN_Redcap_Sickle",
+  "WPN_Watcher_Greatsword",
+  "WPN_Gnoll_Sword",
+  "WPN_Gnoll_Flind_Flail",
+  // Toll Collector's destructible body parts occupy ordinary equipment slots.
+  "TWN_TollCollector_ArmorPart_Head",
+  "TWN_TollCollector_ArmorPart_Torso",
+  "TWN_TollCollector_ArmorPart_Arm_L",
+  "TWN_TollCollector_ArmorPart_Arm_R",
+  "TWN_TollCollector_ArmorPart_Leg_L",
+  "TWN_TollCollector_ArmorPart_Leg_R",
   // Nine-Fingers Keene only (Character.txt).
   "LOW_Guildhall_DaggerThrower",
 ]);

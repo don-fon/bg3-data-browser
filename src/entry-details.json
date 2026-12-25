@@ -3108,17 +3108,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Sword",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Shortsword"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Kuotoa_Spear",
           "stage": "item",
           "fields": [
@@ -4687,29 +4676,7 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Flind_Flail",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Flail"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Minotaur_Greatclub",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Greatclub"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Ogre_Club",
           "stage": "item",
           "fields": [
             {
@@ -8537,17 +8504,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Sword",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Shortsword"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Rapier_Pact",
           "stage": "item",
           "fields": [
@@ -10065,17 +10021,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Flind_Flail",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Flail"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Rapier_Pact",
           "stage": "item",
           "fields": [
@@ -10664,17 +10609,6 @@
         },
         {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Goblin_Spear",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Spear"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Spear",
           "stage": "item",
           "fields": [
             {
@@ -21967,17 +21901,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Redcap_Sickle",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Sickle"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Battleaxe_Pact",
           "stage": "item",
           "fields": [
@@ -29450,17 +29373,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Sword",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Shortsword"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Kuotoa_Spear",
           "stage": "item",
           "fields": [
@@ -31304,29 +31216,7 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Flind_Flail",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Flail"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Minotaur_Greatclub",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Greatclub"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Ogre_Club",
           "stage": "item",
           "fields": [
             {
@@ -35335,17 +35225,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Sword",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Shortsword"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Rapier_Pact",
           "stage": "item",
           "fields": [
@@ -36995,17 +36874,6 @@
           "templates": []
         },
         {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Flind_Flail",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Flail"
-            }
-          ],
-          "templates": []
-        },
-        {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Rapier_Pact",
           "stage": "item",
           "fields": [
@@ -37616,17 +37484,6 @@
         },
         {
           "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Goblin_Spear",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Spear"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Gnoll_Spear",
           "stage": "item",
           "fields": [
             {
@@ -49475,17 +49332,6 @@
             {
               "field": "using",
               "target": "WPN_Halberd_1"
-            }
-          ],
-          "templates": []
-        },
-        {
-          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Redcap_Sickle",
-          "stage": "item",
-          "fields": [
-            {
-              "field": "using",
-              "target": "WPN_Sickle"
             }
           ],
           "templates": []

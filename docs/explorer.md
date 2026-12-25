@@ -8,6 +8,8 @@
 
 - 物品按继承链和物品 ID 区分消耗品、卷轴、书籍等。装备按 Slot 区分武器和穿戴部位。
 - 法术按有效 SpellFlags、SpellSchool 和 Level 分组。职业能力按职业进度表归属，多个职业共同获得的能力只计一次。专长收录 Feats.lsx 中 PassivesAdded 指向的被动。只有没有可核实授予来源的基础动作及待核实词条保留在默认通用目录。通用状态和无法确认来源的状态保留独立入口。
+- NPC 装备的复核范围和例外见 [装备来源排查](npc-equipment.md)。
+- 搜索也匹配分类路径。防具按 Slot 分类，收费员的六个诅咒钱币部件占用普通装备槽位（左臂使用 Underwear），按具体 Stats ID 归入隐藏内容。
 - 物品专属技能默认随来源物品展示，同源变体在目录中按组计数。通过侧栏分类浏览或直接跨分类搜索。打开「包含隐藏内容」后沿用相同分组。
 - 分类逻辑位于 packages/entities/categories.mjs，目录组件为 web/pages/explorer/CategoryList.vue。旧缓存首次升级需执行原有的 class-grants.py 刷新命令，生成 .stats-cache/feat-passives.json。
 

@@ -21,6 +21,31 @@ for (const mode of ["honour", "standard"]) {
       );
       const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));
       const byId = new Map(rows.map((x) => [x[0], x]));
+      for (const id of [
+        "ARM_WoodWoad_Shield",
+        "WPN_Club_WoodWoad_Conjure",
+        "LOW_RamazithsTower_Nightsong_Silver_Shield",
+        "LOW_RamazithsTower_Nightsong_Silver_Sword",
+        "WPN_Mace_Deva",
+        "WPN_Ogre_Club",
+        "WPN_Gnoll_Bow",
+        "WPN_Gnoll_Spear",
+        "WPN_Redcap_Sickle",
+        "WPN_Watcher_Greatsword",
+        "WPN_Gnoll_Sword",
+        "WPN_Gnoll_Flind_Flail",
+      ]) {
+        const row = byId.get(id);
+        assert.ok(row && !row[5], id);
+        assert.ok(!row[9]?.length, id);
+      }
+      for (const id of ["WPN_Longbow", "WPN_Spear", "WPN_Sickle", "WPN_WoodWoad_Club"])
+        assert.ok(byId.get(id)[5], id);
+      const parts = rows.filter(([id]) => id.startsWith("TWN_TollCollector_ArmorPart_"));
+      assert.equal(parts.length, 6);
+      for (const part of parts) assert.ok(!part[5], part[0]);
+      assert.ok(byId.get("ARM_Underwear_Humans_B")[5]);
+      assert.deepEqual(byId.get("ARM_Underwear_Humans_B")[14], ["装备", "内衣"]);
       const keys = new Set(statusRiders(honour).map((r) => r.key));
       for (const node of getGraph(honour).nodes.values())
         for (const [, items] of node.groups)
