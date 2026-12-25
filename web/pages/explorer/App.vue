@@ -131,11 +131,6 @@ function showCode(event: Event, id: string) {
 watch(trail, () => {
   hint.value = undefined;
 });
-function crumbName(v: Visit) {
-  const x = index.value.get(v.selected);
-  if (!x) return v.selected;
-  return x.id === v.root ? x.n : x.role || x.n;
-}
 const lookup = (ids: string[]) =>
   ids.map((id) => index.value.get(id)).filter((x): x is Entry => !!x);
 const featured = [
@@ -206,21 +201,6 @@ function openEntry(x: Entry, variant = false) {
     x.family !== context.family &&
     (context.g.includes(x.id) || x.owners.some((p) => p[0] === context.id));
   go(local ? context.id : x.id, local ? x.id : "", mode.value, action);
-}
-function relationLabel(x: Entry) {
-  const same = related.value.filter((y) => y.n === x.n);
-  const role =
-    x.role && same.filter((y) => y.role === x.role).length === 1 ? x.role : "";
-  if (role) return x.n === active.value?.n ? role : x.n + " · " + role;
-  if (same.length > 1) {
-    const suffix = x.variant?.slice(2).filter(Boolean).join(" · ");
-    return (
-      x.n +
-      " · " +
-      (suffix || (same.some((y) => y !== x && y.t === x.t) ? x.id : x.t))
-    );
-  }
-  return x.n;
 }
 const parents = computed(() =>
   active.value && item.value
@@ -316,7 +296,9 @@ const parents = computed(() =>
                   :item="index.get(v.selected)!"
                 />
                 <span class="crumb-text">
-                  <span class="crumb-label">{{ crumbName(v) }}</span>
+                  <span class="crumb-label">{{
+                    index.get(v.selected)?.n ?? v.selected
+                  }}</span>
                   <small class="crumb-type">{{
                     index.get(v.selected)?.t
                   }}</small>
@@ -380,13 +362,18 @@ const parents = computed(() =>
                   :title="x.id"
                   @click="openEntry(x)"
                 >
-                  <EntityIcon :item="x" /><span>{{ relationLabel(x) }}</span
+                  <EntityIcon :item="x" /><span>{{ x.n }}</span
                   ><small>{{ x.t }}</small>
                 </button>
               </div>
             </div>
           </section>
-          <section class="description">
+          <CodeViewer
+            :entry="active"
+            :index="index"
+            :mode="mode"
+            @select="go($event)"
+          >
             <code>{{ active.id }}</code>
             <p v-for="line of active.desc">{{ line }}</p>
             <ItemSkills
@@ -395,11 +382,6 @@ const parents = computed(() =>
               :skills="itemSkills"
               @open="openEntry"
             />
-            <div class="actions" v-if="active.graph.length">
-              <a v-for="[key, name] of active.graph" :href="graph(mode, key)"
-                >联动图 · {{ name }} ↗</a
-              >
-            </div>
             <details v-if="active.origin">
               <summary>来源 · {{ active.origin[0] }}</summary>
               <p>{{ active.origin[1] }}</p>
@@ -414,13 +396,7 @@ const parents = computed(() =>
               :parents="parents"
               @select="go($event === item.family ? root : $event)"
             />
-          </section>
-          <CodeViewer
-            :entry="active"
-            :index="index"
-            :mode="mode"
-            @select="go($event)"
-          />
+          </CodeViewer>
           <details
             class="linked"
             v-for="x in containerCode"

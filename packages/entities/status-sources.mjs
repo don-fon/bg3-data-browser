@@ -87,26 +87,5 @@ export function groupStatuses(rows, idx, reachable, itemTypes) {
         a[0].length - b[0].length ||
         a[0].localeCompare(b[0]),
     );
-    if (status.t === "被动") {
-      if (idx.get(status.id).Conditions?.includes("IsMovementSpell()")) {
-        status.role = "移动法术触发";
-        continue;
-      }
-      status.role = {
-        OnMovedDistance: "移动触发",
-        OnCast: "施法触发",
-        OnDamage: "伤害触发",
-      }[idx.get(status.id).StatsFunctorContext];
-      continue;
-    }
-    const field = idx.incoming
-      .get(status.id)
-      ?.find(
-        (e) => e.kind === "grant" && e.from === status.statusPaths[0].at(-1),
-      )?.field;
-    if (status.id.endsWith("_CONDITION")) status.role = "目标状态";
-    else if (field === "RootTemplate") status.role = "使用效果";
-    else if (field === "AuraStatuses") status.role = "范围效果";
-    else if (idx.get(status.id).AuraStatuses) status.role = "光环";
   }
 }

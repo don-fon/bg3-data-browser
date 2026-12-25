@@ -16,8 +16,7 @@ for (const mode of ["honour", "standard"])
       assert.deepEqual(source("AURA_OF_HATE_BUFF"), [
         ["Shout_AuraOf_Hate", "AURA_OF_HATE"],
       ]);
-      assert.equal(byId.get("AURA_OF_HATE_BUFF")[19], "范围效果");
-      assert.equal(byId.get("AURA_OF_HATE")[19], "光环");
+      assert.ok(byId.get("AURA_OF_HATE")[7].includes("AURA_OF_HATE_BUFF"));
       assert.ok(
         source("MAG_HARPERS_SINGING_SWORD_BANE").some(
           (p) => p[0] === "UND_SwordInStone",

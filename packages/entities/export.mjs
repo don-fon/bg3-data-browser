@@ -245,7 +245,7 @@ for (const honour of [false, true]) {
     if (rows[id]) delete rows[id].statusPaths;
   statusReferences(rows, routes, origins, idx, independent);
   groupRelated(rows, routes, independent, idx);
-  attachEffects(rows, idx, statusReport);
+  attachEffects(rows, statusReport);
   save(".stats-cache/status-relations-" + mode + ".json", statusReport);
   const review = reviewGeneral(rows, routes, independent, mode);
   save(".stats-cache/general-" + mode + ".json", review);
@@ -271,7 +271,6 @@ for (const honour of [false, true]) {
       variant,
       members,
       statusPaths,
-      role,
     }) => [
       id,
       n,
@@ -292,7 +291,6 @@ for (const honour of [false, true]) {
       variant,
       members,
       statusPaths,
-      role,
       rows[id].classEvidence ||
         origins[id] ||
         (external[id] && [

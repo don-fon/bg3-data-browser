@@ -4,6 +4,7 @@ import {
   recordLines,
   isHonour,
 } from "../../../packages/stats/store.js";
+import { isDamageClause } from "../../../packages/references/index.js";
 import type { Sprite } from "../../shared/display";
 type Raw = [
   string,
@@ -25,7 +26,6 @@ type Raw = [
   Entry["variant"],
   string[],
   string[][],
-  string,
   Entry["origin"],
   Entry["references"],
   string[],
@@ -71,7 +71,6 @@ export interface Entry {
   owners: string[][];
   skills: Entry[];
   statuses: Entry[];
-  role: string;
   origin: [string, string, string] | null;
   references: [string[], boolean][];
   variant: [string, string, string, string] | null;
@@ -126,7 +125,6 @@ export async function catalog(mode: string) {
     variant,
     members,
     statusPaths,
-    role,
     origin,
     references,
     templateGrants,
@@ -150,7 +148,6 @@ export async function catalog(mode: string) {
       path,
       owners: statusPaths || owners || [],
       statuses: [],
-      role,
       origin,
       references: references || [],
       skills: [],
@@ -199,7 +196,8 @@ export async function definitions(
     const using = lines.findIndex((r) => /^\s*using\s+"/.test(r.source));
     const parent = paths[position + 1] && entryId(paths[position + 1]);
     const top: { raw: string; link?: string }[] = [];
-    const fields: { name: string; parts: string[] }[] = [];
+    const fields: { name: string; parts: { text: string; hit: boolean }[] }[] =
+      [];
     const seen = new Set<string>();
     lines.forEach((r, i) => {
       if (inherited) {
@@ -215,7 +213,15 @@ export async function definitions(
         ["SpellType", "StatusType"].includes(r.field)
       ) {
         top.push({ raw: r.source, link: i === using ? parent : undefined });
-      } else fields.push({ name: r.field, parts: r.value!.split(";") });
+      } else {
+        const name = r.field;
+        fields.push({
+          name,
+          parts: r
+            .value!.split(";")
+            .map((text: string) => ({ text, hit: isDamageClause(name, text) })),
+        });
+      }
     });
     return {
       path,

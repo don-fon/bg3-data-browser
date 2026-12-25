@@ -41,6 +41,38 @@ test("each definition exposes only its own variants and direct grants", async ()
         await selected(id);
         assert.equal(await page.locator(".hero small").textContent(), "技能");
       }
+      const links = page.locator(".description .actions a");
+      const currentCard = page.locator(".content > .code-card");
+      for (const id of [
+        "UND_SwordInStone",
+        "Projectile_Fireball",
+        "ACID_ARROW",
+        "Zone_MAG_BloodOfLathander_Sunbeam",
+      ]) {
+        await open(id);
+        await selected(id);
+        await currentCard.waitFor();
+        const hit = (await currentCard.locator(".hit").count()) > 0;
+        assert.equal(
+          hit,
+          ["Projectile_Fireball", "ACID_ARROW"].includes(id),
+          id,
+        );
+        assert.equal((await links.count()) > 0, hit, id);
+        if (hit)
+          assert.equal(
+            new URL(
+              await links.first().getAttribute("href"),
+              page.url(),
+            ).searchParams.get("key"),
+            id === "ACID_ARROW" ? "batch:ACID_ARROW" : "",
+          );
+      }
+      await currentCard.locator(".field-toggle").click();
+      await currentCard.locator(".inherited .hit").first().waitFor();
+      assert.equal(await links.count(), 1);
+      await currentCard.locator(".field-toggle").click();
+      assert.equal(await links.count(), 0);
       await open("TotemSpirit_Bear");
       await selected("TotemSpirit_Bear");
       assert.match(await page.locator(".hero small").textContent(), /野蛮人/);
@@ -457,6 +489,18 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("OBJ_Scroll_AcidArrow");
       await preview.waitFor();
       assert.equal(await page.locator(".relations").count(), 0);
+      await open("BOOMING_BLADE");
+      await selected("BOOMING_BLADE");
+      assert.deepEqual(await directIds(), [
+        "BoomingBlade_MovementSpell_Passive",
+        "BoomingBlade_Movement_Passive",
+      ]);
+      assert.deepEqual(
+        await page
+          .locator(".choices button > span:not(.icon)")
+          .allTextContents(),
+        ["轰鸣剑", "轰鸣剑"],
+      );
       await open("OBJ_Antitoxin");
       await selected("OBJ_Antitoxin");
       assert.deepEqual(await directIds(), ["ANTITOXIN"]);
@@ -469,6 +513,25 @@ test("each definition exposes only its own variants and direct grants", async ()
         .getByRole("button", { name: "TOXIN_PURPLEWORM", exact: true })
         .click();
       await selected("TOXIN_PURPLEWORM");
+      for (const id of [
+        "TOXIN_PURPLEWORM_DIPPED",
+        "Toxin_PurpleWorm_Passive",
+      ]) {
+        await page.locator('.choices [title="' + id + '"]').click();
+        await selected(id);
+      }
+      assert.deepEqual(await labels.allTextContents(), [
+        "紫虫毒素",
+        "紫虫毒素",
+        "浸染紫虫毒素",
+        "紫虫毒素",
+      ]);
+      assert.deepEqual(await types.allTextContents(), [
+        "物品",
+        "状态",
+        "状态",
+        "被动",
+      ]);
       await open("DEN_TunnelStaff");
       await selected("DEN_TunnelStaff");
       assert.deepEqual(await directIds(), ["DEN_TunnelStaff_Passive"]);
@@ -520,13 +583,19 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       const discharge = page.locator('.relations [title="' + effect + '"]');
       const passive = "MAG_ChargedLightning_LightningDischarge_Passive";
       await bonus.waitFor();
-      assert.match(await bonus.innerText(), /附加伤害 \+1/);
+      assert.equal(
+        await bonus.locator("span:not(.icon)").textContent(),
+        "闪电充能伤害",
+      );
       assert.equal(await discharge.count(), 0);
       await bonus.click();
       await page.locator('.trail button[data-id="' + root + '"]').click();
       await page.locator('.choices [title="' + passive + '"]').click();
       await discharge.waitFor();
-      assert.match(await discharge.innerText(), /满层放电 1d8/);
+      assert.equal(
+        await discharge.locator("span:not(.icon)").textContent(),
+        "闪电充能",
+      );
       await discharge.click();
       await page.reload();
       const crumbs = page.getByRole("navigation", { name: "词条访问记录" });
@@ -539,6 +608,11 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
           .evaluateAll((nodes) => nodes.map((n) => n.dataset.id)),
         [root, passive, effect],
       );
+      assert.deepEqual(await crumbs.locator(".crumb-label").allTextContents(), [
+        "闪电充能",
+        "闪电爆发",
+        "闪电充能",
+      ]);
       for (const id of [root, passive, effect]) {
         const crumb = crumbs.locator('[data-id="' + id + '"]');
         await crumb.hover();

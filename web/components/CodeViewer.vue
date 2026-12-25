@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import TemplateTable from "./TemplateTable.vue";
-import { shallowRef, ref, watch } from "vue";
+import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
-import { isDamageClause } from "../../packages/references/index.js";
+import { graph } from "../shared/display";
 const props = defineProps<{
   entry: Entry;
   index: Map<string, Entry>;
@@ -11,6 +11,17 @@ const props = defineProps<{
 const result = shallowRef<Awaited<ReturnType<typeof definitions>>>();
 const error = ref("");
 const expanded = ref(false);
+const visibleBlocks = computed(
+  () =>
+    result.value?.blocks.filter(
+      (block) => !block.inherited || expanded.value,
+    ) ?? [],
+);
+const hasDamage = computed(() =>
+  visibleBlocks.value.some((block) =>
+    block.fields.some((field) => field.parts.some((part) => part.hit)),
+  ),
+);
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
   if (id !== props.entry.id) return emit("select", id);
@@ -22,19 +33,15 @@ function follow(event: MouseEvent, id: string, position: number) {
   next?.scrollIntoView({ block: "start" });
 }
 watch(
-  () => props.entry,
-  async (entry, _, cleanup) => {
+  () => [props.entry, props.mode] as const,
+  async ([entry, mode], _, cleanup) => {
     let current = true;
     cleanup(() => (current = false));
     result.value = undefined;
     expanded.value = false;
     error.value = "";
     try {
-      const data = await definitions(
-        entry,
-        props.index,
-        props.mode === "honour",
-      );
+      const data = await definitions(entry, props.index, mode === "honour");
       if (current) result.value = data;
     } catch (e) {
       if (current) error.value = String(e);
@@ -44,13 +51,24 @@ watch(
 );
 </script>
 <template>
+  <section
+    v-if="$slots.default || hasDamage"
+    :class="{ description: !!$slots.default }"
+  >
+    <slot />
+    <div class="actions" v-if="hasDamage">
+      <a v-for="[key, name] in entry.graph" :key="key" :href="graph(mode, key)"
+        >联动图 · {{ name }} ↗</a
+      >
+      <a v-if="!entry.graph.length" :href="graph(mode)">联动图总览 ↗</a>
+    </div>
+  </section>
   <p v-if="error" role="alert">{{ error }}</p>
   <template v-else-if="result">
     <p v-if="result.missing">缺少继承定义 {{ result.missing }}</p>
     <div class="code-card">
-      <template v-for="block of result.blocks" :key="block.path">
+      <template v-for="block of visibleBlocks" :key="block.path">
         <section
-          v-if="!block.inherited || expanded"
           class="code"
           :class="{ inherited: block.inherited }"
           :data-layer="block.position"
@@ -76,8 +94,8 @@ watch(
                 <td>
                   <span
                     v-for="(part, i) of field.parts"
-                    :class="{ hit: isDamageClause(field.name, part) }"
-                    >{{ part
+                    :class="{ hit: part.hit }"
+                    >{{ part.text
                     }}{{
                       Number(i) + 1 === field.parts.length ? "" : ";"
                     }}</span
