@@ -7,7 +7,7 @@ import { sourcePages } from "./source-pages";
 import { searchEntries } from "./search";
 import { graph } from "../../shared/display";
 import EntityIcon from "../../components/EntityIcon.vue";
-import Sources from "./Sources.vue";
+import RelationRow from "./RelationRow.vue";
 import CopyId from "./CopyId.vue";
 import ItemSkills from "./ItemSkills.vue";
 import Variants from "./Variants.vue";
@@ -195,9 +195,7 @@ function openEntry(x: Entry, variant = false) {
   go(local ? context.id : x.id, local ? x.id : "", mode.value, action);
 }
 const parents = computed(() =>
-  active.value && item.value
-    ? sourcePages(index.value, active.value, item.value, !active.value.v)
-    : [],
+  active.value ? sourcePages(index.value, active.value) : [],
 );
 </script>
 <template>
@@ -334,25 +332,21 @@ const parents = computed(() =>
               @select="openEntry(index.get($event)!, true)"
             />
           </section>
-          <section
-            v-if="related.length"
-            class="relations"
-            aria-label="相关词条"
-          >
-            <div class="relation-row">
-              <span class="axis">相关词条</span>
-              <div class="tabs choices">
-                <button
-                  v-for="x in related"
-                  :key="x.id"
-                  :title="x.id"
-                  @click="openEntry(x)"
-                >
-                  <EntityIcon :item="x" /><span>{{ x.n }}</span
-                  ><small>{{ x.t }}</small>
-                </button>
-              </div>
-            </div>
+          <section v-if="parents.length || related.length" class="relations" aria-label="来源与派生">
+            <RelationRow
+              v-if="parents.length"
+              :key="mode + active.id"
+              v-model:open="sourcesOpen"
+              label="来源"
+              :entries="parents"
+              @select="go($event.id)"
+            />
+            <RelationRow
+              v-if="related.length"
+              label="派生"
+              :entries="related.map(page => ({ page }))"
+              @select="openEntry($event)"
+            />
           </section>
           <CodeViewer
             :entry="active"
@@ -374,13 +368,6 @@ const parents = computed(() =>
                 active.origin[2]
               }}</code>
             </details>
-            <Sources
-              v-model:open="sourcesOpen"
-              v-if="parents.length"
-              :key="mode + active.id"
-              :parents="parents"
-              @select="go($event === item.family ? root : $event)"
-            />
           </CodeViewer>
           <details
             class="linked"
