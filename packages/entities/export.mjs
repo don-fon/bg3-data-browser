@@ -138,6 +138,10 @@ for (const honour of [false, true]) {
       ),
     ];
     if (grant.length) row.g = grant;
+    const templateGrants = (idx.outgoing.get(id) ?? [])
+      .filter((x) => x.kind === "grant" && x.field === "RootTemplate")
+      .map((x) => x.to);
+    if (templateGrants.length) row.templateGrants = templateGrants;
     if (
       classes[id] ||
       feats.has(id) ||
@@ -296,6 +300,7 @@ for (const honour of [false, true]) {
           ...external[id].slice(2),
         ]),
       rows[id].references,
+      rows[id].templateGrants,
     ],
   );
   writeFileSync(

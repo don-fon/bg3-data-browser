@@ -48,12 +48,36 @@ def parse(content):
     parameters = {}
     surface_statuses = {}
     actor_skills = {}
+    # Preserve node boundaries so parameters from different actions never mix.
+    details = {}
     offset = values
     for attr, packed, index in struct.iter_unpack("<IIi", content[attrs:values]):
         length = packed >> 6
         field = names[attr >> 16][attr & 65535]
         value = content[offset:offset + length]
         offset += length
+        kind = nodes_by_index[index][0]
+        if kind in ("Action", "Attributes", "Status", "Parameter", "Script"):
+            owner = index
+            chain = []
+            while owner >= 0 and owner not in gameobjects:
+                name, owner = nodes_by_index[owner]
+                chain.append(name)
+            if owner in gameobjects and chain[-1] in (
+                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList"
+            ):
+                dtype = packed & 63
+                if dtype in (20, 21, 22, 23):
+                    text = _text(value)
+                elif dtype == 19:
+                    text = "true" if any(value) else "false"
+                elif dtype in (1, 2, 3, 4, 5):
+                    text = str(int.from_bytes(value, "little", signed=dtype in (3, 4)))
+                elif dtype == 6 and length == 4:
+                    text = str(struct.unpack("<f", value)[0])
+                else:
+                    text = "0x" + value.hex()
+                details.setdefault(owner, {}).setdefault(index, {})[field] = text
         if index in gameobjects:
             fields.setdefault(index, {})[field] = value
         elif field == "Skill":
@@ -115,6 +139,23 @@ def parse(content):
         else:
             if parent in gameobjects and parameter["Value"][0]:
                 skills.setdefault(parent, []).append(parameter["Value"])
+    def template_tree(root, attributes):
+        tree = {"name": "GameObjects", "fields": attributes, "children": []}
+        built = {root: tree}
+
+        def ensure(i):
+            if i not in built:
+                name, parent = nodes_by_index[i]
+                node = {"name": name, "fields": {}, "children": []}
+                ensure(parent)["children"].append(node)
+                built[i] = node
+            return built[i]
+
+        # LSF indices distinguish repeated siblings even when their paths match.
+        for i, values in sorted(details.get(root, {}).items()):
+            ensure(i)["fields"] = values
+        return tree
+
     result = []
     for index in gameobjects:
         node = fields.get(index, {})
@@ -126,6 +167,9 @@ def parse(content):
         result.append(
             {
                 "uuid": uuid,
+                "tree": template_tree(index, {
+                    k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId") if k in node
+                }),
                 "name": _text(node.get("Name",b"")),
                 "actorSkills": actor_skills.get(index, []),
                 "surface": _text(node.get("Name", b"")) if _text(node.get("Type", b"")) == "surface" else "",

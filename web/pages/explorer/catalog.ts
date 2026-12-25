@@ -28,8 +28,22 @@ type Raw = [
   string,
   Entry["origin"],
   Entry["references"],
+  string[],
 ];
-type Records = Record<string, { code: string; line: number }>;
+export type TemplateNode = {
+  name: string;
+  fields: Record<string, string>;
+  children: TemplateNode[];
+};
+type RootTemplate = {
+  uuid: string;
+  path: string;
+  tree: TemplateNode;
+};
+type Records = Record<
+  string,
+  { code: string; line: number; templates?: RootTemplate[] }
+>;
 declare global {
   interface Window {
     bg3Catalog: Record<string, Raw[]>;
@@ -46,6 +60,7 @@ export interface Entry {
   v: number;
   b: number;
   g: string[];
+  templateGrants: string[];
   from: string[];
   graph: [string, string][];
   classes: string[];
@@ -114,6 +129,7 @@ export async function catalog(mode: string) {
     role,
     origin,
     references,
+    templateGrants,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -124,6 +140,7 @@ export async function catalog(mode: string) {
       v,
       b,
       g: g || [],
+      templateGrants: templateGrants || [],
       from: from || [],
       graph: graph || [],
       classes: classes || [],
@@ -212,6 +229,10 @@ export async function definitions(
     };
   });
   return {
+    templates: paths
+      .flatMap((path) => records[path].templates || [])
+      .filter((template) => template.uuid === data.RootTemplate)
+      .filter((t, i, all) => all.findIndex((x) => x.path === t.path) === i),
     missing: data.missingParent,
     blocks: blocks.filter((b) => !b.inherited || b.count),
     inheritedCount: blocks.reduce((total, b) => total + b.count, 0),

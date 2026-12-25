@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TemplateTable from "./TemplateTable.vue";
 import { shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
 import { isDamageClause } from "../../packages/references/index.js";
@@ -99,10 +100,39 @@ watch(
           </button>
         </section>
       </template>
+      <details
+        v-for="template in result.templates"
+        :key="template.path"
+        open
+        class="root-template"
+      >
+        <summary><b>RootTemplate</b>{{ template.path }}</summary>
+        <TemplateTable
+          :node="template.tree"
+          :links="entry.templateGrants.filter((id) => index.has(id))"
+          @select="emit('select', $event)"
+        />
+      </details>
     </div>
   </template>
 </template>
 <style scoped>
+.root-template {
+  margin: 0;
+  border-top: 1px solid #dce4ef;
+  overflow-x: auto;
+}
+.root-template summary {
+  background: #eaf0f9;
+  color: #516786;
+  padding: 13px 20px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.root-template b {
+  color: #244b8d;
+  margin: 0 12px 0 5px;
+}
 .code + .code {
   border-top: 1px solid #dce4ef;
 }

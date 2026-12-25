@@ -136,6 +136,13 @@ def collect(data_dir, scan=False, cache_only=False):
             record["templateStatuses"] = links[item]
         if item in skill_links and path.endswith(("/Weapon.txt › " + item, "/Armor.txt › " + item, "/Object.txt › " + item)):
             record["templateSkills"] = skill_links[item]
+        if any(tag in path for tag in item_files):
+            root = re.search(r'(?m)^data "RootTemplate" "([0-9a-f-]{36})"', record["code"])
+            if root and root[1] in all_templates_by_uuid:
+                record["templates"] = [
+                    {"uuid": root[1], "path": t["origin"], "tree": t["tree"]}
+                    for t in all_templates_by_uuid[root[1]]
+                ]
         record["texts"] = [
             {"field": field, "handle": handle, "text": texts[handle], **({"template": origin[0]} if origin else {})}
             for field, handle, *origin in fields[path]

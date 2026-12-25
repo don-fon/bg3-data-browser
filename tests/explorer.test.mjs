@@ -86,6 +86,100 @@ test("each definition exposes only its own variants and direct grants", async ()
         "article .content > .code-card .field-toggle",
       );
       await toggleFields.waitFor();
+      const template = page.locator(".root-template[open] > table");
+      await template.waitFor();
+      assert.equal(
+        await template
+          .locator("thead > tr")
+          .evaluateAll(
+            (rows) =>
+              rows.length > 0 &&
+              rows.every(
+                (row) =>
+                  row.cells.length === 1 &&
+                  row.cells[0].colSpan === 2 &&
+                  row.cells[0].textContent.startsWith(
+                    row.closest("table").dataset.node,
+                  ),
+              ),
+          ),
+        true,
+      );
+      assert.equal(
+        await template.locator("tbody > tr").evaluateAll((rows) =>
+          rows.every((row) => {
+            const [key, value] = Array.from(row.cells);
+            if (key.classList.contains("nested"))
+              return key.colSpan === 2 && !!key.querySelector(":scope > table");
+            return (
+              key?.tagName === "TH" &&
+              value?.tagName === "TD" &&
+              key.getBoundingClientRect().right <=
+                value.getBoundingClientRect().left + 1
+            );
+          }),
+        ),
+        true,
+      );
+      assert.deepEqual(
+        await template
+          .locator(":scope > tbody > tr > th.branch")
+          .allTextContents(),
+        ["OnDestroyActions", "OnUsePeaceActions", "Scripts"],
+      );
+      assert.equal(
+        await template
+          .locator('[data-node="Script"] > tbody > tr > th.branch')
+          .textContent(),
+        "Parameters",
+      );
+      assert.equal(
+        await template
+          .locator('[data-node="Action"] > tbody > tr > th.branch')
+          .first()
+          .textContent(),
+        "Attributes",
+      );
+      assert.equal(
+        await template
+          .locator('[data-node="Action"] > thead th[colspan="2"]')
+          .count(),
+        4,
+      );
+      assert.equal(
+        await template
+          .locator('[data-node="Parameter"] > thead th[colspan="2"]')
+          .count(),
+        3,
+      );
+      assert.match(await template.innerText(), /ProjectileSpell/);
+      const actions = template.locator(
+        '[data-node="OnDestroyActions"] [data-node="Action"]',
+      );
+      assert.equal(await actions.count(), 3);
+      assert.deepEqual(
+        await actions
+          .locator('[data-node="Attributes"]')
+          .evaluateAll((nodes) =>
+            nodes.map(
+              (n) => n.querySelector(":scope > tbody > tr > th")?.textContent,
+            ),
+          ),
+        ["ActivateSoundEvent", "Animation", "Animation"],
+      );
+      assert.match(await actions.nth(2).innerText(), /SurfacePurpleWormPoison/);
+      const params = template.locator(
+        '[data-node="Script"] [data-node="Parameters"] [data-node="Parameter"]',
+      );
+      assert.equal(await params.count(), 3);
+      assert.match(
+        await params.nth(2).innerText(),
+        /Projectile_Toxin_Destroy_PurpleWorm/,
+      );
+      assert.deepEqual(await template.locator(".code-id").allTextContents(), [
+        "TOXIN_PURPLEWORM",
+        "Projectile_Toxin_Destroy_PurpleWorm",
+      ]);
       assert.equal(await page.locator(".code.inherited").count(), 0);
       await toggleFields.click();
       const inherited = page.locator(".code.inherited");
@@ -329,6 +423,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("OBJ_Antitoxin");
       await selected("OBJ_Antitoxin");
       assert.deepEqual(await directIds(), [
+        "ANTITOXIN",
         "Projectile_Potion_Destroy_Antitoxin",
       ]);
       await page
@@ -336,6 +431,12 @@ test("each definition exposes only its own variants and direct grants", async ()
         .click();
       await selected("Projectile_Potion_Destroy_Antitoxin");
       assert.deepEqual(await directIds(), ["ANTITOXIN"]);
+      await open("OBJ_PurpleWormPoison");
+      await selected("OBJ_PurpleWormPoison");
+      await template
+        .getByRole("button", { name: "TOXIN_PURPLEWORM", exact: true })
+        .click();
+      await selected("TOXIN_PURPLEWORM");
       await open("DEN_TunnelStaff");
       await selected("DEN_TunnelStaff");
       assert.deepEqual(await directIds(), [

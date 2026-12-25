@@ -32,6 +32,8 @@ export function directRelations(
   }
   return result.filter(
     (child) =>
+      // A template may apply the same status independently of a thrown spell.
+      row.templateGrants.includes(child.id) ||
       !result.some(
         (other) =>
           downstream.get(other)!.has(child) &&
