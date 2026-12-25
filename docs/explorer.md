@@ -8,7 +8,7 @@
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | SupplyValue 大于 0 优先归入营地补给。ItemUseType 的 Potion、Scroll、Arrow 分别对应药水、卷轴、箭矢，Grenade 与 Throwable 合并为投掷物。接着按 Book 分读物，兼有 Recipe 的归配方，其余归普通读物。炼金材料沿用继承链及 ObjectCategory，容器继承 _Container，染料按 ObjectCategory 的 Dye 前缀。剩余物品按 LearnSpell 补入卷轴、Throw 补入投掷物，未命中归其他。动作只读有效 RootTemplate 的 OnUsePeaceActions，沿用详情页的整组覆盖规则，显式空组阻断继承。 |
+| Object | SupplyValue 大于 0 优先归入营地补给。随后按有效 UseConditions = HasCoatableWeapon() 归入涂层，包括武器用毒药和涂油。其余物品按 ItemUseType 的 Potion、Scroll、Arrow 分别对应药水、卷轴、箭矢，Grenade 与 Throwable 合并为投掷物。接着按 Book 分读物，兼有 Recipe 的归配方，其余归普通读物。炼金材料沿用继承链及 ObjectCategory，容器继承 _Container，染料按 ObjectCategory 的 Dye 前缀。剩余物品按 LearnSpell 补入卷轴、Throw 补入投掷物，未命中归其他。动作只读有效 RootTemplate 的 OnUsePeaceActions，沿用详情页的整组覆盖规则，显式空组阻断继承。 |
 | Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |

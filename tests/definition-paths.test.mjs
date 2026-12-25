@@ -51,7 +51,15 @@ for (const mode of ["honour", "standard"]) {
     }
     for (const [id, ...path] of [
       ["OBJ_ArrowOfAcid", "物品", "箭矢"],
-      ["OBJ_WyvernPoison", "物品", "药水"],
+      ["OBJ_WyvernPoison", "物品", "涂层"],
+      ["OBJ_SerpentVenom", "物品", "涂层"],
+      ["OBJ_PurpleWormPoison", "物品", "涂层"],
+      ["OBJ_CrawlerMucus", "物品", "涂层"],
+      ["OBJ_Antitoxin", "物品", "药水"],
+      ["OBJ_Potion_Poison_A", "物品", "药水"],
+      ["ALCH_Solution_Oil_AttackBuff", "物品", "涂层"],
+      ["ALCH_Solution_Oil_DamageAttackBuff", "物品", "涂层"],
+      ["OBJ_Oil_Of_The_Basilisk", "物品", "药水"],
       ["OBJ_Camp_Pack", "物品", "营地补给"],
       ["OBJ_Camp_Pack_Greater", "物品", "营地补给"],
       ["CONS_DRINK_Beer", "物品", "营地补给"],

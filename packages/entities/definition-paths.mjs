@@ -98,9 +98,10 @@ const tokens = (value = "") => [
 ];
 function objectGroup(e, useActions) {
   if (Number(e.SupplyValue) > 0) return "营地补给";
+  const parents = e.inheritanceChain().map(entryId);
+  if (e.UseConditions?.trim() === "HasCoatableWeapon()") return "涂层";
   if (uses[e.ItemUseType]) return uses[e.ItemUseType];
   const tags = tokens(e.ObjectCategory);
-  const parents = e.inheritanceChain().map(entryId);
   if (useActions.has("Book"))
     return ["读物", useActions.has("Recipe") ? "配方" : "普通读物"];
   if (
@@ -183,7 +184,8 @@ function fieldRule(field, labels, label, fallback) {
 }
 const itemRules = {
   营地补给: "SupplyValue > 0，优先归入营地补给",
-  药水: "ItemUseType = Potion",
+  药水: "ItemUseType = Potion，且 UseConditions 不为 HasCoatableWeapon()",
+  涂层: "UseConditions = HasCoatableWeapon()，优先于 ItemUseType = Potion",
   卷轴: "ItemUseType = Scroll\n未归类时也收录OnUsePeaceActions 含 LearnSpell（33）的物品",
   箭矢: "ItemUseType = Arrow",
   投掷物:
@@ -195,7 +197,7 @@ const itemRules = {
     "继承链含 _Ingredient 或以 _Alchemy_、BASE_ALCH_ 开头的定义，或 ObjectCategory 含 Ingredient",
   染料: "ObjectCategory 中至少一项以 Dye 开头",
   容器: "Stats 继承链包含 _Container，或关卡实例的 CanBePickedUp = true 且 OnUsePeaceActions 含 OpenClose（1）",
-  其他: "未匹配营地补给、药水、卷轴、箭矢、投掷物、读物、炼金材料、染料或容器的物品",
+  其他: "未匹配营地补给、药水、涂层、卷轴、箭矢、投掷物、读物、炼金材料、染料或容器的物品",
 };
 const passiveRules = {
   开关被动: "Properties 含 IsToggled",
