@@ -81,13 +81,6 @@ const actions = {
   Teleportation: "传送 Teleportation",
   Wall: "墙体 Wall",
 };
-const uses = {
-  Potion: "药水",
-  Scroll: "卷轴",
-  Arrow: "箭矢",
-  Grenade: "投掷物",
-  Throwable: "投掷物",
-};
 const tokens = (value = "") => [
   ...new Set(
     value
@@ -96,30 +89,41 @@ const tokens = (value = "") => [
       .filter(Boolean),
   ),
 ];
-function objectGroup(e, useActions) {
-  if (Number(e.SupplyValue) > 0) return "营地补给";
-  const parents = e.inheritanceChain().map(entryId);
-  if (e.UseConditions?.trim() === "HasCoatableWeapon()") return "涂层";
-  if (uses[e.ItemUseType]) return uses[e.ItemUseType];
-  const tags = tokens(e.ObjectCategory);
-  if (useActions.has("Book"))
-    return ["读物", useActions.has("Recipe") ? "配方" : "普通读物"];
-  if (
+// The sidebar and the first matching rule use the same order.
+const itemMatchers = {
+  营地补给: ({ e }) => Number(e?.SupplyValue) > 0,
+  涂层: ({ e }) => e?.UseConditions?.trim() === "HasCoatableWeapon()",
+  药水: ({ e }) => e?.ItemUseType === "Potion",
+  卷轴: ({ parents }) => parents.includes("_MagicScroll"),
+  魔杖: ({ parents }) => parents.includes("_Wand"),
+  箭矢: ({ e }) => e?.ItemUseType === "Arrow",
+  投掷物: ({ e, use }) =>
+    ["Grenade", "Throwable"].includes(e?.ItemUseType) || use.has("Throw"),
+  读物: ({ use }) => use.has("Book"),
+  炼金材料: ({ parents, tags }) =>
     parents.some((id) => /^(?:_Ingredient$|_Alchemy_|BASE_ALCH_)/.test(id)) ||
-    tags.some((t) => /Ingredient/.test(t))
-  )
-    return "炼金材料";
-  if (parents.includes("_Container")) return "容器";
-  if (tags.some((t) => /^Dye/.test(t))) return "染料";
-  if (useActions.has("LearnSpell")) return "卷轴";
-  if (useActions.has("Throw")) return "投掷物";
-  return "其他";
+    tags.some((t) => /Ingredient/.test(t)),
+  染料: ({ parents }) => parents.includes("_Dyes"),
+  容器: ({ parents, use, pickable }) =>
+    parents.includes("_Container") || (pickable && use.has("OpenClose")),
+  其他: () => true,
+};
+export const itemOrder = Object.keys(itemMatchers);
+
+function objectGroup(e, use, pickable) {
+  const context = {
+    e, use, pickable,
+    parents: e?.inheritanceChain().map(entryId) ?? [],
+    tags: tokens(e?.ObjectCategory),
+  };
+  const group = itemOrder.find((name) => itemMatchers[name](context));
+  return group === "读物" ? [group, use.has("Recipe") ? "配方" : "普通读物"] : group;
 }
 
-export function definitionPaths(e, type, useActions = new Set()) {
+export function definitionPaths(e, type, useActions = new Set(), pickable = false) {
   switch (type) {
     case "物品":
-      return [[type].concat(objectGroup(e, useActions))];
+      return [[type].concat(objectGroup(e, useActions, pickable))];
     case "武器": {
       const prof = tokens(e.raw("Proficiency Group")).find(
         (p) => proficiencies[p],
@@ -183,21 +187,22 @@ function fieldRule(field, labels, label, fallback) {
   return key ? field + " = " + key : fallback;
 }
 const itemRules = {
-  营地补给: "SupplyValue > 0，优先归入营地补给",
-  药水: "ItemUseType = Potion，且 UseConditions 不为 HasCoatableWeapon()",
-  涂层: "UseConditions = HasCoatableWeapon()，优先于 ItemUseType = Potion",
-  卷轴: "ItemUseType = Scroll\n未归类时也收录OnUsePeaceActions 含 LearnSpell（33）的物品",
+  营地补给: "SupplyValue > 0",
+  涂层: "UseConditions = HasCoatableWeapon()",
+  药水: "ItemUseType = Potion",
+  卷轴: "Stats 继承链包含 _MagicScroll",
+  魔杖: "Stats 继承链包含 _Wand",
   箭矢: "ItemUseType = Arrow",
   投掷物:
-    "ItemUseType = Grenade 或 Throwable\n未归类时也收录OnUsePeaceActions 含 Throw（32）的物品",
+    "ItemUseType = Grenade 或 Throwable，或 OnUsePeaceActions 含 Throw（32）",
   读物: "OnUsePeaceActions 含 ActionType = 11（Book）",
   普通读物: "同组动作不含 Recipe（30）",
   配方: "同组动作还含 Recipe（30）",
   炼金材料:
     "继承链含 _Ingredient 或以 _Alchemy_、BASE_ALCH_ 开头的定义，或 ObjectCategory 含 Ingredient",
-  染料: "ObjectCategory 中至少一项以 Dye 开头",
+  染料: "Stats 继承链包含 _Dyes",
   容器: "Stats 继承链包含 _Container，或有效模板的 CanBePickedUp = true 且 OnUsePeaceActions 含 OpenClose（1）",
-  其他: "未匹配营地补给、药水、涂层、卷轴、箭矢、投掷物、读物、炼金材料、染料或容器的物品",
+  其他: "不符合其他物品分类条件",
 };
 const passiveRules = {
   开关被动: "Properties 含 IsToggled",

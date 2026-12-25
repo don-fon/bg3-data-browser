@@ -8,7 +8,7 @@
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | SupplyValue 大于 0 优先归入营地补给。随后按有效 UseConditions = HasCoatableWeapon() 归入涂层，包括武器用毒药和涂油。其余物品按 ItemUseType 的 Potion、Scroll、Arrow 分别对应药水、卷轴、箭矢，Grenade 与 Throwable 合并为投掷物。接着按 Book 分读物，兼有 Recipe 的归配方，其余归普通读物。炼金材料沿用继承链及 ObjectCategory，容器优先收录可拾取且有 OpenClose 的物品，另收录继承 _Container 的物品，染料按 ObjectCategory 的 Dye 前缀。剩余物品按 LearnSpell 补入卷轴、Throw 补入投掷物，未命中归其他。动作只读有效 RootTemplate 的 OnUsePeaceActions，沿用详情页的整组覆盖规则，显式空组阻断继承。 |
+| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、投掷物（Grenade、Throwable 或 Throw 动作）、读物（Book，有 Recipe 时归配方）、炼金材料（继承链或 ObjectCategory）、染料（继承 _Dyes，含除色剂）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列条件。 |
 | Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |

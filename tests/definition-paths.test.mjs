@@ -1,7 +1,27 @@
-import { categoryBasis } from "../packages/entities/definition-paths.mjs";
+import { stats } from "../evidence-roll/local-stats.mjs";
+import { entryId } from "../packages/stats/store.js";
+import { categoryBasis, definitionPaths, itemOrder } from "../packages/entities/definition-paths.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+
+test("item conflicts follow sidebar order and tooltips only describe conditions", () => {
+  const item = { inheritanceChain: () => [], ObjectCategory: "DyeBlue" };
+  const path = (actions) => definitionPaths(item, "物品", new Set(actions), true)[0][1];
+  assert.equal(path([]), "其他");
+  item.inheritanceChain = () => ["Shared.pak › Object.txt › _Dyes"];
+  assert.equal(path(["OpenClose"]), "染料");
+  assert.equal(path(["OpenClose", "Book"]), "读物");
+  assert.equal(path(["Book", "Throw"]), "投掷物");
+  assert.ok(itemOrder.indexOf("涂层") < itemOrder.indexOf("药水"));
+  assert.equal(categoryBasis(["物品", "药水"]), "ItemUseType = Potion");
+  item.ItemUseType = "Potion";
+  assert.equal(path([]), "药水");
+  item.UseConditions = "HasCoatableWeapon()";
+  assert.equal(path([]), "涂层");
+  for (const group of itemOrder)
+    assert.doesNotMatch(categoryBasis(["物品", group]), /优先|未归类|兜底/);
+});
 
 for (const mode of ["honour", "standard"]) {
   test(mode + " independent definition directory uses effective fields", () => {
@@ -20,6 +40,12 @@ for (const mode of ["honour", "standard"]) {
     }
     const source = readFileSync(new URL("../../bg3-assets/"+mode+"-items.js",import.meta.url),"utf8");
     const {items, unlocked} = JSON.parse(source.slice(source.indexOf("=")+1,-1));
+    for (const item of items.filter(x => x.t === "物品")) {
+      const chain = stats.get(item.statsId, { honour: mode === "honour" })?.inheritanceChain().map(entryId) || [];
+      for (const [label, parent] of [["魔杖", "_Wand"], ["卷轴", "_MagicScroll"], ["染料", "_Dyes"]]) {
+        assert.equal(item.paths[0][1] === label, chain.includes(parent), item.code);
+      }
+    }
     const byCode = new Map(items.map(x=>[x.code,x]));
     assert.equal(new Set(items.map(x=>x.id)).size,items.length);
     for(const x of items) {
@@ -86,9 +112,13 @@ for (const mode of ["honour", "standard"]) {
       ["Toy_TeddyBear_Clean", "物品", "其他"],
       ["OBJ_Bucket", "物品", "其他"],
       ["OBJ_Scroll_AcidArrow", "物品", "卷轴"],
+      ["UNI_TWN_Scroll_FleshToGold", "物品", "卷轴"],
+      ["UNI_HAG_Wand_SummonHusband", "物品", "魔杖"],
+      ["UND_Wand_Fireballs_Crooked", "物品", "魔杖"],
       ["BOOK_Alchemy_AlchemySimplePoison", "物品", "读物", "配方"],
       ["BOOK_Alchemy_Coatings", "物品", "读物", "普通读物"],
       ["DLC_OBJ_Dye_Larian", "物品", "染料"],
+      ["OBJ_Dye_Remover", "物品", "染料"],
       ["GLO_CursedIronFlask", "物品", "投掷物"],
       ["WYR_ExplosiveToy", "物品", "投掷物"],
       ["LOW_RegenerationPrevention_Grenade", "物品", "投掷物"],

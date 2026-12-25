@@ -68,12 +68,10 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
         .filter((x) => x.name === "OnUsePeaceActions")
         .flatMap((g) => g.children.map((x) => actions[x.fields.ActionType])),
     );
-    const paths =
-      fields.CanBePickedUp === "true" && use.has("OpenClose")
-        ? [["物品", "容器"]]
-        : stats
-          ? definitionPaths(idx.get(stats.id), type, use)
-          : [["物品", "其他"]];
+    const paths = definitionPaths(
+      stats ? idx.get(stats.id) : undefined, type, use,
+      fields.CanBePickedUp === "true",
+    );
     const proof = placed
       ? overrides[uuid].placement
       : roots[uuid].reward ||
