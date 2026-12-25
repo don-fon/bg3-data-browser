@@ -150,6 +150,30 @@ def collect(data_dir, scan=False, cache_only=False):
         ]
     cache = PROJECT / ".stats-cache"
     cache.mkdir(exist_ok=True)
+    # Include parents without Stats records. Keep the explorer index separate
+    # from the direct grant evidence used by the damage graph.
+    template_index = {}
+    pending = set(item_uuid.values())
+    while pending:
+        uid = pending.pop()
+        if uid in template_index:
+            continue
+        rows = template_index[uid] = []
+        for t in all_templates_by_uuid.get(uid, []):
+            tree = t["tree"]
+            props = dict(tree["fields"])
+            for key, raw in t["fields"].items():
+                handle = re.search(rb"h[a-f0-9g]{36}", raw)
+                props[key] = handle[0].decode() if handle else raw.rstrip(b"\0").decode("utf8", "replace")
+            groups = list(tree["children"])
+            for name in t["groups"]:
+                if not any(g["name"] == name for g in groups):
+                    groups.append({"name": name, "fields": {}, "children": []})
+            rows.append({"uuid": uid, "path": t["origin"],
+                         "tree": {**tree, "fields": props, "children": groups}})
+            if t["parent"]:
+                pending.add(t["parent"])
+    (cache / "templates.json").write_text(json.dumps(template_index, ensure_ascii=False), encoding="utf8")
     maps = {}
     for package in packages:
         for path, content in read_package(package, lambda name: name.endswith("/Levelmaps/LevelMapValues.lsx")):

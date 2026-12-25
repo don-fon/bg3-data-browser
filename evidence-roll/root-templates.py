@@ -156,6 +156,13 @@ def parse(content):
             ensure(i)["fields"] = values
         return tree
 
+    # An explicit empty list is distinct from an absent property.
+    groups = {}
+    for i, (kind, owner) in enumerate(nodes_by_index):
+        if owner in gameobjects and kind in (
+            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList"
+        ):
+            groups.setdefault(owner, []).append(kind)
     result = []
     for index in gameobjects:
         node = fields.get(index, {})
@@ -167,6 +174,7 @@ def parse(content):
         result.append(
             {
                 "uuid": uuid,
+                "groups": groups.get(index, []),
                 "tree": template_tree(index, {
                     k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId") if k in node
                 }),

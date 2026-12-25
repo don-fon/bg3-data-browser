@@ -41,6 +41,9 @@ type RootTemplate = {
   uuid: string;
   path: string;
   tree: TemplateNode;
+  count: number;
+  warning: string;
+  parents: { uuid: string; path: string; name: string; tree: TemplateNode }[];
 };
 type Records = Record<
   string,

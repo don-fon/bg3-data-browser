@@ -11,6 +11,10 @@ const props = defineProps<{
 const result = shallowRef<Awaited<ReturnType<typeof definitions>>>();
 const error = ref("");
 const expanded = ref(false);
+const openTemplates = ref(new Set<string>());
+function toggleTemplate(path: string) {
+  if (!openTemplates.value.delete(path)) openTemplates.value.add(path);
+}
 const visibleBlocks = computed(
   () =>
     result.value?.blocks.filter(
@@ -47,6 +51,7 @@ watch(
     cleanup(() => (current = false));
     result.value = undefined;
     expanded.value = false;
+    openTemplates.value.clear();
     error.value = "";
     try {
       const data = await definitions(entry, props.index, mode === "honour");
@@ -138,6 +143,34 @@ watch(
           :links="entry.templateGrants.filter((id) => index.has(id))"
           @select="emit('select', $event)"
         />
+        <button
+          v-if="template.count"
+          class="field-toggle"
+          :aria-expanded="openTemplates.has(template.path)"
+          @click="toggleTemplate(template.path)"
+        >
+          {{ openTemplates.has(template.path) ? "隐藏" : "显示" }}继承字段（{{
+            template.count
+          }}）
+        </button>
+        <template v-if="openTemplates.has(template.path)">
+          <section
+            v-for="parent in template.parents"
+            :key="parent.uuid"
+            class="parent-template"
+          >
+            <header>
+              <strong>{{ parent.name || parent.uuid }}</strong
+              >{{ parent.path }}
+            </header>
+            <TemplateTable
+              :node="parent.tree"
+              :links="entry.templateGrants.filter((id) => index.has(id))"
+              @select="emit('select', $event)"
+            />
+          </section>
+        </template>
+        <p v-if="template.warning">{{ template.warning }}</p>
       </details>
     </div>
   </template>
@@ -147,6 +180,20 @@ watch(
   margin: 0;
   border-top: 1px solid #dce4ef;
   overflow-x: auto;
+}
+.parent-template header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 9px 20px;
+  font-size: 12px;
+  background: #f4f7fc;
+  color: #516786;
+  border-top: 1px solid #dce4ef;
+  overflow-wrap: anywhere;
+}
+.parent-template strong {
+  color: #244b8d;
 }
 .root-template summary {
   background: #eaf0f9;

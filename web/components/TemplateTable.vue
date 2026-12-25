@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { TemplateNode } from "../pages/explorer/catalog";
+import actionTypes from "../pages/explorer/action-types.json";
+
+const actions: Record<string, string> = actionTypes;
 const props = defineProps<{
   node: TemplateNode;
   links: string[];
@@ -44,6 +47,11 @@ function ordinal(child: TemplateNode) {
             :class="{ literal: /^(true|false|-?\d+(\.\d+)?)$/.test(value) }"
             >{{ value || '""' }}</span
           >
+          <span
+            v-if="key === 'ActionType' && Object.hasOwn(actions, value)"
+            class="action-info"
+            >{{ actions[value] }}</span
+          >
         </td>
       </tr>
       <tr v-for="(child, i) in node.children" :key="i">
@@ -51,7 +59,13 @@ function ordinal(child: TemplateNode) {
           {{ child.name }}
         </th>
         <td :colspan="isItem(child.name) ? 2 : 1" class="nested">
+          <span
+            v-if="!child.children.length && !Object.keys(child.fields).length"
+            class="empty-list"
+            >[]</span
+          >
           <TemplateTable
+            v-else
             :number="ordinal(child)"
             :node="child"
             :links="links"
@@ -124,6 +138,15 @@ small {
   font:
     11px/17px Consolas,
     monospace;
+}
+.empty-list {
+  display: block;
+  padding: 6px 10px;
+}
+.action-info {
+  margin-left: 10px;
+  color: #315585;
+  white-space: normal;
 }
 .literal {
   color: #7352a2;

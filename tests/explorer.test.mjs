@@ -132,9 +132,15 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("OBJ_PurpleWormPoison");
       await selected("OBJ_PurpleWormPoison");
       const toggleFields = page.locator(
-        "article .content > .code-card .field-toggle",
+        "article .content > .code-card .code > .field-toggle",
       );
       await toggleFields.waitFor();
+      const rootToggle = page.locator(".root-template > .field-toggle");
+      await rootToggle.click();
+      await page.locator(".parent-template").first().waitFor();
+      assert.equal(await toggleFields.getAttribute("aria-expanded"), "false");
+      await rootToggle.click();
+      assert.equal(await page.locator(".parent-template").count(), 0);
       const template = page.locator(".root-template[open] > table");
       await template.waitFor();
       assert.equal(
@@ -206,6 +212,8 @@ test("each definition exposes only its own variants and direct grants", async ()
         '[data-node="OnDestroyActions"] [data-node="Action"]',
       );
       assert.equal(await actions.count(), 3);
+      assert.equal(await actions.first().locator(".action-info").textContent(), "PlaySound");
+      assert.match(await actions.first().innerText(), /26\s*PlaySound/);
       assert.deepEqual(
         await actions
           .locator('[data-node="Attributes"]')

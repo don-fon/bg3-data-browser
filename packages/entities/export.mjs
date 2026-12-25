@@ -52,12 +52,19 @@ const clean = (x) => x?.trim().replace(/<[^>]+>/g, "") || "";
 const technical =
   /(?:^_|_NPC\b|^NPC_|^AI_|_TECHNICAL|_AI_ONLY|^TUT_|_DEBUG|^TEST_|_HELPER|^DEN_TEST|^DEBUG_|^GLO_TEST)/i;
 const graphData = {};
+import { withInheritance } from "./template-inheritance.mjs";
+const templates = read(".stats-cache/templates.json");
 const chunks = new Map();
 const ids = stats.ids.slice().sort();
 for (let i = 0; i < ids.length; i++) {
   const slot = Math.floor(i / 120);
   if (!chunks.has(slot)) chunks.set(slot, {});
-  for (const p of stats.versions(ids[i])) chunks.get(slot)[p] = stats.record(p);
+  for (const p of stats.versions(ids[i])) {
+    const record = stats.record(p);
+    chunks.get(slot)[p] = record.templates
+      ? { ...record, templates: record.templates.map((t) => withInheritance(t, templates)) }
+      : record;
+  }
 }
 for (const [index, chunk] of chunks)
   writeFileSync(
