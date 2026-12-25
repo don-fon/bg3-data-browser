@@ -13,23 +13,29 @@ const technical =
   /^(CINE|CIN|TEST|DEBUG|VFX|NPC|AI)_|_(NPC|Dummy|Cutscene|DEBUG|TEST)(_|$)/i;
 
 function grants(groups, rows) {
-  const result = new Set();
+  const use = new Set(),
+    thrown = new Set();
   function visit({ name, fields: f, children }, group) {
-    const id =
+    // StatusList belongs to the object itself, not the user.
+    if (
       group === "Scripts" &&
       name === "Parameter" &&
-      f.MapKey === "ProjectileSpell"
-        ? f.Value
-        : // StatusList applies to the object itself, not the user.
-          ["OnUseActions", "OnUsePeaceActions"].includes(group) &&
-            name === "Attributes"
-          ? f.SkillID || f.StatsId || f.SpellId
-          : null;
-    if (id && rows[id]) result.add(id);
+      f.MapKey === "ProjectileSpell" &&
+      rows[f.Value]
+    ) {
+      thrown.add(f.Value);
+    }
+    if (
+      ["OnUseActions", "OnUsePeaceActions"].includes(group) &&
+      name === "Attributes"
+    ) {
+      for (const id of [f.SkillID, f.StatsId, f.SpellId])
+        if (id && rows[id]) use.add(id);
+    }
     for (const child of children) visit(child, group);
   }
   for (const group of groups) visit(group, group.name);
-  return [...result];
+  return { useEffects: [...use], throwEffects: [...thrown] };
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
@@ -79,7 +85,8 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       !technical.test(code) &&
       !unavailable.has(fields.Stats)
     );
-    const direct = grants(groups, rows);
+    const { useEffects, throwEffects } = grants(groups, rows);
+    const direct = [...new Set([...useEffects, ...throwEffects])];
     const granted = [
       ...new Set([
         ...(idx.outgoing.get(stats?.id) ?? [])
@@ -124,6 +131,8 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       desc: desc ? [desc] : [],
       g: granted,
       templateGrants: direct,
+      useEffects,
+      throwEffects,
       group,
       proof: proof || undefined,
     });

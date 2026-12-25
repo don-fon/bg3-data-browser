@@ -143,7 +143,8 @@ const direct = computed(() => {
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
-    ? direct.value.filter((x) => x.t === "技能" || x.t === "被动")
+    ? direct.value.filter((x) => x.t === "技能" || x.t === "被动" ||
+        active.value?.useEffects?.includes(x.id) || active.value?.throwEffects?.includes(x.id))
     : [],
 );
 const related = computed(() =>
@@ -318,6 +319,7 @@ const parents = computed(() =>
               v-if="itemSkills.length"
               :key="mode + active.id"
               :skills="itemSkills"
+              :item="active"
               @open="openEntry"
             />
             <p v-for="line of active.desc" :class="{ lore: itemSkills.length }">{{ line }}</p>

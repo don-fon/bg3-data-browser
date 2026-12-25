@@ -45,6 +45,13 @@ for (const mode of ["honour", "standard"]) {
     assert.ok(unlocked.includes("Target_TWN_Tollhouse_FleshToGold") || rows.find(x=>x[0]==="Target_TWN_Tollhouse_FleshToGold")[5]);
     assert.ok(items.some(x=>!x.statsId));
     assert.ok(items.some(x=>x.t==="防具" && x.v));
+    for(const item of items) {
+      assert.deepEqual([...new Set([...item.useEffects,...item.throwEffects])],item.templateGrants);
+      assert.ok(item.templateGrants.every(id=>item.g.includes(id)));
+    }
+    assert.deepEqual(byCode.get("CONS_Potion_Healing_A").useEffects,["POTION_OF_HEALING"]);
+    assert.deepEqual(byCode.get("CONS_Potion_Healing_A").throwEffects,["Projectile_Potion_Destroy_Healing"]);
+    assert.deepEqual(byCode.get("CONS_Hag_Heart_Of_Stone").throwEffects,[]);
     const groups = new Set(
       rows.flatMap((row) => row[22].map((path) => JSON.stringify(path))),
     );

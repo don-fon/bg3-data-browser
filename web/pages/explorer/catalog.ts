@@ -66,6 +66,8 @@ export interface Entry {
   b: number;
   g: string[];
   templateGrants: string[];
+  useEffects?: string[];
+  throwEffects?: string[];
   from: string[];
   graph: [string, string, string[]][];
   classes: string[];
