@@ -18,7 +18,6 @@ const mode = ref(""),
   root = ref(""),
   selected = ref(""),
   query = ref(""),
-  hidden = ref(false),
   sourcesOpen = ref(false),
   error = ref("");
 const index = shallowRef(new Map<string, Entry>());
@@ -66,7 +65,7 @@ async function sync(action: Navigation = "restore") {
       (linked || index.value.get(id)?.g.includes(requested));
     const owner =
       !local &&
-      !hidden.value &&
+      child?.v &&
       (redirectPower
         ? power
         : linked
@@ -143,7 +142,7 @@ const featured = [
   "Interrupt_Smite_Divine",
 ];
 const matches = computed(() =>
-  searchEntries(index.value, query.value, hidden.value, featured),
+  searchEntries(index.value, query.value, featured),
 );
 const results = computed(() => matches.value.results);
 function choose(id: string) {
@@ -152,16 +151,8 @@ function choose(id: string) {
     go(hit.id, "", mode.value, "reset");
   else go(id, hit?.id, mode.value, "reset");
 }
-watch([query, hidden], () => {
+watch(query, () => {
   if (list.value) list.value.scrollTop = 0;
-});
-watch(hidden, (v) => {
-  if (!v && item.value?.owners.length) {
-    go(item.value.owners[0][0], item.value.id);
-    return;
-  }
-  if (!v && item.value && (!item.value.v || !active.value?.v))
-    go(item.value.v ? root.value : home);
 });
 // A page owner is a search and routing context only. The selected Stats
 // definition alone determines its options and outgoing relationships.
@@ -183,7 +174,7 @@ const containerCode = computed(() => {
 const direct = computed(() => {
   const row = active.value;
   if (!row) return [];
-  return directRelations(index.value, row, hidden.value);
+  return directRelations(index.value, row, !row.v);
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
@@ -205,7 +196,7 @@ function openEntry(x: Entry, variant = false) {
 }
 const parents = computed(() =>
   active.value && item.value
-    ? sourcePages(index.value, active.value, item.value, hidden.value)
+    ? sourcePages(index.value, active.value, item.value, !active.value.v)
     : [],
 );
 </script>
@@ -229,18 +220,11 @@ const parents = computed(() =>
         <input
           type="search"
           v-model="query"
-          placeholder="搜索名称、分类或 ID"
-          aria-label="搜索名称或 ID"
+          placeholder="搜索名称、代码名或描述"
+          aria-label="搜索名称、代码名或描述"
           autofocus
         />
         <div class="filters">
-          <label
-            ><input
-              type="checkbox"
-              role="switch"
-              v-model="hidden"
-            />包含隐藏内容</label
-          >
           <small>{{ results.length.toLocaleString() }} 条结果</small>
         </div>
       </div>
@@ -326,11 +310,11 @@ const parents = computed(() =>
                 [
                   active.t,
                   ...(active.path[0] === "法术" ? [] : active.classes),
-                  !active.v ? "隐藏内容" : "",
                 ]
                   .filter(Boolean)
                   .join(" · ")
               }}</small>
+              <b v-if="!active.v" class="unusual">非常规</b>
               <h1>{{ active.n }}</h1>
               <span v-if="active.en && active.en !== active.n">{{
                 active.en

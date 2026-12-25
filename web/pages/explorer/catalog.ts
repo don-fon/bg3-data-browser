@@ -156,7 +156,7 @@ export async function catalog(mode: string) {
       members: members || [],
       family: variant?.[0] || id,
       search: normalize(
-        [n, en, id, uuid, ...path, ...(classes || [])].join("|"),
+        [n, en, id, ...(desc || [])].join("|"),
       ),
     });
   for (const x of entries.values())

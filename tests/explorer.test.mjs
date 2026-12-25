@@ -126,13 +126,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       await search.fill("Interrupt_Counterspell");
       await page.locator('.results [title="Interrupt_Counterspell"]').click();
       await selected("Interrupt_Counterspell");
-      assert.equal(
-        await page
-          .locator(".group-heading")
-          .filter({ hasText: "通用" })
-          .count(),
-        0,
-      );
+      await page.locator('.results [title="Interrupt_CounterSpell_MindFlayer"] .unusual').waitFor();
+      assert.equal(await page.locator(".hero .unusual").count(), 0);
       await search.fill("");
       await open("OBJ_PurpleWormPoison");
       await selected("OBJ_PurpleWormPoison");
@@ -736,8 +731,14 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     );
     await page.setViewportSize({ width: 1360, height: 900 });
     const search = page.getByRole("searchbox");
-    const toggle = page.getByRole("switch", { name: "包含隐藏内容" });
-    assert.equal(await toggle.isChecked(), false);
+    assert.equal(await page.getByRole("switch").count(), 0);
+    await search.fill("内衣");
+    assert.equal(await page.locator('.results [title="TWN_TollCollector_ArmorPart_Arm_L"]').count(), 0);
+    await search.fill("月光骑士的组织");
+    await page.locator('.results [title="MAG_BasicEnchanted_Quarterstaff"]').waitFor();
+    await search.fill("1e8e2d4d-904d-4367-ad28-30012915f458");
+    await page.getByText("没有匹配的条目").waitFor();
+    await search.fill("");
     const heading = (name) =>
       page.locator(".group-heading").filter({ hasText: name }).first();
     for (const [root, child, id] of [
@@ -748,7 +749,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       await page.locator('.results [title="' + id + '"]').waitFor();
       assert.equal(await heading(child).count(), 0);
       await heading(root).click();
-      await search.fill(child);
+      await search.fill(id);
       await page.locator('.results [title="' + id + '"]').waitFor();
       assert.equal(await heading(child).count(), 0);
       await search.fill("");
@@ -828,8 +829,8 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await heading("装备").click();
     await heading("近战武器").click();
     await page.locator('.results [title="UND_SwordInStone"]').waitFor();
-    await search.fill("法术 火球术");
-    assert.equal(await heading("3环").count(), 0);
+    await search.fill("火球术");
+    await heading("3环").waitFor();
     await page.locator('.results [title="Projectile_Fireball"]').waitFor();
     await search.fill("");
     await page.locator('.results [title="UND_SwordInStone"]').waitFor();
@@ -844,10 +845,6 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await result("Projectile_ArrowOfAcid").count(), 0);
     assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
     await result("Projectile_AcidArrow").waitFor();
-    await toggle.check();
-    await result("Projectile_ArrowOfAcid").click();
-    await page.locator(".hero h1").filter({ hasText: "强酸箭" }).waitFor();
-    await toggle.uncheck();
     await page.waitForURL(/id=OBJ_ArrowOfAcid&ability=Projectile_ArrowOfAcid/);
     assert.equal(await page.locator(".hero button:not(.copy-id)").count(), 0);
     assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
@@ -906,14 +903,9 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await result("Shout_AuraOf_Hate").click();
     await page.locator('.choices [title="AURA_OF_HATE"]').click();
     await page.locator('.hero code:text-is("AURA_OF_HATE")').waitFor();
-    await toggle.check();
     await search.fill("AURA_OF_HATE_BUFF");
-    await result("AURA_OF_HATE_BUFF").click();
-    await page.locator(".hero small").filter({ hasText: "状态" }).waitFor();
-    await toggle.uncheck();
-    await page
-      .locator('.hero code:text-is("AURA_OF_HATE_BUFF")')
-      .waitFor();
+    await result("Shout_AuraOf_Hate").click();
+    await page.locator('.hero code:text-is("AURA_OF_HATE_BUFF")').waitFor();
     await search.fill("ACID_ARROW_5");
     await result("MAG_TheChromatic_Staff").click();
     await page.locator('.hero code:text-is("ACID_ARROW_5")').waitFor();
@@ -1070,11 +1062,21 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await result("Target_BoomingBlade").waitFor();
     assert.equal(await result("BOOMING_BLADE_DAMAGE").count(), 0);
     await search.fill("Necrotic Strike");
-    await page.getByText("没有匹配的条目").waitFor();
-    await toggle.check();
-    await page.locator('[title="SHA_Skeleton_NecroticStrike"]').first().click();
-    await page.locator(".code").first().waitFor();
-    await toggle.uncheck();
+    const unusual = result("SHA_Skeleton_NecroticStrike");
+    assert.equal(await unusual.locator(".unusual").innerText(), "非常规");
+    assert.ok(await unusual.evaluate((row) => {
+      const name = row.querySelector(".result-name");
+      name.style.maxWidth = "2em";
+      const badge = row.querySelector(".unusual").getBoundingClientRect();
+      return name.getBoundingClientRect().right < badge.left &&
+        badge.right <= row.getBoundingClientRect().right;
+    }));
+    await unusual.click();
+    await page.locator('.hero code:text-is("SHA_Skeleton_NecroticStrike")').waitFor();
+    assert.equal(await page.locator(".hero .unusual").innerText(), "非常规");
+    await search.fill("   ");
+    assert.equal(await unusual.count(), 0);
+    assert.equal(await page.locator(".hero .unusual").innerText(), "非常规");
     await search.fill("博德安的巨人杀手");
     await page.locator('.results [title="MAG_Giantslayer_Greatsword"]').click();
     await page.getByRole("button", { name: "巨人形态" }).first().waitFor();

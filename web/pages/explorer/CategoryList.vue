@@ -87,7 +87,7 @@ function sourceLabel(x: Entry) {
     x.from.find(
       (id) => props.index.get(id)?.v && props.index.get(id)?.n !== x.n,
     );
-  return x.classes[0] || props.index.get(origin || "")?.n || x.id;
+  return x.classes[0] || props.index.get(origin || "")?.n || "";
 }
 const expanded = ref(new Set<string>()),
   collapsed = ref(new Set<string>()),
@@ -140,12 +140,13 @@ const pageSize = 50;
             :title="x.id"
           >
             <EntityIcon :item="x" /><span
-              >{{ x.variant?.[1] || x.n }}
-              <b
-                class="variant-count"
-                v-if="index.get(x.family)?.members.length"
-                >{{ index.get(x.family)?.members.length }} 变体</b
-              ><small class="matched" v-if="hits.has(x.id)"
+              ><span class="result-heading">
+                <span class="result-name">{{ x.variant?.[1] || x.n }}</span>
+                <b v-if="!x.v" class="unusual">非常规</b>
+                <b v-if="index.get(x.family)?.members.length" class="variant-count">
+                  {{ index.get(x.family)?.members.length }} 变体
+                </b>
+              </span><small class="matched" v-if="hits.has(x.id)"
                 >{{
                   hits.get(x.id)?.family === x.family
                     ? "变体"
@@ -153,7 +154,7 @@ const pageSize = 50;
                 }}
                 · {{ hits.get(x.id)?.n }}</small
               ><small class="row-id">{{ x.id }}</small
-              ><small v-if="duplicates.has(x.n + '|' + x.t)">{{
+              ><small v-if="duplicates.has(x.n + '|' + x.t) && sourceLabel(x)">{{
                 sourceLabel(x)
               }}</small></span
             >
@@ -173,6 +174,18 @@ const pageSize = 50;
   </div>
 </template>
 <style scoped>
+.result-heading {
+  display: flex;
+  align-items: center;
+}
+.result-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.result-heading .unusual {
+  flex: none;
+  margin: 0 0 0 6px;
+}
 .variant-count {
   display: inline-block;
   min-width: 19px;

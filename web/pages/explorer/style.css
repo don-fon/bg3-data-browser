@@ -111,36 +111,22 @@ input[type="search"] {
   font-size: 15px;
 }
 .filters {
-  margin: 14px 0;
-  justify-content: space-between;
+  margin: 8px 0;
+  justify-content: flex-end;
 }
-label {
-  gap: 6px;
-  font-size: 13px;
-  color: #435675;
+.unusual {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fff0d9;
+  color: #88460e;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
 }
-input[role="switch"] {
-  appearance: none;
-  width: 31px;
-  height: 18px;
-  padding: 3px;
-  background: #b4bfd1;
-  border-radius: 16px;
-  cursor: pointer;
-}
-input[role="switch"]:before {
-  content: "";
-  display: block;
-  background: white;
-  border-radius: 50%;
-  width: 12px;
-  height: 12px;
-}
-input:checked {
-  background: #345fc1;
-}
-input:checked:before {
-  transform: translateX(13px);
+.hero .unusual {
+  margin-left: 8px;
 }
 small,
 em {
