@@ -20,6 +20,10 @@
 
 毛绒熊 S_HAG_TeddyBear（0e4de985-41ac-4f39-ae7d-18ac41e6860a）在 Gustav.pak › Mods/Gustav/Levels/WLD_Main_A/Items/_merged.lsf 单独声明 OpenClose，引用 LOOT_GEN_Toy_TeddyBear_A_Clean（1ac45157-d063-4314-8832-c50062a885dd），共用 Toy_TeddyBear_Clean。扫描 Shared、Gustav、GustavX 的关卡 Items，28 个同名实例中仅此一个带 OpenClose。一桶鱼由 DEC_HAR_Bucket_Fish_A 定义动作，Stats 为 OBJ_Bucket。小袋子已有 OBJ_Bag。
 
+刷新 Stats 会生成 `.stats-cache/template-audit.json`，按规则记录有效 RootTemplate、正向模板的 Stats、继承链与直接反向候选。见[完整名称对照清单](template-name-audit.md)。校验仅记录差异，标题和关联策略待定。
+
+已知误分类：OBJ_Wall_Of_Stone 是石墙术生成墙段的属性定义。Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Wall.txt 的 Wall_WallOfStone 以 ItemWall = WallOfStone 引用 Public/SharedDev/ItemWallTemplates/ItemWallTemplates.lsx。其中 HighLeft 指向 VFX_Static_Wall_Spell_Stone_A_HighLeft_A（12daecf2-d13f-4b61-ae70-728336c6c7dd），模板 Stats = OBJ_Wall_Of_Stone。Object.txt 中该定义继承 OBJ_GenericImmutableObjectHeavy，Vitality 30、Armor 15，力场和雷鸣易伤。其 RootTemplate 与 OBJ_Scroll_WallOfStone 共用 d13587f4-a1f4-4833-bd1e-da1c7951d680，后者才是 LOOT_SCROLL_WallOfStone 的 Stats。仅以 LearnSpell 兜底会把墙段当作卷轴。两套目录另有 OBJ_Scrolls_FindFamiliar、UND_Wand_Fireballs_Snapped、UNI_TWN_Scroll_FleshToGold 的模板 Stats 为空或不同，不能仅凭不一致判错。
+
 在侧栏悬停子分类或用键盘聚焦时显示分类依据，包含上级条件及当前字段、取值或兜底规则。浏览时折叠的唯一子类沿用完整路径的依据，检索时逐层显示。按 Esc、移开指针或滚动可关闭提示。
 
 多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段仅为中英文名称、Stats ID、描述。

@@ -36,6 +36,35 @@ def read_package(package, include):
             yield name, content
 
 
+def audit_templates(records, item_files, templates):
+    """Cross-check forward UUIDs with independent Stats declarations on LSF roots."""
+    items = {p: r for p, r in records.items() if any(tag in p for tag in item_files)}
+    report = json.loads(subprocess.check_output(
+        ["node", "evidence-roll/template-inputs.mjs"], cwd=PROJECT,
+        input=json.dumps(items, ensure_ascii=False).encode("utf8")))
+    reverse = {}
+    for t in templates.values():
+        if t["stats"]:
+            reverse.setdefault(t["stats"], []).append(t)
+
+    def lineage(uid):
+        seen = set()
+        while uid in templates and uid not in seen:
+            seen.add(uid)
+            yield templates[uid]
+            uid = templates[uid]["parent"]
+
+    for row in report:
+        item, uid = row["id"], row["uuid"]
+        chain = list(lineage(uid))
+        target = next((t["stats"] for t in chain if "Stats" in t["tree"]["fields"]), "")
+        candidates = [t for t in reverse.get(item, []) if t not in chain]
+        reason = ("missing" if not chain else "no-stats" if not target else
+                  "exact" if target == item else "ancestor" if target in row["ancestors"] else "different")
+        row.update(target=target, check=reason, candidates=[t["uuid"] for t in candidates])
+    return report
+
+
 def collect(data_dir, scan=False, cache_only=False):
     packages = [data_dir / f"{name}.pak" for name in ("Shared", "Gustav", "GustavX")]
     packages.extend(sorted(data_dir.glob("Patch*.pak"), key=lambda p: [int(n) for n in re.findall(r"\d+", p.stem)]))
@@ -97,6 +126,7 @@ def collect(data_dir, scan=False, cache_only=False):
             template = templates_by_uuid.get(template.get("parent"))
         return None
 
+    audit = audit_templates(records, item_files, templates_by_uuid)
     item_ids = {path.rsplit(" › ", 1)[-1] for path in item_paths}
     item_text = {entry: set() for entry in item_ids}
     for item, uuid in item_uuid.items():
@@ -213,6 +243,7 @@ def collect(data_dir, scan=False, cache_only=False):
             if t["parent"]:
                 pending.add(t["parent"])
     (cache / "templates.json").write_text(json.dumps(template_index, ensure_ascii=False), encoding="utf8")
+    (cache / "template-audit.json").write_text(json.dumps(audit, ensure_ascii=False), encoding="utf8")
     maps = {}
     for package in packages:
         for path, content in read_package(package, lambda name: name.endswith("/Levelmaps/LevelMapValues.lsx")):
