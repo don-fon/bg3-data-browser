@@ -1,6 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { groupVariants } from "../packages/entities/variants.mjs";
+
+test("shared ID stem, title, icon and using do not establish a family", () => {
+  const rows = {};
+  for (const id of ["Target_Test", "Target_Test_2"])
+    rows[id] = { id, n: "测试", t: "技能", v: true };
+  const idx = {
+    get: id => ({ Icon: "Test", using: id.endsWith("_2") ? "Target_Test" : "" }),
+    incoming: new Map(), outgoing: new Map(),
+  };
+  groupVariants(rows, idx);
+  for (const row of Object.values(rows)) assert.equal(row.variant, undefined);
+});
+
 for (const mode of ["honour", "standard"])
   test(
     mode + " variant groups preserve source boundaries and selection",
@@ -16,6 +30,28 @@ for (const mode of ["honour", "standard"])
         readFileSync(".stats-cache/status-relations-" + mode + ".json", "utf8"),
       );
       const group = (id) => family(id) || id;
+      for (const [left, right] of [
+        ["Target_FungalInfestation", "Interrupt_FungalInfestation"],
+        ["Target_RightBehindYou_Hound", "Interrupt_RightBehindYou_Hound"],
+        ["Target_RightBehindYou_Specter", "Interrupt_RightBehindYou"],
+        ["Target_Smite_Divine", "Interrupt_Smite_Divine_6"],
+        ["Interrupt_BardicInspiration_Attack", "Interrupt_BardicInspiration_Attack_d10"],
+        ["CLOUD_OF_DAGGERS", "CLOUD_OF_DAGGERS_3"],
+        ["BOOMING_BLADE_DAMAGE", "BOOMING_BLADE_11_DAMAGE"],
+      ]) assert.equal(group(left), group(right), left);
+      for (const [left, right] of [
+        ["Target_RightBehindYou_Hound", "Target_RightBehindYou_Specter"],
+        ["WARDING_BOND", "WARDING_BOND_CASTER"],
+        ["VOID_START", "VOID_END"],
+        ["DEATH_WARD", "MAG_DEATH_WARD_ON_DEAD"],
+        ...["Bee", "Jellyfish", "Moth"].map(kind => [
+          "Target_GatheredSwarm_" + kind + "_Teleport",
+          "Interrupt_GatheredSwarm_" + kind + "_Teleport",
+        ]),
+      ]) {
+        assert.ok(byId.has(left) && byId.has(right), right);
+        assert.notEqual(group(left), group(right), left);
+      }
       const elements = byId
         .get("ELEMENTAL_WEAPON_ACID")[17]
         .map((id) => byId.get(id)[16]);
@@ -28,6 +64,15 @@ for (const mode of ["honour", "standard"])
       }
       for (const x of rows.filter((x) => x[16]))
         assert.ok(!x[16][3].includes(x[0]), x[0]);
+      const grants = JSON.parse(readFileSync(".stats-cache/class-grants.json", "utf8"));
+      for (const main of rows.filter(x => x[17]?.some(id => grants[id]))) {
+        assert.ok(grants[main[0]] || main[13], main[0]);
+      }
+      assert.ok(!byId.get("Target_BoomingBlade")[5]);
+      assert.ok(!byId.get("Target_BoomingBladeEx")[5]);
+      assert.ok(byId.get("Target_BoomingBlade_ClassSpell")[5]);
+      assert.equal(family("Target_BoomingBlade"), undefined);
+      assert.equal(family("Target_EnsnaringStrike"), "Projectile_EnsnaringStrike_Container");
       const captured = byId.get("ENSNARING_STRIKE");
       assert.deepEqual(
         captured[17].map((id) => byId.get(id)[16][3]),

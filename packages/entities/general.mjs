@@ -38,6 +38,8 @@ for (const [reason, ids] of [
       "Shout_MAG_ChargedLightning_Discharge",
       "MAG_CHARGED_LIGHTNING_DISCHARGE",
       "Shout_WildMagic_EnlargeReduce",
+      "Throw_Throw_Bugbear",
+      "Throw_Throw_MageHand",
       "Throw_MAG_TheThorns_Throw",
       "Throw_MAG_WeaponAction_CometThrow",
     ],

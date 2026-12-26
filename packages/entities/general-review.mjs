@@ -5,6 +5,7 @@ const basic = new Set([
   "Projectile_MainHandAttack",
   "Target_MainHandAttack",
   "Target_OffhandAttack",
+  "Projectile_OffhandAttack",
   "Throw_ImprovisedWeapon",
   "Throw_Throw",
   "Target_Dip",

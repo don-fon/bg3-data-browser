@@ -1,5 +1,5 @@
 import { splitStatuses } from "./status-relations.mjs";
-import { entryId } from "../stats/store.js";
+import { linkActions, linkEffects, linkRecipients } from "./variant-links.mjs";
 import { damageTypes } from "../../src/localized-groups.js";
 const slot = (e) =>
   Number(
@@ -7,11 +7,6 @@ const slot = (e) =>
       .join(";")
       .match(/SpellSlotsGroup:\d+:\d+:(\d+)/)?.[1] || 0,
   );
-const stem = (id) =>
-  id
-    .trim()
-    .replace(/^(?:Target|Projectile|Interrupt|Shout|Rush|Zone|Throw)_/, "")
-    .replace(/(?:_(?:Critical|Melee|Ranged|Container|Unlock|\d+))+$/i, "");
 const title = (n) =>
   n
     .replace(/[（(](近战|远程|重击|暴击|反应)[）)]/g, "")
@@ -70,7 +65,7 @@ export function descriptionData(e, idx) {
   return { ...e, DescriptionParams };
 }
 
-export function groupVariants(rows, idx, report = []) {
+export function groupVariants(rows, idx, report = [], classes = {}) {
   function sourceLevels(start) {
     const seen = new Set([start]);
     let queue = [start];
@@ -110,7 +105,7 @@ export function groupVariants(rows, idx, report = []) {
       .map((p) => p[0])
       .sort()
       .join("|");
-  function join(r, id, explicit = false) {
+  function join(r, id) {
     const other = rows[id];
     // A summoned actor's copy is not a variant of the summoner's action.
     if (
@@ -120,89 +115,23 @@ export function groupVariants(rows, idx, report = []) {
       )
     )
       return;
-    if (!parent.has(id) || scope(r) !== scope(other)) return;
-    if (!explicit && title(r.n) !== title(other.n)) return;
+    if (!parent.has(r.id) || !parent.has(id) || scope(r) !== scope(other)) return;
     parent.set(root(r.id), root(id));
   }
-  const stems = new Map(),
-    sources = new Map();
+  const sources = new Map();
   const namedChoice = (name, base) =>
     base && name.startsWith(base + "：") ? name.slice(base.length + 1) : "";
-  function containerJoin(r, id) {
-    const base = rows[id];
-    if (!base) return;
-    const linked = idx.get(r.id)?.SpellContainerID;
-    if (linked && linked !== id) return;
-    const choice =
-      namedChoice(r.n, base.n) || (linked === id ? r.n.split("：")[1] : "");
-    if (choice) sources.set(r.id, choice);
-    join(r, id, !!choice);
-  }
-  for (const r of candidates) {
-    const e = idx.get(r.id);
-    if (r.t === "被动") {
-      const base = r.id.replace(/_[2-6]$/, "");
-      if (
-        base !== r.id &&
-        rows[base]?.t === "被动" &&
-        sourceLevel(r.id) &&
-        sourceLevel(base)
-      )
-        join(r, base);
-      continue;
-    }
-    if (e.RootSpellID) join(r, e.RootSpellID, true);
-    if (e.SpellContainerID) containerJoin(r, e.SpellContainerID);
-    for (const id of (e.ContainerSpells || "").split(";"))
-      if (id && rows[id.trim()]) containerJoin(rows[id.trim()], r.id);
-    const base = e
-      .inheritanceChain()
-      .map(entryId)
-      .find((id) => id !== r.id);
-    if (r.t === "状态") {
-      if (base && r.id.replace(/_(5|11)_/, "_") === base) join(r, base);
-      for (const source of r.from || []) {
-        const spell = rows[source];
-        if (!spell?.v || spell.t !== "技能") continue;
-        const def = idx.get(source);
-        const origin = def.SpellContainerID || def.RootSpellID || source;
-        if (!rows[origin]) continue;
-        const key = JSON.stringify([
-          origin,
-          r.n,
-          r.id.replace(/_[0-9]+$/, "").split("_")[0],
-        ]);
-        if (stems.has(key)) join(r, stems.get(key));
-        else stems.set(key, r.id);
-        const choice =
-          namedChoice(spell.n, rows[origin]?.n) || spell.n.split("：")[1];
-        if (choice) sources.set(r.id, choice);
-      }
-    }
-    if (
-      base &&
-      !(r.container && rows[base]?.container) &&
-      (!e.SpellContainerID ||
-        !idx.get(base)?.SpellContainerID ||
-        e.SpellContainerID === idx.get(base).SpellContainerID) &&
-      (r.id.startsWith(base + "_") || stem(r.id) === stem(base))
-    )
-      join(r, base);
-    if (r.t !== "状态") {
-      const key = [scope(r), stem(r.id), title(r.n)].join("|");
-      if (stems.has(key)) join(r, stems.get(key));
-      else stems.set(key, r.id);
-    }
-  }
-  const families = new Map();
-  for (const r of candidates) {
-    const id = root(r.id);
-    if (!families.has(id)) families.set(id, []);
-    families.get(id).push(r);
-  }
-  const groups = [...families.values()].flatMap((group) =>
-    splitStatuses(group, rows, report, sourceLevel),
+  linkActions(candidates, rows, idx, classes, join, title, sources);
+  const peers = linkEffects(candidates, rows, idx, root, join, sources);
+  const families = status => [...Map.groupBy(
+    candidates.filter(r => (r.t === "状态") === status),
+    r => root(r.id),
+  ).values()];
+  const statuses = families(true).flatMap(group =>
+    splitStatuses(group, rows, report, idx, peers),
   );
+  linkRecipients(statuses, rows, idx, join);
+  const groups = [...statuses, ...families(false)];
   for (const members of groups) {
     if (members.length < 2) continue;
     const container = members.find(
@@ -250,7 +179,6 @@ export function groupVariants(rows, idx, report = []) {
         const ranked =
           slots.includes(rank) &&
           statusSlots.has(base) &&
-          e.inheritanceChain().some(p => entryId(p) === base) &&
           slots.some(n => n !== rank && statusSlots.has(base + "_" + n));
         const level =
           slot(e) ||
@@ -315,7 +243,10 @@ export function groupVariants(rows, idx, report = []) {
           a.r.id.length - b.r.id.length ||
           a.r.id.localeCompare(b.r.id),
       );
-    const main = container || variants[0].r;
+    // At this stage classes contains only direct progression grants. Keep
+    // branch and slot ordering independent from the default directory entry.
+    const classGrant = variants.find(({ r }) => r.classes?.length)?.r;
+    const main = container || classGrant || variants[0].r;
     for (const v of variants) {
       const { r, branch, level } = v;
       const dup = variants.filter(

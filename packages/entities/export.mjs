@@ -27,6 +27,9 @@ import { applyVisibility } from "./visibility.mjs";
 const { origins } = read("evidence-roll/status-origins.json");
 // Review traces are not sufficient player grants for these legacy / NPC effects.
 const unconfirmed = new Set([
+  // References in CommonConditions and using chains are not acquisition routes.
+  "Target_BoomingBlade",
+  "Target_BoomingBladeEx",
   "DIPPED_POISON",
   "POISON_PURPLE_WORM_DIPPED",
   "POISON_WYVERN",
@@ -299,7 +302,7 @@ for (const honour of [false, true]) {
   }
   const independent = groupItemSkills(rows, routes, types, feats, external);
   const statusReport = [];
-  groupVariants(rows, idx, statusReport);
+  groupVariants(rows, idx, statusReport, classes);
   classifyGeneral(rows, routes, independent, classes);
   groupStatuses(rows, idx, routes, types);
   for (const id of Object.keys(external))

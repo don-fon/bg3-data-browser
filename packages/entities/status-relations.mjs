@@ -1,6 +1,6 @@
 // Inspect candidate status families before assigning variant IDs. Only actual
 // grants connect effects. Checks, inheritance and name similarity are not grants.
-export function splitStatuses(members, rows, report, sourceLevel) {
+export function splitStatuses(members, rows, report, idx, peers) {
   if (members.length < 2 || members[0].t !== "状态") return [members];
   const ids = new Set(members.map((r) => r.id));
   const paths = [];
@@ -17,19 +17,46 @@ export function splitStatuses(members, rows, report, sourceLevel) {
       }
     }
   }
-  // Parallel actor/target effects can be applied by one spell without
-  // granting each other. Keep rank variants within each role.
-  const parallel = members.some((r) => /_(OWNER|CASTER)(?:_\d+)?$/.test(r.id));
+  // Separate roles within one grant. StackId alone cannot distinguish a
+  // self buff from the recipient of the same spell (e.g. Warding Bond).
+  const roles = new Map();
+  const bySource = new Map();
+  let parallel = false;
+  for (const r of members) {
+    const e = idx.get(r.id);
+    let self = false;
+    for (const edge of idx.incoming.get(r.id) || []) {
+      if (edge.kind !== "grant") continue;
+      const value = idx.get(edge.from)?.raw(edge.field) || "";
+      for (const match of value.matchAll(
+        /\bApplyStatus\(\s*SELF\s*,\s*([^,()\s]+)/g,
+      ))
+        if (match[1] === r.id) self = true;
+    }
+    const role = JSON.stringify([e.StackId, e.StatusType, e.TickType, self]);
+    roles.set(r.id, role);
+    for (const source of r.from || []) {
+      if (bySource.has(source) && bySource.get(source) !== role)
+        parallel = true;
+      bySource.set(source, role);
+    }
+  }
+  // A grant chain is never a set of alternatives, even within one stack.
+  const conflicts = new Set(
+    paths
+      .filter((p) => roles.get(p[0]) === roles.get(p.at(-1)))
+      .flatMap((p) => [p[0], p.at(-1)]),
+  );
   const groups = new Map();
   for (const r of members) {
-    const key =
-      paths.length || parallel
-        ? r.id.replace(/_([2-6])$/, (suffix) =>
-            ids.has(r.id.slice(0, -suffix.length)) && sourceLevel(r.id)
-              ? ""
-              : suffix,
-          )
-        : "";
+    const key = JSON.stringify([
+      peers.get(r.id),
+      conflicts.has(r.id)
+        ? r.id
+        : parallel || paths.length
+          ? roles.get(r.id)
+          : "",
+    ]);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(r);
   }

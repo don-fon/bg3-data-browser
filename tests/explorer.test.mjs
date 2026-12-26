@@ -123,7 +123,16 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["物品", "武器", "防具", "动作", "被动", "反应", "状态"]);
       for (const label of ["动作", "非法术", "投掷 Throw"])
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
-      await page.locator('.results [title="Throw_Throw"] .variant-count').waitFor();
+      const throwEntry = page.locator('.results [title="Throw_Throw"]');
+      await throwEntry.waitFor();
+      assert.equal(await throwEntry.locator(".variant-count").count(), 0);
+      await search.fill("轰鸣剑");
+      const classSpell = page.locator('.results [title="Target_BoomingBlade_ClassSpell"]');
+      await classSpell.waitFor();
+      await page.locator('.results [title="Target_BoomingBlade"] .unusual').waitFor();
+      assert.equal(await classSpell.locator(".unusual").count(), 0);
+      await search.fill("Target_BoomingBlade");
+      await page.locator('.results [title="Target_BoomingBlade"]').waitFor();
       await search.fill("灵能过载");
       for (const id of ["Shout_MF_PsionicOverload", "Shout_TAD_PsionicOverload"]) {
         const row = page.locator('.results [title="' + id + '"]');
