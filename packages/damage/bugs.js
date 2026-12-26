@@ -1,0 +1,44 @@
+// Keep the evidence and verification limits for each ID in docs/bugs.md.
+const earth = "Target_Multiattack_Elemental_Earth";
+export const bugs = [
+  {
+    id: "BG3-001",
+    stats: ["TWN_RatCatcher"],
+    graph: ["TWN_RatCatcher"],
+    text: "物品说明漏写了主手武器攻击附带的 1d6 穿刺伤害。",
+  },
+  {
+    id: "BG3-002",
+    stats: ["MAG_TheCrimson_Shortsword"],
+    graph: ["Crimson_Mischief", "Crimson_Mischief_Vicious"],
+    text: "荣誉模式下“弱肉强食”的 1d4 穿刺伤害不生效。",
+  },
+  {
+    id: "BG3-003",
+    stats: [earth],
+    graph: [],
+    text: "面板将第二击标为钝击，但第二击未指定伤害类型，战斗日志也只显示伤害数值。",
+  },
+  {
+    id: "BG3-004",
+    stats: [earth],
+    graph: [],
+    text: "只检查 PRONE。冰面倒伏未触发伤害骰翻倍，直接施加 PRONE 后首击由 2d4 变为 4d4。力量调整值不翻倍。",
+  },
+  {
+    id: "BG3-005",
+    stats: [
+      "Target_ViciousMockery",
+      "Target_LOW_ViciousMockery_Trap",
+      "Target_EPI_DivineViciousMockery",
+      "Target_HAG_ViciousMockery",
+      "Target_DirtyTrick_Vicious",
+    ],
+    graph: [],
+    text: "解析模拟显示，SpellFail 中逗号后的条件被忽略，该语句不会施加 SAVED_AGAINST_HOSTILE_SPELL。实战影响待验证。",
+  },
+];
+
+export function bugNotes(id, source = "stats") {
+  return bugs.filter((bug) => (source === "graph" ? bug.graph : bug.stats).includes(id));
+}

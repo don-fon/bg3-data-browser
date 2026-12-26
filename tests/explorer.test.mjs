@@ -24,6 +24,19 @@ test("each definition exposes only its own variants and direct grants", async ()
           .locator(".hero code")
           .filter({ hasText: new RegExp("^" + id + "$") })
           .waitFor();
+      for (const [id, expected] of [
+        ["Target_Multiattack_Elemental_Earth", ["BG3-003", "BG3-004"]],
+        ["Target_DirtyTrick_Vicious", ["BG3-005"]],
+        ["Target_Slam_Slayer", []],
+      ]) {
+        await open(id);
+        await selected(id);
+        assert.deepEqual(
+          await page.locator(".entry-note").evaluateAll(rows => rows.map(row => row.dataset.bug)),
+          expected,
+        );
+        assert.deepEqual(await page.locator(".entry-note-label").allTextContents(), expected.map(() => "Bug"));
+      }
       const choose = async (label) =>
         page
           .getByRole("button", { name: label, exact: true })

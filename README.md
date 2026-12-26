@@ -1,6 +1,6 @@
 # BG3 代码查询与附伤触发图
 
-[双页面使用与维护](docs/explorer.md) · 首次构建前请先从本机 PAK 刷新。
+[游戏 Bug 记录](docs/bugs.md) · [双页面使用与维护](docs/explorer.md) · 首次构建前请先从本机 PAK 刷新。
 
 建议使用 Node.js 24。首次安装运行 `npm ci`。浏览器测试使用本机安装的 Google Chrome。
 

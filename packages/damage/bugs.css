@@ -1,0 +1,28 @@
+.entry-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0d39a;
+  border-left: 4px solid #b9781a;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #61410f;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.entry-notes[hidden] {
+  display: none;
+}
+.entry-note {
+  display: flex;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.entry-note-label {
+  flex-shrink: 0;
+  color: #8a4b00;
+}
+.entry-note-label::after {
+  content: "：";
+}

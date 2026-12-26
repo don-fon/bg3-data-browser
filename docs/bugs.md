@@ -1,0 +1,42 @@
+# 游戏 Bug 记录
+
+只记录游戏数据或运行表现与说明不一致的问题。项目自身的解析、翻译和界面缺陷由测试和提交记录跟踪。编号固定，按原因建档，同一问题的继承变体共用编号。以下规则范围指已核对的 Stats 定义，截图未注明游戏难度。
+
+## BG3-001 · 卑劣短棒漏写额外伤害
+
+- 范围　荣誉、非荣誉。证据为武器定义。
+- 现象　物品说明未列出主手武器攻击额外造成的 1d6 穿刺伤害。
+- 依据　Gustav.pak 的 `GustavDev/Stats/Generated/Data/Weapon.txt` 中，`TWN_RatCatcher.WeaponFunctors` 为 `DealDamage(1d6,Piercing)`。这是说明遗漏，不能据此认定额外伤害本身不应存在。
+
+## BG3-002 · 猩红诡计的弱肉强食在荣誉规则下失效
+
+- 范围　仅荣誉。证据为基础定义与荣誉覆盖对照。
+- 现象　荣誉模式下“弱肉强食”的 1d4 穿刺伤害不生效。
+- 依据　`MAG_TheCrimson_Shortsword.DefaultBoosts` 在 Gustav.pak 的 `Honour/Stats/Generated/Data/Weapon.txt` 被优势时的 7 穿刺伤害整段覆盖，未保留非荣誉的 1d4 条件。参见[引用链审计](reference-chain-audit.md)。两个图谱入口共用同一提示，不将问题扩展到其他使用同名被动的武器。
+
+## BG3-003 · 土元素多重攻击第二击丢失钝击类型
+
+- 范围　荣誉、非荣誉。证据为原始定义、DX11 指令模拟与实测。
+- 现象　[面板](../evidence-roll/functor-syntax/earth-tooltip.png)两击均为钝击，[日志](../evidence-roll/functor-syntax/earth-log.png)只给第一击标了钝击，第二击有伤害但未显示属性。
+- 依据　`Target_Multiattack_Elemental_Earth.SpellSuccess` 的两个 Cast2 分支都在伤害表达式后提前闭合，`,Bludgeoning)` 留在调用外。[模拟](../evidence-roll/functor-syntax/README.md)读到类型 0，修正括号后为 3。尚未验证钝击抗性和免疫如何结算。
+
+## BG3-004 · 土元素多重攻击未识别冰面倒伏
+
+- 范围　荣誉、非荣誉。证据为原始定义与玩家对照实测。
+- 现象　[冰面倒伏](../evidence-roll/functor-syntax/earth-ice.png)首击仍为 [2d4+5](../evidence-roll/functor-syntax/earth-ice-roll.png)，[直接施加 PRONE](../evidence-roll/functor-syntax/earth-prone.png)后为 4d4+5。翻倍的是伤害骰数，力量调整值只加一次。
+- 依据　同一技能的两击均检查 `HasStatus('PRONE',context.Target)`，没有检查 `SG_Prone`。冰面状态的实际 ID 未直接读取，其他同名状态未逐一测试。第二击未展开骰数明细。此问题与 BG3-003 的括号错误独立。
+
+## BG3-005 · 恶毒嘲笑的第二条条件未被解析
+
+- 范围　荣誉、非荣誉。证据为[DX11 指令模拟与原文对照](../evidence-roll/functor-syntax/README.md)，未实测下游影响。
+- 现象　`Target_ViciousMockery.SpellFail` 两条 IF 之间误用逗号。强力戏法半伤分支正常，后一条施加 `SAVED_AGAINST_HOSTILE_SPELL` 的语句被忽略。内存中换为分号后可解析两条。
+- 继承范围　`Target_LOW_ViciousMockery_Trap`、`Target_EPI_DivineViciousMockery`、`Target_HAG_ViciousMockery`、`Target_DirtyTrick_Vicious`。不能由此断言其他机制也不会施加该状态。
+
+## 待验证与已排除
+
+- 待验证　`Target_Slam_Slayer`、`Target_Slam_Slayer_10`、`Slayer_Critical` 也检查具体的 PRONE。需要分别验证疾病与必定重击，暂不标 Bug。
+- 已排除　恐狼啃咬的双冒号与单冒号在 DX11 模拟中结果相同，不标 Bug。
+
+## 标注维护
+
+两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，完整证据放在本文。代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。

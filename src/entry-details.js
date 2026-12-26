@@ -1,3 +1,4 @@
+import { bugNotes } from "../packages/damage/bugs.js";
 import { classOrigin } from "./class-origin.js";
 import catalog from "./source-categories.json";
 import { isDamageClause, isItem } from "./stat-references.js";
@@ -124,30 +125,17 @@ function renderOrigin(key, steps, honour, variant) {
   originHost.hidden = false;
 }
 
-const crimsonBug = {
-  label: "Bug",
-  text: "荣誉模式下“弱肉强食”的 1d4 穿刺伤害不生效。",
-};
-const entryNotes = {
-  TWN_RatCatcher: [
-    {
-      label: "Bug",
-      text: "武器数据中包含未写入物品描述的 WeaponFunctors：每次主手武器攻击额外造成 1d6 穿刺伤害。",
-    },
-  ],
-  Crimson_Mischief: [crimsonBug],
-  Crimson_Mischief_Vicious: [crimsonBug],
-};
 function renderNotes(key) {
-  const notes = entryNotes[key] ?? [];
+  const notes = bugNotes(key, "graph");
   notesHost.replaceChildren();
   notesHost.hidden = !notes.length;
-  for (const { label, text } of notes) {
+  for (const { id, text } of notes) {
     const row = document.createElement("div");
     row.className = "entry-note";
     const tag = document.createElement("strong");
     tag.className = "entry-note-label";
-    tag.textContent = label;
+    tag.textContent = "Bug";
+    row.dataset.bug = id;
     const copy = document.createElement("span");
     copy.textContent = text;
     row.append(tag, copy);

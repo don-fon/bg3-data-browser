@@ -6,9 +6,10 @@ import { compileExplorer } from "./web/pages/explorer/build.mjs";
 import "./packages/entities/export.mjs";
 await compileExplorer();
 async function compile() {
-  const [template, css, bundle] = await Promise.all([
+  const [template, css, bugCss, bundle] = await Promise.all([
     readFile("index.html", "utf8"),
     readFile("src/graph.css", "utf8"),
+    readFile("packages/damage/bugs.css", "utf8"),
     build({
       entryPoints: ["src/main.js"],
       bundle: true,
@@ -18,7 +19,7 @@ async function compile() {
     }),
   ]);
   return template
-    .replace("<!-- styles -->", () => "<style>" + css + "</style>")
+    .replace("<!-- styles -->", () => "<style>" + css + bugCss + "</style>")
     .replace(
       "<!-- app -->",
       () => "<script>" + bundle.outputFiles[0].text + "</script>",

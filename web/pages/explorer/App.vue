@@ -12,6 +12,8 @@ import CopyId from "./CopyId.vue";
 import ItemSkills from "./ItemSkills.vue";
 import Variants from "./Variants.vue";
 import CategoryList from "./CategoryList.vue";
+import { bugNotes } from "../../../packages/damage/bugs.js";
+import "../../../packages/damage/bugs.css";
 import CodeViewer from "../../components/CodeViewer.vue";
 const route = () => new URLSearchParams(location.hash.slice(1));
 const mode = ref(""),
@@ -114,6 +116,7 @@ function revisit(v: Visit) {
   go(v.selected);
 }
 const active = computed(() => index.value.get(selected.value));
+const notes = computed(() => active.value ? bugNotes(active.value.statsId || active.value.id) : []);
 const trail = computed(() => (visits.value.length > 1 ? visits.value : []));
 const visitList = ref<HTMLOListElement>();
 watch(
@@ -362,6 +365,12 @@ const parents = computed(() =>
               @select="openEntry($event)"
             />
           </section>
+          <div v-if="notes.length" role="note" class="entry-notes" aria-label="已知问题">
+            <div v-for="note in notes" :key="note.id" class="entry-note" :data-bug="note.id">
+              <strong class="entry-note-label">Bug</strong>
+              <span>{{ note.text }}</span>
+            </div>
+          </div>
           <CodeViewer
             :entry="active"
             :index="index"
