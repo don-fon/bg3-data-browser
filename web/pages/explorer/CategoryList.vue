@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from "vue";
-import { categoryBasis, itemOrder } from "../../../packages/entities/definition-paths.mjs";
+import { bodyOrder, categoryBasis, itemOrder } from "../../../packages/entities/definition-paths.mjs";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
@@ -28,12 +28,9 @@ const order = new Map(
     "提取物",
     "普通读物",
     "配方",
-    "简易近战武器",
-    "军用近战武器",
-    "简易远程武器",
-    "军用远程武器",
     "头部",
     "身体",
+    ...bodyOrder,
     "手套",
     "靴子",
     "披风",

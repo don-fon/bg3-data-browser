@@ -13,8 +13,8 @@
 | 定义 | 目录字段 |
 |---|---|
 | Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0，按模板继承链细分食物、饮品和其他）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、炼金材料（有效模板标签 ALCH_INGREDIENT 或 ALCH_EXTRACT）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、染料（DYE）、钥匙（KEY）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列当前分类的条件，省略父级条件。「其他」类不显示提示。 |
-| Weapon | 只按 Weapon Group 分组，展开后直接列出武器。Proficiency Group 保留在代码表中 |
-| Armor | Slot，身体再按 ArmorType 细分 |
+| Weapon | 只按有效 Proficiency Group 的具体熟练项分组，忽略 SimpleWeapons 和 MartialWeapons。多个具体熟练项分别列出，父目录去重。没有具体熟练项时归入其他。 |
+| Armor | Slot，身体、头部、手套、靴子按有效 Proficiency Group 区分重甲（HeavyArmor）、中甲（MediumArmor）、轻甲（LightArmor），未填写或显式清空归无甲。空分组不显示。 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
 | Passive | Properties 含 IsToggled 优先，其次按 StatsFunctorContext 事件，再区分有 Boosts 的常驻被动和其他被动 |
 | Interrupt | InterruptContext |
@@ -32,7 +32,7 @@
 
 已修正的误分类中，OBJ_Wall_Of_Stone 是石墙术生成墙段的属性定义。Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Wall.txt 的 Wall_WallOfStone 以 ItemWall = WallOfStone 引用 Public/SharedDev/ItemWallTemplates/ItemWallTemplates.lsx。其中 HighLeft 指向 VFX_Static_Wall_Spell_Stone_A_HighLeft_A（12daecf2-d13f-4b61-ae70-728336c6c7dd），模板 Stats = OBJ_Wall_Of_Stone。Object.txt 中该定义继承 OBJ_GenericImmutableObjectHeavy，Vitality 30、Armor 15，力场和雷鸣易伤。其 RootTemplate 与 OBJ_Scroll_WallOfStone 共用 d13587f4-a1f4-4833-bd1e-da1c7951d680，后者才是 LOOT_SCROLL_WallOfStone 的 Stats。仅以 LearnSpell 兜底会把墙段当作卷轴。两套目录另有 OBJ_Scrolls_FindFamiliar、UND_Wand_Fireballs_Snapped、UNI_TWN_Scroll_FleshToGold 的模板 Stats 为空或不同，不能仅凭不一致判错。
 
-在侧栏悬停子分类或用键盘聚焦时，只显示当前层级的字段和条件。浏览时即使唯一子类已折叠，也以可见分类为准。「其他」「其他武器」「其他环位」均不显示提示。按 Esc、移开指针或滚动可关闭提示。
+在侧栏悬停子分类或用键盘聚焦时，只显示当前层级的字段和条件。浏览时即使唯一子类已折叠，也以可见分类为准。「其他」「其他环位」均不显示提示。按 Esc、移开指针或滚动可关闭提示。
 
 多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段为中英文名称、代码名、描述和物品模板 UUID。
 

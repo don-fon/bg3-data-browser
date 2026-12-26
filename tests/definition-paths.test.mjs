@@ -56,6 +56,11 @@ for (const mode of ["honour", "standard"]) {
       }
     }
     const byCode = new Map(items.map(x=>[x.code,x]));
+    const weapons = items.filter(x=>x.t==="武器" && x.v && x.id===x.group);
+    assert.equal(weapons.length,330);
+    assert.ok(weapons.every(x=>x.paths.every(p=>p.length===2 && !/简易|军用/.test(p[1]))));
+    assert.deepEqual(byCode.get("MAG_TheCrimson_Shortsword").paths,[["武器","短剑"],["武器","弯刀"]]);
+    assert.deepEqual(byCode.get("MAG_Justiciar_Scimitar").paths,[["武器","其他"]]);
     assert.equal(new Set(items.map(x=>x.id)).size,items.length);
     for(const x of items) {
       if(x.v) assert.ok(x.proof,x.code);
@@ -88,6 +93,28 @@ for (const mode of ["honour", "standard"]) {
     const visibleItems = items.filter(x=>x.v && x.group===x.id && x.t==="物品");
     for (const [group, count] of [["钥匙",237],["染料",42],["营地补给",211]])
       assert.equal(visibleItems.filter(x=>x.paths[0][1]===group).length,count,group);
+    for (const [slot, counts] of [
+      ["身体", [22, 35, 26, 30]],
+      ["头部", [1, 31, 10, 58]],
+      ["手套", [0, 12, 0, 68]],
+      ["靴子", [0, 14, 0, 43]],
+    ]) {
+      const equipment = items.filter(x => x.v && x.group === x.id && x.paths[0][1] === slot);
+      assert.deepEqual(["重甲","中甲","轻甲","无甲"].map(label =>
+        equipment.filter(x => x.paths[0][2] === label).length), counts, slot);
+      assert.equal(categoryBasis(["防具",slot,"中甲"]), "Proficiency Group = MediumArmor");
+      assert.match(categoryBasis(["防具",slot,"无甲"]), /Proficiency Group 为空/);
+    }
+    for (const [id, slot, label] of [
+      ["MAG_Infernal_Plate_Armor", "身体", "无甲"],
+      ["MAG_PHB_ElvenChain_Armor", "身体", "无甲"],
+      ["MAG_Orin_Cloth", "身体", "无甲"],
+      ["MAG_Paladin_SmiteSpellsSupport_Helmet", "头部", "中甲"],
+      ["UNI_UND_KC_AdamantineGolem_Helmet", "头部", "重甲"],
+      ["MAG_Infernal_Metal_Helmet", "头部", "无甲"],
+      ["MAG_OfRevivify_Gloves", "手套", "中甲"],
+      ["MAG_Infernal_Metal_Boots", "靴子", "无甲"],
+    ]) assert.deepEqual(byCode.get(id).paths, [["防具",slot,label]]);
     const supplies = visibleItems.filter(x=>x.paths[0][1]==="营地补给");
     for (const [label,count] of [["食物",141],["饮品",64],["其他",6]])
       assert.equal(supplies.filter(x=>x.paths[0][2]===label).length,count,label);
@@ -180,8 +207,8 @@ for (const mode of ["honour", "standard"]) {
       ["OBJ_Runepowder_Timebomb", "物品", "爆炸物"],
       ["OBJ_Backpack_CampSupplies", "物品", "容器"],
       ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料", "原材料"],
-      ["ARM_Plate_Body", "防具", "身体", "板甲"],
-      ["UND_SwordInStone", "武器", "军用近战武器"],
+      ["ARM_Plate_Body", "防具", "身体", "重甲"],
+      ["UND_SwordInStone", "武器", "长剑"],
       ["Projectile_AcidArrow", "动作", "法术", "2环"],
       ["Projectile_MAG_MelfsMagicArrow", "动作", "法术", "2环"],
       [

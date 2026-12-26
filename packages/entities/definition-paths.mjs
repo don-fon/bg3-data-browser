@@ -1,11 +1,40 @@
 // The explorer groups effective Stats definitions, independently of grant provenance.
 import { entryId } from "../stats/store.js";
 
-const weapons = {
-  SimpleMeleeWeapon: "简易近战武器",
-  MartialMeleeWeapon: "军用近战武器",
-  SimpleRangedWeapon: "简易远程武器",
-  MartialRangedWeapon: "军用远程武器",
+const proficiencies = {
+  Spears: "矛",
+  Maces: "硬头锤",
+  Daggers: "匕首",
+  Quarterstaffs: "长棍",
+  Glaives: "长柄刀",
+  Greatswords: "巨剑",
+  Sickles: "镰刀",
+  Shortswords: "短剑",
+  Warhammers: "战锤",
+  Handaxes: "手斧",
+  Longswords: "长剑",
+  Clubs: "短棒",
+  Shortbows: "短弓",
+  Halberds: "戟",
+  HeavyCrossbows: "重弩",
+  Flails: "链枷",
+  Longbows: "长弓",
+  Tridents: "三叉戟",
+  Morningstars: "晨星",
+  Battleaxes: "战斧",
+  HandCrossbows: "手弩",
+  Pikes: "长枪",
+  Scimitars: "弯刀",
+  Rapiers: "刺剑",
+  Greataxes: "巨斧",
+  Mauls: "巨锤",
+  Greatclubs: "巨棒",
+  LightHammers: "轻锤",
+  Warpicks: "战镐",
+  LightCrossbows: "轻弩",
+  Darts: "飞镖",
+  Javelins: "标枪",
+  Slings: "投石索",
 };
 const armor = {
   Helmet: "头部",
@@ -21,21 +50,17 @@ const armor = {
   VanityBoots: "营地鞋",
   Underwear: "内衣",
 };
-const body = {
-  Cloth: "服装",
-  Leather: "皮甲",
-  Padded: "软甲",
-  StuddedLeather: "镶钉皮甲",
-  Hide: "兽皮甲",
-  ChainShirt: "链甲衫",
-  ScaleMail: "鳞甲",
-  BreastPlate: "胸甲",
-  HalfPlate: "半身板甲",
-  RingMail: "环甲",
-  ChainMail: "锁子甲",
-  Splint: "板条甲",
-  Plate: "板甲",
+const armorProficiencies = {
+  HeavyArmor: "重甲",
+  MediumArmor: "中甲",
+  LightArmor: "轻甲",
 };
+export const bodyOrder = [...Object.values(armorProficiencies), "无甲"];
+function armorClass(entry) {
+  if (!["Breast", "Helmet", "Gloves", "Boots"].includes(entry.Slot)) return;
+  const proficiency = entry.raw("Proficiency Group");
+  return proficiency ? armorProficiencies[proficiency] || "其他" : "无甲";
+}
 const actions = {
   Target: "目标型 Target",
   Projectile: "投射型 Projectile",
@@ -94,16 +119,18 @@ export function definitionPaths(e, type, useActions = new Set(), pickable = fals
   switch (type) {
     case "物品":
       return [[type].concat(objectGroup(e, useActions, pickable, explosive, tags, templateNames))];
-    case "武器":
-      return [[type, weapons[e.raw("Weapon Group")] || "其他武器"]];
-    case "防具":
-      return [
-        [
-          type,
-          armor[e.Slot] || "其他",
-          ...(e.Slot === "Breast" ? [body[e.ArmorType] || "其他"] : []),
-        ],
-      ];
+    case "武器": {
+      const specific = tokens(e.raw("Proficiency Group"))
+        .filter(key => key !== "MartialWeapons" && key !== "SimpleWeapons");
+      return specific.length
+        ? specific.map(key => [type, proficiencies[key] ?? key])
+        : [[type, "其他"]];
+    }
+    case "防具": {
+      const group = armor[e.Slot] || "其他";
+      const weight = armorClass(e);
+      return [weight ? [type, group, weight] : [type, group]];
+    }
     case "技能": {
       const level = Number(e.Level || 0);
       return tokens(e.SpellFlags).includes("IsSpell")
@@ -184,11 +211,11 @@ export function categoryBasis(path) {
     case "物品":
       return itemRules[label] ?? "";
     case "武器":
-      return fieldRule("Weapon Group", weapons, group, "");
+      return "Proficiency Group 含 " +
+        (Object.keys(proficiencies).find(key => proficiencies[key] === group) ?? group);
     case "防具":
-      return child
-        ? fieldRule("ArmorType", body, child, "")
-        : fieldRule("Slot", armor, group, "");
+      if (!child) return fieldRule("Slot", armor, group, "");
+      return fieldRule("Proficiency Group", armorProficiencies, child, "Proficiency Group 为空或未填写");
     case "动作":
       if (!child) return group === "法术" ? "SpellFlags 含 IsSpell" : "SpellFlags 不含 IsSpell";
       if (group === "法术")
