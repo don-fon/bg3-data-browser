@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref } from "vue";
 import { normalize, type Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
   label: "来源" | "派生" | "引用模板" | "引用" | "被引用";
-  target?: string;
+  current?: Entry;
   origin?: Entry["origin"];
   entries: { page: Entry; summoned?: boolean }[];
 }>();
 const emit = defineEmits<{ select: [entry: Entry] }>();
 const open = defineModel<boolean>("open", { default: false });
 const query = ref("");
+const filtering = ref(false);
+const searchInput = ref<HTMLInputElement>();
+const filterButton = ref<HTMLButtonElement>();
+function setFilter(show: boolean) {
+  filtering.value = show;
+  if (!show) query.value = "";
+  nextTick(() => (show ? searchInput : filterButton).value?.focus());
+}
 const evidenceOpen = ref(false);
 const originParts = computed(() => props.origin?.[0].split(" · ") ?? []);
 const citation = computed(() => ["引用", "被引用"].includes(props.label));
@@ -26,10 +34,16 @@ const visible = computed(() => {
     : props.entries;
 });
 const preview = ref("");
-const caller = computed(() => visible.value.find(({ page }) => page.id === preview.value)?.page);
-const snippets = computed(() =>
-  caller.value?.statements.filter(row => row.targets.includes(props.target!)) ?? [],
-);
+const selected = computed(() => visible.value.find(({ page }) => page.id === preview.value)?.page);
+const caller = computed(() => props.label === "引用" ? props.current : selected.value);
+const target = computed(() => props.label === "引用" ? selected.value?.id : props.current?.id);
+const snippets = computed(() => {
+  const id = target.value;
+  if (!id || !caller.value) return [];
+  return caller.value.statements.filter(row => row.targets.includes(id)).map(row => ({
+    ...row, tokens: row.text.split(/([\w-]+)/),
+  }));
+});
 const name = (x: Entry) => props.label === "来源" && x.origin && !x.v ? x.origin[0] + " · " + x.id : x.n;
 const duplicates = computed(() => {
   const seen = new Set<string>(), repeated = new Set<string>();
@@ -64,7 +78,7 @@ const duplicates = computed(() => {
         v-if="collapsible"
         class="source-toggle"
         :aria-expanded="open"
-        @click="open = !open; query = ''; preview = ''"
+        @click="open = !open; filtering = false; query = ''; preview = ''"
       >
         <template v-if="!open">
           <EntityIcon :item="entries[0].page" />
@@ -73,11 +87,19 @@ const duplicates = computed(() => {
         <small>{{ open ? "收起" : "等 " + entries.length + " 个" }}</small>
       </button>
       <template v-if="!collapsible || open">
-        <div v-if="filterable" class="source-filter">
-          <input type="text" :aria-label="'筛选' + label" :placeholder="'筛选' + label" v-model="query" />
+        <button v-if="filterable" ref="filterButton" class="filter-toggle"
+          :aria-label="(filtering ? '关闭筛选' : '展开筛选') + label"
+          :aria-expanded="filtering" @click="setFilter(!filtering)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4h18v2l-7 8v5l-4 2v-7L3 6z"/>
+          </svg>
+        </button>
+        <div v-if="filterable && filtering" class="source-filter">
+          <input ref="searchInput" @keydown.esc.stop="setFilter(false)" type="text" :aria-label="'筛选' + label" :placeholder="'筛选' + label" v-model="query" />
           <small>{{ visible.length }} / {{ entries.length }}</small>
         </div>
-        <div v-for="{ page: x, summoned } of visible" :key="x.id" :class="target ? 'citation-pair' : 'plain'">
+        <div v-for="{ page: x, summoned } of visible" :key="x.id" :class="current ? 'citation-pair' : 'plain'">
           <button
             :title="x.code || x.id"
             @click="emit('select', x)"
@@ -87,7 +109,7 @@ const duplicates = computed(() => {
             <small v-if="summoned">施加给召唤物</small>
             <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
           </button>
-          <button v-if="target" class="peek" title="速览引用语句"
+          <button v-if="current" class="peek" title="速览引用语句"
             :aria-label="'速览 ' + (x.code || x.id)" :aria-expanded="preview === x.id"
             @click="preview = preview === x.id ? '' : x.id">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -97,7 +119,7 @@ const duplicates = computed(() => {
         </div>
         <div v-if="target && caller && snippets.length" class="origin-evidence citation-preview">
           <strong>{{ caller.code || caller.id }}</strong>
-          <code v-for="row in snippets" :key="row.ref"><b>{{ row.ref.split('#')[0] }}</b> {{ row.text }}</code>
+          <code v-for="row in snippets" :key="row.ref"><b>{{ row.ref.split('#')[0] }}</b> <template v-for="(token, i) in row.tokens" :key="i"><strong v-if="token === target">{{ token }}</strong><template v-else>{{ token }}</template></template></code>
         </div>
         <small v-if="filterable && !visible.length">没有匹配的{{ label }}</small>
       </template>
@@ -119,6 +141,8 @@ const duplicates = computed(() => {
   color: #526987;
 }
 .peek[aria-expanded="true"] { background: #e3edff; color: #2353ae; }
+.citation-preview code strong { font-weight: 700; color: #163d86; }
+.citation-preview code { line-height: 1.7; }
 .citation-preview b { color: #315fa3; margin-right: 6px; }
 .origin-evidence {
   flex: 0 0 100%;
@@ -151,12 +175,22 @@ const duplicates = computed(() => {
 .source-toggle[aria-expanded="true"]::after {
   transform: translateY(2px) rotate(225deg);
 }
+.tabs .filter-toggle {
+  padding: 8px;
+  color: #526987;
+}
+.tabs .filter-toggle[aria-expanded="true"] {
+  background: #e3edff;
+  color: #2353ae;
+}
 .source-filter {
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 input {
+  min-width: 0;
   width: 155px;
   padding: 6px 10px;
   border: 1px solid #ced9e9;

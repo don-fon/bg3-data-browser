@@ -27,13 +27,24 @@ const visibleBlocks = computed(() =>
         (block) => !block.inherited || expanded.value,
       ) ?? []),
 );
+function targetCondition(part: string) {
+  const size = part.match(/\b(not\s+)?SizeEqualOrGreater\(Size\.Large\)/);
+  if (size) return size[1] ? "目标小于大型" : "目标为大型及以上";
+  if (/IF\(not (?:UndeadOrFiend\(context\.Target\)|Tagged\('FIEND'\) and not Tagged\('UNDEAD'\))\)/.test(part))
+    return "其他目标";
+  if (/IF\((?:UndeadOrFiend\(context\.Target\)|Tagged\('(?:FIEND|UNDEAD)'\))\)/.test(part))
+    return "邪魔或不死生物";
+  return "";
+}
 function formatLink(
   [key, name, proof, destination, labels]: Entry["graph"][number],
   refs?: Map<string, string>,
 ) {
   if (!refs) return [];
+  const parts = proof.map(ref => refs.get(ref) || "");
+  const dwarf = parts.some(Boolean) && parts.every(part => !part || /Tagged\('DWARF',\s*context\.Source\)/.test(part));
   const occurrences = new Map<string, number>();
-  const groups = new Map<string, { value: string; types: Set<string> }>();
+  const groups = new Map<string, { value: string; types: Set<string>; condition: string }>();
   proof.forEach((ref, i) => {
     const part = refs.get(ref);
     if (!part) return;
@@ -48,18 +59,28 @@ function formatLink(
       occurrences.set(signature, occurrence + 1);
     }
     const group = occurrence + ":" + value;
-    if (!groups.has(group)) groups.set(group, { value, types: new Set() });
+    const condition = targetCondition(part);
+    if (!groups.has(group)) groups.set(group, { value, types: new Set(), condition });
+    if (condition && !groups.get(group)!.condition) groups.get(group)!.condition = condition;
     groups.get(group)!.types.add(type);
   });
-  const damage = Array.from(groups.values(), ({ value, types }) => {
+  const rows = Array.from(groups.values(), ({ value, types, condition }) => {
     if (types.has("随近战主手武器") && types.has("随远程主手武器")) {
       types.delete("随近战主手武器");
       types.delete("随远程主手武器");
       types.add("随主手武器");
     }
-    return value + " " + [...types].join("／");
-  }).join(" · ");
-  return damage ? [{ key, name, destination, damage }] : [];
+    return { condition, amount: value + " " + [...types].join("／") };
+  });
+  const cases = new Map<string, string[]>();
+  for (const { condition, amount } of rows) {
+    if (!cases.has(condition)) cases.set(condition, []);
+    cases.get(condition)!.push(amount);
+  }
+  return Array.from(cases, ([condition, values]) => ({
+    key, name, destination, damage: values.join(" · "),
+    condition: [dwarf ? "矮人投掷" : "", condition || (cases.size > 1 ? "基础伤害" : "")].filter(Boolean).join("，"),
+  }));
 }
 const visibleLinks = computed(() => {
   const shown = new Map<string, Map<string, string>>();
@@ -123,10 +144,11 @@ watch(
   >
     <slot />
     <div class="actions" v-if="visibleLinks.length">
-      <a v-for="{ key, name, destination, damage } in visibleLinks"
-        :key="key" :href="graph(mode, key)" :title="name"
-        :aria-label="[destination, name, damage].join(' · ')">
+      <a v-for="{ key, name, destination, damage, condition } in visibleLinks"
+        :key="key + ':' + condition" :href="graph(mode, key)" :title="name"
+        :aria-label="[destination, name, condition, damage].filter(Boolean).join(' · ')">
         <span>{{ destination }}</span>
+        <span v-if="condition" class="damage-condition">{{ condition }}</span>
         <span class="damage-value">{{ damage }}</span>
       </a>
     </div>

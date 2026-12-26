@@ -356,7 +356,7 @@ const parents = computed(() =>
             <RelationRow
               v-for="{ direction, label, entries } in citations"
               :key="mode + active.id + direction"
-              :target="label === '被引用' ? active.id : undefined"
+              :current="active"
               :label="label"
               :entries="entries"
               @select="openEntry($event)"

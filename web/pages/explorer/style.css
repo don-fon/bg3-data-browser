@@ -542,6 +542,7 @@ p {
   margin-top: 15px;
 }
 .actions a {
+  vertical-align: top;
   display: inline-flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -552,6 +553,13 @@ p {
   font-size: 13px;
   padding: 5px 10px;
   border-radius: 6px;
+}
+.actions .damage-condition {
+  color: #526987;
+  font-size: 12px;
+}
+.damage-condition + .damage-value {
+  font-weight: 600;
 }
 .actions .damage-value {
   color: #324966;

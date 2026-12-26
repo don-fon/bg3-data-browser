@@ -111,6 +111,11 @@ test("each definition exposes only its own variants and direct grants", async ()
         }
         assert.equal(await links.locator(".damage-value").innerText(), expected, id);
       }
+      await open("Target_Smite_Divine");
+      await selected("Target_Smite_Divine");
+      await currentCard.waitFor();
+      assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
+        ["其他目标", "邪魔或不死生物"]);
       await open("DIPPED_FIRE");
       await selected("DIPPED_FIRE");
       await currentCard.waitFor();
@@ -130,6 +135,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected(weaponCode);
       await page.locator(".root-template .code-id").filter({ hasText: marker }).waitFor();
       assert.equal(await cites.locator('[title="Throw_Throw"]').count(), 0);
+      await cites.getByRole("button", { name: "速览 " + marker, exact: true }).click();
+      assert.equal(await cites.locator("code strong").innerText(), marker);
       await cites.locator('[title="' + marker + '"]').click();
       await selected(marker);
       await citedBy.locator('[title="' + weaponCode + '"]').waitFor();
@@ -142,7 +149,11 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(clauses, /1d8/i);
       assert.match(clauses, /2d8/i);
       assert.doesNotMatch(clauses, /HUNTERS_MARK|ELEMENTAL_CLEAVER/);
-      assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d8 钝击 · 2d8 钝击"]);
+      assert.deepEqual(await snippet.locator("code strong").allTextContents(), [marker, marker]);
+      assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
+        ["矮人投掷，目标小于大型", "矮人投掷，目标为大型及以上"]);
+      assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
+      assert.equal(await links.first().getAttribute("href"), await links.last().getAttribute("href"));
       const peekWeapon = citedBy.getByRole("button", { name: "速览 " + weaponCode, exact: true });
       await peekWeapon.click();
       assert.match(await snippet.innerText(), /StatusList.*MAG_DWARVEN_THROWER_TECHNICAL/s);
@@ -155,12 +166,19 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.deepEqual(await page.locator(".crumb").evaluateAll(nodes =>
         nodes.map(node => node.dataset.id).slice(-3)), [hammer, marker, "Throw_Throw"]);
       await cites.locator(".source-toggle").click();
+      const funnel = cites.locator(".filter-toggle");
+      assert.equal(await cites.locator("input").count(), 0);
+      await funnel.click();
+      await cites.locator("input").fill(marker);
+      assert.equal(await cites.locator(".citation-pair").count(), 1);
+      await funnel.click();
+      assert.equal(await cites.locator("input").count(), 0);
       for (const id of ["HUNTERS_MARK", "ELEMENTAL_CLEAVER_ACID", marker])
         await cites.locator('[title="' + id + '"]').waitFor();
-      assert.equal(await links.count(), 4);
-      assert.equal(
-        await page.locator('.description a[title="矮人投手·投掷"] .damage-value').innerText(),
-        "1d8 钝击 · 2d8 钝击",
+      assert.equal(await links.count(), 5);
+      assert.deepEqual(
+        await page.locator('.description a[title="矮人投手·投掷"] .damage-value').allTextContents(),
+        ["1d8 钝击", "2d8 钝击"],
       );
       assert.doesNotMatch(
         (await currentCard.locator(".hit").allTextContents()).join(";"),
@@ -1046,7 +1064,8 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.locator(".sources button[title]").count(), 0);
     await expand.click();
     assert.equal(await expand.getAttribute("aria-expanded"), "true");
-    await page.getByLabel("筛选来源").fill("MAG_TheThorns_Trident");
+    await page.locator(".sources .filter-toggle").click();
+    await page.getByLabel("筛选来源", { exact: true }).fill("MAG_TheThorns_Trident");
     await page
       .locator('.sources button[title="MAG_TheThorns_Trident"]')
       .waitFor();
