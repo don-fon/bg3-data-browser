@@ -1,4 +1,17 @@
 Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf2681482156fa20452bff493cbe5d4609ff5ea9c7eeb81f803ea08642b7
+  31 function TargetSizeEqualOrSmaller(size)
+  32     return ConditionResult(context.Target.Size ~= Size.None and context.Target.Size.value <= size.value)
+  33 end
+  34
+  35 function SizeEqualOrGreater(size, entity)
+  36     entity = entity or context.Target
+  37     return ConditionResult(entity.Size ~= Size.None and entity.Size.value >= size.value)
+  38 end
+  39
+  40 function SizeGreater(size, entity)
+  41     entity = entity or context.Target
+  42     return ConditionResult(entity.Size ~= Size.None and entity.Size.value > size.value)
+  43 end
   77 function FightingStyle_Dueling(entity)
   78 	-- Default to Target, like cpp functions
   79     entity = entity or context.Target
@@ -25,10 +38,95 @@ Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf26814821
  113     entity = entity or context.Source
  114     return WieldingWeapon('Ammunition', false, false, entity) & IsRangedWeaponAttack() & IsProficientWith(entity, GetAttackWeapon(entity))
  115 end
+ 174 function IsMeleeAttack()
+ 175     result = context.HitDescription.AttackType == AttackType.MeleeWeaponAttack or context.HitDescription.AttackType == AttackType.MeleeSpellAttack or context.HitDescription.AttackType == AttackType.MeleeUnarmedAttack or context.HitDescription.AttackType == AttackType.MeleeOffHandWeaponAttack
+ 176 	return ConditionResult(result)
+ 177 end
+ 178
+ 179 function IsRangedAttack()
+ 180     result = context.HitDescription.AttackType == AttackType.RangedWeaponAttack or context.HitDescription.AttackType == AttackType.RangedSpellAttack or context.HitDescription.AttackType == AttackType.RangedUnarmedAttack or context.HitDescription.AttackType == AttackType.RangedOffHandWeaponAttack
+ 181 	return ConditionResult(result)
+ 182 end
+ 183
+ 184 function IsUnarmedAttack()
+ 185     result = context.HitDescription.AttackType == AttackType.MeleeUnarmedAttack
+ 186     or context.HitDescription.AttackType == AttackType.RangedUnarmedAttack
+ 187 	return ConditionResult(result)
+ 188 end
+ 189
+ 190 function IsMeleeUnarmedAttack()
+ 191     result = context.HitDescription.AttackType == AttackType.MeleeUnarmedAttack
+ 192     return ConditionResult(result)
+ 193 end
+ 194
+ 195 function IsAttack()
+ 196     return IsMeleeAttack() | IsRangedAttack()
+ 197 end
+ 211 function IsWeaponAttack()
+ 212     result = context.HitDescription.AttackType == AttackType.RangedWeaponAttack
+ 213     or context.HitDescription.AttackType == AttackType.MeleeWeaponAttack
+ 214     or context.HitDescription.AttackType == AttackType.RangedOffHandWeaponAttack
+ 215     or context.HitDescription.AttackType == AttackType.MeleeOffHandWeaponAttack
+ 216 	return ConditionResult(result)
+ 217 end
+ 218
+ 219 function IsWeaponAttackAttackDescription()
+ 220     result = context.AttackDescription.AttackType == AttackType.RangedWeaponAttack
+ 221     or context.AttackDescription.AttackType == AttackType.MeleeWeaponAttack
+ 222     or context.AttackDescription.AttackType == AttackType.RangedOffHandWeaponAttack
+ 223     or context.AttackDescription.AttackType == AttackType.MeleeOffHandWeaponAttack
+ 224 	return ConditionResult(result)
+ 225 end
+ 226
+ 227 function IsMeleeWeaponAttack()
+ 228     result = context.HitDescription.AttackType == AttackType.MeleeWeaponAttack
+ 229     or context.HitDescription.AttackType == AttackType.MeleeOffHandWeaponAttack
+ 230     return ConditionResult(result)
+ 231 end
+ 232
  233 function IsRangedWeaponAttack()
  234     result = context.HitDescription.AttackType == AttackType.RangedWeaponAttack
  235     or context.HitDescription.AttackType == AttackType.RangedOffHandWeaponAttack
  236     return ConditionResult(result)
+ 237 end
+ 238
+ 239 function IsMeleeSpellAttack()
+ 240     result = context.HitDescription.AttackType == AttackType.MeleeSpellAttack
+ 241     return ConditionResult(result)
+ 242 end
+ 243
+ 244 function IsRangedSpellAttack()
+ 245     result = context.HitDescription.AttackType == AttackType.RangedSpellAttack
+ 246     return ConditionResult(result)
+ 247 end
+ 248
+ 249 function IsSpellAttack()
+ 250     return IsMeleeSpellAttack() | IsRangedSpellAttack()
+ 251 end
+ 252
+ 253 function IsMainHandAttack()
+ 254     result = context.HitDescription.AttackType == AttackType.RangedWeaponAttack or context.HitDescription.AttackType == AttackType.MeleeWeaponAttack or context.HitDescription.AttackType == AttackType.MeleeUnarmedAttack or context.HitDescription.AttackType == AttackType.RangedUnarmedAttack
+ 255 	return ConditionResult(result)
+ 256 end
+ 257
+ 258 function IsMainHandWeaponAttack()
+ 259     result = context.HitDescription.AttackType == AttackType.RangedWeaponAttack or context.HitDescription.AttackType == AttackType.MeleeWeaponAttack
+ 260 	return ConditionResult(result)
+ 261 end
+ 262
+ 263 function IsOffHandAttack()
+ 264     result = context.HitDescription.AttackType == AttackType.MeleeOffHandWeaponAttack or context.HitDescription.AttackType == AttackType.RangedOffHandWeaponAttack
+ 265 	return ConditionResult(result)
+ 266 end
+ 357 function HasHexStatus()
+ 358     return HasAnyStatus({'HEX_STRENGTH','HEX_DEXTERITY','HEX_CONSTITUTION','HEX_INTELLIGENCE','HEX_WISDOM','HEX_CHARISMA'}, {}, {},context.Target,context.Source)
+ 359 end
+ 504 function IsAttackType(attackType)
+ 505     return ConditionResult(context.HitDescription.AttackType==attackType)
+ 506 end
+ 596 function IsSpellSchool(spellSchool)
+ 597     return ConditionResult(context.HitDescription.SpellSchool == spellSchool)
+ 598 end
  966 function HasEnemyWithinRange(exclusionStatus, distance, tag, NumberOfEnemy, target, source)
  967     distance = distance or 1.5
  968     NumberOfEnemy = NumberOfEnemy or 1
@@ -63,3 +161,9 @@ Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf26814821
  997     end
  998     return ConditionResult(false, errorFalse, errorTrue)
  999 end
+1442 function IsClericCantrip()
+1443 	return SpellId ('Target_SacredFlame') | SpellId ('Target_TollTheDead') | SpellId ('Target_BurstingSinew')
+1444 end
+1665 function SpellAttackCheck()
+1666     return (HasStringInSpellRoll('Attack') & HasSpellFlag(SpellFlags.Spell))
+1667 end

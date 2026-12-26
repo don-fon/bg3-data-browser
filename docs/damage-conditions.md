@@ -288,12 +288,12 @@
 
 | 原条件 | 页面显示 | 示例 |
 |---|---|---|
-| `(IsUnarmedAttack() or IsWeaponAttack()) and HasEnemyWithinRange('SG_Incapacitated', 3, nil, 2, context.Target, context.Source)` | `（是徒手攻击 或 是武器攻击） 且 目标周围 3 米内来源的敌人至少有 2 名，且其中至少一名没有 SG_Incapacitated 状态` | `honour / MAG_MartialBravery_Passive / Boosts#0` |
+| `(IsUnarmedAttack() or IsWeaponAttack()) and HasEnemyWithinRange('SG_Incapacitated', 3, nil, 2, context.Target, context.Source)` | `是武器或徒手攻击 且 目标周围 3 米内来源的敌人至少有 2 名，且其中至少一名没有 SG_Incapacitated 状态` | `honour / MAG_MartialBravery_Passive / Boosts#0` |
 | `CharacterLevelGreaterThan(4)` | `来源角色等级 > 4` | `honour / Target_BoomingBlade_ClassSpell / SpellSuccess#3` |
-| `Combat(context.Source) and Combat() and not HadTurnInCombat()` | `来源处于战斗中 且 战斗中（Combat） 且 非（目标在本场战斗中已有过回合）` | `honour / MAG_Ambushing_Attack_Passive / Boosts#0` |
+| `Combat(context.Source) and Combat() and not HadTurnInCombat()` | `来源处于战斗中 且 战斗中（Combat） 且 非（目标有过回合）` | `honour / MAG_Ambushing_Attack_Passive / Boosts#0` |
 | `Enemy()` | `敌对（Enemy）` | `standard / ARCANEBURSTING_DAMAGE / OnApplyFunctors#0` |
-| `FightingStyle_Dueling(context.Source)` | `来源当前武器组满足以下任一项：（主手为近战武器，非两用且非双手，副手无近战武器且无 Ammunition 武器）或（主手为两用近战武器且装备盾牌）` | `honour / FightingStyle_Dueling / Boosts#0` |
-| `GreatWeaponMaster(context.Source)` | `来源熟练使用攻击武器，且（该武器为双手近战武器，或该武器为两用武器且来源当前副手无近战武器、无 Ammunition 武器并且未装备盾牌）` | `honour / GreatWeaponMaster_BonusDamage / Boosts#1` |
+| `FightingStyle_Dueling(context.Source)` | `来源满足对决` | `honour / FightingStyle_Dueling / Boosts#0` |
+| `GreatWeaponMaster(context.Source)` | `来源满足巨武器大师` | `honour / GreatWeaponMaster_BonusDamage / Boosts#1` |
 | `HasAdvantage() and not HasDisadvantage()` | `具有优势 且 非（具有劣势）` | `honour / MAG_Blindside_Shortsword / DefaultBoosts#2` |
 | `HasAnyStatus({'HEXBLADE_BIND', 'PACT_BLADE'}, {}, {}, GetAttackWeapon())` | `攻击武器状态：至少具有一项（HEXBLADE_BIND、PACT_BLADE）` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#1` |
 | `HasAnyStatus({}, {}, {'HEXBLADE_BIND', 'PACT_BLADE'}, GetAttackWeapon())` | `攻击武器状态：均不具有（HEXBLADE_BIND、PACT_BLADE）` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#0` |
@@ -302,10 +302,10 @@
 | `HasDamageDoneForType(DamageType.Necrotic)` | `黯蚀伤害量 > 0` | `honour / MAG_Druid_Spore_NecroticSpellcasting_Passive / Boosts#1` |
 | `HasHPPercentageEqualOrLessThan(50, context.Target)` | `目标生命值百分比 ≤ 50%` | `honour / MAG_Murderous_Dagger / DefaultBoosts#2` |
 | `HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Source)` | `来源生命值百分比（不含临时生命值）≤ 50%` | `honour / MAG_LowHP_IncreaseDamage_Greataxe / DefaultBoosts#2` |
-| `HasHPPercentageWithoutTemporaryHPLessThan(100, context.Source) and (IsUnarmedAttack() or IsWeaponAttack())` | `来源生命值百分比（不含临时生命值）< 100% 且 （是徒手攻击 或 是武器攻击）` | `honour / MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive / Boosts#0` |
-| `HasHexStatus() and IsAttack()` | `满足 Hex 状态判定 且 是攻击` | `honour / Hex / Boosts#0` |
+| `HasHPPercentageWithoutTemporaryHPLessThan(100, context.Source) and (IsUnarmedAttack() or IsWeaponAttack())` | `来源生命值百分比（不含临时生命值）< 100% 且 是武器或徒手攻击` | `honour / MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive / Boosts#0` |
+| `HasHexStatus() and IsAttack()` | `目标受到来源的脆弱诅咒 且 是攻击` | `honour / Hex / Boosts#0` |
 | `HasMaxHPWithoutTemporaryHP(context.Target)` | `目标生命值百分比（不含临时生命值）= 100%` | `honour / UND_Duergar_ShortswordOfFirstBlood / DefaultBoosts#1` |
-| `HasObscuredState(ObscuredState.Clear, context.Target)` | `目标的遮蔽状态为 Clear` | `honour / MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring_Passive / Boosts#0` |
+| `HasObscuredState(ObscuredState.Clear, context.Target)` | `目标遮蔽状态为无遮挡` | `honour / MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring_Passive / Boosts#0` |
 | `HasPassive('MAG_ForcefulSneakAttack_Passive', context.Source)` | `来源具有被动 MAG_ForcefulSneakAttack_Passive` | `honour / Interrupt_SneakAttack / Properties#2` |
 | `HasStatus('BURNING',context.Target)` | `目标具有状态 BURNING` | `honour / MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow / DefaultBoosts#1` |
 | `HasStatus('CURSE_EXTRA_DAMAGE', context.Target, context.Source) and IsAttack()` | `目标具有来自 context.Source 的状态 CURSE_EXTRA_DAMAGE 且 是攻击` | `honour / Curse_ExtraDamage / Boosts#0` |
@@ -329,16 +329,16 @@
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and HasStatus('HUNTERS_MARK',context.Target,context.Source)` | `投掷物具有投掷属性 且 目标具有来自 context.Source 的状态 HUNTERS_MARK` | `honour / Throw_Throw / SpellSuccess#9` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject)` | `投掷物具有投掷属性` | `honour / Throw_Throw / SpellSuccess#3` |
 | `IsAttack()` | `是攻击` | `honour / TAD_PSIONIC_OVERLOAD / Boosts#0` |
-| `IsAttackType(AttackType.MeleeOffHandWeaponAttack)` | `攻击类型为 AttackType.MeleeOffHandWeaponAttack` | `honour / Rage_Rage_Boosts / Boosts#7` |
-| `IsAttackType(AttackType.MeleeWeaponAttack)` | `攻击类型为 AttackType.MeleeWeaponAttack` | `honour / Rage_Rage_Boosts / Boosts#5` |
-| `IsAttackType(AttackType.RangedOffHandWeaponAttack)` | `攻击类型为 AttackType.RangedOffHandWeaponAttack` | `standard / ColossusSlayer / StatsFunctors#3` |
-| `IsAttackType(AttackType.RangedWeaponAttack)` | `攻击类型为 AttackType.RangedWeaponAttack` | `standard / ColossusSlayer / StatsFunctors#1` |
-| `IsCantrip() and (SpellDamageTypeIs(DamageType.Fire) or SpellDamageTypeIs(DamageType.Cold) or SpellDamageTypeIs(DamageType.Thunder) or SpellDamageTypeIs(DamageType.Acid) or SpellDamageTypeIs(DamageType.Lightning))` | `是戏法 且 （法术伤害类型为火焰 或 法术伤害类型为寒冷 或 法术伤害类型为雷鸣 或 法术伤害类型为强酸 或 法术伤害类型为闪电）` | `honour / MAG_ElementalGish_CantripBooster_Amulet_Passive / Boosts#0` |
+| `IsAttackType(AttackType.MeleeOffHandWeaponAttack)` | `攻击类型为近战副手武器攻击` | `honour / Rage_Rage_Boosts / Boosts#7` |
+| `IsAttackType(AttackType.MeleeWeaponAttack)` | `攻击类型为近战主手武器攻击` | `honour / Rage_Rage_Boosts / Boosts#5` |
+| `IsAttackType(AttackType.RangedOffHandWeaponAttack)` | `攻击类型为远程副手武器攻击` | `standard / ColossusSlayer / StatsFunctors#3` |
+| `IsAttackType(AttackType.RangedWeaponAttack)` | `攻击类型为远程主手武器攻击` | `standard / ColossusSlayer / StatsFunctors#1` |
+| `IsCantrip() and (SpellDamageTypeIs(DamageType.Fire) or SpellDamageTypeIs(DamageType.Cold) or SpellDamageTypeIs(DamageType.Thunder) or SpellDamageTypeIs(DamageType.Acid) or SpellDamageTypeIs(DamageType.Lightning))` | `是戏法 且 法术伤害类型为火焰、寒冷、雷鸣、强酸或闪电` | `honour / MAG_ElementalGish_CantripBooster_Amulet_Passive / Boosts#0` |
 | `IsCantrip()` | `是戏法` | `honour / MAG_CharismaCaster_CantripBooster_Passive / Boosts#0` |
-| `IsClericCantrip()` | `满足 IsClericCantrip 判定` | `honour / PotentSpellcasting / Boosts#0` |
+| `IsClericCantrip()` | `法术为圣火术、亡者丧钟或肌腱爆裂` | `honour / PotentSpellcasting / Boosts#0` |
 | `IsConcentrating(context.Source) and IsMeleeWeaponAttack()` | `来源正在专注 且 是近战武器攻击` | `standard / MAG_Thorn_Blade_Passive / Boosts#0` |
 | `IsConcentrating(context.Source)` | `来源正在专注` | `honour / MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring_Passive / Boosts#0` |
-| `IsCritical()` | `重击命中` | `honour / MAG_Critical_Force_Critical_Passive / StatsFunctors#0` |
+| `IsCritical()` | `是重击` | `honour / MAG_Critical_Force_Critical_Passive / StatsFunctors#0` |
 | `IsDamageTypeFire() and not Self()` | `火焰伤害量 > 0 且 非（来源有效且与目标相同）` | `honour / MAG_FIRE_HEAT_CONVERGENCE / Boosts#0` |
 | `IsMeleeAttack() and HasStatus('SG_Restrained', context.Target)` | `是近战攻击 且 目标具有状态 SG_Restrained` | `honour / MAG_Drowelf_PoisonAgainstEnsnared_Passive / Boosts#0` |
 | `IsMeleeAttack()` | `是近战攻击` | `honour / AURA_OF_HATE / Boosts#0` |
@@ -355,12 +355,12 @@
 | `IsSpell() and IsDamageTypeLightning()` | `是法术 且 闪电伤害量 > 0` | `honour / ELEMENTALAFFINITY_LIGHTNING_EXTRA_DAMAGE_TECHNICAL / Boosts#0` |
 | `IsSpell() and IsDamageTypePoison()` | `是法术 且 毒素伤害量 > 0` | `honour / ELEMENTALAFFINITY_POISON_EXTRA_DAMAGE_TECHNICAL / Boosts#0` |
 | `IsSpell() and IsSpellSchool(SpellSchool.Evocation)` | `是法术 且 法术学派为塑能` | `honour / EmpoweredEvocation / Boosts#0` |
-| `IsWeaponAttack() and IsCritical()` | `是武器攻击 且 重击命中` | `honour / MAG_Vicious_Weapon_Passive / Boosts#0` |
+| `IsWeaponAttack() and IsCritical()` | `是武器攻击 且 是重击` | `honour / MAG_Vicious_Weapon_Passive / Boosts#0` |
 | `IsWeaponAttack()` | `是武器攻击` | `honour / ABSORB_ELEMENTS_ACID_DAMAGE / Boosts#0` |
 | `ReverberationBlastRequirement(context.Target) and not HasStatus('MAG_THUNDER_REVERBERATION_ONCE_TECHNICAL')` | `目标的 MAG_THUNDER_REVERBERATION 持续值 ≥ 5 且 非（具有状态 MAG_THUNDER_REVERBERATION_ONCE_TECHNICAL）` | `honour / MAG_Thunder_Reverberation / StatsFunctors#0` |
-| `Sharpshooter(context.Source)` | `来源当前主手武器有 Ammunition 属性，且为远程武器攻击，且来源熟练使用攻击武器` | `honour / Sharpshooter_AllIn / Boosts#2` |
-| `SizeEqualOrGreater(Size.Large)` | `目标体型为大型及以上（不含 None）` | `honour / Target_MAG_WeaponAction_GiantSubjugation / SpellSuccess#1` |
-| `SpellAttackCheck()` | `SpellRoll 含 Attack 且有 Spell 标记` | `honour / MAG_Arcanist_Gloves_Passive / Boosts#2` |
+| `Sharpshooter(context.Source)` | `来源满足神射手` | `honour / Sharpshooter_AllIn / Boosts#2` |
+| `SizeEqualOrGreater(Size.Large)` | `目标体型为大型、巨型或超巨型` | `honour / Target_MAG_WeaponAction_GiantSubjugation / SpellSuccess#1` |
+| `SpellAttackCheck()` | `满足法术威力判定` | `honour / MAG_Arcanist_Gloves_Passive / Boosts#2` |
 | `SpellDamageTypeIs(DamageType.Acid)` | `法术伤害类型为强酸` | `honour / MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_ACID / Boosts#1` |
 | `SpellDamageTypeIs(DamageType.Cold)` | `法术伤害类型为寒冷` | `honour / MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_COLD / Boosts#1` |
 | `SpellDamageTypeIs(DamageType.Fire)` | `法术伤害类型为火焰` | `honour / MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE / Boosts#1` |
@@ -374,15 +374,15 @@
 | `SpellId('Projectile_ArcaneShot_ShadowArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为 Projectile_ArcaneShot_ShadowArrow 且 非（已造成总伤害 > 0）` | `honour / ArcaneShot / Boosts#1` |
 | `SpellId('Projectile_EldritchBlast') and IsCharismaModifierPositive()` | `技能 ID 为 Projectile_EldritchBlast 且 来源的魅力调整值 > 0` | `honour / AgonizingBlast / Boosts#0` |
 | `Summon() or Tagged('UNDEAD') or HasStatus('SG_Polymorph') or Tagged('CONSTRUCT') or Tagged('CREATURE_SPORE_SERVANT') or IsImmuneToStatus('KNOCKED_OUT')` | `召唤物判定（Summon） 或 具有标签 不死生物 或 具有状态 SG_Polymorph 或 具有标签 构装生物 或 具有标签 CREATURE_SPORE_SERVANT 或 免疫状态 KNOCKED_OUT` | `honour / Target_HinderingSmash / SpellSuccess#2` |
-| `Tagged('DWARF', context.Source) and HasStatus('MAG_DWARVEN_THROWER_TECHNICAL', context.HitDescription.ThrownObject) and SizeEqualOrGreater(Size.Large)` | `来源具有标签 矮人 且 投掷物具有状态 MAG_DWARVEN_THROWER_TECHNICAL 且 目标体型为大型及以上（不含 None）` | `honour / Throw_Throw / SpellSuccess#8` |
-| `Tagged('DWARF', context.Source) and HasStatus('MAG_DWARVEN_THROWER_TECHNICAL', context.HitDescription.ThrownObject) and not SizeEqualOrGreater(Size.Large)` | `来源具有标签 矮人 且 投掷物具有状态 MAG_DWARVEN_THROWER_TECHNICAL 且 非（目标体型为大型及以上（不含 None））` | `honour / Throw_Throw / SpellSuccess#7` |
+| `Tagged('DWARF', context.Source) and HasStatus('MAG_DWARVEN_THROWER_TECHNICAL', context.HitDescription.ThrownObject) and SizeEqualOrGreater(Size.Large)` | `来源具有标签 矮人 且 投掷物具有状态 MAG_DWARVEN_THROWER_TECHNICAL 且 目标体型为大型、巨型或超巨型` | `honour / Throw_Throw / SpellSuccess#8` |
+| `Tagged('DWARF', context.Source) and HasStatus('MAG_DWARVEN_THROWER_TECHNICAL', context.HitDescription.ThrownObject) and not SizeEqualOrGreater(Size.Large)` | `来源具有标签 矮人 且 投掷物具有状态 MAG_DWARVEN_THROWER_TECHNICAL 且 目标体型为无、微型、小型或中型` | `honour / Throw_Throw / SpellSuccess#7` |
 | `Tagged('FIEND') or Tagged('UNDEAD')` | `具有标签 邪魔 或 具有标签 不死生物` | `honour / Target_MAG_WeaponAction_UndyingSubjugation / SpellSuccess#1` |
 | `Tagged('FIEND')` | `具有标签 邪魔` | `honour / Target_Smite_Divine / SpellSuccess#3` |
 | `Tagged('MONSTROSITY', context.Target)` | `目标具有标签 怪兽` | `honour / MAG_MonsterSlayer_Passive / Boosts#0` |
 | `Tagged('UNDEAD')` | `具有标签 不死生物` | `honour / Target_Smite_Divine / SpellSuccess#4` |
-| `TargetSizeEqualOrSmaller(Size.Small) or Tagged('PLANT',context.Target) or Tagged('MYCONID',context.Target)` | `目标体型为小型及以下（不含 None） 或 目标具有标签 植物 或 目标具有标签 蕈人` | `honour / UND_DuergarRaft_PestKillerAxe / DefaultBoosts#1` |
+| `TargetSizeEqualOrSmaller(Size.Small) or Tagged('PLANT',context.Target) or Tagged('MYCONID',context.Target)` | `目标体型为微型或小型 或 目标具有标签 植物 或 目标具有标签 蕈人` | `honour / UND_DuergarRaft_PestKillerAxe / DefaultBoosts#1` |
 | `UndeadOrFiend(context.Target)` | `目标是（不死生物 或 邪魔）` | `honour / Interrupt_Smite_Divine / Properties#1` |
-| `not HasObscuredState(ObscuredState.Clear)` | `非（遮蔽状态为 Clear）` | `honour / MAG_SHA_SharBlessing_Spear_Passive / Boosts#0` |
+| `not HasObscuredState(ObscuredState.Clear)` | `非（目标遮蔽状态为无遮挡）` | `honour / MAG_SHA_SharBlessing_Spear_Passive / Boosts#0` |
 | `not HasStatus('SHIELD_MASTER') or not HasActionResource('ReactionActionPoint', 1, 0, false)` | `非（具有状态 SHIELD_MASTER） 或 非（目标能支付 1 点反应资源（等级 0，按点数计，计入资源消耗修正））` | `honour / Projectile_HailOfThorns / SpellSuccess#1` |
 | `not SavingThrow(Ability.Dexterity, 13, false, false, context.Source)` | `非（来源的敏捷豁免成功（DC = 13，本次调用未指定优势或劣势））` | `honour / MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive / StatsFunctors#0` |
 | `not SavingThrow(Ability.Dexterity, SourceSpellDC())` | `非（敏捷豁免成功（DC = 来源法术 DC））` | `honour / Projectile_IceKnife / SpellSuccess#1` |

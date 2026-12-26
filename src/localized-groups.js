@@ -21,7 +21,7 @@ export const damageTypes = {
   Radiant: "光耀",
   Slashing: "挥砍",
   Thunder: "雷鸣",
-  MainMeleeWeaponDamageType: "近战主手武器类型的",
+  MainMeleeWeaponDamageType: "近战主手类型的",
   MainRangedWeaponDamageType: "远程主手武器类型的",
   MainWeaponDamageType: "主手武器类型的",
 };
@@ -32,7 +32,7 @@ const modifiers = {
   ConstitutionModifier: "体质调整值",
   StrengthModifier: "力量调整值",
   ProficiencyBonus: "熟练加值",
-  MainMeleeWeapon: "近战主手武器伤害",
+  MainMeleeWeapon: "近战主手伤害",
   MainRangedWeapon: "远程主手武器伤害",
 };
 function describeAmount(value) {

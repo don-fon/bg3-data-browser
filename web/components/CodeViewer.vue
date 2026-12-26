@@ -62,8 +62,8 @@ function formatLink(
   });
   function amount(groups: Map<string, Group>) {
     return Array.from(groups.values(), ({ value, types }) => {
-      if (types.has("随近战主手武器") && types.has("随远程主手武器")) {
-        types.delete("随近战主手武器");
+      if (types.has("随近战主手") && types.has("随远程主手武器")) {
+        types.delete("随近战主手");
         types.delete("随远程主手武器");
         types.add("随主手武器");
       }

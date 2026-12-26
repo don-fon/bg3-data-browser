@@ -82,7 +82,7 @@ for (const mode of ["honour", "standard"])
     assert.deepEqual(labels("Throw_Throw", "Dwarven_Thrower"), [["1d8", "钝击"], ["2d8", "钝击"]]);
     assert.deepEqual(labels("Interrupt_SneakAttack", "ForcefulSneak"), [["1d4", "力场"]]);
     assert.deepEqual(labels("Interrupt_SneakAttack", "Sneak_Attack"), [
-      ["1d6–6d6", "随近战主手武器"], ["1d6–6d6", "随远程主手武器"],
+      ["1d6–6d6", "随近战主手"], ["1d6–6d6", "随远程主手武器"],
     ]);
     const formulas = new Map();
     for (const { groups } of getGraph(mode === "honour").nodes.values())

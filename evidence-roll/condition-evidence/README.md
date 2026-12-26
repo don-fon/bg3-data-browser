@@ -24,6 +24,15 @@ WieldingWeapon 的参数表在 0553F9C0。第二个参数 offHand 选择副手�
 
 HasAnyStatus 参数见客户端 055F9690 和服务器 05775500。服务器四参路径 02AC36A5 至 02AC36CB 传入三个列表和目标，未指定来源，ignoreDeletingStatuses 默认为真。03005B9A 至 03005C94 的第一列表检查任意命中，第二列表在 03005E68 至 03005E81 要求全部命中，第三列表在 03005F6F 至 03005F86 要求全部未命中。空列表不增加约束。两条实际调用的目标都是攻击武器，第一条把两种绑定状态放在第三列表，第二条放在第一列表。不能将“均无”译为“没有同时具有两者”。
 
+## 枚举集合
+
+核对本地 BG3 Script Extender GameDefinitions/Enumerations 中 Stats.inl 的 StatsSize、SpellAttackType、SpellSchoolId、DamageType 和 Engine.inl 的 ObscuredState。学派同时核对 Shared.pak 的 Public/Shared/Stats/Generated/Structure/Base/ValueLists.txt。完整顺序见 [condition-enums.js](../../packages/damage/condition-enums.js)。判断依据如下。
+
+- Size 是 StatsSize 的 None、Tiny、Small、Medium、Large、Huge、Gargantuan，不套用从 Tiny 开始的 ObjectSize。见 [helpers.txt](helpers.txt) 第 31–43 行。三种比较均先排除 None，逻辑否定在比较之后执行，所以矮人投手的否定分支包括 None。
+- HitDescription.AttackType 由第 174–197、211–266、504–506 行与 [helpers-dev.txt](helpers-dev.txt) 第 277–280 行确定。全集包含 None、DirectHit 和八种攻击。IsAttack 只匹配后八种。AttackDescription、攻击掷骰、IsSpell、SpellAttackCheck 分开处理。法术学派使用第 596–598 行的 HitDescription.SpellSchool。
+- SpellDamageTypeIs 的 010DD8D8 → 01163490 在 011635C1 比较法术记录的单个伤害类型，查找失败可从 01163549 返回假。HasObscuredState 的服务器路径 02AC7950 → 03007A70 在 03007EDB 比较单个遮蔽状态，03007E7F 还处理缺少对象或位置的路径，客户端见 01BA89AF、01BA8A0D。两者的正向相等判断可合并，否定保留“非”，避免把查找失败解释成某个枚举值。
+- 造成过某种属性的伤害、标签、武器属性、状态和伤害标记都可能同时有多项。豁免的属性、装备槽位是函数输入，不能当成同一个字段的值。均不套用单值集合运算。独立的掷骰、目标要求等字段仍仅做清单统计。
+
 ## 覆盖范围
 
 [清单](../../docs/damage-conditions.md)按当前两套规则的图谱证据收集 IF。完整原始程序仍由本机游戏提供。这里只核对条件函数和分支，未实测战斗结果。

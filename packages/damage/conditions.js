@@ -1,3 +1,5 @@
+import { foldEnums, enumText } from "./condition-enums.js";
+
 // Read expressions as data. Unsupported syntax must never produce a partial predicate.
 export function parseCondition(source) {
   const lex =
@@ -77,33 +79,31 @@ export function parseCondition(source) {
   return root;
 }
 
+// These skills already describe the equipment requirements in their tooltips.
+const sourceRequirements = new Map([
+  ["FightingStyle_Dueling", "对决"],
+  ["GreatWeaponMaster", "巨武器大师"],
+  ["Sharpshooter", "神射手"],
+]);
+
 const noArgs = new Map(
   Object.entries({
-    HadTurnInCombat: "目标在本场战斗中已有过回合",
-    IsAttack: "是攻击",
-    IsWeaponAttack: "是武器攻击",
-    IsUnarmedAttack: "是徒手攻击",
-    IsRangedAttack: "是远程攻击",
-    IsMeleeAttack: "是近战攻击",
-    IsMeleeWeaponAttack: "是近战武器攻击",
-    IsRangedWeaponAttack: "是远程武器攻击",
-    IsMeleeUnarmedAttack: "是近战徒手攻击",
-    IsRangedUnarmedAttack: "是远程徒手攻击",
+    HadTurnInCombat: "目标有过回合",
     IsSpell: "是法术",
     IsCantrip: "是戏法",
-    IsCritical: "重击命中",
+    IsCritical: "是重击",
     IsMiss: "具有（Miss 或 Dodge）标记",
     IsCriticalMiss: "满足 IsCriticalMiss 判定",
     IsCharismaModifierPositive: "来源的魅力调整值 > 0",
     HasAdvantage: "具有优势",
     HasDisadvantage: "具有劣势",
-    SpellAttackCheck: "SpellRoll 含 Attack 且有 Spell 标记",
+    SpellAttackCheck: "满足法术威力判定",
     Self: "来源有效且与目标相同",
     Combat: "战斗中（Combat）",
     Enemy: "敌对（Enemy）",
     Summon: "召唤物判定（Summon）",
-    HasHexStatus: "满足 Hex 状态判定",
-    IsClericCantrip: "满足 IsClericCantrip 判定",
+    HasHexStatus: "目标受到来源的脆弱诅咒",
+    IsClericCantrip: "法术为圣火术、亡者丧钟或肌腱爆裂",
   }),
 );
 const known = new Map(
@@ -170,15 +170,8 @@ function predicate(n) {
     const type = types.get(name.match(/^IsDamageType(\w+)$/)?.[1]);
     if (type) return type + "伤害量 > 0";
   }
-  if (count === 1 && a === "context.Source") {
-    // WieldingWeapon(flag, offHand, false, entity) checks the active set.
-    if (name === "FightingStyle_Dueling")
-      return "来源当前武器组满足以下任一项：（主手为近战武器，非两用且非双手，副手无近战武器且无 Ammunition 武器）或（主手为两用近战武器且装备盾牌）";
-    if (name === "GreatWeaponMaster")
-      return "来源熟练使用攻击武器，且（该武器为双手近战武器，或该武器为两用武器且来源当前副手无近战武器、无 Ammunition 武器并且未装备盾牌）";
-    if (name === "Sharpshooter")
-      return "来源当前主手武器有 Ammunition 属性，且为远程武器攻击，且来源熟练使用攻击武器";
-  }
+  if (count === 1 && a === "context.Source" && sourceRequirements.has(name))
+    return "来源满足" + sourceRequirements.get(name);
   if (name === "HasAnyStatus") return statusLists(args, entity(args[3]?.raw));
   if (
     name === "HasActionResource" &&
@@ -232,10 +225,6 @@ function predicate(n) {
   if (count === 1) {
     if (name === "ReverberationBlastRequirement" && entity(a))
       return entity(a) + "的 MAG_THUNDER_REVERBERATION 持续值 ≥ 5";
-    if (name === "SizeEqualOrGreater" && a === "Size.Large")
-      return "目标体型为大型及以上（不含 None）";
-    if (name === "TargetSizeEqualOrSmaller" && a === "Size.Small")
-      return "目标体型为小型及以下（不含 None）";
     if (name === "UndeadOrFiend" && entity(a))
       return entity(a) + "是（不死生物 或 邪魔）";
     if (name === "SpellId" && id) return "技能 ID 为 " + id;
@@ -250,21 +239,12 @@ function predicate(n) {
     if (name === "IsImmuneToStatus" && id) return "免疫状态 " + id;
     if (name === "HasDamageEffectFlag" && a === "DamageFlags.Hit")
       return "具有 DamageFlags.Hit 标记";
-    if (name === "IsAttackType" && /^AttackType\.\w+$/.test(a))
-      return "攻击类型为 " + a;
-    if (name === "IsSpellSchool" && a === "SpellSchool.Evocation")
-      return "法术学派为塑能";
-    if (name === "HasObscuredState" && a === "ObscuredState.Clear")
-      return "遮蔽状态为 Clear";
     const type = types.get(a.match(/^DamageType\.(\w+)$/)?.[1]);
     if (type && name === "HasDamageDoneForType") return type + "伤害量 > 0";
-    if (type && name === "SpellDamageTypeIs") return "法术伤害类型为" + type;
   }
   if (count === 2 && entity(b)) {
     if (name === "HasWeaponProperty" && a === "WeaponProperties.Thrown")
       return entity(b) + "具有投掷属性";
-    if (name === "HasObscuredState" && a === "ObscuredState.Clear")
-      return entity(b) + "的遮蔽状态为 Clear";
     if (name === "HasPassive" && id) return entity(b) + "具有被动 " + id;
     if (number && name === "HasHPPercentageEqualOrLessThan")
       return entity(b) + "生命值百分比 ≤ " + a + "%";
@@ -302,7 +282,7 @@ function predicate(n) {
 
 export function translateCondition(root, fallback = () => {}) {
   function render(n, nested = false) {
-    if (n.kind === "group") return render(n.args[0], nested);
+    if (n.kind === "enum") return enumText(n);
     if (n.kind === "and" || n.kind === "or") {
       const value = n.args
         .map((child) => render(child, true))
@@ -315,7 +295,7 @@ export function translateCondition(root, fallback = () => {}) {
     fallback(n);
     return n.raw;
   }
-  return render(root);
+  return render(foldEnums(root));
 }
 
 // Scan balanced delimiters before parsing. A second guard or an unfamiliar

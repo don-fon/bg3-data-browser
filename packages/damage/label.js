@@ -3,7 +3,7 @@ import { damageTypes } from "../../src/localized-groups.js";
 import { levelMaps } from "../../src/stats.js";
 
 const terms = {
-  MainMeleeWeapon: "近战主手武器",
+  MainMeleeWeapon: "近战主手",
   MainRangedWeapon: "远程主手武器",
   OffhandMeleeWeapon: "近战副手武器",
   OffhandRangedWeapon: "远程副手武器",
@@ -61,7 +61,7 @@ export function damageLabel(part) {
   if (self || ["SWAP", "OBSERVER_SOURCE"].includes(args[0])) args.shift();
   const [raw, type] = args;
   const weapon = type?.endsWith("DamageType") && terms[type.slice(0, -10)];
-  const value = amount(raw).replace(/(投掷|主手|副手)武器/g, "$1武器伤害");
+  const value = amount(raw).replace(/近战主手|(?:投掷|主手|副手)武器/g, "$&伤害");
   const attribute = weapon
     ? value.includes(weapon)
       ? "随武器"

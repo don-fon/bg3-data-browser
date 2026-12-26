@@ -1,0 +1,5 @@
+Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditionsDev.khn 1821d84b2b6d91dca9747a7870fd1ad4e0ee4f607c7284901375afb976d75eab
+ 277 function IsRangedUnarmedAttack()
+ 278     result = context.HitDescription.AttackType == AttackType.RangedUnarmedAttack
+ 279     return ConditionResult(result)
+ 280 end

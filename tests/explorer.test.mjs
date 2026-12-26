@@ -165,7 +165,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(clauses, /HUNTERS_MARK|ELEMENTAL_CLEAVER/);
       assert.deepEqual(await snippet.locator("code strong").allTextContents(), [marker, marker]);
       assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
-        ["非（目标体型为大型及以上（不含 None））", "目标体型为大型及以上（不含 None）"]
+        ["目标体型为无、微型、小型或中型", "目标体型为大型、巨型或超巨型"]
           .map(size => "来源具有标签 矮人 且 投掷物具有状态 " + marker + " 且 " + size));
       assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
       assert.equal(await links.first().getAttribute("href"), await links.last().getAttribute("href"));
