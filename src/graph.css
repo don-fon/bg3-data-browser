@@ -413,6 +413,7 @@ p:has(.type[data-type="weaponThrow"]) {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+#entry-notes { margin-top: 14px; }
 #entry-chinese {
   display: grid;
   gap: 6px;

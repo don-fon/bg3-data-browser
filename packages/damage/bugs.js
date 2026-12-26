@@ -37,6 +37,18 @@ export const bugs = [
     graph: [],
     text: "没有强力戏法时，目标豁免成功后会漏掉袭击标记。实测卡尔豁免恶毒嘲笑后未开战，豁免亡者丧钟后触发了袭击反应。",
   },
+  {
+    id: "BG3-006",
+    stats: ["Target_HeatMetal_4"],
+    graph: ["batch:Target_HeatMetal_Reapply"],
+    text: "四环灼热金属标注 4d8 火焰，实测首次仅掷 2d8，后续叠加伤害正常掷 4d8。",
+  },
+  {
+    id: "BG3-007",
+    stats: ["Target_HeatMetal_Reapply_5", "Target_HeatMetal_Reapply_6"],
+    graph: ["batch:Target_HeatMetal_Reapply"],
+    text: "五环、六环的叠加伤害面板均显示 3d8，实测分别掷 5d8、6d8。",
+  },
 ];
 
 export function bugNotes(id, source = "stats") {

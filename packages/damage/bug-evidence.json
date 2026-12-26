@@ -1,4 +1,60 @@
 {
+  "heat3": {
+    "id": "Target_HeatMetal_3",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_3",
+    "code": "IF(IsMetalItem()):ApplyStatus(HEAT_METAL_3,100,10);IF(not IsMetalItem() and HasMetalWeapon(context.Target, true)):ApplyEquipmentStatus(MainHand,HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and HasMetalWeapon(context.Target, false)):ApplyEquipmentStatus(OffHand,HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor() and Player()):ApplyEquipmentStatus(Breast,HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor() and not Player()):ApplyStatus(HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor() and not Player()):ApplyStatus(HEAT_METAL_DISADVANTAGE,100,10);IF(IsMetalCharacter()):ApplyStatus(HEAT_METAL_3,100,10);IF(IsMetalCharacter()):ApplyStatus(HEAT_METAL_DISADVANTAGE,100,10);IF(Character()):DealDamage(3d8,Fire);ApplyStatus(SELF,HEAT_METAL_TECHNICAL_3,100,10)"
+  },
+  "heat4tip": {
+    "id": "Target_HeatMetal_4",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_4",
+    "code": "DealDamage(4d8,Fire)"
+  },
+  "heat4": {
+    "id": "Target_HeatMetal_4",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_4",
+    "code": "IF(IsMetalItem()):ApplyStatus(HEAT_METAL_4,100,10);IF(not IsMetalItem() and HasMetalWeapon(context.Target, true)):ApplyEquipmentStatus(MainHand,HEAT_METAL_4,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and HasMetalWeapon(context.Target, false)):ApplyEquipmentStatus(OffHand,HEAT_METAL_4,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor()):ApplyEquipmentStatus(Breast,HEAT_METAL_4,100,10);IF(IsMetalCharacter()):ApplyStatus(HEAT_METAL_4,100,10);IF(Character()):DealDamage(2d8,Fire);ApplyStatus(SELF,HEAT_METAL_TECHNICAL_4,100,10)"
+  },
+  "repeat4": {
+    "id": "Target_HeatMetal_Reapply_4",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_4",
+    "code": "DealDamage(4d8,Fire)"
+  },
+  "repeat5tip": {
+    "id": "Target_HeatMetal_Reapply_5",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_5",
+    "code": "DealDamage(3d8,Fire)"
+  },
+  "repeat5": {
+    "id": "Target_HeatMetal_Reapply_5",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_5",
+    "code": "DealDamage(5d8,Fire)"
+  },
+  "repeat6tip": {
+    "id": "Target_HeatMetal_Reapply_6",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_6",
+    "code": "DealDamage(3d8,Fire)"
+  },
+  "repeat6": {
+    "id": "Target_HeatMetal_Reapply_6",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_6",
+    "code": "DealDamage(6d8,Fire)"
+  },
   "club": {
     "id": "TWN_RatCatcher",
     "key": "WeaponFunctors",

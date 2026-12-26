@@ -157,6 +157,7 @@ watch(
       </a>
     </div>
   </section>
+  <slot name="notes" />
   <p v-if="error" role="alert">{{ error }}</p>
   <template v-else-if="result">
     <p v-if="result.missing">缺少继承定义 {{ result.missing }}</p>

@@ -24,10 +24,31 @@ test("each definition exposes only its own variants and direct grants", async ()
           .locator(".hero code")
           .filter({ hasText: new RegExp("^" + id + "$") })
           .waitFor();
+      for (const [id, base] of [
+        ["Target_HeatMetal_Reapply", 2],
+        ["Target_CallLightning_LightningBolt", 3],
+        ["Target_Moonbeam_Move", 2],
+      ]) {
+        await open(id);
+        await selected(id);
+        const tabs = page.locator('.variants [aria-label="环位"] button');
+        await tabs.first().waitFor();
+        assert.deepEqual(await tabs.allTextContents(), Array.from({length: 7-base}, (_, i) => (base+i)+"环"));
+        assert.equal(await page.locator('.variants [aria-label="施放方式"]').count(), 0);
+        await tabs.last().click();
+        await selected(id + "_6");
+        await tabs.first().click();
+        await selected(id);
+      }
       for (const [id, expected] of [
         ["Target_Multiattack_Elemental_Earth", ["BG3-003", "BG3-004"]],
         ["Target_DirtyTrick_Vicious", ["BG3-005"]],
         ["Target_Slam_Slayer", []],
+        ["Target_HeatMetal_3", []],
+        ["Target_HeatMetal_4", ["BG3-006"]],
+        ["Target_HeatMetal_Reapply_4", []],
+        ["Target_HeatMetal_Reapply_5", ["BG3-007"]],
+        ["Target_HeatMetal_Reapply_6", ["BG3-007"]],
       ]) {
         await open(id);
         await selected(id);
@@ -36,6 +57,10 @@ test("each definition exposes only its own variants and direct grants", async ()
           expected,
         );
         assert.deepEqual(await page.locator(".entry-note-label").allTextContents(), expected.map(() => "Bug"));
+        if (expected.includes("BG3-007"))
+          assert.match(await page.locator(".entry-note").innerText(), /均显示 3d8，实测分别掷 5d8、6d8/);
+        if (expected.length)
+          await page.locator(".description + .entry-notes + .code-card").waitFor();
         for (const proof of await page.locator(".bug-proof").all()) {
           await proof.locator("summary").click();
           assert.ok(await proof.locator("pre").first().isVisible());

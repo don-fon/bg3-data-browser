@@ -31,6 +31,14 @@ function field(id, key, honour = false) {
 const earth = "Target_Multiattack_Elemental_Earth";
 const sword = "MAG_TheCrimson_Shortsword";
 const fields = {
+  heat3: field("Target_HeatMetal_3", "SpellProperties"),
+  heat4tip: field("Target_HeatMetal_4", "TooltipDamageList"),
+  heat4: field("Target_HeatMetal_4", "SpellProperties"),
+  repeat4: field("Target_HeatMetal_Reapply_4", "SpellProperties"),
+  repeat5tip: field("Target_HeatMetal_Reapply_5", "TooltipDamageList"),
+  repeat5: field("Target_HeatMetal_Reapply_5", "SpellProperties"),
+  repeat6tip: field("Target_HeatMetal_Reapply_6", "TooltipDamageList"),
+  repeat6: field("Target_HeatMetal_Reapply_6", "SpellProperties"),
   club: field("TWN_RatCatcher", "WeaponFunctors"),
   rats: field("TWN_RatCatcher_Passive", "Boosts"),
   normal: field(sword,"DefaultBoosts"),

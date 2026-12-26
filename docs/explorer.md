@@ -247,3 +247,9 @@ RootTemplate 表格按字段名统一安排属性和子节点，同名节点保�
 3. packages/stats/store.js 负责有效字段和继承，packages/references/index.js 提供正反向引用，packages/damage/rules.js 维护图谱规则。原 src 入口保留转发，供分析脚本使用。
 4. packages/entities/export.mjs 生成规则索引、图谱映射及按 120 个 ID 划分的代码脚本。浏览器按需加载条目与父定义所在分块。图谱沿用原有渲染和布局，查询页使用 Vue、TypeScript 和 Vite。共享图标定位及链接在 web/shared/display.ts。
 5. npm run typecheck 和 npm test 检查类型、两套规则、离线导航、隐藏内容、物品切换与移动端宽度。测试不启动游戏。
+
+### 不再消耗法术位的升环动作
+
+同一技能组中，若后续技能及其 RootSpellID 指向的基础技能均无施法位费用，且基础 Level 有效、升环 PowerLevel 更高，则按 Level 和 PowerLevel 展示同一行环位。ConcentrationSpellID 只指向基础条目时不再将其单独划为再次施放分支。此处环位代表原法术的施放环位，不表示再次消耗法术位。无基础 Level 的法术位恢复类动作不套用此规则。
+
+两套规则均检查 Target_HeatMetal_Reapply（二至六环）、Target_CallLightning_LightningBolt（三至六环）和 Target_Moonbeam_Move（二至六环）。后续动作与首次施法保持各自独立的词条。

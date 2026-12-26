@@ -53,6 +53,19 @@
 
 Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加标记的分支。实测差异支持脚本分析，但两次使用的是不同技能，未直接读取犯罪登记，也未实测四个继承变体。不能将未开战等同于未登记犯罪。
 
+## BG3-006 · 四环灼热金属首次伤害只有 2d8
+
+- 范围　两套规则的 `Target_HeatMetal_4.TooltipDamageList` 写 4d8，`SpellProperties` 却执行 `IF(Character()):DealDamage(2d8,Fire)`。四环叠加由 `Target_HeatMetal_Reapply_4` 单独执行 4d8。
+- 玩家实测　[首次](../evidence-roll/heat-metal/initial.png)掷 2d8 得 16，[叠加](../evidence-roll/heat-metal/reapply.png)掷 4d8 得 15。魔法板甲各减 1，最终为 15 和 14。玩家另确认三环首次正常掷 3d8。
+- 复查　二至六环首次只有四环的骰数与环位不符。MagmaMephit 的首次及叠加变体均为 2d8。
+
+## BG3-007 · 五、六环灼热金属叠加伤害提示字段与执行值不符
+
+- 范围　荣誉和非荣誉。仅涉及 `Target_HeatMetal_Reapply_5` 与 `Target_HeatMetal_Reapply_6`。
+- 证据　两者的 `TooltipDamageList` 均为 3d8，`SpellProperties` 分别使用 5d8、6d8。
+- 五环实测　[技能面板](../evidence-roll/heat-metal/reapply5-tooltip.png)显示 3d8 火焰（3～24），[战斗日志](../evidence-roll/heat-metal/reapply5-roll.png)显示 5d8 掷出 26，魔法板甲减免 1 后造成 25 点火焰伤害。
+- 六环实测　玩家确认叠加伤害面板显示 3d8，实际掷 6d8 火焰伤害。此项为玩家文字反馈，未附截图。
+
 ## 待验证与已排除
 
 - 待验证　`Target_Slam_Slayer`、`Target_Slam_Slayer_10`、`Slayer_Critical` 也检查具体的 PRONE。需要分别验证疾病与必定重击，暂不标 Bug。
@@ -60,7 +73,7 @@ Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加�
 
 ## 标注维护
 
-两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，点击「代码证据」查看 PAK 路径、有效字段原文或剧情脚本，截图和模拟边界保留在本文。代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
+代码查询页和联动图浮窗都将 Bug 标注放在描述与代码之间。两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，点击「代码证据」查看 PAK 路径、有效字段原文或剧情脚本，截图和模拟边界保留在本文。代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
 
 [两页共用的证据展示](../packages/damage/bug-view.js)将 Bug 与关联说明分开。亡者丧钟标为对照，SAVED_AGAINST_HOSTILE_SPELL 展示剧情脚本，弱肉强食说明仅关联猩红诡计。恶毒嘲笑变体引用原始定义，实测对象为基础戏法。
 

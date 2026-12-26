@@ -155,6 +155,22 @@ export function groupVariants(rows, idx, report = [], classes = {}) {
       members.filter(x => x.t === "状态").map(x => [x.id, sourceLevels(x.id)]),
     );
     const hasRank = [...statusSlots.values()].some(levels => levels.length === 1);
+    // Follow-up casts consume an action, not another spell slot. Use the
+    // explicit upcast family, never the suffix of an individual Stats ID.
+    const ranks = new Map();
+    const memberIds = new Set(members.map(r => r.id));
+    for (const row of members) {
+      if (row.t !== "技能") continue;
+      const e = idx.get(row.id);
+      if (!memberIds.has(e.RootSpellID) || slot(e)) continue;
+      const base = idx.get(e.RootSpellID);
+      const level = Number(base.Level);
+      const power = Number(e.PowerLevel);
+      if (level >= 1 && power > level && power <= 6 && !slot(base)) {
+        ranks.set(base.id, level);
+        ranks.set(row.id, power);
+      }
+    }
     const variants = members
       .map((r) => {
         const e = idx.get(r.id);
@@ -181,7 +197,7 @@ export function groupVariants(rows, idx, report = [], classes = {}) {
           statusSlots.has(base) &&
           slots.some(n => n !== rank && statusSlots.has(base + "_" + n));
         const level =
-          slot(e) ||
+          slot(e) || ranks.get(r.id) ||
           (ranked ? rank : slots[0]) ||
           (hasConcentration || reactionEffect || r.t === "被动"
             ? sourceLevel(r.id)
@@ -191,7 +207,7 @@ export function groupVariants(rows, idx, report = [], classes = {}) {
             ? slots.join("、") + "环"
             : level ? level + "环" : "";
         const parts = [];
-        if (hasConcentration && !slot(e)) parts.push("再次施放");
+        if (hasConcentration && !slot(e) && !ranks.has(r.id)) parts.push("再次施放");
         else if (reactionEffect && reactions) parts.push("反应效果");
         else if (r.container) parts.push("技能组");
         else if (/_Unlock(?:_\d+)?$/.test(r.id)) parts.push("反应解锁");

@@ -370,19 +370,21 @@ const parents = computed(() =>
               @select="openEntry($event)"
             />
           </section>
-          <div
-            :key="'notes-' + mode + active.id"
-            v-bug-notes="active.statsId || active.id"
-            role="note"
-            class="entry-notes"
-            aria-label="词条说明"
-          />
           <CodeViewer
             :entry="active"
             :index="index"
             :mode="mode"
             @select="go($event)"
           >
+            <template #notes>
+              <div
+                :key="'notes-' + mode + active.id"
+                v-bug-notes="active.statsId || active.id"
+                role="note"
+                class="entry-notes"
+                aria-label="词条说明"
+              />
+            </template>
             <ItemSkills
               v-if="itemSkills.length"
               :key="mode + active.id"
