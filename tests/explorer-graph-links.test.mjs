@@ -4,10 +4,24 @@ import { readFileSync } from "node:fs";
 import details from "../src/entry-details.json" with { type: "json" };
 import { nodeNames } from "../packages/damage/node-names.js";
 import { getGraph } from "../src/rules.js";
-import { matchesFormula, damageContext, classifyDamage } from "../packages/damage/match.js";
+import { classifyLink, matchesFormula, damageContext, classifyDamage } from "../packages/damage/match.js";
 import { stats } from "../evidence-roll/local-stats.mjs";
 import { isDamageClause } from "../packages/references/index.js";
 import { entryId } from "../packages/stats/store.js";
+
+test("position-only damage is not linkable, even with guards and cast wrappers", () => {
+  for (const part of [
+    "GROUND:DealDamage(1,Bludgeoning)",
+    "CastOffhand[GROUND:DealDamage(OffhandMeleeWeapon)]",
+    "Cast2[AI_IGNORE:GROUND:IF(Character() and IsAttack()):DealDamage(1,Fire)]",
+    "GROUND:IF(HasStatus('BURNING')):DealDamage(2,Fire)",
+  ]) assert.equal(classifyLink("SpellProperties", part), null, part);
+  for (const part of [
+    "TARGET:GROUND:DealDamage(1,Fire)",
+    "GROUND:TARGET:IF(Character()):DealDamage(1,Fire)",
+    "IF(HasStatus('GROUND')):DealDamage(1,Fire)",
+  ]) assert.ok(classifyLink("SpellProperties", part)?.node, part);
+});
 
 test("graph formula checks distinguish functors, weapon bases and positional flags", () => {
   assert.equal(
@@ -225,6 +239,14 @@ for (const mode of ["honour", "standard"])
     const proven = new Set();
     let total = 0;
     for (const row of rows) {
+      for (const link of [...(row[9] || []), ...(row[25] || [])]) {
+        for (const ref of link[2]) {
+          const [field, i] = ref.split("#");
+          const entry = stats.get(row[0], { honour: mode === "honour" });
+          const part = entry.raw(field).split(";")[i];
+          assert.doesNotMatch(part, /(?:^|\[|AI_IGNORE:)\s*GROUND:\s*(?:IF\(|DealDamage\()/, row[0]+" "+ref);
+        }
+      }
       const covered = new Set((row[9] || []).flatMap(link => link[2]));
       for (const [key, , refs, destination, labels] of row[25] || []) {
         const entry = stats.get(row[0], { honour: mode === "honour" });
@@ -241,7 +263,7 @@ for (const mode of ["honour", "standard"])
       }
       total += covered.size;
     }
-    assert.equal(total, mode === "honour" ? 4872 : 4779);
+    assert.equal(total, mode === "honour" ? 4122 : 4035);
     for (const row of rows)
       for (const [k, , parts, destination] of row[9] || []) {
         const id = row[0];

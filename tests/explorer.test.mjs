@@ -150,11 +150,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Target_Dip");
       await currentCard.waitFor();
       assert.match(await currentCard.innerText(), /GROUND:DealDamage/);
-      assert.ok(await currentCard.locator(".hit").count());
-      assert.match(await allLinks.first().innerText(), /一等伤害段/);
+      assert.equal(await allLinks.count(), 0);
       await open("Target_HeatMetal");
       await selected("Target_HeatMetal");
-      const heat = allLinks.filter({hasText:"Character()"}).first();
+      const heat = allLinks.filter({hasText:"是角色"}).first();
       await heat.waitFor();
       const target = await browser.newPage();
       await target.goto(new URL(await heat.getAttribute("href"), page.url()).href);
@@ -193,7 +192,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Target_Smite_Divine");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
-        [...(mode === "standard" ? ["GROUND"] : []), "非（具有标签 邪魔） 且 非（具有标签 不死生物）", "具有标签 邪魔", "具有标签 不死生物"]);
+        ["非（具有标签 邪魔） 且 非（具有标签 不死生物）", "具有标签 邪魔", "具有标签 不死生物"]);
       await open("DIPPED_FIRE");
       await selected("DIPPED_FIRE");
       await currentCard.waitFor();
@@ -255,6 +254,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       for (const id of ["HUNTERS_MARK", "ELEMENTAL_CLEAVER_ACID", marker])
         await cites.locator('[title="' + id + '"]').waitFor();
       assert.equal(await links.count(), 9);
+      assert.equal(await links.locator(".damage-condition").filter({hasText:"HUNTERS_MARK"}).innerText(),
+        "投掷物具有投掷属性 且 目标具有来自来源的<HUNTERS_MARK>状态");
       assert.equal(await links.locator(".damage-condition").filter({ hasText: /ELEMENTAL_CLEAVER_/ }).count(), 5);
       assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
       assert.deepEqual(
@@ -262,7 +263,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["1d8 钝击", "2d8 钝击"],
       );
       const hits = (await currentCard.locator(".hit").allTextContents()).join(";");
-      assert.match(hits, /GROUND:/);
+      assert.doesNotMatch(hits, /GROUND:/);
       assert.match(hits, /MAG_PROJECTILE_SHOES_TECHNICAL/);
       assert.ok(await allLinks.count() > await links.count());
       await cites.locator('[title="' + marker + '"]').click();

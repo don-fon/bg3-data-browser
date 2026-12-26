@@ -176,6 +176,24 @@ export function classifyDamage(field, part, entry, origins) {
   return route("full", "DealDamage(n)");
 }
 
+// Only suppress position-only clauses in explorer links. Keep raw classification
+// available for the full syntax audit. See evidence-roll/ground.md.
+export function isGroundOnlyDamage(part) {
+  if (part.includes("GROUND")) {
+    const prefix = part.match(
+      /^\s*(?:Cast\w+\[\s*)?((?:(?:GROUND|AI_IGNORE)\s*:\s*)+)(?=(?:IF|DealDamage)\s*\()/,
+    );
+    if (prefix?.[1].includes("GROUND") && /\bDealDamage\s*\(/.test(part))
+      return true;
+  }
+  return false;
+}
+
+export function classifyLink(field, part, entry, origins) {
+  if (isGroundOnlyDamage(part)) return null;
+  return classifyDamage(field, part, entry, origins);
+}
+
 export function matchesFormula(formula, field, part, entry, origins) {
   return (
     !!formula &&
@@ -185,25 +203,7 @@ export function matchesFormula(formula, field, part, entry, origins) {
 // Choose the named effect within a trace without using its legacy graph node.
 // A spell's ordinary weapon hit, a surface preview and an equipment boost
 // can all be present in the same trace as its extra damage.
-export function selectEffect(parts, channels) {
-  const active = selectDirect(parts, channels);
-  // Keep matching ground variants for the same definition and field family.
-  return parts.filter(
-    (p) =>
-      active.includes(p) ||
-      (p.part.includes("GROUND:") &&
-        !p.part.includes("CastOffhand[") &&
-        active.some(
-          (q) =>
-            q.id === p.id &&
-            q.result.formula === p.result.formula &&
-            !q.part.includes("GROUND:"),
-        )),
-  );
-}
-function selectDirect(parts, channels) {
-  const direct = parts.filter((p) => !p.part.includes("GROUND:"));
-  const active = direct.length ? direct : parts;
+export function selectEffect(active, channels) {
   const thrown = active.filter(
     (p) => p.result.formula === "DealDamage(ThrownWeapon)",
   );

@@ -89,6 +89,7 @@ const sourceRequirements = new Map([
 
 const noArgs = new Map(
   Object.entries({
+    Character: "是角色",
     HadTurnInCombat: "目标有过回合",
     IsSpell: "是法术",
     IsCantrip: "是戏法",
@@ -110,6 +111,7 @@ const noArgs = new Map(
 const known = new Map(
   Object.entries({
     "context.Source": "来源",
+    "GetSummoner(context.Source)": "来源的召唤者",
     "context.Target": "目标",
     "context.Observer": "观察者",
     "context.HitDescription.ThrownObject": "投掷物",
@@ -276,9 +278,9 @@ function predicate(n) {
     count === 3 &&
     id &&
     entity(b) &&
-    c === "context.Source"
+    ["context.Source", "GetSummoner(context.Source)"].includes(c.replace(/\s/g, ""))
   )
-    return entity(b) + "具有来自 context.Source 的状态 " + id;
+    return entity(b) + "具有来自" + entity(c) + "的<" + id + ">状态";
   return null;
 }
 

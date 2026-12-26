@@ -20,6 +20,13 @@ test("nested boolean conditions keep negation, precedence and exact argument lis
     render("IsSpell() or IsWeaponAttack() and not IsCritical()"),
     "是法术 或 （是武器攻击 且 非（是重击））",
   );
+  assert.equal(render("HasStatus('HEXBLADES_CURSE', context.Target, context.Source)"), "目标具有来自来源的<HEXBLADES_CURSE>状态");
+  const summoned = "HasStatus('HUNTERS_MARK',context.Target,GetSummoner(context.Source))";
+  assert.equal(render(summoned), "目标具有来自来源的召唤者的<HUNTERS_MARK>状态");
+  const other = "HasStatus('HUNTERS_MARK',context.Target,context.Target)";
+  assert.equal(render(other), other);
+  assert.equal(render("Character()"), "是角色");
+  assert.equal(render("Character(context.Source)"), "Character(context.Source)");
   assert.equal(render("Tagged('FIEND')"), "具有标签 邪魔");
   assert.equal(render("Tagged('UNDEAD')"), "具有标签 不死生物");
   assert.equal(

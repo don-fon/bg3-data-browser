@@ -7,7 +7,7 @@ import {
   translateCondition,
 } from "../packages/damage/conditions.js";
 
-import { classifyDamage, damageContext } from "../packages/damage/match.js";
+import { classifyDamage, damageContext, isGroundOnlyDamage } from "../packages/damage/match.js";
 import { isDamageClause } from "../packages/references/index.js";
 
 import { scopedParts } from "../packages/damage/functor.js";
@@ -56,6 +56,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
     invalid = 0,
     ids = 0,
     linked = 0,
+    ground = 0,
     pending = unresolved.length,
     skipped = excluded.length;
   for (const id of [...stats.ids].sort()) {
@@ -83,6 +84,12 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
           if (published.get(id)?.has(ref))
             throw Error("Unresolved proof " + id + "/" + ref);
           if (result.excluded) return;
+        }
+        if (result.formula) {
+          const positionOnly = isGroundOnlyDamage(part);
+          if (positionOnly) ground++;
+          if (positionOnly === !!published.get(id)?.has(ref))
+            throw Error("Unexpected link coverage " + id + "/" + ref);
         }
         add("分区匹配式", result.formula || "待核实", mode);
         proof.add(ref);
@@ -152,7 +159,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       invalid +
       " 条整句保留。已关联 " +
       linked +
-      " 条。待核实 " +
+      " 条，纯 GROUND 不链接 " + ground + " 条。待核实 " +
       (unresolved.length - pending) +
       " 条。另排除固定零伤害 " +
       (excluded.length - skipped) +

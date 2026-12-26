@@ -8,7 +8,7 @@ import { getGraph, getCatalog } from "../damage/rules.js";
 import { isDamageClause } from "../references/index.js";
 import { scopedParts } from "../damage/functor.js";
 import { damageLabel } from "../damage/label.js";
-import { classifyDamage,damageContext,damageProof,selectEffect } from "../damage/match.js";
+import { classifyLink,damageContext,damageProof,selectEffect } from "../damage/match.js";
 import details from "../../src/entry-details.json" with { type: "json" };
 import { collectGroups } from "../../src/localized-groups.js";
 import riders from "../../src/batch-riders.json" with { type: "json" };
@@ -249,7 +249,7 @@ for (const honour of [false, true]) {
         const parts = damageProof(entry, steps).flatMap((ref) => {
           const [field, index] = ref.split("#");
           const part = entry.raw(field).split(";")[index];
-          const result = classifyDamage(field, part, entry, damageOrigins);
+          const result = classifyLink(field, part, entry, damageOrigins);
           return result?.node ? [{ id: k, ref, part, result }] : [];
         });
         return [k, parts];
@@ -329,7 +329,7 @@ for (const honour of [false, true]) {
       const byNode = new Map();
       for (const ref of proof) {
         const part = clause(id, ref);
-        const { formula } = classifyDamage(
+        const { formula } = classifyLink(
           ref.split("#")[0],
           part,
           idx.get(id),
@@ -369,7 +369,7 @@ for (const honour of [false, true]) {
       scopedParts(value).forEach((part, i) => {
         const ref = field + "#" + i;
         if (covered.has(ref)) return;
-        const result = classifyDamage(field, part, entry, damageOrigins);
+        const result = classifyLink(field, part, entry, damageOrigins);
         if (!result?.formula) return;
         const node = result.node === "received" ? "passive" : result.node;
         if (node !== "status" && !visibleGraph.nodes.has(node))

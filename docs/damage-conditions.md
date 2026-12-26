@@ -4,8 +4,8 @@
 
 按规则、Stats ID、有效字段和分号位置去重。[非常规语法模拟证据](../evidence-roll/functor-syntax/README.md)。固定零伤害单列，不计入分区、条件或待核实统计。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。
 
-- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，249 条含未译部分，0 条整句保留。已关联 4872 条。待核实 0 条。另排除固定零伤害 4 条。
-- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，241 条含未译部分，0 条整句保留。已关联 4779 条。待核实 0 条。另排除固定零伤害 4 条。
+- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，242 条含未译部分，0 条整句保留。已关联 4122 条，纯 GROUND 不链接 750 条。待核实 0 条。另排除固定零伤害 4 条。
+- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，234 条含未译部分，0 条整句保留。已关联 4035 条，纯 GROUND 不链接 744 条。待核实 0 条。另排除固定零伤害 4 条。
 
 ## 暂时排除的固定零伤害
 
@@ -452,14 +452,13 @@
 | `false` | 133 | 133 |
 | `nil` | 1 | 1 |
 
-## 保留原文的调用（54）
+## 保留原文的调用（52）
 
 | 名称或调用 | 荣誉 | 非荣誉 |
 |---|---:|---:|
 | `Ally()` | 1 | 1 |
 | `Attack(AttackType.RangedSpellAttack)` | 10 | 10 |
 | `Attack(AttackType.RangedWeaponAttack)` | 14 | 14 |
-| `Character()` | 6 | 6 |
 | `ConditionResult(context.AttackWeapon.IsValid)` | 6 | 6 |
 | `Dead()` | 5 | 5 |
 | `HasActionResource('SpellSlot', 1,1, false, false, context.Source)` | 2 | 2 |
@@ -472,7 +471,6 @@
 | `HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(50, context.Source)` | 1 | 1 |
 | `HasPassive('SpiderWalk')` | 2 | 2 |
 | `HasSpellFlag(SpellFlags.Spell)` | 1 | 0 |
-| `HasStatus('HUNTERS_MARK',context.Target,GetSummoner(context.Source))` | 1 | 1 |
 | `IntelligenceGreaterThan(3)` | 2 | 2 |
 | `IsDischargingLightning(context.Source)` | 1 | 1 |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | 21 | 21 |
@@ -525,7 +523,7 @@
 | `(Tagged('SHADOW', context.Target) or not HasObscuredState(ObscuredState.Clear)) and IsUnarmedAttack()` | `（目标具有标签 SHADOW 或 非（目标遮蔽状态为无遮挡）） 且 是徒手攻击` | `honour / SCL_MastiffPoachers_Ring_Passive / Boosts#1` |
 | `Attack(AttackType.RangedSpellAttack)` | `Attack(AttackType.RangedSpellAttack)` | `honour / Projectile_LightningArrow / SpellSuccess#1` |
 | `Attack(AttackType.RangedWeaponAttack)` | `Attack(AttackType.RangedWeaponAttack)` | `honour / Projectile_HailOfThorns / SpellSuccess#0` |
-| `Character()` | `Character()` | `honour / Target_HeatMetal / SpellProperties#8` |
+| `Character()` | `是角色` | `honour / Target_HeatMetal / SpellProperties#8` |
 | `CharacterLevelGreaterThan(4)` | `来源角色等级 > 4` | `honour / Target_BoomingBlade_ClassSpell / SpellSuccess#3` |
 | `Combat(context.Source) and Combat() and not HadTurnInCombat()` | `来源处于战斗中 且 战斗中（Combat） 且 非（目标有过回合）` | `honour / MAG_Ambushing_Attack_Passive / Boosts#0` |
 | `ConditionResult(context.AttackWeapon.IsValid) or (context.Target.IsValid and Item()) or not (context.Target.IsValid or not Item(context.Source))` | `ConditionResult(context.AttackWeapon.IsValid) 或 （context.Target.IsValid 且 Item()） 或 非（context.Target.IsValid 或 非（Item(context.Source)））` | `honour / BURNING / Boosts#0` |
@@ -563,7 +561,7 @@
 | `HasStatus('BURNING',context.Target)` | `目标具有状态 BURNING` | `honour / MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow / DefaultBoosts#1` |
 | `HasStatus('BURNING_HELLFIRE')` | `具有状态 BURNING_HELLFIRE` | `honour / Zone_SteelWatcher_Biped_ControlledCombustion / SpellSuccess#1` |
 | `HasStatus('CHILLED',context.Target)` | `目标具有状态 CHILLED` | `honour / Target_Multiattack_Elemental_Water / SpellSuccess#2` |
-| `HasStatus('CURSE_EXTRA_DAMAGE', context.Target, context.Source) and IsAttack()` | `目标具有来自 context.Source 的状态 CURSE_EXTRA_DAMAGE 且 是攻击` | `honour / Curse_ExtraDamage / Boosts#0` |
+| `HasStatus('CURSE_EXTRA_DAMAGE', context.Target, context.Source) and IsAttack()` | `目标具有来自来源的<CURSE_EXTRA_DAMAGE>状态 且 是攻击` | `honour / Curse_ExtraDamage / Boosts#0` |
 | `HasStatus('DEBRIS_THRESHOLD') or HasStatus('DEBRIS_THRESHOLD_LESSER') or HasStatus('DEBRIS_THRESHOLD_GREATER')` | `具有状态 DEBRIS_THRESHOLD 或 具有状态 DEBRIS_THRESHOLD_LESSER 或 具有状态 DEBRIS_THRESHOLD_GREATER` | `honour / Target_Gore_DeepRothe / SpellSuccess#2` |
 | `HasStatus('ELEMENTAL_CLEAVER_ACID', context.HitDescription.ThrownObject)` | `投掷物具有状态 ELEMENTAL_CLEAVER_ACID` | `honour / Throw_GOB_Ogre_Throw / SpellSuccess#10` |
 | `HasStatus('ELEMENTAL_CLEAVER_COLD', context.HitDescription.ThrownObject)` | `投掷物具有状态 ELEMENTAL_CLEAVER_COLD` | `honour / Throw_GOB_Ogre_Throw / SpellSuccess#11` |
@@ -572,9 +570,9 @@
 | `HasStatus('ELEMENTAL_CLEAVER_THUNDER', context.HitDescription.ThrownObject)` | `投掷物具有状态 ELEMENTAL_CLEAVER_THUNDER` | `honour / Throw_GOB_Ogre_Throw / SpellSuccess#14` |
 | `HasStatus('ENLARGE',context.Source)` | `来源具有状态 ENLARGE` | `honour / Target_Bite_Gremishka / SpellSuccess#2` |
 | `HasStatus('FLANKED') and IsSpell()` | `具有状态 FLANKED 且 是法术` | `honour / MAG_GISH_ARCANE_CHARGE / Boosts#0` |
-| `HasStatus('HEXBLADES_CURSE',context.Target,context.Source)` | `目标具有来自 context.Source 的状态 HEXBLADES_CURSE` | `honour / HexbladesCurse / Boosts#0` |
-| `HasStatus('HUNTERS_MARK',context.Target,GetSummoner(context.Source)) and HasDamageEffectFlag(DamageFlags.Hit)` | `HasStatus('HUNTERS_MARK',context.Target,GetSummoner(context.Source)) 且 具有 DamageFlags.Hit 标记` | `honour / HuntersMark_RangerCompanion / Boosts#0` |
-| `HasStatus('HUNTERS_MARK',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)` | `目标具有来自 context.Source 的状态 HUNTERS_MARK 且 是武器攻击 且 具有 DamageFlags.Hit 标记` | `honour / HuntersMark / Boosts#0` |
+| `HasStatus('HEXBLADES_CURSE',context.Target,context.Source)` | `目标具有来自来源的<HEXBLADES_CURSE>状态` | `honour / HexbladesCurse / Boosts#0` |
+| `HasStatus('HUNTERS_MARK',context.Target,GetSummoner(context.Source)) and HasDamageEffectFlag(DamageFlags.Hit)` | `目标具有来自来源的召唤者的<HUNTERS_MARK>状态 且 具有 DamageFlags.Hit 标记` | `honour / HuntersMark_RangerCompanion / Boosts#0` |
+| `HasStatus('HUNTERS_MARK',context.Target,context.Source) and IsWeaponAttack() and HasDamageEffectFlag(DamageFlags.Hit)` | `目标具有来自来源的<HUNTERS_MARK>状态 且 是武器攻击 且 具有 DamageFlags.Hit 标记` | `honour / HuntersMark / Boosts#0` |
 | `HasStatus('LOW_LORROAKAN_AIR',context.Source)` | `来源具有状态 LOW_LORROAKAN_AIR` | `honour / Target_LOW_RamazithsTower_Dummy / SpellSuccess#3` |
 | `HasStatus('LOW_LORROAKAN_EARTH',context.Source)` | `来源具有状态 LOW_LORROAKAN_EARTH` | `honour / Target_LOW_RamazithsTower_Dummy / SpellSuccess#1` |
 | `HasStatus('LOW_LORROAKAN_FIRE',context.Source)` | `来源具有状态 LOW_LORROAKAN_FIRE` | `honour / Target_LOW_RamazithsTower_Dummy / SpellSuccess#0` |
@@ -610,7 +608,7 @@
 | `HasStatus('UND_HARDWORK_TARGET', context.Target)` | `目标具有状态 UND_HARDWORK_TARGET` | `honour / UND_KC_Elder_Warpick / DefaultBoosts#1` |
 | `HasStatus('WYR_DIVINEBECKONING_TECHNICAL_GORTASH')` | `具有状态 WYR_DIVINEBECKONING_TECHNICAL_GORTASH` | `honour / Projectile_WYR_DivineBeckoning_Explosion_Gortash / SpellProperties#1` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and (HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage()` | `投掷物具有投掷属性 且 （具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势）` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#0` |
-| `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and HasStatus('HUNTERS_MARK',context.Target,context.Source)` | `投掷物具有投掷属性 且 目标具有来自 context.Source 的状态 HUNTERS_MARK` | `honour / Throw_FrenziedThrow / SpellSuccess#7` |
+| `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and HasStatus('HUNTERS_MARK',context.Target,context.Source)` | `投掷物具有投掷属性 且 目标具有来自来源的<HUNTERS_MARK>状态` | `honour / Throw_FrenziedThrow / SpellSuccess#7` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `投掷物具有投掷属性 且 非（（具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势））` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#1` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject)` | `投掷物具有投掷属性` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellSuccess#2` |
 | `IsAttack()` | `是攻击` | `honour / TAD_PSIONIC_OVERLOAD / Boosts#0` |

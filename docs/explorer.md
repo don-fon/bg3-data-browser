@@ -163,7 +163,7 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 
 联动图与查询页共用 packages/damage/match.js 的伤害函数匹配规则。被引用页通过引用方的分句证据继承链接，规则见上文。本页自身的定向链接还要求当前模式证据链的 damage 阶段命中实际生效的定义路径、字段和行号，且可见分句符合该节点的公式。多个附伤共用字段时按目标 ID 区分分句。收起继承字段后对应链接同步消失。未被具体图谱词条覆盖的有效分句按自动分区补充节点链接，展示相同的条件、伤害值及属性。点击后定位对应节点或「移动、回合与状态」分组，不推断攻击渠道，也不把非常规内容加入图谱目录。基础索引第 9 项为原有词条链接，第 25 项为补充节点链接（从 0 计数）。审计合并两者并按字段和分句位置去重。固定零伤害仍排除。联动图总览入口仅保留在顶部导航。
 
-例如 Target_HeatMetal 的 Character() 分句链接到二等伤害段。Target_Dip 的 GROUND 主手攻击链接到一等伤害段，不能证明蘸取火焰。DIPPED_FIRE 的 Boosts 中 WeaponDamage(1d4, Fire) 才能定位该节点。血钱的额外熟练加值段第七、八参数为 true、false，两套规则均归入 DealDamage(ExcludeDamageBonus)。
+例如 Target_HeatMetal 的 Character() 分句链接到二等伤害段。纯 GROUND 的 DealDamage 只保留原始代码，不生成联动链接。按继承后的有效字段逐分句检查，包含 CastOffhand、CastN、AI_IGNORE 和 IF 条件。同字段的 TARGET 伤害独立处理。Target_Dip 的 GROUND 主手攻击不再链接到一等伤害段。见[位置伤害反汇编](../evidence-roll/ground.md)。DIPPED_FIRE 的 Boosts 中 WeaponDamage(1d4, Fire) 才能定位该节点。血钱的额外熟练加值段第七、八参数为 true、false，两套规则均归入 DealDamage(ExcludeDamageBonus)。
 
 ## 夺心魔威能
 
