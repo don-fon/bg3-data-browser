@@ -1,40 +1,45 @@
 // The explorer groups effective Stats definitions, independently of grant provenance.
 import { entryId } from "../stats/store.js";
 
-const proficiencies = {
-  Spears: "矛",
-  Maces: "硬头锤",
-  Daggers: "匕首",
-  Quarterstaffs: "长棍",
-  Glaives: "长柄刀",
-  Greatswords: "巨剑",
-  Sickles: "镰刀",
-  Shortswords: "短剑",
-  Warhammers: "战锤",
-  Handaxes: "手斧",
-  Longswords: "长剑",
-  Clubs: "短棒",
-  Shortbows: "短弓",
-  Halberds: "戟",
-  HeavyCrossbows: "重弩",
-  Flails: "链枷",
-  Longbows: "长弓",
-  Tridents: "三叉戟",
-  Morningstars: "晨星",
-  Battleaxes: "战斧",
-  HandCrossbows: "手弩",
-  Pikes: "长枪",
-  Scimitars: "弯刀",
-  Rapiers: "刺剑",
-  Greataxes: "巨斧",
-  Mauls: "巨锤",
-  Greatclubs: "巨棒",
-  LightHammers: "轻锤",
-  Warpicks: "战镐",
-  LightCrossbows: "轻弩",
-  Darts: "飞镖",
-  Javelins: "标枪",
-  Slings: "投石索",
+const weaponSlots = {
+  "Melee Main Weapon": "近战",
+  "Ranged Main Weapon": "远程",
+};
+const weaponBases = {
+  WPN_Spear: "矛",
+  WPN_Mace: "硬头锤",
+  WPN_Dagger: "匕首",
+  WPN_Quarterstaff: "长棍",
+  WPN_Glaive: "长柄刀",
+  WPN_Greatsword: "巨剑",
+  WPN_Sickle: "镰刀",
+  WPN_Shortsword: "短剑",
+  WPN_Warhammer: "战锤",
+  WPN_Handaxe: "手斧",
+  WPN_Longsword: "长剑",
+  WPN_Club: "短棒",
+  WPN_Shortbow: "短弓",
+  WPN_Halberd: "戟",
+  WPN_HeavyCrossbow: "重弩",
+  WPN_Flail: "链枷",
+  WPN_Longbow: "长弓",
+  WPN_Trident: "三叉戟",
+  WPN_Morningstar: "晨星",
+  WPN_Battleaxe: "战斧",
+  WPN_HandCrossbow: "手弩",
+  WPN_Pike: "长枪",
+  WPN_Scimitar: "弯刀",
+  WPN_Scimitar_FlameBlade: "弯刀",
+  WPN_Rapier: "刺剑",
+  WPN_Greataxe: "巨斧",
+  WPN_Maul: "巨锤",
+  WPN_Greatclub: "巨棒",
+  WPN_LightHammer: "轻锤",
+  WPN_WarPick: "战镐",
+  WPN_LightCrossbow: "轻弩",
+  WPN_Dart: "飞镖",
+  WPN_Javelin: "标枪",
+  WPN_Sling: "投石索",
 };
 const armor = {
   Helmet: "头部",
@@ -120,11 +125,9 @@ export function definitionPaths(e, type, useActions = new Set(), pickable = fals
     case "物品":
       return [[type].concat(objectGroup(e, useActions, pickable, explosive, tags, templateNames))];
     case "武器": {
-      const specific = tokens(e.raw("Proficiency Group"))
-        .filter(key => key !== "MartialWeapons" && key !== "SimpleWeapons");
-      return specific.length
-        ? specific.map(key => [type, proficiencies[key] ?? key])
-        : [[type, "其他"]];
+      const chain = e.inheritanceChain().map(entryId);
+      const base = chain[chain.indexOf("_BaseWeapon") - 1];
+      return [[type, weaponSlots[e.Slot] ?? "其他", weaponBases[base] ?? "其他"]];
     }
     case "防具": {
       const group = armor[e.Slot] || "其他";
@@ -211,8 +214,9 @@ export function categoryBasis(path) {
     case "物品":
       return itemRules[label] ?? "";
     case "武器":
-      return "Proficiency Group 含 " +
-        (Object.keys(proficiencies).find(key => proficiencies[key] === group) ?? group);
+      if (!child) return fieldRule("Slot", weaponSlots, group, "");
+      return "Stats 继承链中直接继承 _BaseWeapon 的是 " +
+        Object.keys(weaponBases).filter(id => weaponBases[id] === child).join(" 或 ");
     case "防具":
       if (!child) return fieldRule("Slot", armor, group, "");
       return fieldRule("Proficiency Group", armorProficiencies, child, "Proficiency Group 为空或未填写");

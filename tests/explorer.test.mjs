@@ -120,7 +120,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["CONS_FOOD_Vegetable_Horseradish_A", ["物品", "营地补给", "其他"]],
         ["UNI_WYR_SharessCaress_RoomsKey", ["物品", "钥匙"]],
         ["LOOT_Dye_BlackBlue_01", ["物品", "染料"]],
-        ["MAG_BasicEnchanted_Quarterstaff", ["武器", "长棍"]],
+        ["MAG_BasicEnchanted_Quarterstaff", ["武器", "近战", "长棍"]],
       ]) {
         await search.fill(id==="MAG_BasicEnchanted_Quarterstaff"?"马友夫初始法杖":id);
         await page.locator('.results [title="' + id + '"]').waitFor();
@@ -135,7 +135,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await club.hover();
       const basis = page.locator("#category-basis");
       await basis.waitFor();
-      assert.equal(await basis.innerText(), "Proficiency Group 含 Quarterstaffs");
+      assert.equal(await basis.innerText(), "Stats 继承链中直接继承 _BaseWeapon 的是 WPN_Quarterstaff");
       await club.press("Escape");
       await basis.waitFor({ state: "hidden" });
       await search.fill("GRN_StrangeLoot_B");
@@ -981,7 +981,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("ARM_MartialArtsLethality_1_Passive");
     assert.equal(await page.locator(".results button[title]").count(), 1);
     await search.fill("");
-    for (const name of ["武器", "长剑"]) await heading(name).click();
+    for (const name of ["武器", "近战", "长剑"]) await heading(name).click();
     assert.equal(await heading("军用近战武器").count(), 0);
     await page.locator('.results [title="UNI_UND_SwordInStone_SwordReward"]').waitFor();
     await search.fill("火球术");

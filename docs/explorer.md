@@ -13,7 +13,7 @@
 | 定义 | 目录字段 |
 |---|---|
 | Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0，按模板继承链细分食物、饮品和其他）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、炼金材料（有效模板标签 ALCH_INGREDIENT 或 ALCH_EXTRACT）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、染料（DYE）、钥匙（KEY）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列当前分类的条件，省略父级条件。「其他」类不显示提示。 |
-| Weapon | 只按有效 Proficiency Group 的具体熟练项分组，忽略 SimpleWeapons 和 MartialWeapons。多个具体熟练项分别列出，父目录去重。没有具体熟练项时归入其他。 |
+| Weapon | 有效 Slot 为 Melee Main Weapon 或 Ranged Main Weapon 时分别归近战、远程。沿 Stats using 链找到直接继承 _BaseWeapon 的定义，按其 ID 归入武器类型。猩红诡计归短剑，暗夜法官弯刀归弯刀。无对应类型时归其他。 |
 | Armor | Slot，身体、头部、手套、靴子按有效 Proficiency Group 区分重甲（HeavyArmor）、中甲（MediumArmor）、轻甲（LightArmor），未填写或显式清空归无甲。空分组不显示。 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
 | Passive | Properties 含 IsToggled 优先，其次按 StatsFunctorContext 事件，再区分有 Boosts 的常驻被动和其他被动 |

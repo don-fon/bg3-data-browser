@@ -58,9 +58,14 @@ for (const mode of ["honour", "standard"]) {
     const byCode = new Map(items.map(x=>[x.code,x]));
     const weapons = items.filter(x=>x.t==="武器" && x.v && x.id===x.group);
     assert.equal(weapons.length,330);
-    assert.ok(weapons.every(x=>x.paths.every(p=>p.length===2 && !/简易|军用/.test(p[1]))));
-    assert.deepEqual(byCode.get("MAG_TheCrimson_Shortsword").paths,[["武器","短剑"],["武器","弯刀"]]);
-    assert.deepEqual(byCode.get("MAG_Justiciar_Scimitar").paths,[["武器","其他"]]);
+    assert.ok(weapons.every(x => x.paths.length === 1 && !x.paths[0].includes("其他")));
+    assert.equal(new Set(weapons.map(x => x.paths[0][2])).size, 33);
+    for (const [slot, count] of [["近战",290],["远程",40]])
+      assert.equal(weapons.filter(x => x.paths[0][1] === slot).length, count);
+    assert.deepEqual(byCode.get("MAG_TheCrimson_Shortsword").paths,[["武器","近战","短剑"]]);
+    assert.deepEqual(byCode.get("MAG_Justiciar_Scimitar").paths,[["武器","近战","弯刀"]]);
+    assert.equal(categoryBasis(["武器","远程"]), "Slot = Ranged Main Weapon");
+    assert.match(categoryBasis(["武器","远程","长弓"]), /WPN_Longbow/);
     assert.equal(new Set(items.map(x=>x.id)).size,items.length);
     for(const x of items) {
       if(x.v) assert.ok(x.proof,x.code);
@@ -160,7 +165,7 @@ for (const mode of ["honour", "standard"]) {
     );
     for (const key of groups) {
       const path = JSON.parse(key);
-      if (path[0] === "武器") assert.equal(path.length, 2, key);
+      if (path[0] === "武器") assert.equal(path.length, 3, key);
       for (let depth = 2; depth <= path.length; depth++) {
         const basis = categoryBasis(path.slice(0, depth));
         if (path[depth - 1].startsWith("其他")) {
@@ -208,7 +213,7 @@ for (const mode of ["honour", "standard"]) {
       ["OBJ_Backpack_CampSupplies", "物品", "容器"],
       ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料", "原材料"],
       ["ARM_Plate_Body", "防具", "身体", "重甲"],
-      ["UND_SwordInStone", "武器", "长剑"],
+      ["UND_SwordInStone", "武器", "近战", "长剑"],
       ["Projectile_AcidArrow", "动作", "法术", "2环"],
       ["Projectile_MAG_MelfsMagicArrow", "动作", "法术", "2环"],
       [
