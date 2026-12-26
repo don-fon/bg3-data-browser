@@ -1,4 +1,16 @@
 Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf2681482156fa20452bff493cbe5d4609ff5ea9c7eeb81f803ea08642b7
+   7 function SourceSpellDC(fallbackDC, entity, ability)
+   8     local entity = entity or context.Source
+   9 	local spellDC = fallbackDC or 10 -- Global default so that we don't return 0
+  10     local ability = ability or context.PreferredCastingAbility
+  11 	if entity.IsValid then
+  12         try
+  13 		    spellDC = CalculateSpellDC(ability, entity)
+  14         catch e then
+  15         end
+  16 	end
+  17 	return spellDC
+  18 end
   31 function TargetSizeEqualOrSmaller(size)
   32     return ConditionResult(context.Target.Size ~= Size.None and context.Target.Size.value <= size.value)
   33 end
@@ -12,6 +24,10 @@ Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf26814821
   41     entity = entity or context.Target
   42     return ConditionResult(entity.Size ~= Size.None and entity.Size.value > size.value)
   43 end
+  44
+  45 function ManeuverSaveDC()
+  46     return 8 + context.Source.ProficiencyBonus + math.max(GetModifier(context.Source.Strength), GetModifier(context.Source.Dexterity))
+  47 end
   77 function FightingStyle_Dueling(entity)
   78 	-- Default to Target, like cpp functions
   79     entity = entity or context.Target
@@ -121,12 +137,66 @@ Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf26814821
  357 function HasHexStatus()
  358     return HasAnyStatus({'HEX_STRENGTH','HEX_DEXTERITY','HEX_CONSTITUTION','HEX_INTELLIGENCE','HEX_WISDOM','HEX_CHARISMA'}, {}, {},context.Target,context.Source)
  359 end
+ 478 function HasEvasion()
+ 479     return (HasStatus('SHIELD_MASTER') & HasActionResource('ReactionActionPoint', 1, 0, false)) | HasPassive('Evasion')
+ 480 end
  504 function IsAttackType(attackType)
  505     return ConditionResult(context.HitDescription.AttackType==attackType)
  506 end
+ 517 function HasHPPercentageLessThan(value, entity)
+ 518     entity = entity or context.Target
+ 519     return ConditionResult(entity.HPPercentage < value)
+ 520 end
+ 552 function HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(value, entity)
+ 553     entity = entity or context.Target
+ 554     return ConditionResult(entity.HPPercentageWithoutTemporaryHP >= value)
+ 555 end
  596 function IsSpellSchool(spellSchool)
  597     return ConditionResult(context.HitDescription.SpellSchool == spellSchool)
  598 end
+ 642 function IntelligenceGreaterThan(value, entity)
+ 643     entity = entity or context.Target
+ 644     local errorTrue = {ConditionError("IntelligenceGreaterThan_True", {ConditionErrorData.MakeFromNumber(value, EErrorDataType.SimpleNumber)})}
+ 645     local errorFalse = {ConditionError("IntelligenceGreaterThan_False", {ConditionErrorData.MakeFromNumber(1+value, EErrorDataType.SimpleNumber)})}
+ 646     return ConditionResult(entity.Intelligence > value, errorFalse, errorTrue)
+ 647 end
+ 928 function HasAllyWithinRange(exclusionStatus, distance, tag, hasShield, target, source)
+ 929     distance = distance or 1.5
+ 930     target = target or context.Target
+ 931     source = source or context.Source
+ 932
+ 933     local errorTrue = {ConditionError("HasAllyWithinRange", {ConditionErrorData.MakeFromNumber(distance, EErrorDataType.Distance)})}
+ 934     local errorFalse = {ConditionError("HasNotAllyWithinRange", {ConditionErrorData.MakeFromNumber(distance, EErrorDataType.Distance)})}
+ 935
+ 936     local allies = GetAlliesWithinRange(distance, target, source)
+ 937     if allies ~= nil then
+ 938         for _, entity in ipairs(allies.Allies) do
+ 939             -- ensure entity does not have the excluded status
+ 940             local noExcludedStatus = ConditionResult(exclusionStatus == nil)
+ 941             if exclusionStatus then
+ 942                 noExcludedStatus = ~HasStatus(exclusionStatus, entity)
+ 943             end
+ 944
+ 945             -- filter by tag if provided
+ 946             local hasTag = ConditionResult(tag == nil)
+ 947             if tag then
+ 948                 hasTag = Tagged(tag, entity)
+ 949             end
+ 950
+ 951             -- filter by having a shield if requested
+ 952             local shieldEquipped = ConditionResult(not hasShield)
+ 953             if hasShield then
+ 954                 shieldEquipped = HasShieldEquipped(entity)
+ 955             end
+ 956
+ 957             if noExcludedStatus.Result and hasTag.Result and shieldEquipped.Result then
+ 958                 return ConditionResult(true, errorFalse, errorTrue)
+ 959             end
+ 960         end
+ 961     end
+ 962
+ 963     return ConditionResult(false, errorFalse, errorTrue)
+ 964 end
  966 function HasEnemyWithinRange(exclusionStatus, distance, tag, NumberOfEnemy, target, source)
  967     distance = distance or 1.5
  968     NumberOfEnemy = NumberOfEnemy or 1
@@ -161,6 +231,19 @@ Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf26814821
  997     end
  998     return ConditionResult(false, errorFalse, errorTrue)
  999 end
+1175 function StatusDurationLessThan(entity, stringStatusName, number)
+1176     local entity = entity or context.Target
+1177     local number = number or 0
+1178     return ConditionResult(GetStatusDuration(stringStatusName, entity) < number)
+1179 end
+1371 function IsSavingThrow()
+1372     return (HasStringInSpellRoll('SavingThrow') | HasStringInFunctorConditions('SavingThrow') | HasDamageEffectFlag(DamageFlags.SavingThrow))
+1373 end
+1555 function UndeadOrFiend(target)
+1556     target = target or context.Target
+1557
+1558     return Tagged('UNDEAD', target) | Tagged('FIEND', target)
+1559 end
 1442 function IsClericCantrip()
 1443 	return SpellId ('Target_SacredFlame') | SpellId ('Target_TollTheDead') | SpellId ('Target_BurstingSinew')
 1444 end

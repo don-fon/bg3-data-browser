@@ -187,7 +187,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("Projectile_HailOfThorns");
       await selected("Projectile_HailOfThorns");
       await currentCard.waitFor();
-      const resource = links.filter({ hasText: "非（目标能支付 1 点反应资源" });
+      const resource = links.filter({ hasText: "目标无法支付 1 点反应资源" });
       assert.equal(await resource.count(), 2);
       assert.deepEqual(await resource.locator(".damage-value").allTextContents(),
         ["1d10 穿刺", "1d10 ÷ 2 穿刺"]);
@@ -200,12 +200,12 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Projectile_IceKnife");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d10 穿刺", "2d6 寒冷"]);
-      assert.equal(await links.locator(".damage-condition").innerText(), "非（<敏捷>豁免成功（DC = 来源法术 DC））");
+      assert.equal(await links.locator(".damage-condition").innerText(), "<敏捷>豁免失败（DC = 来源法术 DC）");
       await open("Target_Smite_Divine");
       await selected("Target_Smite_Divine");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
-        ["非（具有<邪魔>标签） 且 非（具有<不死生物>标签）", "具有<邪魔>标签", "具有<不死生物>标签"]);
+        ["不具有<邪魔>标签 且 不具有<不死生物>标签", "具有<邪魔>标签", "具有<不死生物>标签"]);
       await open("DIPPED_FIRE");
       await selected("DIPPED_FIRE");
       await currentCard.waitFor();

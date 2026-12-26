@@ -18,7 +18,7 @@ test("nested boolean conditions keep negation, precedence and exact argument lis
   );
   assert.equal(
     render("IsSpell() or IsWeaponAttack() and not IsCritical()"),
-    "是法术 或 （是武器攻击 且 非（是重击））",
+    "是法术 或 （是武器攻击 且 不是重击）",
   );
   assert.equal(render("HasStatus('HEXBLADES_CURSE', context.Target, context.Source)"), "目标具有来自来源的<HEXBLADES_CURSE>状态");
   const summoned = "HasStatus('HUNTERS_MARK',context.Target,GetSummoner(context.Source))";
@@ -195,7 +195,7 @@ test("verified Thoth bindings keep their subjects and parameter positions", () =
   assert.equal(render("HasHexStatus()"), "目标受到来源的脆弱诅咒");
   assert.equal(render("IsClericCantrip()"), "法术为圣火术、亡者丧钟或肌腱爆裂");
   assert.equal(render("SpellAttackCheck()"), "满足法术威力判定");
-  assert.equal(render("not HadTurnInCombat()"), "非（目标有过回合）");
+  assert.equal(render("not HadTurnInCombat()"), "目标尚未有过回合");
   assert.match(
     render("HasActionResource('ReactionActionPoint', 1, 0, false)"),
     /目标能支付 1 点反应资源.*等级 0.*计入资源消耗修正/,
@@ -210,7 +210,7 @@ test("verified Thoth bindings keep their subjects and parameter positions", () =
     render(
       "not SavingThrow(Ability.Dexterity, 13, false, false, context.Source)",
     ),
-    /^非（来源的<敏捷>豁免成功.*13.*未指定优势或劣势/,
+    /^来源的<敏捷>豁免失败.*13.*未指定优势或劣势/,
   );
   const ids = "{'HEXBLADE_BIND', 'PACT_BLADE'}";
   assert.match(
@@ -225,6 +225,43 @@ test("verified Thoth bindings keep their subjects and parameter positions", () =
     render("HasAnyStatus({'A'}, {'B','C'}, {'D'}, context.Target)"),
     "目标具有任意状态{A} 且 目标具有全部状态{B, C} 且 目标不具有任意状态{D}",
   );
+});
+
+test("common damage guards preserve tested subjects, roll outcomes and resource levels", () => {
+  for (const [raw, text] of [
+    ["not UndeadOrFiend(Target)", "既非<不死生物>也非<邪魔>"],
+    ["IsProficientWithEquippedWeapon()", "具有武器熟练项"],
+    ["Item() and not Item(context.Source)", "目标是物品 且 来源不是物品"],
+    ["context.Target.IsValid", "目标有效"],
+    ["ConditionResult(context.AttackWeapon.IsValid)", "攻击武器有效"],
+    ["Attack(AttackType.RangedSpellAttack)", "<远程法术攻击>检定成功"],
+    ["Attack(AttackType.RangedWeaponAttack)", "<远程武器攻击>检定成功"],
+    ["not SavingThrow(Ability.Constitution, SourceSpellDC())", "<体质>豁免失败（DC = 来源法术 DC）"],
+    ["SavingThrow(Ability.Wisdom,14)", "<感知>豁免成功（DC = 14）"],
+    ["StatusDurationLessThan(context.Source,'A',0.1)", "来源的<A>状态持续值 < 0.1"],
+    ["HasActionResource('SpellSlot',1,2,false,false,context.Source)", "来源能支付1个2环法术位"],
+    ["HasPassive('SpiderWalk')", "目标具有<SpiderWalk>被动"],
+    ["HasHPPercentageLessThan(25,context.Source)", "来源生命值百分比 < 25%"],
+  ]) assert.equal(render(raw), text);
+  assert.match(render("HasEvasion()"), /Evasion.*或.*SHIELD_MASTER.*且.*反应资源/);
+  for (const raw of ["Attack(AttackType.RangedSpellAttack,true)", "Item(unknown)",
+    "SavingThrow(Ability.Constitution, UnknownDC())", "StatusDurationLessThan(context.Source,'A',x)",
+    "HasActionResource('SpellSlot',1,2,true,false,context.Source)", "UndeadOrFiend(unknown)",
+    "IsProficientWithEquippedWeapon(context.Source)"])
+    assert.equal(render(raw), raw);
+});
+
+test("negative forms apply only to recognized predicates and keep boolean scope", () => {
+  assert.equal(render("HasAdvantage() and not HasDisadvantage()"), "具有优势 且 不具有劣势");
+  assert.equal(render("not IsProficientWithEquippedWeapon()"), "不具有武器熟练项");
+  assert.equal(render("not HasPassive('X',context.Source)"), "来源不具有<X>被动");
+  assert.equal(render("not HasStatus('X',context.Target,context.Source)"), "目标不具有来自来源的<X>状态");
+  assert.equal(render("not (HasAdvantage() or HasDisadvantage())"), "非（具有优势 或 具有劣势）");
+  assert.equal(render("not Self()"), "（来源无效 或 与目标不同）");
+  assert.match(render("not HasEvasion()"), /不具有<Evasion>被动 且 （不具有<SHIELD_MASTER>状态 或 无法支付/);
+  assert.equal(render("not not HasDisadvantage()"), "具有劣势");
+  assert.equal(render("not HasHPPercentageEqualOrLessThan(50,context.Target)"), "目标生命值百分比 > 50%");
+  assert.equal(render("not HasDisadvantage(extra)"), "非（HasDisadvantage(extra)）");
 });
 
 test("unknown signatures, malformed guards and multiple IFs cannot silently lose conditions", () => {

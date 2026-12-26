@@ -90,6 +90,11 @@ const sourceRequirements = new Map([
 const noArgs = new Map(
   Object.entries({
     Character: "是角色",
+    Item: "目标是物品",
+    Dead: "已死亡",
+IsProficientWithEquippedWeapon: "具有武器熟练项",
+    Ally: "是盟友",
+    HasEvasion: "（具有<Evasion>被动 或 （具有<SHIELD_MASTER>状态 且 能支付1点反应资源））",
     HadTurnInCombat: "目标有过回合",
     IsSpell: "是法术",
     IsCantrip: "是戏法",
@@ -108,6 +113,16 @@ const noArgs = new Map(
     IsClericCantrip: "法术为圣火术、亡者丧钟或肌腱爆裂",
   }),
 );
+const saveAbilities = new Map([
+  ["Ability.Dexterity", "敏捷"], ["Ability.Constitution", "体质"],
+  ["Ability.Intelligence", "智力"], ["Ability.Wisdom", "感知"],
+]);
+const saveDCs = new Map([
+  ["SourceSpellDC()", "来源法术 DC"],
+  ["ManeuverSaveDC()", "战技 DC"],
+  ["CalculateSpellDC(context.PreferredCastingAbility,GetSummoner(context.Source))",
+    "来源的召唤者按<context.PreferredCastingAbility>计算的法术 DC"],
+]);
 const known = new Map(
   Object.entries({
     "context.Source": "来源",
@@ -162,18 +177,54 @@ function statusLists(args, subject) {
   return parts.length ? parts.join(" 且 ") : null;
 }
 
-function predicate(n) {
+const negativeNoArgs = new Map(Object.entries({
+  HasAdvantage: "不具有优势",
+  HasDisadvantage: "不具有劣势",
+  IsProficientWithEquippedWeapon: "不具有武器熟练项",
+  HadTurnInCombat: "目标尚未有过回合",
+  IsCritical: "不是重击",
+  IsSpell: "不是法术",
+  IsCantrip: "不是戏法",
+  Character: "不是角色",
+  Item: "目标不是物品",
+  Ally: "不是盟友",
+  Dead: "未死亡",
+  Self: "（来源无效 或 与目标不同）",
+  Summon: "不满足<Summon>判定",
+  HasEvasion: "（不具有<Evasion>被动 且 （不具有<SHIELD_MASTER>状态 或 无法支付1点反应资源））",
+}));
+
+// Only a verified signature can select a negative form.
+function predicate(n, negative = false) {
+  const choose = (yes, no) => negative ? no : yes;
+  const has = choose("具有", "不具有");
+  const save = choose("豁免成功", "豁免失败");
+  const pay = choose("能支付", "无法支付");
   const { name, args } = n;
   const [a, b, c] = args.map((x) => x.raw);
   const count = args.length;
   const entity = (raw) => known.get(raw?.replace(/\s/g, ""));
   const id = a?.match(/^['"]([\w-]+)['"]$/)?.[1];
   const number = /^\d+(\.\d+)?$/.test(a);
-  if (!count && noArgs.has(name)) return noArgs.get(name);
+  if (!count && noArgs.has(name)) return choose(noArgs.get(name), negativeNoArgs.get(name));
   if (!count) {
     const type = types.get(name.match(/^IsDamageType(\w+)$/)?.[1]);
     if (type) return conditionValue(type) + "伤害量 > 0";
   }
+  if (name === "Item" && count === 1 && entity(a)) return entity(a) + choose("是物品", "不是物品");
+  if (name === "Attack" && count === 1) {
+    if (a === "AttackType.RangedSpellAttack") return "<远程法术攻击>检定成功";
+    if (a === "AttackType.RangedWeaponAttack") return "<远程武器攻击>检定成功";
+  }
+  if (name === "StatusDurationLessThan" && count === 3 && entity(a) &&
+      /^['"][\w-]+['"]$/.test(b) && /^\d+(?:\.\d+)?$/.test(c))
+    return entity(a) + "的" + conditionValue(b.slice(1, -1)) + "状态持续值 < " + c;
+  if (name === "HasActionResource" && count === 6 && id === "SpellSlot" &&
+      b === "1" && /^[1-3]$/.test(c) && args[3].raw === "false" &&
+      args[4].raw === "false" && args[5].raw === "context.Source")
+    return "来源" + pay + "1个" + c + "环法术位";
+  if (name === "HasAllyWithinRange" && count === 2 && id === "SG_Incapacitated" && b === "1.5")
+    return "目标周围1.5米内存在来源的盟友（无<SG_Incapacitated>状态）";
   if (count === 1 && a === "context.Source" && sourceRequirements.has(name))
     return "来源满足" + sourceRequirements.get(name);
   if (name === "HasAnyStatus") return statusLists(args, entity(args[3]?.raw));
@@ -186,7 +237,7 @@ function predicate(n) {
     args[3].raw === "false"
   )
     return (
-      "目标能支付 " +
+      "目标" + pay + " " +
       b +
       " 点反应资源（等级 " +
       c +
@@ -222,56 +273,66 @@ function predicate(n) {
   )
     return (
       entity(args[4].raw) +
-      "的<敏捷>豁免成功（DC = " +
+      "的<敏捷>" + save + "（DC = " +
       b +
       "，本次调用未指定优势或劣势）"
     );
   if (count === 1) {
     if (name === "ReverberationBlastRequirement" && entity(a))
       return entity(a) + "的<MAG_THUNDER_REVERBERATION>状态持续值 ≥ 5";
+    if (name === "UndeadOrFiend" && a === "Target")
+      return choose("是<不死生物>或<邪魔>", "既非<不死生物>也非<邪魔>");
     if (name === "UndeadOrFiend" && entity(a))
-      return entity(a) + "是（<不死生物> 或 <邪魔>）";
-    if (name === "SpellId" && id) return "技能 ID 为" + conditionValue(id);
+      return entity(a) + choose("是（<不死生物> 或 <邪魔>）", "既非<不死生物>也非<邪魔>");
+    if (name === "ConditionResult" && a === "context.AttackWeapon.IsValid")
+      return choose("攻击武器有效", "攻击武器无效");
+    if (name === "IntelligenceGreaterThan" && number) return "目标智力 " + choose(">", "≤") + " " + a;
+    if (name === "HasPassive" && id) return "目标" + has + conditionValue(id) + "被动";
+    if (name === "HasDamageEffectFlag" && a === "DamageFlags.Critical")
+      return has + "<DamageFlags.Critical>标记";
+    if (name === "HasSpellFlag" && a === "SpellFlags.Spell")
+      return has + "<SpellFlags.Spell>标记";
+    if (name === "RemoveCause" && a === "StatusRemoveCause.TimeOut")
+      return "因到期移除";
+    if (name === "SpellId" && id) return choose("技能 ID 为", "技能 ID 不为") + conditionValue(id);
     if (name === "TotalDamageDoneGreaterThan" && number)
-      return "已造成总伤害 > " + a;
+      return "已造成总伤害 " + choose(">", "≤") + " " + a;
     if (name === "CharacterLevelGreaterThan" && number)
       return "来源角色等级 > " + a;
     if (name === "HasMaxHPWithoutTemporaryHP" && entity(a))
       return entity(a) + "生命值百分比（不含临时生命值）= 100%";
     if (name === "IsConcentrating" && entity(a)) return entity(a) + "正在专注";
     if (name === "Combat" && entity(a)) return entity(a) + "处于战斗中";
-    if (name === "IsImmuneToStatus" && id) return "免疫" + conditionValue(id) + "状态";
+    if (name === "IsImmuneToStatus" && id) return choose("免疫", "不免疫") + conditionValue(id) + "状态";
     if (name === "HasDamageEffectFlag" && a === "DamageFlags.Hit")
-      return "具有<DamageFlags.Hit>标记";
+      return has + "<DamageFlags.Hit>标记";
     const type = types.get(a.match(/^DamageType\.(\w+)$/)?.[1]);
     if (type && name === "HasDamageDoneForType") return conditionValue(type) + "伤害量 > 0";
   }
   if (count === 2 && entity(b)) {
     if (name === "HasWeaponProperty" && a === "WeaponProperties.Thrown")
-      return entity(b) + "具有<投掷>属性";
-    if (name === "HasPassive" && id) return entity(b) + "具有" + conditionValue(id) + "被动";
+      return entity(b) + has + "<投掷>属性";
+    if (name === "HasPassive" && id) return entity(b) + has + conditionValue(id) + "被动";
+    if (number && name === "HasHPPercentageLessThan")
+      return entity(b) + "生命值百分比 " + choose("<", "≥") + " " + a + "%";
+    if (number && name === "HasHPPercentageWithoutTemporaryHPEqualOrMoreThan")
+      return entity(b) + "生命值百分比（不含临时生命值） " + choose("≥", "<") + " " + a + "%";
     if (number && name === "HasHPPercentageEqualOrLessThan")
-      return entity(b) + "生命值百分比 ≤ " + a + "%";
+      return entity(b) + "生命值百分比 " + choose("≤", ">") + " " + a + "%";
     if (number && name === "HasHPPercentageWithoutTemporaryHPEqualOrLessThan")
-      return entity(b) + "生命值百分比（不含临时生命值）≤ " + a + "%";
+      return entity(b) + "生命值百分比（不含临时生命值） " + choose("≤", ">") + " " + a + "%";
     if (number && name === "HasHPPercentageWithoutTemporaryHPLessThan")
-      return entity(b) + "生命值百分比（不含临时生命值）< " + a + "%";
+      return entity(b) + "生命值百分比（不含临时生命值） " + choose("<", "≥") + " " + a + "%";
   }
-  if (
-    name === "SavingThrow" &&
-    count === 2 &&
-    a === "Ability.Dexterity" &&
-    (/^\d+$/.test(b) || b === "SourceSpellDC()")
-  )
-    return (
-      "<敏捷>豁免成功（DC = " +
-      (b === "SourceSpellDC()" ? "来源法术 DC" : b) +
-      "）"
-    );
+  if (name === "SavingThrow" && count === 2) {
+    const ability = saveAbilities.get(a);
+    const dc = /^\d+$/.test(b) ? b : saveDCs.get(b.replace(/\s/g, ""));
+    if (ability && dc) return conditionValue(ability) + save + "（DC = " + dc + "）";
+  }
   if (id && (count === 1 || (count === 2 && entity(b)))) {
     const subject = entity(b) ?? "";
-    if (name === "Tagged") return subject + "具有" + conditionValue(tags.get(id) || id) + "标签";
-    if (name === "HasStatus") return subject + "具有" + conditionValue(id) + "状态";
+    if (name === "Tagged") return subject + has + conditionValue(tags.get(id) || id) + "标签";
+    if (name === "HasStatus") return subject + has + conditionValue(id) + "状态";
   }
   if (
     name === "HasStatus" &&
@@ -280,20 +341,30 @@ function predicate(n) {
     entity(b) &&
     ["context.Source", "GetSummoner(context.Source)"].includes(c.replace(/\s/g, ""))
   )
-    return entity(b) + "具有来自" + entity(c) + "的" + conditionValue(id) + "状态";
+    return entity(b) + has + "来自" + entity(c) + "的" + conditionValue(id) + "状态";
   return null;
 }
 
 export function translateCondition(root, fallback = () => {}) {
   function render(n, nested = false) {
     if (n.kind === "enum") return enumText(n);
+    if (n.kind === "field" && n.raw === "context.Target.IsValid") return "目标有效";
     if (n.kind === "and" || n.kind === "or") {
       const value = n.args
         .map((child) => render(child, true))
         .join(n.kind === "and" ? " 且 " : " 或 ");
       return nested ? "（" + value + "）" : value;
     }
-    if (n.kind === "not") return "非（" + render(n.args[0]) + "）";
+    if (n.kind === "not") {
+      const child = n.args[0];
+      if (child.kind === "not") return render(child.args[0], nested);
+      if (child.kind === "field" && child.raw === "context.Target.IsValid") return "目标无效";
+      if (child.kind === "call") {
+        const negative = predicate(child, true);
+        if (negative && negative !== predicate(child)) return negative;
+      }
+      return "非（" + render(child) + "）";
+    }
     const label = n.kind === "call" ? predicate(n) : null;
     if (label) return label;
     fallback(n);

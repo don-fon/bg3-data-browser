@@ -33,6 +33,13 @@ HasAnyStatus 参数见客户端 055F9690 和服务器 05775500。服务器四参
 - SpellDamageTypeIs 的 010DD8D8 → 01163490 在 011635C1 比较法术记录的单个伤害类型，查找失败可从 01163549 返回假。HasObscuredState 的服务器路径 02AC7950 → 03007A70 在 03007EDB 比较单个遮蔽状态，03007E7F 还处理缺少对象或位置的路径，客户端见 01BA89AF、01BA8A0D。两者的正向相等判断可合并，否定保留“非”，避免把查找失败解释成某个枚举值。
 - 造成过某种属性的伤害、标签、武器属性、状态和伤害标记都可能同时有多项。豁免的属性、装备槽位是函数输入，不能当成同一个字段的值。均不套用单值集合运算。独立的掷骰、目标要求等字段仍仅做清单统计。
 
+## 高频伤害条件
+
+- [CommonConditions.khn](helpers.txt) 第 7–18、45–47 行核对来源法术 DC、战技 DC 与 CalculateSpellDC 的参数顺序。第 478–480 行的 HasEvasion 同时覆盖 Evasion 被动和 SHIELD_MASTER 状态加可支付反应资源两条路径。第 517、552、642 行核对生命值和智力的比较边界。第 928–964 行按目标位置、来源阵营和排除状态检查盟友。第 1175–1179 行比较 GetStatusDuration 的原值，不推断单位或缺失状态的返回值。
+- [DX11 绑定](bindings.asm) 中 Item 和 HasPassive 在 03003E0E、0115F41F 使用当前记录 +0x10 的目标。Attack 的参数表见 0553DA20，单参调用 010ED118 → 0116B4A0 → 0106FBF0，0116B712 读取结果，参见[掷骰路径](../../evidence-ice/README.md)。译为检定成功，不与 IsAttackType 混用，也不推断必然新掷一次。法术位只译支付能力，限定已核实的六参签名。
+- 两项采用概括译文，省略无法确认的主体或槽位，悬停保留原始条件。Smite_Divine_Toggle 使用 UndeadOrFiend(Target)，第 1555 行可证省略参数时的回退，但未证实裸 Target 在此环境中的绑定。FullSwing_Passive 的 IsProficientWithEquippedWeapon() 未核实具体武器槽。
+- 低频或专属项暂缓。IsLightThrownObject、IsMediumThrownObject、IsHeavyThrownObject、IsDischargingLightning、IsInSunlight、IsLastConditionRollSuccess、context.HasContextFlag 和 IsSavingThrow。第 1371 行的 IsSavingThrow 包含字符串检查，不直接等同于豁免成功。
+
 ## 覆盖范围
 
 [清单](../../docs/damage-conditions.md)按当前两套规则的图谱证据收集 IF。完整原始程序仍由本机游戏提供。这里只核对条件函数和分支，未实测战斗结果。

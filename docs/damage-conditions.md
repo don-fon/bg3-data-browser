@@ -4,8 +4,8 @@
 
 按规则、Stats ID、有效字段和分号位置去重。[非常规语法模拟证据](../evidence-roll/functor-syntax/README.md)。固定零伤害单列，不计入分区、条件或待核实统计。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。
 
-- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，242 条含未译部分，0 条整句保留。已关联 4122 条，纯 GROUND 不链接 750 条。待核实 0 条。另排除固定零伤害 4 条。
-- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，234 条含未译部分，0 条整句保留。已关联 4035 条，纯 GROUND 不链接 744 条。待核实 0 条。另排除固定零伤害 4 条。
+- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，91 条含未译部分，0 条整句保留。已关联 4122 条，纯 GROUND 不链接 750 条。待核实 0 条。另排除固定零伤害 4 条。
+- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，91 条含未译部分，0 条整句保留。已关联 4035 条，纯 GROUND 不链接 744 条。待核实 0 条。另排除固定零伤害 4 条。
 
 ## 暂时排除的固定零伤害
 
@@ -452,26 +452,10 @@
 | `false` | 133 | 133 |
 | `nil` | 1 | 1 |
 
-## 保留原文的调用（52）
+## 保留原文的调用（13）
 
 | 名称或调用 | 荣誉 | 非荣誉 |
 |---|---:|---:|
-| `Ally()` | 1 | 1 |
-| `Attack(AttackType.RangedSpellAttack)` | 10 | 10 |
-| `Attack(AttackType.RangedWeaponAttack)` | 14 | 14 |
-| `ConditionResult(context.AttackWeapon.IsValid)` | 6 | 6 |
-| `Dead()` | 5 | 5 |
-| `HasActionResource('SpellSlot', 1,1, false, false, context.Source)` | 2 | 2 |
-| `HasActionResource('SpellSlot', 1,2, false, false, context.Source)` | 4 | 4 |
-| `HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | 6 | 6 |
-| `HasAllyWithinRange('SG_Incapacitated',1.5)` | 8 | 8 |
-| `HasDamageEffectFlag(DamageFlags.Critical)` | 2 | 2 |
-| `HasEvasion()` | 22 | 22 |
-| `HasHPPercentageLessThan(25,context.Source)` | 2 | 2 |
-| `HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(50, context.Source)` | 1 | 1 |
-| `HasPassive('SpiderWalk')` | 2 | 2 |
-| `HasSpellFlag(SpellFlags.Spell)` | 1 | 0 |
-| `IntelligenceGreaterThan(3)` | 2 | 2 |
 | `IsDischargingLightning(context.Source)` | 1 | 1 |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | 21 | 21 |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject,false)` | 8 | 8 |
@@ -482,32 +466,9 @@
 | `IsLightThrownObject(context.HitDescription.ThrownObject,false)` | 8 | 8 |
 | `IsMediumThrownObject(context.HitDescription.ThrownObject, false)` | 20 | 20 |
 | `IsMediumThrownObject(context.HitDescription.ThrownObject,false)` | 8 | 8 |
-| `IsProficientWithEquippedWeapon()` | 1 | 0 |
 | `IsSavingThrow()` | 1 | 1 |
-| `Item()` | 21 | 21 |
-| `Item(context.Source)` | 8 | 8 |
-| `RemoveCause(StatusRemoveCause.TimeOut)` | 6 | 0 |
-| `SavingThrow(Ability.Constitution, 11)` | 3 | 3 |
-| `SavingThrow(Ability.Constitution, 17)` | 1 | 1 |
-| `SavingThrow(Ability.Constitution, SourceSpellDC())` | 7 | 7 |
-| `SavingThrow(Ability.Constitution,12)` | 1 | 1 |
-| `SavingThrow(Ability.Constitution,17)` | 1 | 1 |
-| `SavingThrow(Ability.Constitution,SourceSpellDC())` | 1 | 1 |
-| `SavingThrow(Ability.Intelligence, CalculateSpellDC(context.PreferredCastingAbility, GetSummoner(context.Source)))` | 1 | 1 |
-| `SavingThrow(Ability.Wisdom, 14)` | 1 | 1 |
-| `SavingThrow(Ability.Wisdom, ManeuverSaveDC())` | 1 | 1 |
-| `StatusDurationLessThan(context.Source, 'BLADE_BARRIER_DAMAGE_RECEIVED', 0.1)` | 2 | 2 |
-| `StatusDurationLessThan(context.Source, 'END_DRAGONFIRE_WALL_DAMAGE_RECEIVED', 0.1)` | 2 | 2 |
-| `StatusDurationLessThan(context.Source, 'SPIRIT_GUARDIANS_DAMAGE_RECEIVED', 0.1)` | 8 | 8 |
-| `StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED', 0.1)` | 2 | 2 |
-| `StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_5', 0.1)` | 2 | 2 |
-| `StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_6', 0.1)` | 2 | 2 |
-| `StatusDurationLessThan(context.Source, 'WALLOFTHORN_DAMAGE_RECEIVED', 0.1)` | 2 | 2 |
-| `StatusDurationLessThan(context.Source,'SPIRIT_GUARDIANS_DAMAGE_RECEIVED',0.1)` | 8 | 8 |
-| `UndeadOrFiend(Target)` | 6 | 6 |
 | `context.HasContextFlag(StatsFunctorContext.OnAttacked)` | 1 | 1 |
 | `context.HasContextFlag(StatsFunctorContext.OnDamaged)` | 1 | 1 |
-| `context.Target.IsValid` | 12 | 12 |
 
 ## 分句条件对照（264）
 
@@ -515,23 +476,23 @@
 
 | 原条件 | 页面显示 | 示例 |
 |---|---|---|
-| `(HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage()` | `（具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势）` | `honour / Target_LOW_Guildhall_SneakyRiposte / SpellSuccess#0` |
-| `(HasDamageEffectFlag(DamageFlags.Hit) or HasDamageEffectFlag(DamageFlags.Critical)) and Tagged('BEAST',context.Source)` | `（具有<DamageFlags.Hit>标记 或 HasDamageEffectFlag(DamageFlags.Critical)） 且 来源具有<BEAST>标签` | `honour / FOR_OwlbearCubs_Armor_Passive / StatsFunctors#1` |
-| `(HasDamageEffectFlag(DamageFlags.Hit) or HasDamageEffectFlag(DamageFlags.Critical)) and Tagged('UNDEAD',context.Source)` | `（具有<DamageFlags.Hit>标记 或 HasDamageEffectFlag(DamageFlags.Critical)） 且 来源具有<不死生物>标签` | `honour / FOR_OwlbearCubs_Armor_Passive / StatsFunctors#0` |
+| `(HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage()` | `（具有优势 或 目标周围1.5米内存在来源的盟友（无<SG_Incapacitated>状态）） 且 不具有劣势` | `honour / Target_LOW_Guildhall_SneakyRiposte / SpellSuccess#0` |
+| `(HasDamageEffectFlag(DamageFlags.Hit) or HasDamageEffectFlag(DamageFlags.Critical)) and Tagged('BEAST',context.Source)` | `（具有<DamageFlags.Hit>标记 或 具有<DamageFlags.Critical>标记） 且 来源具有<BEAST>标签` | `honour / FOR_OwlbearCubs_Armor_Passive / StatsFunctors#1` |
+| `(HasDamageEffectFlag(DamageFlags.Hit) or HasDamageEffectFlag(DamageFlags.Critical)) and Tagged('UNDEAD',context.Source)` | `（具有<DamageFlags.Hit>标记 或 具有<DamageFlags.Critical>标记） 且 来源具有<不死生物>标签` | `honour / FOR_OwlbearCubs_Armor_Passive / StatsFunctors#0` |
 | `(IsUnarmedAttack() or IsWeaponAttack()) and HasEnemyWithinRange('SG_Incapacitated', 3, nil, 2, context.Target, context.Source)` | `是武器或徒手攻击 且 目标周围 3 米内来源的敌人至少有 2 名，且其中至少一名没有<SG_Incapacitated>状态` | `honour / MAG_MartialBravery_Passive / Boosts#0` |
 | `(Tagged('BEHOLDER') or Tagged('SPIDER') or Tagged('SPIDER_PHASE') or Tagged('ETTERCAP'))` | `具有<BEHOLDER>标签 或 具有<SPIDER>标签 或 具有<SPIDER_PHASE>标签 或 具有<ETTERCAP>标签` | `honour / TRUE_SOUL_SPEAR_WEAPON_BOOST / Boosts#0` |
 | `(Tagged('SHADOW', context.Target) or not HasObscuredState(ObscuredState.Clear)) and IsUnarmedAttack()` | `（目标具有<SHADOW>标签 或 非（目标遮蔽状态为<无遮挡>）） 且 是徒手攻击` | `honour / SCL_MastiffPoachers_Ring_Passive / Boosts#1` |
-| `Attack(AttackType.RangedSpellAttack)` | `Attack(AttackType.RangedSpellAttack)` | `honour / Projectile_LightningArrow / SpellSuccess#1` |
-| `Attack(AttackType.RangedWeaponAttack)` | `Attack(AttackType.RangedWeaponAttack)` | `honour / Projectile_HailOfThorns / SpellSuccess#0` |
+| `Attack(AttackType.RangedSpellAttack)` | `<远程法术攻击>检定成功` | `honour / Projectile_LightningArrow / SpellSuccess#1` |
+| `Attack(AttackType.RangedWeaponAttack)` | `<远程武器攻击>检定成功` | `honour / Projectile_HailOfThorns / SpellSuccess#0` |
 | `Character()` | `是角色` | `honour / Target_HeatMetal / SpellProperties#8` |
 | `CharacterLevelGreaterThan(4)` | `来源角色等级 > 4` | `honour / Target_BoomingBlade_ClassSpell / SpellSuccess#3` |
-| `Combat(context.Source) and Combat() and not HadTurnInCombat()` | `来源处于战斗中 且 战斗中（<Combat>） 且 非（目标有过回合）` | `honour / MAG_Ambushing_Attack_Passive / Boosts#0` |
-| `ConditionResult(context.AttackWeapon.IsValid) or (context.Target.IsValid and Item()) or not (context.Target.IsValid or not Item(context.Source))` | `ConditionResult(context.AttackWeapon.IsValid) 或 （context.Target.IsValid 且 Item()） 或 非（context.Target.IsValid 或 非（Item(context.Source)））` | `honour / BURNING / Boosts#0` |
-| `Enemy() and not Dead()` | `敌对（<Enemy>） 且 非（Dead()）` | `honour / Projectile_Bladesong_Finisher / SpellSuccess#0` |
+| `Combat(context.Source) and Combat() and not HadTurnInCombat()` | `来源处于战斗中 且 战斗中（<Combat>） 且 目标尚未有过回合` | `honour / MAG_Ambushing_Attack_Passive / Boosts#0` |
+| `ConditionResult(context.AttackWeapon.IsValid) or (context.Target.IsValid and Item()) or not (context.Target.IsValid or not Item(context.Source))` | `攻击武器有效 或 （目标有效 且 目标是物品） 或 非（目标有效 或 来源不是物品）` | `honour / BURNING / Boosts#0` |
+| `Enemy() and not Dead()` | `敌对（<Enemy>） 且 未死亡` | `honour / Projectile_Bladesong_Finisher / SpellSuccess#0` |
 | `Enemy()` | `敌对（<Enemy>）` | `honour / Projectile_AiHelper_SpiderlingSpawning / SpellProperties#1` |
 | `FightingStyle_Dueling(context.Source)` | `来源满足对决` | `honour / FightingStyle_Dueling / Boosts#0` |
 | `GreatWeaponMaster(context.Source)` | `来源满足巨武器大师` | `honour / GreatWeaponMaster_BonusDamage / Boosts#1` |
-| `HasAdvantage() and not HasDisadvantage()` | `具有优势 且 非（具有劣势）` | `honour / MAG_Blindside_Shortsword / DefaultBoosts#2` |
+| `HasAdvantage() and not HasDisadvantage()` | `具有优势 且 不具有劣势` | `honour / MAG_Blindside_Shortsword / DefaultBoosts#2` |
 | `HasAnyStatus({'HEXBLADE_BIND', 'PACT_BLADE'}, {}, {}, GetAttackWeapon())` | `攻击武器具有任意状态{HEXBLADE_BIND, PACT_BLADE}` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#1` |
 | `HasAnyStatus({}, {}, {'HEXBLADE_BIND', 'PACT_BLADE'}, GetAttackWeapon())` | `攻击武器不具有任意状态{HEXBLADE_BIND, PACT_BLADE}` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#0` |
 | `HasDamageDoneForType(DamageType.Cold)` | `<寒冷>伤害量 > 0` | `honour / MAG_Cold_IncreaseColdDamageOnCast_Passive / Boosts#0` |
@@ -539,15 +500,15 @@
 | `HasDamageDoneForType(DamageType.Lightning)` | `<闪电>伤害量 > 0` | `honour / MAG_ChargedLightning_ExtraDamageSpell_Passive / StatsFunctors#0` |
 | `HasDamageDoneForType(DamageType.Necrotic)` | `<黯蚀>伤害量 > 0` | `honour / MAG_Druid_Spore_NecroticSpellcasting_Passive / Boosts#1` |
 | `HasDamageDoneForType(DamageType.Thunder)` | `<雷鸣>伤害量 > 0` | `honour / UND_AbsoluteRing_Passive / Boosts#0` |
-| `HasEvasion()` | `HasEvasion()` | `honour / Target_END_AllyAbility_LorroakanArtillery / SpellSuccess#2` |
+| `HasEvasion()` | `（具有<Evasion>被动 或 （具有<SHIELD_MASTER>状态 且 能支付1点反应资源））` | `honour / Target_END_AllyAbility_LorroakanArtillery / SpellSuccess#2` |
 | `HasHPPercentageEqualOrLessThan(50, context.Target)` | `目标生命值百分比 ≤ 50%` | `honour / MAG_Murderous_Dagger / DefaultBoosts#2` |
 | `HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)` | `目标生命值百分比 ≤ 99% 且 来源具有<PotentCantrip>被动` | `honour / Target_TollTheDead / SpellFail#1` |
 | `HasHPPercentageEqualOrLessThan(99,context.Target)` | `目标生命值百分比 ≤ 99%` | `honour / Target_TollTheDead / SpellSuccess#1` |
-| `HasHPPercentageLessThan(25,context.Source)` | `HasHPPercentageLessThan(25,context.Source)` | `honour / Karlach_Infernal_Fury / Boosts#2` |
-| `HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Source)` | `来源生命值百分比（不含临时生命值）≤ 50%` | `honour / MAG_LowHP_IncreaseDamage_Greataxe / DefaultBoosts#2` |
-| `HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Target)` | `目标生命值百分比（不含临时生命值）≤ 50%` | `honour / MAG_BHAALIST_MURDERER_DAGGER / Boosts#0` |
-| `HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(50, context.Source)` | `HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(50, context.Source)` | `honour / GOB_PainPriest_Axe_Passive / StatsFunctors#1` |
-| `HasHPPercentageWithoutTemporaryHPLessThan(100, context.Source) and (IsUnarmedAttack() or IsWeaponAttack())` | `来源生命值百分比（不含临时生命值）< 100% 且 是武器或徒手攻击` | `honour / MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive / Boosts#0` |
+| `HasHPPercentageLessThan(25,context.Source)` | `来源生命值百分比 < 25%` | `honour / Karlach_Infernal_Fury / Boosts#2` |
+| `HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Source)` | `来源生命值百分比（不含临时生命值） ≤ 50%` | `honour / MAG_LowHP_IncreaseDamage_Greataxe / DefaultBoosts#2` |
+| `HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Target)` | `目标生命值百分比（不含临时生命值） ≤ 50%` | `honour / MAG_BHAALIST_MURDERER_DAGGER / Boosts#0` |
+| `HasHPPercentageWithoutTemporaryHPEqualOrMoreThan(50, context.Source)` | `来源生命值百分比（不含临时生命值） ≥ 50%` | `honour / GOB_PainPriest_Axe_Passive / StatsFunctors#1` |
+| `HasHPPercentageWithoutTemporaryHPLessThan(100, context.Source) and (IsUnarmedAttack() or IsWeaponAttack())` | `来源生命值百分比（不含临时生命值） < 100% 且 是武器或徒手攻击` | `honour / MAG_Barbarian_Hide_Helmet_Bloodthirsty_Passive / Boosts#0` |
 | `HasHexStatus() and IsAttack()` | `目标受到来源的脆弱诅咒 且 是攻击` | `honour / Hex / Boosts#0` |
 | `HasMaxHPWithoutTemporaryHP(context.Target)` | `目标生命值百分比（不含临时生命值）= 100%` | `honour / MAG_TheImpaler_Pike / DefaultBoosts#2` |
 | `HasObscuredState(ObscuredState.Clear, context.Target)` | `目标遮蔽状态为<无遮挡>` | `honour / MAG_Radiant_DamageBonusOnIlluminatedTarget_Ring_Passive / Boosts#0` |
@@ -555,7 +516,7 @@
 | `HasPassive('PotentCantrip',context.Source)` | `来源具有<PotentCantrip>被动` | `honour / Projectile_AcidSplash / SpellFail#0` |
 | `HasPassive('PotentSpellcasting',context.Source)` | `来源具有<PotentSpellcasting>被动` | `honour / Projectile_ProduceFlame_Hurl / SpellSuccess#1` |
 | `HasPassive('PrimalStrike',context.Source)` | `来源具有<PrimalStrike>被动` | `honour / Projectile_Jump_Owlbear_Wildshape_Lunge / SpellSuccess#1` |
-| `HasSpellFlag(SpellFlags.Spell) and not IsCantrip() and HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Source)` | `HasSpellFlag(SpellFlags.Spell) 且 非（是戏法） 且 来源生命值百分比（不含临时生命值）≤ 50%` | `honour / MAG_LowHP_IncreasedSpellDamage_Passive / Boosts#0` |
+| `HasSpellFlag(SpellFlags.Spell) and not IsCantrip() and HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50, context.Source)` | `具有<SpellFlags.Spell>标记 且 不是戏法 且 来源生命值百分比（不含临时生命值） ≤ 50%` | `honour / MAG_LowHP_IncreasedSpellDamage_Passive / Boosts#0` |
 | `HasStatus('BLEEDING')` | `具有<BLEEDING>状态` | `honour / Target_Multiattack_Slayer / SpellSuccess#0` |
 | `HasStatus('BURNING')` | `具有<BURNING>状态` | `honour / Target_LOW_Raphael_Gaze / SpellSuccess#2` |
 | `HasStatus('BURNING',context.Target)` | `目标具有<BURNING>状态` | `honour / MAG_Fire_IncreasePiercingDamageToBurning_HandCrossbow / DefaultBoosts#1` |
@@ -586,7 +547,7 @@
 | `HasStatus('MAG_POISON_THROW', context.HitDescription.ThrownObject)` | `投掷物具有<MAG_POISON_THROW>状态` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellProperties#8` |
 | `HasStatus('MAG_PROJECTILE_SHOES_TECHNICAL', context.HitDescription.ThrownObject)` | `投掷物具有<MAG_PROJECTILE_SHOES_TECHNICAL>状态` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellProperties#1` |
 | `HasStatus('MAG_PSYCHIC_THROW', context.HitDescription.ThrownObject)` | `投掷物具有<MAG_PSYCHIC_THROW>状态` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellProperties#11` |
-| `HasStatus('MAG_THE_CRIMSON_VICIOUS', GetItemInEquipmentSlot(EquipmentSlot.MeleeMainHand, context.Source)) and HasAdvantage() and not HasDisadvantage()` | `来源的近战主手物品具有<MAG_THE_CRIMSON_VICIOUS>状态 且 具有优势 且 非（具有劣势）` | `honour / MAG_TheCrimson_Shortsword / DefaultBoosts#2` |
+| `HasStatus('MAG_THE_CRIMSON_VICIOUS', GetItemInEquipmentSlot(EquipmentSlot.MeleeMainHand, context.Source)) and HasAdvantage() and not HasDisadvantage()` | `来源的近战主手物品具有<MAG_THE_CRIMSON_VICIOUS>状态 且 具有优势 且 不具有劣势` | `honour / MAG_TheCrimson_Shortsword / DefaultBoosts#2` |
 | `HasStatus('MAG_THUNDER_THROW', context.HitDescription.ThrownObject)` | `投掷物具有<MAG_THUNDER_THROW>状态` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellProperties#6` |
 | `HasStatus('MEPHIT_DAMAGE')` | `具有<MEPHIT_DAMAGE>状态` | `honour / Projectile_DeathBurst_Died_GreaseMephit / SpellSuccess#0` |
 | `HasStatus('POISONED',context.Source)` | `来源具有<POISONED>状态` | `honour / Shout_HealingMist_Myrmidon_Water / SpellProperties#1` |
@@ -595,7 +556,7 @@
 | `HasStatus('SG_Polymorph', context.Target)` | `目标具有<SG_Polymorph>状态` | `honour / MAG_ShapesifterSlayer_Passive / Boosts#0` |
 | `HasStatus('SG_Polymorph_BeastShape',context.Source) and not (Tagged('MYRMIDON_AIR',context.Source) or Tagged('MYRMIDON_FIRE',context.Source) or Tagged('MYRMIDON_WATER',context.Source))` | `来源具有<SG_Polymorph_BeastShape>状态 且 非（来源具有<MYRMIDON_AIR>标签 或 来源具有<MYRMIDON_FIRE>标签 或 来源具有<MYRMIDON_WATER>标签）` | `honour / TavernBrawler / Boosts#4` |
 | `HasStatus('SG_Prone',context.Target) and HasPassive('PrimalStrike',context.Source)` | `目标具有<SG_Prone>状态 且 来源具有<PrimalStrike>被动` | `honour / Target_JugularStrike_Panther / SpellSuccess#3` |
-| `HasStatus('SG_Prone',context.Target) and not HasPassive('PrimalStrike',context.Source)` | `目标具有<SG_Prone>状态 且 非（来源具有<PrimalStrike>被动）` | `honour / Target_JugularStrike_Panther / SpellSuccess#2` |
+| `HasStatus('SG_Prone',context.Target) and not HasPassive('PrimalStrike',context.Source)` | `目标具有<SG_Prone>状态 且 来源不具有<PrimalStrike>被动` | `honour / Target_JugularStrike_Panther / SpellSuccess#2` |
 | `HasStatus('SG_Rage', context.Source)` | `来源具有<SG_Rage>状态` | `honour / Karlach_Infernal_Fury / Boosts#0` |
 | `HasStatus('SHA_JUSTICIAR_CALLOFTHEDARK',context.Target)` | `目标具有<SHA_JUSTICIAR_CALLOFTHEDARK>状态` | `honour / SHA_JUSTICIAR_UMBRAL_FORM / Boosts#2` |
 | `HasStatus('SHIELD_MASTER') and HasActionResource('ReactionActionPoint', 1, 0, false)` | `具有<SHIELD_MASTER>状态 且 目标能支付 1 点反应资源（等级 0，按点数计，计入资源消耗修正）` | `honour / Projectile_HailOfThorns / SpellSuccess#2` |
@@ -607,9 +568,9 @@
 | `HasStatus('UND_HARDWORK_TARGET', context.Target) and not (IsMiss() or IsCriticalMiss())` | `目标具有<UND_HARDWORK_TARGET>状态 且 非（具有（<Miss> 或 <Dodge>）标记 或 满足<IsCriticalMiss>判定）` | `standard / UND_Elder_Warpick_Passive / StatsFunctors#0` |
 | `HasStatus('UND_HARDWORK_TARGET', context.Target)` | `目标具有<UND_HARDWORK_TARGET>状态` | `honour / UND_KC_Elder_Warpick / DefaultBoosts#1` |
 | `HasStatus('WYR_DIVINEBECKONING_TECHNICAL_GORTASH')` | `具有<WYR_DIVINEBECKONING_TECHNICAL_GORTASH>状态` | `honour / Projectile_WYR_DivineBeckoning_Explosion_Gortash / SpellProperties#1` |
-| `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and (HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage()` | `投掷物具有<投掷>属性 且 （具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势）` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#0` |
+| `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and (HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage()` | `投掷物具有<投掷>属性 且 （具有优势 或 目标周围1.5米内存在来源的盟友（无<SG_Incapacitated>状态）） 且 不具有劣势` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#0` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and HasStatus('HUNTERS_MARK',context.Target,context.Source)` | `投掷物具有<投掷>属性 且 目标具有来自来源的<HUNTERS_MARK>状态` | `honour / Throw_FrenziedThrow / SpellSuccess#7` |
-| `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `投掷物具有<投掷>属性 且 非（（具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势））` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#1` |
+| `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `投掷物具有<投掷>属性 且 非（（具有优势 或 目标周围1.5米内存在来源的盟友（无<SG_Incapacitated>状态）） 且 不具有劣势）` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#1` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject)` | `投掷物具有<投掷>属性` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellSuccess#2` |
 | `IsAttack()` | `是攻击` | `honour / TAD_PSIONIC_OVERLOAD / Boosts#0` |
 | `IsAttackType(AttackType.MeleeOffHandWeaponAttack)` | `攻击类型为<近战副手武器攻击>` | `honour / ColossusSlayer / StatsFunctors#2` |
@@ -622,7 +583,7 @@
 | `IsConcentrating(context.Source) and IsMeleeWeaponAttack()` | `来源正在专注 且 是近战武器攻击` | `standard / MAG_Thorn_Blade_Passive / Boosts#0` |
 | `IsConcentrating(context.Source)` | `来源正在专注` | `honour / MAG_Gish_PsychicDamageBonusWhileConcentrating_Ring_Passive / Boosts#0` |
 | `IsCritical()` | `是重击` | `honour / MAG_Critical_Force_Critical_Passive / StatsFunctors#0` |
-| `IsDamageTypeFire() and not Self()` | `<火焰>伤害量 > 0 且 非（来源有效且与目标相同）` | `honour / MAG_FIRE_HEAT_CONVERGENCE / Boosts#0` |
+| `IsDamageTypeFire() and not Self()` | `<火焰>伤害量 > 0 且 （来源无效 或 与目标不同）` | `honour / MAG_FIRE_HEAT_CONVERGENCE / Boosts#0` |
 | `IsDischargingLightning(context.Source)` | `IsDischargingLightning(context.Source)` | `honour / MAG_ChargedLightning_LightningDischargeSpell_Passive / StatsFunctors#0` |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellSuccess#1` |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject,false)` | `IsHeavyThrownObject(context.HitDescription.ThrownObject,false)` | `honour / Throw_END_Emperor_Telekinesis / SpellSuccess#2` |
@@ -633,10 +594,10 @@
 | `IsMediumThrownObject(context.HitDescription.ThrownObject,false)` | `IsMediumThrownObject(context.HitDescription.ThrownObject,false)` | `honour / Throw_END_Emperor_Telekinesis / SpellSuccess#1` |
 | `IsMeleeAttack() and HasStatus('SG_Restrained', context.Target)` | `是近战攻击 且 目标具有<SG_Restrained>状态` | `honour / MAG_Drowelf_PoisonAgainstEnsnared_Passive / Boosts#0` |
 | `IsMeleeAttack()` | `是近战攻击` | `honour / AURA_OF_HATE / Boosts#0` |
-| `IsMeleeUnarmedAttack() and not HasStatus('INT_ORPHEUSGUARDS_FAKECOMBAT')` | `是近战徒手攻击 且 非（具有<INT_ORPHEUSGUARDS_FAKECOMBAT>状态）` | `honour / MAG_Monk_Magic_Boots_Passive / Boosts#0` |
+| `IsMeleeUnarmedAttack() and not HasStatus('INT_ORPHEUSGUARDS_FAKECOMBAT')` | `是近战徒手攻击 且 不具有<INT_ORPHEUSGUARDS_FAKECOMBAT>状态` | `honour / MAG_Monk_Magic_Boots_Passive / Boosts#0` |
 | `IsMeleeUnarmedAttack()` | `是近战徒手攻击` | `honour / Manifestation_of_Body / Boosts#0` |
 | `IsMeleeWeaponAttack() and (Tagged('UNDEAD') or Tagged('FIEND'))` | `是近战武器攻击 且 （具有<不死生物>标签 或 具有<邪魔>标签）` | `honour / MAG_Tyr_OfJustice_WarHammer_Passive / Boosts#0` |
-| `IsMeleeWeaponAttack() and IsProficientWithEquippedWeapon()` | `是近战武器攻击 且 IsProficientWithEquippedWeapon()` | `honour / FullSwing_Passive / Boosts#0` |
+| `IsMeleeWeaponAttack() and IsProficientWithEquippedWeapon()` | `是近战武器攻击 且 具有武器熟练项` | `honour / FullSwing_Passive / Boosts#0` |
 | `IsMeleeWeaponAttack()` | `是近战武器攻击` | `honour / Lifedrinker / Boosts#0` |
 | `IsRangedAttack()` | `是远程攻击` | `honour / Interrupt_CombatInspiration_Damage / Properties#1` |
 | `IsRangedUnarmedAttack()` | `是远程徒手攻击` | `honour / TavernBrawler / Boosts#3` |
@@ -651,11 +612,11 @@
 | `IsSpell()` | `是法术` | `honour / LOW_RAPHAEL_PILLARCOUNTER_1 / Boosts#0` |
 | `IsWeaponAttack() and IsCritical()` | `是武器攻击 且 是重击` | `honour / MAG_Vicious_Weapon_Passive / Boosts#0` |
 | `IsWeaponAttack()` | `是武器攻击` | `honour / ABSORB_ELEMENTS_ACID_DAMAGE / Boosts#0` |
-| `Item() and (HasStatus('DEBRIS_THRESHOLD_GREATER') or HasStatus('DEBRIS_THRESHOLD') or HasStatus('DEBRIS_THRESHOLD_LESSER'))` | `Item() 且 （具有<DEBRIS_THRESHOLD_GREATER>状态 或 具有<DEBRIS_THRESHOLD>状态 或 具有<DEBRIS_THRESHOLD_LESSER>状态）` | `honour / Projectile_Bag_Smokepowder / SpellSuccess#1` |
-| `Item()` | `Item()` | `honour / MOO_WulbrenHammer / WeaponFunctors#0` |
-| `Item(context.Source)` | `Item(context.Source)` | `honour / BURNING_HOLY / Boosts#0` |
-| `RemoveCause(StatusRemoveCause.TimeOut)` | `RemoveCause(StatusRemoveCause.TimeOut)` | `honour / FOR_SPIDERQUEEN_SILKTOMB / OnRemoveFunctors#0` |
-| `ReverberationBlastRequirement(context.Target) and not HasStatus('MAG_THUNDER_REVERBERATION_ONCE_TECHNICAL')` | `目标的<MAG_THUNDER_REVERBERATION>状态持续值 ≥ 5 且 非（具有<MAG_THUNDER_REVERBERATION_ONCE_TECHNICAL>状态）` | `honour / MAG_Thunder_Reverberation / StatsFunctors#0` |
+| `Item() and (HasStatus('DEBRIS_THRESHOLD_GREATER') or HasStatus('DEBRIS_THRESHOLD') or HasStatus('DEBRIS_THRESHOLD_LESSER'))` | `目标是物品 且 （具有<DEBRIS_THRESHOLD_GREATER>状态 或 具有<DEBRIS_THRESHOLD>状态 或 具有<DEBRIS_THRESHOLD_LESSER>状态）` | `honour / Projectile_Bag_Smokepowder / SpellSuccess#1` |
+| `Item()` | `目标是物品` | `honour / MOO_WulbrenHammer / WeaponFunctors#0` |
+| `Item(context.Source)` | `来源是物品` | `honour / BURNING_HOLY / Boosts#0` |
+| `RemoveCause(StatusRemoveCause.TimeOut)` | `因到期移除` | `honour / FOR_SPIDERQUEEN_SILKTOMB / OnRemoveFunctors#0` |
+| `ReverberationBlastRequirement(context.Target) and not HasStatus('MAG_THUNDER_REVERBERATION_ONCE_TECHNICAL')` | `目标的<MAG_THUNDER_REVERBERATION>状态持续值 ≥ 5 且 不具有<MAG_THUNDER_REVERBERATION_ONCE_TECHNICAL>状态` | `honour / MAG_Thunder_Reverberation / StatsFunctors#0` |
 | `Self()` | `来源有效且与目标相同` | `honour / Projectile_AiHelper_KiResonation_Blast / SpellSuccess#1` |
 | `Sharpshooter(context.Source)` | `来源满足神射手` | `honour / Sharpshooter_AllIn / Boosts#2` |
 | `SizeEqualOrGreater(Size.Large)` | `目标体型为<大型>、<巨型>或<超巨型>` | `honour / Target_MAG_WeaponAction_GiantSubjugation / SpellSuccess#1` |
@@ -666,11 +627,11 @@
 | `SpellDamageTypeIs(DamageType.Lightning)` | `法术伤害类型为<闪电>` | `honour / MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_LIGHTNING / Boosts#1` |
 | `SpellDamageTypeIs(DamageType.Poison)` | `法术伤害类型为<毒素>` | `honour / MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_POISON / Boosts#1` |
 | `SpellDamageTypeIs(DamageType.Thunder)` | `法术伤害类型为<雷鸣>` | `honour / MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_THUNDER / Boosts#1` |
-| `SpellId('Projectile_ArcaneShot_BeguilingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_BeguilingArrow> 且 非（已造成总伤害 > 0）` | `honour / ArcaneShot / Boosts#0` |
-| `SpellId('Projectile_ArcaneShot_EnfeeblingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_EnfeeblingArrow> 且 非（已造成总伤害 > 0）` | `honour / ArcaneShot / Boosts#2` |
-| `SpellId('Projectile_ArcaneShot_GraspingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_GraspingArrow> 且 非（已造成总伤害 > 0）` | `honour / ArcaneShot / Boosts#3` |
-| `SpellId('Projectile_ArcaneShot_SeekingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_SeekingArrow> 且 非（已造成总伤害 > 0）` | `honour / ArcaneShot / Boosts#4` |
-| `SpellId('Projectile_ArcaneShot_ShadowArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_ShadowArrow> 且 非（已造成总伤害 > 0）` | `honour / ArcaneShot / Boosts#1` |
+| `SpellId('Projectile_ArcaneShot_BeguilingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_BeguilingArrow> 且 已造成总伤害 ≤ 0` | `honour / ArcaneShot / Boosts#0` |
+| `SpellId('Projectile_ArcaneShot_EnfeeblingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_EnfeeblingArrow> 且 已造成总伤害 ≤ 0` | `honour / ArcaneShot / Boosts#2` |
+| `SpellId('Projectile_ArcaneShot_GraspingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_GraspingArrow> 且 已造成总伤害 ≤ 0` | `honour / ArcaneShot / Boosts#3` |
+| `SpellId('Projectile_ArcaneShot_SeekingArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_SeekingArrow> 且 已造成总伤害 ≤ 0` | `honour / ArcaneShot / Boosts#4` |
+| `SpellId('Projectile_ArcaneShot_ShadowArrow') and not TotalDamageDoneGreaterThan(0)` | `技能 ID 为<Projectile_ArcaneShot_ShadowArrow> 且 已造成总伤害 ≤ 0` | `honour / ArcaneShot / Boosts#1` |
 | `SpellId('Projectile_EldritchBlast') and IsCharismaModifierPositive()` | `技能 ID 为<Projectile_EldritchBlast> 且 来源的魅力调整值 > 0` | `honour / AgonizingBlast / Boosts#0` |
 | `SpellId('Projectile_LOW_RaphaelImp_EldritchBlast')` | `技能 ID 为<Projectile_LOW_RaphaelImp_EldritchBlast>` | `honour / LOW_RaphaelImp_AgonizingBlast / Boosts#0` |
 | `SpellId('Projectile_TWN_EldritchBlast_VlaakithKillers_1soul') and IsCharismaModifierPositive()` | `技能 ID 为<Projectile_TWN_EldritchBlast_VlaakithKillers_1soul> 且 来源的魅力调整值 > 0` | `honour / AgonizingBlast_VlaakithKillers_Technical / Boosts#1` |
@@ -697,85 +658,85 @@
 | `Tagged('UNDEAD')` | `具有<不死生物>标签` | `honour / Target_Smite_Divine / SpellSuccess#4` |
 | `Tagged('UNDEAD', context.Target)` | `目标具有<不死生物>标签` | `honour / MAG_UNDEAD_SLAYER_BLESS / Boosts#1` |
 | `TargetSizeEqualOrSmaller(Size.Small) or Tagged('PLANT',context.Target) or Tagged('MYCONID',context.Target)` | `目标体型为<微型>或<小型> 或 目标具有<植物>标签 或 目标具有<蕈人>标签` | `honour / UND_DuergarRaft_PestKillerAxe / DefaultBoosts#1` |
-| `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,1, false, false, context.Source) and not HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `UndeadOrFiend(Target) 且 HasActionResource('SpellSlot', 1,1, false, false, context.Source) 且 非（HasActionResource('SpellSlot', 1,2, false, false, context.Source)） 且 非（HasActionResource('SpellSlot', 1,3, false, false, context.Source)）` | `honour / Smite_Divine_Toggle / StatsFunctors#10` |
-| `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `UndeadOrFiend(Target) 且 HasActionResource('SpellSlot', 1,2, false, false, context.Source) 且 非（HasActionResource('SpellSlot', 1,3, false, false, context.Source)）` | `honour / Smite_Divine_Toggle / StatsFunctors#8` |
-| `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `UndeadOrFiend(Target) 且 HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `honour / Smite_Divine_Toggle / StatsFunctors#6` |
+| `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,1, false, false, context.Source) and not HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `是<不死生物>或<邪魔> 且 来源能支付1个1环法术位 且 来源无法支付1个2环法术位 且 来源无法支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#10` |
+| `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `是<不死生物>或<邪魔> 且 来源能支付1个2环法术位 且 来源无法支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#8` |
+| `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `是<不死生物>或<邪魔> 且 来源能支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#6` |
 | `UndeadOrFiend(context.Target)` | `目标是（<不死生物> 或 <邪魔>）` | `honour / Interrupt_Smite_Divine / Properties#1` |
-| `context.HasContextFlag(StatsFunctorContext.OnAttacked) and HasStatus('MAGE_ARMOR') and IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) and not Self() and IsSavingThrow()` | `context.HasContextFlag(StatsFunctorContext.OnAttacked) 且 具有<MAGE_ARMOR>状态 且 IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) 且 非（来源有效且与目标相同） 且 IsSavingThrow()` | `honour / MAG_Selunite_LunarProtection_Passive / StatsFunctors#0` |
-| `context.HasContextFlag(StatsFunctorContext.OnDamaged) and HasStatus('SHIELD_OF_FAITH') and not Self()` | `context.HasContextFlag(StatsFunctorContext.OnDamaged) 且 具有<SHIELD_OF_FAITH>状态 且 非（来源有效且与目标相同）` | `honour / MAG_DarkJusticiar_Armor_Protection_Passive / StatsFunctors#0` |
-| `not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `非（（具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势））` | `honour / Target_LOW_Guildhall_SneakyRiposte / SpellSuccess#1` |
-| `not (Item() and (HasStatus('DEBRIS_THRESHOLD_GREATER') or HasStatus('DEBRIS_THRESHOLD') or HasStatus('DEBRIS_THRESHOLD_LESSER')))` | `非（Item() 且 （具有<DEBRIS_THRESHOLD_GREATER>状态 或 具有<DEBRIS_THRESHOLD>状态 或 具有<DEBRIS_THRESHOLD_LESSER>状态））` | `honour / Projectile_Bag_Smokepowder / SpellSuccess#0` |
-| `not Ally()` | `非（Ally()）` | `honour / Target_SteelWatcher_Biped_RetrievingShot / SpellSuccess#1` |
-| `not Dead() and Combat() and not HasStatus('MAG_BARBARIAN_HIDE_DAMAGE_TECHNICAL')` | `非（Dead()） 且 战斗中（<Combat>） 且 非（具有<MAG_BARBARIAN_HIDE_DAMAGE_TECHNICAL>状态）` | `honour / MAG_BARBARIAN_HIDE_TECHNICAL / TickFunctors#0` |
-| `not Dead() and HasPassive('PotentCantrip',context.Source)` | `非（Dead()） 且 来源具有<PotentCantrip>被动` | `honour / Target_BurstingSinew / SpellFail#0` |
-| `not Dead()` | `非（Dead()）` | `honour / Target_BurstingSinew / SpellSuccess#0` |
-| `not HasEvasion()` | `非（HasEvasion()）` | `honour / Target_END_AllyAbility_LorroakanArtillery / SpellSuccess#0` |
-| `not HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)` | `非（目标生命值百分比 ≤ 99%） 且 来源具有<PotentCantrip>被动` | `honour / Target_TollTheDead / SpellFail#0` |
-| `not HasHPPercentageEqualOrLessThan(99,context.Target)` | `非（目标生命值百分比 ≤ 99%）` | `honour / Target_TollTheDead / SpellSuccess#0` |
+| `context.HasContextFlag(StatsFunctorContext.OnAttacked) and HasStatus('MAGE_ARMOR') and IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) and not Self() and IsSavingThrow()` | `context.HasContextFlag(StatsFunctorContext.OnAttacked) 且 具有<MAGE_ARMOR>状态 且 IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) 且 （来源无效 或 与目标不同） 且 IsSavingThrow()` | `honour / MAG_Selunite_LunarProtection_Passive / StatsFunctors#0` |
+| `context.HasContextFlag(StatsFunctorContext.OnDamaged) and HasStatus('SHIELD_OF_FAITH') and not Self()` | `context.HasContextFlag(StatsFunctorContext.OnDamaged) 且 具有<SHIELD_OF_FAITH>状态 且 （来源无效 或 与目标不同）` | `honour / MAG_DarkJusticiar_Armor_Protection_Passive / StatsFunctors#0` |
+| `not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `非（（具有优势 或 目标周围1.5米内存在来源的盟友（无<SG_Incapacitated>状态）） 且 不具有劣势）` | `honour / Target_LOW_Guildhall_SneakyRiposte / SpellSuccess#1` |
+| `not (Item() and (HasStatus('DEBRIS_THRESHOLD_GREATER') or HasStatus('DEBRIS_THRESHOLD') or HasStatus('DEBRIS_THRESHOLD_LESSER')))` | `非（目标是物品 且 （具有<DEBRIS_THRESHOLD_GREATER>状态 或 具有<DEBRIS_THRESHOLD>状态 或 具有<DEBRIS_THRESHOLD_LESSER>状态））` | `honour / Projectile_Bag_Smokepowder / SpellSuccess#0` |
+| `not Ally()` | `不是盟友` | `honour / Target_SteelWatcher_Biped_RetrievingShot / SpellSuccess#1` |
+| `not Dead() and Combat() and not HasStatus('MAG_BARBARIAN_HIDE_DAMAGE_TECHNICAL')` | `未死亡 且 战斗中（<Combat>） 且 不具有<MAG_BARBARIAN_HIDE_DAMAGE_TECHNICAL>状态` | `honour / MAG_BARBARIAN_HIDE_TECHNICAL / TickFunctors#0` |
+| `not Dead() and HasPassive('PotentCantrip',context.Source)` | `未死亡 且 来源具有<PotentCantrip>被动` | `honour / Target_BurstingSinew / SpellFail#0` |
+| `not Dead()` | `未死亡` | `honour / Target_BurstingSinew / SpellSuccess#0` |
+| `not HasEvasion()` | `（不具有<Evasion>被动 且 （不具有<SHIELD_MASTER>状态 或 无法支付1点反应资源））` | `honour / Target_END_AllyAbility_LorroakanArtillery / SpellSuccess#0` |
+| `not HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)` | `目标生命值百分比 > 99% 且 来源具有<PotentCantrip>被动` | `honour / Target_TollTheDead / SpellFail#0` |
+| `not HasHPPercentageEqualOrLessThan(99,context.Target)` | `目标生命值百分比 > 99%` | `honour / Target_TollTheDead / SpellSuccess#0` |
 | `not HasObscuredState(ObscuredState.Clear)` | `非（目标遮蔽状态为<无遮挡>）` | `honour / MAG_SHA_SharBlessing_Spear_Passive / Boosts#0` |
-| `not HasPassive('PotentSpellcasting',context.Source)` | `非（来源具有<PotentSpellcasting>被动）` | `honour / Projectile_ProduceFlame_Hurl / SpellSuccess#0` |
-| `not HasPassive('PrimalStrike',context.Source)` | `非（来源具有<PrimalStrike>被动）` | `honour / Projectile_Jump_Owlbear_Wildshape_Lunge / SpellSuccess#0` |
-| `not HasPassive('SpiderWalk') and not Tagged('SPIDER')` | `非（HasPassive('SpiderWalk')） 且 非（具有<SPIDER>标签）` | `honour / SPIDER_INFESTATION / TickFunctors#0` |
-| `not HasStatus('BLADE_BARRIER_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'BLADE_BARRIER_DAMAGE_RECEIVED', 0.1)` | `非（具有<BLADE_BARRIER_DAMAGE_RECEIVED>状态） 或 StatusDurationLessThan(context.Source, 'BLADE_BARRIER_DAMAGE_RECEIVED', 0.1)` | `honour / BLADE_BARRIER_AURA / OnTickSuccess#0` |
-| `not HasStatus('BLADE_BARRIER_DAMAGE_RECEIVED')` | `非（具有<BLADE_BARRIER_DAMAGE_RECEIVED>状态）` | `honour / BLADE_BARRIER_AURA / OnApplySuccess#0` |
-| `not HasStatus('BLEEDING')` | `非（具有<BLEEDING>状态）` | `honour / Target_Multiattack_Slayer / SpellSuccess#1` |
-| `not HasStatus('BURNING')` | `非（具有<BURNING>状态）` | `honour / Target_LOW_Raphael_Gaze / SpellSuccess#1` |
-| `not HasStatus('BURNING',context.Target)` | `非（目标具有<BURNING>状态）` | `honour / Target_Multiattack_Elemental_Fire / SpellSuccess#0` |
-| `not HasStatus('CHILLED',context.Target)` | `非（目标具有<CHILLED>状态）` | `honour / Target_Multiattack_Elemental_Water / SpellSuccess#0` |
-| `not HasStatus('DOWNED')` | `非（具有<DOWNED>状态）` | `honour / MAG_FIRE_HEAT / TickFunctors#0` |
-| `not HasStatus('END_DRAGONFIRE_WALL_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'END_DRAGONFIRE_WALL_DAMAGE_RECEIVED', 0.1)` | `非（具有<END_DRAGONFIRE_WALL_DAMAGE_RECEIVED>状态） 或 StatusDurationLessThan(context.Source, 'END_DRAGONFIRE_WALL_DAMAGE_RECEIVED', 0.1)` | `honour / END_DRAGONFIRE_WALL_AURA / OnTickSuccess#0` |
-| `not HasStatus('END_DRAGONFIRE_WALL_DAMAGE_RECEIVED')` | `非（具有<END_DRAGONFIRE_WALL_DAMAGE_RECEIVED>状态）` | `honour / END_DRAGONFIRE_WALL_AURA / OnApplySuccess#0` |
-| `not HasStatus('INSECT_PLAGUE_TECHNICAL')` | `非（具有<INSECT_PLAGUE_TECHNICAL>状态）` | `honour / INSECT_PLAGUE / OnApplySuccess#0` |
-| `not HasStatus('MEPHIT_DAMAGE')` | `非（具有<MEPHIT_DAMAGE>状态）` | `honour / Projectile_DeathBurst_Died_GreaseMephit / SpellSuccess#1` |
-| `not HasStatus('PRONE',context.Target)` | `非（目标具有<PRONE>状态）` | `honour / Target_Multiattack_Elemental_Earth / SpellSuccess#0` |
-| `not HasStatus('SHIELD')` | `非（具有<SHIELD>状态）` | `honour / Projectile_LOW_GithyankiProdigy_VacuumMissile / SpellProperties#0` |
-| `not HasStatus('SHIELD_MASTER') or not HasActionResource('ReactionActionPoint', 1, 0, false)` | `非（具有<SHIELD_MASTER>状态） 或 非（目标能支付 1 点反应资源（等级 0，按点数计，计入资源消耗修正））` | `honour / Projectile_HailOfThorns / SpellSuccess#1` |
-| `not HasStatus('SHIELD_MASTER')or not HasActionResource('ReactionActionPoint',1,0,false)` | `非（具有<SHIELD_MASTER>状态） 或 非（目标能支付 1 点反应资源（等级 0，按点数计，计入资源消耗修正））` | `honour / Projectile_HailOfThorns_5 / SpellSuccess#1` |
-| `not HasStatus('SHOCKED',context.Target)` | `非（目标具有<SHOCKED>状态）` | `honour / Target_Multiattack_Elemental_Air / SpellSuccess#0` |
-| `not HasStatus('SLEEPING') and not HasStatus('SNEAKING', context.Source)` | `非（具有<SLEEPING>状态） 且 非（来源具有<SNEAKING>状态）` | `honour / Target_LOW_VampireBite / SpellProperties#0` |
-| `not HasStatus('SPIRIT_GUARDIANS_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'SPIRIT_GUARDIANS_DAMAGE_RECEIVED', 0.1)` | `非（具有<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态） 或 StatusDurationLessThan(context.Source, 'SPIRIT_GUARDIANS_DAMAGE_RECEIVED', 0.1)` | `honour / SPIRIT_GUARDIANS_NECROTIC / OnTickSuccess#0` |
-| `not HasStatus('SPIRIT_GUARDIANS_DAMAGE_RECEIVED')` | `非（具有<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态）` | `honour / SPIRIT_GUARDIANS_NECROTIC / OnApplySuccess#0` |
-| `not HasStatus('SPIRIT_GUARDIANS_DAMAGE_RECEIVED')or StatusDurationLessThan(context.Source,'SPIRIT_GUARDIANS_DAMAGE_RECEIVED',0.1)` | `非（具有<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态） 或 StatusDurationLessThan(context.Source,'SPIRIT_GUARDIANS_DAMAGE_RECEIVED',0.1)` | `honour / SPIRIT_GUARDIANS_NECROTIC_5 / OnTickSuccess#0` |
-| `not HasStatus('SPREADING_SPORES_DAMAGE_RECEIVED')` | `非（具有<SPREADING_SPORES_DAMAGE_RECEIVED>状态）` | `honour / SPREADING_SPORES_AURA / OnApplySuccess#0` |
-| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED', 0.1)` | `非（具有<WALLOFFIRE_DAMAGE_RECEIVED>状态） 或 StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED', 0.1)` | `honour / WALLOFFIRE_AURA / OnTickSuccess#0` |
-| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED')` | `非（具有<WALLOFFIRE_DAMAGE_RECEIVED>状态）` | `honour / WALLOFFIRE_AURA / OnApplySuccess#0` |
-| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_5') or StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_5', 0.1)` | `非（具有<WALLOFFIRE_DAMAGE_RECEIVED_5>状态） 或 StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_5', 0.1)` | `honour / WALLOFFIRE_AURA_5 / OnTickSuccess#0` |
-| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_5')` | `非（具有<WALLOFFIRE_DAMAGE_RECEIVED_5>状态）` | `honour / WALLOFFIRE_AURA_5 / OnApplySuccess#0` |
-| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_6') or StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_6', 0.1)` | `非（具有<WALLOFFIRE_DAMAGE_RECEIVED_6>状态） 或 StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_6', 0.1)` | `honour / WALLOFFIRE_AURA_6 / OnTickSuccess#0` |
-| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_6')` | `非（具有<WALLOFFIRE_DAMAGE_RECEIVED_6>状态）` | `honour / WALLOFFIRE_AURA_6 / OnApplySuccess#0` |
-| `not HasStatus('WALLOFICE_DAMAGE_RECEIVED')` | `非（具有<WALLOFICE_DAMAGE_RECEIVED>状态）` | `honour / Projectile_Wall_Of_Ice_Explode / SpellSuccess#0` |
-| `not HasStatus('WALLOFTHORN_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'WALLOFTHORN_DAMAGE_RECEIVED', 0.1)` | `非（具有<WALLOFTHORN_DAMAGE_RECEIVED>状态） 或 StatusDurationLessThan(context.Source, 'WALLOFTHORN_DAMAGE_RECEIVED', 0.1)` | `honour / WALLOFTHORN_AURA / OnTickSuccess#0` |
-| `not HasStatus('WALLOFTHORN_DAMAGE_RECEIVED')` | `非（具有<WALLOFTHORN_DAMAGE_RECEIVED>状态）` | `honour / WALLOFTHORN_AURA / OnApplySuccess#0` |
-| `not IntelligenceGreaterThan(3)` | `非（IntelligenceGreaterThan(3)）` | `honour / Target_DevourIntellect / SpellSuccess#0` |
+| `not HasPassive('PotentSpellcasting',context.Source)` | `来源不具有<PotentSpellcasting>被动` | `honour / Projectile_ProduceFlame_Hurl / SpellSuccess#0` |
+| `not HasPassive('PrimalStrike',context.Source)` | `来源不具有<PrimalStrike>被动` | `honour / Projectile_Jump_Owlbear_Wildshape_Lunge / SpellSuccess#0` |
+| `not HasPassive('SpiderWalk') and not Tagged('SPIDER')` | `目标不具有<SpiderWalk>被动 且 不具有<SPIDER>标签` | `honour / SPIDER_INFESTATION / TickFunctors#0` |
+| `not HasStatus('BLADE_BARRIER_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'BLADE_BARRIER_DAMAGE_RECEIVED', 0.1)` | `不具有<BLADE_BARRIER_DAMAGE_RECEIVED>状态 或 来源的<BLADE_BARRIER_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / BLADE_BARRIER_AURA / OnTickSuccess#0` |
+| `not HasStatus('BLADE_BARRIER_DAMAGE_RECEIVED')` | `不具有<BLADE_BARRIER_DAMAGE_RECEIVED>状态` | `honour / BLADE_BARRIER_AURA / OnApplySuccess#0` |
+| `not HasStatus('BLEEDING')` | `不具有<BLEEDING>状态` | `honour / Target_Multiattack_Slayer / SpellSuccess#1` |
+| `not HasStatus('BURNING')` | `不具有<BURNING>状态` | `honour / Target_LOW_Raphael_Gaze / SpellSuccess#1` |
+| `not HasStatus('BURNING',context.Target)` | `目标不具有<BURNING>状态` | `honour / Target_Multiattack_Elemental_Fire / SpellSuccess#0` |
+| `not HasStatus('CHILLED',context.Target)` | `目标不具有<CHILLED>状态` | `honour / Target_Multiattack_Elemental_Water / SpellSuccess#0` |
+| `not HasStatus('DOWNED')` | `不具有<DOWNED>状态` | `honour / MAG_FIRE_HEAT / TickFunctors#0` |
+| `not HasStatus('END_DRAGONFIRE_WALL_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'END_DRAGONFIRE_WALL_DAMAGE_RECEIVED', 0.1)` | `不具有<END_DRAGONFIRE_WALL_DAMAGE_RECEIVED>状态 或 来源的<END_DRAGONFIRE_WALL_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / END_DRAGONFIRE_WALL_AURA / OnTickSuccess#0` |
+| `not HasStatus('END_DRAGONFIRE_WALL_DAMAGE_RECEIVED')` | `不具有<END_DRAGONFIRE_WALL_DAMAGE_RECEIVED>状态` | `honour / END_DRAGONFIRE_WALL_AURA / OnApplySuccess#0` |
+| `not HasStatus('INSECT_PLAGUE_TECHNICAL')` | `不具有<INSECT_PLAGUE_TECHNICAL>状态` | `honour / INSECT_PLAGUE / OnApplySuccess#0` |
+| `not HasStatus('MEPHIT_DAMAGE')` | `不具有<MEPHIT_DAMAGE>状态` | `honour / Projectile_DeathBurst_Died_GreaseMephit / SpellSuccess#1` |
+| `not HasStatus('PRONE',context.Target)` | `目标不具有<PRONE>状态` | `honour / Target_Multiattack_Elemental_Earth / SpellSuccess#0` |
+| `not HasStatus('SHIELD')` | `不具有<SHIELD>状态` | `honour / Projectile_LOW_GithyankiProdigy_VacuumMissile / SpellProperties#0` |
+| `not HasStatus('SHIELD_MASTER') or not HasActionResource('ReactionActionPoint', 1, 0, false)` | `不具有<SHIELD_MASTER>状态 或 目标无法支付 1 点反应资源（等级 0，按点数计，计入资源消耗修正）` | `honour / Projectile_HailOfThorns / SpellSuccess#1` |
+| `not HasStatus('SHIELD_MASTER')or not HasActionResource('ReactionActionPoint',1,0,false)` | `不具有<SHIELD_MASTER>状态 或 目标无法支付 1 点反应资源（等级 0，按点数计，计入资源消耗修正）` | `honour / Projectile_HailOfThorns_5 / SpellSuccess#1` |
+| `not HasStatus('SHOCKED',context.Target)` | `目标不具有<SHOCKED>状态` | `honour / Target_Multiattack_Elemental_Air / SpellSuccess#0` |
+| `not HasStatus('SLEEPING') and not HasStatus('SNEAKING', context.Source)` | `不具有<SLEEPING>状态 且 来源不具有<SNEAKING>状态` | `honour / Target_LOW_VampireBite / SpellProperties#0` |
+| `not HasStatus('SPIRIT_GUARDIANS_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'SPIRIT_GUARDIANS_DAMAGE_RECEIVED', 0.1)` | `不具有<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态 或 来源的<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / SPIRIT_GUARDIANS_NECROTIC / OnTickSuccess#0` |
+| `not HasStatus('SPIRIT_GUARDIANS_DAMAGE_RECEIVED')` | `不具有<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态` | `honour / SPIRIT_GUARDIANS_NECROTIC / OnApplySuccess#0` |
+| `not HasStatus('SPIRIT_GUARDIANS_DAMAGE_RECEIVED')or StatusDurationLessThan(context.Source,'SPIRIT_GUARDIANS_DAMAGE_RECEIVED',0.1)` | `不具有<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态 或 来源的<SPIRIT_GUARDIANS_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / SPIRIT_GUARDIANS_NECROTIC_5 / OnTickSuccess#0` |
+| `not HasStatus('SPREADING_SPORES_DAMAGE_RECEIVED')` | `不具有<SPREADING_SPORES_DAMAGE_RECEIVED>状态` | `honour / SPREADING_SPORES_AURA / OnApplySuccess#0` |
+| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED', 0.1)` | `不具有<WALLOFFIRE_DAMAGE_RECEIVED>状态 或 来源的<WALLOFFIRE_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / WALLOFFIRE_AURA / OnTickSuccess#0` |
+| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED')` | `不具有<WALLOFFIRE_DAMAGE_RECEIVED>状态` | `honour / WALLOFFIRE_AURA / OnApplySuccess#0` |
+| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_5') or StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_5', 0.1)` | `不具有<WALLOFFIRE_DAMAGE_RECEIVED_5>状态 或 来源的<WALLOFFIRE_DAMAGE_RECEIVED_5>状态持续值 < 0.1` | `honour / WALLOFFIRE_AURA_5 / OnTickSuccess#0` |
+| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_5')` | `不具有<WALLOFFIRE_DAMAGE_RECEIVED_5>状态` | `honour / WALLOFFIRE_AURA_5 / OnApplySuccess#0` |
+| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_6') or StatusDurationLessThan(context.Source, 'WALLOFFIRE_DAMAGE_RECEIVED_6', 0.1)` | `不具有<WALLOFFIRE_DAMAGE_RECEIVED_6>状态 或 来源的<WALLOFFIRE_DAMAGE_RECEIVED_6>状态持续值 < 0.1` | `honour / WALLOFFIRE_AURA_6 / OnTickSuccess#0` |
+| `not HasStatus('WALLOFFIRE_DAMAGE_RECEIVED_6')` | `不具有<WALLOFFIRE_DAMAGE_RECEIVED_6>状态` | `honour / WALLOFFIRE_AURA_6 / OnApplySuccess#0` |
+| `not HasStatus('WALLOFICE_DAMAGE_RECEIVED')` | `不具有<WALLOFICE_DAMAGE_RECEIVED>状态` | `honour / Projectile_Wall_Of_Ice_Explode / SpellSuccess#0` |
+| `not HasStatus('WALLOFTHORN_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'WALLOFTHORN_DAMAGE_RECEIVED', 0.1)` | `不具有<WALLOFTHORN_DAMAGE_RECEIVED>状态 或 来源的<WALLOFTHORN_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / WALLOFTHORN_AURA / OnTickSuccess#0` |
+| `not HasStatus('WALLOFTHORN_DAMAGE_RECEIVED')` | `不具有<WALLOFTHORN_DAMAGE_RECEIVED>状态` | `honour / WALLOFTHORN_AURA / OnApplySuccess#0` |
+| `not IntelligenceGreaterThan(3)` | `目标智力 ≤ 3` | `honour / Target_DevourIntellect / SpellSuccess#0` |
 | `not IsInSunlight()` | `非（IsInSunlight()）` | `standard / DEN_Apprentice_DaggerOfShar_Passive / StatsFunctors#0` |
 | `not IsInSunlight(context.Target)` | `非（IsInSunlight(context.Target)）` | `honour / DEN_Apprentice_DaggerOfShar / DefaultBoosts#1` |
-| `not SavingThrow(Ability.Constitution, 11)` | `非（SavingThrow(Ability.Constitution, 11)）` | `honour / Target_LOW_PlagueShip_Sting_Imp / SpellSuccess#0` |
-| `not SavingThrow(Ability.Constitution, 17)` | `非（SavingThrow(Ability.Constitution, 17)）` | `honour / Potion_OfGreatArcher_Passive / StatsFunctors#0` |
-| `not SavingThrow(Ability.Constitution, SourceSpellDC())` | `非（SavingThrow(Ability.Constitution, SourceSpellDC())）` | `honour / Target_Bite_Gnoll_Fang / SpellSuccess#0` |
-| `not SavingThrow(Ability.Constitution,12)` | `非（SavingThrow(Ability.Constitution,12)）` | `honour / Target_ZZZ_TestCase_SavingThrow / SpellProperties#1` |
-| `not SavingThrow(Ability.Constitution,17)` | `非（SavingThrow(Ability.Constitution,17)）` | `honour / Target_InfernalDagger / SpellSuccess#0` |
-| `not SavingThrow(Ability.Constitution,SourceSpellDC())` | `非（SavingThrow(Ability.Constitution,SourceSpellDC())）` | `honour / Target_Bite_TinySpider_Familiar / SpellSuccess#1` |
-| `not SavingThrow(Ability.Dexterity, 13)` | `非（<敏捷>豁免成功（DC = 13））` | `honour / Shout_MAG_ChargedLightning_LightningAura / SpellSuccess#0` |
-| `not SavingThrow(Ability.Dexterity, 13, false, false, context.Source)` | `非（来源的<敏捷>豁免成功（DC = 13，本次调用未指定优势或劣势））` | `honour / MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive / StatsFunctors#0` |
-| `not SavingThrow(Ability.Dexterity, SourceSpellDC())` | `非（<敏捷>豁免成功（DC = 来源法术 DC））` | `honour / Projectile_BladeOfTheRime / SpellSuccess#1` |
-| `not SavingThrow(Ability.Dexterity,12)` | `非（<敏捷>豁免成功（DC = 12））` | `honour / BLACKPOWDER_DETONATION / OnApplyFunctors#1` |
-| `not SavingThrow(Ability.Intelligence, CalculateSpellDC(context.PreferredCastingAbility, GetSummoner(context.Source)))` | `非（SavingThrow(Ability.Intelligence, CalculateSpellDC(context.PreferredCastingAbility, GetSummoner(context.Source)))）` | `honour / HORRIFIC_VISAGE / OnApplyFunctors#0` |
-| `not SavingThrow(Ability.Wisdom, 14)` | `非（SavingThrow(Ability.Wisdom, 14)）` | `honour / UND_NERE_COERCION / TickFunctors#0` |
-| `not SavingThrow(Ability.Wisdom, ManeuverSaveDC())` | `非（SavingThrow(Ability.Wisdom, ManeuverSaveDC())）` | `honour / Projectile_MAG_Barbarian_Rage_EmotionalDamage_Explosion / SpellSuccess#0` |
-| `not SpellId('Projectile_KineticArmor_Explode')` | `非（技能 ID 为<Projectile_KineticArmor_Explode>）` | `honour / UND_ADAMANTINEGOLEM_HARDCORE / Boosts#1` |
-| `not Summon() and not Tagged('UNDEAD') and not HasStatus('SG_Polymorph') and not Tagged('CONSTRUCT') and not Tagged('CREATURE_SPORE_SERVANT') and not IsImmuneToStatus('KNOCKED_OUT') ` | `非（召唤物判定（<Summon>）） 且 非（具有<不死生物>标签） 且 非（具有<SG_Polymorph>状态） 且 非（具有<构装生物>标签） 且 非（具有<CREATURE_SPORE_SERVANT>标签） 且 非（免疫<KNOCKED_OUT>状态）` | `honour / Target_HinderingSmash / SpellSuccess#1` |
-| `not Summon() and not Tagged('UNDEAD') and not HasStatus('SG_Polymorph') and not Tagged('CONSTRUCT') and not Tagged('CREATURE_SPORE_SERVANT') and not IsImmuneToStatus('KNOCKED_OUT')` | `非（召唤物判定（<Summon>）） 且 非（具有<不死生物>标签） 且 非（具有<SG_Polymorph>状态） 且 非（具有<构装生物>标签） 且 非（具有<CREATURE_SPORE_SERVANT>标签） 且 非（免疫<KNOCKED_OUT>状态）` | `honour / Target_OpeningAttack / SpellSuccess#1` |
-| `not Tagged('ACT2_HAV_ISOBEL',context.Target)` | `非（目标具有<ACT2_HAV_ISOBEL>标签）` | `honour / Target_HAV_TakingIsobel_MHA_Override_FlyingGhoul / SpellSuccess#0` |
-| `not Tagged('ACT2_TWN_BREWER_ALLY')` | `非（具有<ACT2_TWN_BREWER_ALLY>标签）` | `honour / Shout_MixChangeExplosion_Acid_Brewer / SpellProperties#0` |
-| `not Tagged('ALIGN_GOOD')` | `非（具有<ALIGN_GOOD>标签）` | `honour / Zone_TrumpetOfSparkles_Hollyphant / SpellSuccess#0` |
-| `not Tagged('ASTARION')` | `非（具有<ASTARION>标签）` | `honour / Target_LOW_Vampire_Claws_NonLethal / SpellSuccess#0` |
-| `not Tagged('BANITE') and not Tagged('ACT3_WYR_GORTASH')` | `非（具有<BANITE>标签） 且 非（具有<ACT3_WYR_GORTASH>标签）` | `honour / Projectile_WYR_CrushingFist_Gortash_FallingFist / SpellSuccess#0` |
-| `not Tagged('FIEND') and not Tagged('UNDEAD')` | `非（具有<邪魔>标签） 且 非（具有<不死生物>标签）` | `honour / Target_Smite_Divine / SpellSuccess#2` |
-| `not Tagged('GOBLIN')` | `非（具有<GOBLIN>标签）` | `honour / DEN_ETHEL_BREW / TickFunctors#0` |
-| `not Tagged('PLANT')` | `非（具有<植物>标签）` | `honour / Target_Blight / SpellSuccess#0` |
-| `not Tagged('SKELETON')` | `非（具有<SKELETON>标签）` | `honour / Shout_SHA_Skeleton_DarkCelebration / SpellProperties#0` |
-| `not Tagged('TORCH')` | `非（具有<火把>标签）` | `honour / BURNING / TickFunctors#0` |
-| `not UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,1, false, false, context.Source) and not HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `非（UndeadOrFiend(Target)） 且 HasActionResource('SpellSlot', 1,1, false, false, context.Source) 且 非（HasActionResource('SpellSlot', 1,2, false, false, context.Source)） 且 非（HasActionResource('SpellSlot', 1,3, false, false, context.Source)）` | `honour / Smite_Divine_Toggle / StatsFunctors#4` |
-| `not UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `非（UndeadOrFiend(Target)） 且 HasActionResource('SpellSlot', 1,2, false, false, context.Source) 且 非（HasActionResource('SpellSlot', 1,3, false, false, context.Source)）` | `honour / Smite_Divine_Toggle / StatsFunctors#2` |
-| `not UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `非（UndeadOrFiend(Target)） 且 HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `honour / Smite_Divine_Toggle / StatsFunctors#0` |
-| `not UndeadOrFiend(context.Target)` | `非（目标是（<不死生物> 或 <邪魔>））` | `honour / Interrupt_Smite_Divine / Properties#0` |
+| `not SavingThrow(Ability.Constitution, 11)` | `<体质>豁免失败（DC = 11）` | `honour / Target_LOW_PlagueShip_Sting_Imp / SpellSuccess#0` |
+| `not SavingThrow(Ability.Constitution, 17)` | `<体质>豁免失败（DC = 17）` | `honour / Potion_OfGreatArcher_Passive / StatsFunctors#0` |
+| `not SavingThrow(Ability.Constitution, SourceSpellDC())` | `<体质>豁免失败（DC = 来源法术 DC）` | `honour / Target_Bite_Gnoll_Fang / SpellSuccess#0` |
+| `not SavingThrow(Ability.Constitution,12)` | `<体质>豁免失败（DC = 12）` | `honour / Target_ZZZ_TestCase_SavingThrow / SpellProperties#1` |
+| `not SavingThrow(Ability.Constitution,17)` | `<体质>豁免失败（DC = 17）` | `honour / Target_InfernalDagger / SpellSuccess#0` |
+| `not SavingThrow(Ability.Constitution,SourceSpellDC())` | `<体质>豁免失败（DC = 来源法术 DC）` | `honour / Target_Bite_TinySpider_Familiar / SpellSuccess#1` |
+| `not SavingThrow(Ability.Dexterity, 13)` | `<敏捷>豁免失败（DC = 13）` | `honour / Shout_MAG_ChargedLightning_LightningAura / SpellSuccess#0` |
+| `not SavingThrow(Ability.Dexterity, 13, false, false, context.Source)` | `来源的<敏捷>豁免失败（DC = 13，本次调用未指定优势或劣势）` | `honour / MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive / StatsFunctors#0` |
+| `not SavingThrow(Ability.Dexterity, SourceSpellDC())` | `<敏捷>豁免失败（DC = 来源法术 DC）` | `honour / Projectile_BladeOfTheRime / SpellSuccess#1` |
+| `not SavingThrow(Ability.Dexterity,12)` | `<敏捷>豁免失败（DC = 12）` | `honour / BLACKPOWDER_DETONATION / OnApplyFunctors#1` |
+| `not SavingThrow(Ability.Intelligence, CalculateSpellDC(context.PreferredCastingAbility, GetSummoner(context.Source)))` | `<智力>豁免失败（DC = 来源的召唤者按<context.PreferredCastingAbility>计算的法术 DC）` | `honour / HORRIFIC_VISAGE / OnApplyFunctors#0` |
+| `not SavingThrow(Ability.Wisdom, 14)` | `<感知>豁免失败（DC = 14）` | `honour / UND_NERE_COERCION / TickFunctors#0` |
+| `not SavingThrow(Ability.Wisdom, ManeuverSaveDC())` | `<感知>豁免失败（DC = 战技 DC）` | `honour / Projectile_MAG_Barbarian_Rage_EmotionalDamage_Explosion / SpellSuccess#0` |
+| `not SpellId('Projectile_KineticArmor_Explode')` | `技能 ID 不为<Projectile_KineticArmor_Explode>` | `honour / UND_ADAMANTINEGOLEM_HARDCORE / Boosts#1` |
+| `not Summon() and not Tagged('UNDEAD') and not HasStatus('SG_Polymorph') and not Tagged('CONSTRUCT') and not Tagged('CREATURE_SPORE_SERVANT') and not IsImmuneToStatus('KNOCKED_OUT') ` | `不满足<Summon>判定 且 不具有<不死生物>标签 且 不具有<SG_Polymorph>状态 且 不具有<构装生物>标签 且 不具有<CREATURE_SPORE_SERVANT>标签 且 不免疫<KNOCKED_OUT>状态` | `honour / Target_HinderingSmash / SpellSuccess#1` |
+| `not Summon() and not Tagged('UNDEAD') and not HasStatus('SG_Polymorph') and not Tagged('CONSTRUCT') and not Tagged('CREATURE_SPORE_SERVANT') and not IsImmuneToStatus('KNOCKED_OUT')` | `不满足<Summon>判定 且 不具有<不死生物>标签 且 不具有<SG_Polymorph>状态 且 不具有<构装生物>标签 且 不具有<CREATURE_SPORE_SERVANT>标签 且 不免疫<KNOCKED_OUT>状态` | `honour / Target_OpeningAttack / SpellSuccess#1` |
+| `not Tagged('ACT2_HAV_ISOBEL',context.Target)` | `目标不具有<ACT2_HAV_ISOBEL>标签` | `honour / Target_HAV_TakingIsobel_MHA_Override_FlyingGhoul / SpellSuccess#0` |
+| `not Tagged('ACT2_TWN_BREWER_ALLY')` | `不具有<ACT2_TWN_BREWER_ALLY>标签` | `honour / Shout_MixChangeExplosion_Acid_Brewer / SpellProperties#0` |
+| `not Tagged('ALIGN_GOOD')` | `不具有<ALIGN_GOOD>标签` | `honour / Zone_TrumpetOfSparkles_Hollyphant / SpellSuccess#0` |
+| `not Tagged('ASTARION')` | `不具有<ASTARION>标签` | `honour / Target_LOW_Vampire_Claws_NonLethal / SpellSuccess#0` |
+| `not Tagged('BANITE') and not Tagged('ACT3_WYR_GORTASH')` | `不具有<BANITE>标签 且 不具有<ACT3_WYR_GORTASH>标签` | `honour / Projectile_WYR_CrushingFist_Gortash_FallingFist / SpellSuccess#0` |
+| `not Tagged('FIEND') and not Tagged('UNDEAD')` | `不具有<邪魔>标签 且 不具有<不死生物>标签` | `honour / Target_Smite_Divine / SpellSuccess#2` |
+| `not Tagged('GOBLIN')` | `不具有<GOBLIN>标签` | `honour / DEN_ETHEL_BREW / TickFunctors#0` |
+| `not Tagged('PLANT')` | `不具有<植物>标签` | `honour / Target_Blight / SpellSuccess#0` |
+| `not Tagged('SKELETON')` | `不具有<SKELETON>标签` | `honour / Shout_SHA_Skeleton_DarkCelebration / SpellProperties#0` |
+| `not Tagged('TORCH')` | `不具有<火把>标签` | `honour / BURNING / TickFunctors#0` |
+| `not UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,1, false, false, context.Source) and not HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `既非<不死生物>也非<邪魔> 且 来源能支付1个1环法术位 且 来源无法支付1个2环法术位 且 来源无法支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#4` |
+| `not UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `既非<不死生物>也非<邪魔> 且 来源能支付1个2环法术位 且 来源无法支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#2` |
+| `not UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `既非<不死生物>也非<邪魔> 且 来源能支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#0` |
+| `not UndeadOrFiend(context.Target)` | `目标既非<不死生物>也非<邪魔>` | `honour / Interrupt_Smite_Divine / Properties#0` |
