@@ -197,7 +197,8 @@ for (const mode of ["honour", "standard"])
       for (const [key, , refs, , labels] of row[9] || []) {
         assert.equal(labels.length, refs.length, key);
         for (const [value, type] of labels) {
-          assert.ok(value && type, row[0]);
+          assert.ok(value && typeof type === "string", row[0]);
+          assert.doesNotMatch(type, /类型未指定|随武器/, row[0]);
           assert.doesNotMatch(value + type, /[a-ce-zA-Z]/, row[0]);
         }
       }
@@ -206,7 +207,7 @@ for (const mode of ["honour", "standard"])
     assert.deepEqual(labels("Throw_Throw", "Dwarven_Thrower"), [["1d8", "钝击"], ["2d8", "钝击"]]);
     assert.deepEqual(labels("Interrupt_SneakAttack", "ForcefulSneak"), [["1d4", "力场"]]);
     assert.deepEqual(labels("Interrupt_SneakAttack", "Sneak_Attack"), [
-      ["1d6–6d6", "随近战主手"], ["1d6–6d6", "随远程主手武器"],
+      ["1d6–6d6", "随近战主手"], ["1d6–6d6", "随远程主手"],
     ]);
     const dest = (id, key) => byId.get(id)[9].find((r) => r[0] === key)[3];
     assert.equal(

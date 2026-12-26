@@ -162,14 +162,6 @@ const members = computed(() => {
   const choices = all.filter((x) => !x.container);
   return choices.length ? choices : all;
 });
-const containerCode = computed(() => {
-  const row = active.value;
-  return row && !row.container
-    ? lookup(row.from).filter(
-        (x) => x.container && x.family === row.family && x.g.includes(row.id),
-      )
-    : [];
-});
 const direct = computed(() => {
   const row = active.value;
   if (!row) return [];
@@ -405,21 +397,6 @@ const parents = computed(() =>
             />
             <p v-for="line of active.desc" :class="{ lore: itemSkills.length }">{{ line }}</p>
           </CodeViewer>
-          <details
-            class="linked"
-            v-for="x in containerCode"
-            :key="'container-' + x.id"
-          >
-            <summary>
-              技能组定义 <code>{{ x.id }}</code>
-            </summary>
-            <CodeViewer
-              :entry="x"
-              :index="index"
-              :mode="mode"
-              @select="go($event)"
-            />
-          </details>
         </div>
       </article>
     </div>

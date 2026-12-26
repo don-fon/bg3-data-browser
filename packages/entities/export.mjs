@@ -27,6 +27,7 @@ import { exportItems, templateFacts } from "./item-templates.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
 import { category } from "./categories.mjs";
 import { applyVisibility } from "./visibility.mjs";
+const damageMaps = read(".stats-cache/level-maps.json");
 const { origins } = read("evidence-roll/status-origins.json");
 // Review traces are not sufficient player grants for these legacy / NPC effects.
 const unconfirmed = new Set([
@@ -365,7 +366,7 @@ for (const honour of [false, true]) {
           [],
         );
       for (const [destination, parts] of byNode) {
-        const labels = parts.map((ref) => damageLabel(clause(id, ref)));
+        const labels = parts.map((ref) => damageLabel(clause(id, ref), damageMaps));
         (rows[id].graph ??= []).push([key, label, parts, destination, labels]);
       }
     }
@@ -390,7 +391,7 @@ for (const honour of [false, true]) {
         if (!groups.has(node)) groups.set(node, ["node:" + node + ":" + row.id, row.n, [], nodeNames[node], []]);
         const link = groups.get(node);
         link[2].push(ref);
-        link[4].push(damageLabel(part));
+        link[4].push(damageLabel(part, damageMaps));
       });
     }
     if (groups.size) row.nodeLinks = [...groups.values()];

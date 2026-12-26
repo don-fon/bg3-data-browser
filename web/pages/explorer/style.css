@@ -433,8 +433,7 @@ h2 {
   font-size: 11px;
   flex: none;
 }
-.tabs .icon,
-.linked .icon {
+.tabs .icon {
   width: 23px;
   height: 23px;
   border-radius: 5px;
@@ -464,42 +463,12 @@ h2 {
   font-size: 16px;
   margin: 24px 0 10px;
 }
-.linked > summary {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 14px;
-  color: #263f64;
-  list-style: none;
-}
-.linked > summary > span:not(.icon) {
-  flex: 1;
-  min-width: 0;
-}
-.linked > summary code {
-  padding-left: 8px;
-  font-size: 12px;
-}
-.linked > summary:after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border: solid #627591;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  margin: 0 6px 3px;
-  flex: none;
-}
-.linked[open] > summary:after {
-  transform: rotate(225deg);
-}
 .relations button:focus-visible {
   outline: 2px solid #345db5;
   outline-offset: 1px;
 }
 .description,
-.code-card,
-.linked {
+.code-card {
   border: 1px solid #dce4ef;
   border-radius: 12px;
   background: white;
@@ -595,10 +564,6 @@ details {
 summary {
   padding: 4px;
   font-size: 13px;
-}
-.linked {
-  padding: 10px 14px;
-  margin: 8px 0;
 }
 pre {
   margin: 0;
@@ -732,10 +697,6 @@ td span {
   }
   .variants .steps button {
     min-width: 36px;
-  }
-  .linked > summary code {
-    display: block;
-    padding: 0;
   }
   .hero {
     margin-bottom: 16px;

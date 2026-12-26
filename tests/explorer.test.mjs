@@ -99,6 +99,11 @@ test("each definition exposes only its own variants and direct grants", async ()
         await selected(id);
         assert.equal(await page.locator(".hero small").textContent(), "技能");
       }
+      await open("Target_ConjureElemental_Elemental_Earth");
+      await selected("Target_ConjureElemental_Elemental_Earth");
+      assert.equal(await page.getByText("技能组定义", {exact:false}).count(), 0);
+      await page.locator('.relations [title="Target_ConjureElemental_Container"]').click();
+      await selected("Target_ConjureElemental_Container");
       await open("Shout_TAD_PsionicOverload");
       await selected("Shout_TAD_PsionicOverload");
       const origin = page.locator(".sources .origin-toggle");
@@ -172,7 +177,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await target.locator('article[data-node="full"].pinned').waitFor({timeout:5000});
       await target.close();
       for (const [id, expected] of [
-        ["Projectile_ArrowOfDragonSlaying", "远程主手武器伤害 随武器 · 远程主手武器伤害 随武器"],
+        ["Projectile_ArrowOfDragonSlaying", "远程主手 · 远程主手"],
         ["Target_FlurryOfBlows", "徒手伤害 钝击 · 徒手伤害 钝击"],
       ]) {
         await open(id);
