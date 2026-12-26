@@ -393,6 +393,8 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       await page.locator("#entry-notes").innerText(),
       /1d6 穿刺伤害/,
     );
+    await page.locator("#entry-notes .bug-proof summary").click();
+    assert.match(await page.locator("#entry-notes").innerText(), /DealDamage\(1d6,Piercing\)/);
     await page.keyboard.press("Escape");
 
     await input.fill("猩红诡计");

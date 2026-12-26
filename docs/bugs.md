@@ -28,9 +28,30 @@
 
 ## BG3-005 · 恶毒嘲笑的第二条条件未被解析
 
-- 范围　荣誉、非荣誉。证据为[DX11 指令模拟与原文对照](../evidence-roll/functor-syntax/README.md)，未实测下游影响。
+- 范围　荣誉、非荣誉。证据为[DX11 指令模拟与原文对照](../evidence-roll/functor-syntax/README.md)，已观察卡尔豁免成功后的反应。
 - 现象　`Target_ViciousMockery.SpellFail` 两条 IF 之间误用逗号。强力戏法半伤分支正常，后一条施加 `SAVED_AGAINST_HOSTILE_SPELL` 的语句被忽略。内存中换为分号后可解析两条。
 - 继承范围　`Target_LOW_ViciousMockery_Trap`、`Target_EPI_DivineViciousMockery`、`Target_HAG_ViciousMockery`、`Target_DirtyTrick_Vicious`。不能由此断言其他机制也不会施加该状态。
+
+### BG3-005 的剧情脚本证据
+
+两套规则下，`SAVED_AGAINST_HOSTILE_SPELL` 是隐藏的 BOOST，未定义属性加成或伤害。以下路径均在 Shared.pak 的 `Mods/Shared/Story/RawFiles/Goals/` 下。
+
+- `GLO_Spells.txt` 第 99–106 行将该状态映射到 Assault。第 472–483 行监听 StatusApplied，要求施法者属于 DB_PartyMembers，目标是队外角色，然后调用 `PROC_CRIME_TryRegisterAssaultLikeCrime(_Caster,_Character,_StoryID,"")`。
+- `_CRIME_CrimeTriggers.txt` 第 3454–3468 行检查目标不在战斗、双方存活、没有忽略袭击等条件，再调用 PROC_CrimeRegisterAssault。
+- `GLO_GenericSceneManager.txt` 第 261–265 行另有同名过程分支，对登记场景中的 NPC 调用 PROC_SceneManager_HandleViolence，事件为 Attacked。
+
+目标豁免成功且施法者没有 PotentCantrip 时，恶毒嘲笑漏掉的是这条袭击事件入口。
+
+### BG3-005 的同目标对照
+
+两次均由邪念对卡尔施放单体戏法，卡尔均通过感知豁免。
+
+| 戏法 | SpellFail 分隔符 | 实测反应 |
+| --- | --- | --- |
+| [恶毒嘲笑](../evidence-roll/functor-syntax/mockery-cal.png) | 逗号 | 卡尔说“那是怎么回事？”，玩家确认未开战。 |
+| [亡者丧钟](../evidence-roll/functor-syntax/toll-cal.png) | 分号 | 邪念开始交谈，伊卡隆喊“袭击！袭击！”，玩家确认触发犯罪反应。 |
+
+Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加标记的分支。实测差异支持脚本分析，但两次使用的是不同技能，未直接读取犯罪登记，也未实测四个继承变体。不能将未开战等同于未登记犯罪。
 
 ## 待验证与已排除
 
@@ -39,4 +60,8 @@
 
 ## 标注维护
 
-两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，完整证据放在本文。代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
+两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，点击「代码证据」查看 PAK 路径、有效字段原文或剧情脚本，截图和模拟边界保留在本文。代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
+
+[两页共用的证据展示](../packages/damage/bug-view.js)将 Bug 与关联说明分开。亡者丧钟标为对照，SAVED_AGAINST_HOSTILE_SPELL 展示剧情脚本，弱肉强食说明仅关联猩红诡计。恶毒嘲笑变体引用原始定义，实测对象为基础戏法。
+
+刷新 Stats 时，[提取脚本](../evidence-roll/bug-evidence.mjs)从本地有效字段和 Shared.pak 剧情脚本生成[离线证据](../packages/damage/bug-evidence.json)。也可以在仓库根目录运行 `node evidence-roll/bug-evidence.mjs "<游戏 Data 目录>"`。剧情脚本位置变更时先复核范围。测试会比对字段值与定义路径。

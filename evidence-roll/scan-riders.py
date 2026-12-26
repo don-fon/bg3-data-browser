@@ -7,6 +7,7 @@ from sys import argv
 
 extract = runpy.run_path(str(Path(__file__).with_name("extract-details.py")))
 extract["collect"](Path(argv[1]), scan=True)
+subprocess.run(["node", "evidence-roll/bug-evidence.mjs", argv[1]], check=True)
 subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).with_name("class-grants.py")), argv[1]], check=True)
 
 subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).with_name("status-origins.py")), argv[1]], check=True)

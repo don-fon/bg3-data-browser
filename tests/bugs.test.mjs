@@ -2,7 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { bugs, bugNotes } from "../packages/damage/bugs.js";
+import { proofs } from "../packages/damage/bug-view.js";
+import excerpts from "../packages/damage/bug-evidence.json" with { type: "json" };
 import { stats } from "../evidence-roll/local-stats.mjs";
+
+test("code evidence matches the PAK field and source including Honour overrides", () => {
+  for (const rows of Object.values(proofs)) {
+    for (const [ref] of rows) {
+      const {id, key, honour, path, code} = excerpts[ref];
+      assert.ok(code && path, ref);
+      if (!id) continue;
+      const entry = stats.get(id, {honour});
+      assert.equal(entry.raw(key), code);
+      assert.equal(entry.origin(key).path, path);
+    }
+  }
+});
 
 test("bug entries have stable documentation, graph aliases and valid Stats targets", () => {
   const doc = readFileSync(new URL("../docs/bugs.md", import.meta.url), "utf8");
@@ -10,6 +25,7 @@ test("bug entries have stable documentation, graph aliases and valid Stats targe
   assert.deepEqual([...doc.matchAll(/^## (BG3-\d+) ·/gm)].map(m => m[1]), bugs.map(b => b.id));
   assert.equal(new Set(bugs.map(b => b.id)).size, bugs.length);
   for (const bug of bugs) {
+    assert.ok(proofs[bug.id].length);
     for (const key of bug.graph) {
       assert.ok(sources[key], key);
       assert.ok(bugNotes(key, "graph").includes(bug));

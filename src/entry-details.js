@@ -1,4 +1,4 @@
-import { bugNotes } from "../packages/damage/bugs.js";
+import { renderBugNotes } from "../packages/damage/bug-view.js";
 import { classOrigin } from "./class-origin.js";
 import catalog from "./source-categories.json";
 import { isDamageClause, isItem } from "./stat-references.js";
@@ -125,24 +125,6 @@ function renderOrigin(key, steps, honour, variant) {
   originHost.hidden = false;
 }
 
-function renderNotes(key) {
-  const notes = bugNotes(key, "graph");
-  notesHost.replaceChildren();
-  notesHost.hidden = !notes.length;
-  for (const { id, text } of notes) {
-    const row = document.createElement("div");
-    row.className = "entry-note";
-    const tag = document.createElement("strong");
-    tag.className = "entry-note-label";
-    tag.textContent = "Bug";
-    row.dataset.bug = id;
-    const copy = document.createElement("span");
-    copy.textContent = text;
-    row.append(tag, copy);
-    notesHost.append(row);
-  }
-}
-
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
@@ -155,7 +137,7 @@ function renderEntryContent(key, name, source, honour, options) {
   tabsHost.hidden = true;
   mechanismsHost.replaceChildren();
   mechanismsHost.hidden = true;
-  renderNotes(key);
+  renderBugNotes(notesHost, key, "graph");
   codeSection.hidden = !!options.hideCode;
 
   const view = graphEntries(key, source, honour);

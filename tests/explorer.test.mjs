@@ -36,6 +36,23 @@ test("each definition exposes only its own variants and direct grants", async ()
           expected,
         );
         assert.deepEqual(await page.locator(".entry-note-label").allTextContents(), expected.map(() => "Bug"));
+        for (const proof of await page.locator(".bug-proof").all()) {
+          await proof.locator("summary").click();
+          assert.ok(await proof.locator("pre").first().isVisible());
+          assert.match(await proof.innerText(), /\.pak › Public\//);
+        }
+      }
+      for (const [id, label] of [
+        ["Target_TollTheDead", "对照"],
+        ["SAVED_AGAINST_HOSTILE_SPELL", "脚本"],
+        ["MAG_WYR_Orin_Bhaalist_Dagger_Passive", "关联"],
+      ]) {
+        await open(id);
+        await selected(id);
+        assert.equal(await page.locator(".entry-note-label").innerText(), label);
+        await page.locator(".bug-proof summary").click();
+        assert.match(await page.locator(".bug-proof").innerText(),
+          label === "关联" ? /DefaultBoosts/ : /PROC_CRIME_TryRegisterAssaultLikeCrime/);
       }
       const choose = async (label) =>
         page

@@ -1,0 +1,73 @@
+import { bugNotes } from "./bugs.js";
+import excerpts from "./bug-evidence.json" with { type: "json" };
+
+const crime = [
+  ["assault", "状态对应袭击事件"],
+  ["event", "队员对队外角色施加标记时尝试登记袭击"],
+  ["crime", "登记前还要检查战斗状态等条件"],
+];
+export const proofs = {
+  "BG3-001": [
+    ["club", "额外穿刺伤害直接写在武器上，没有野兽条件"],
+    ["rats", "捕鼠人的野兽条件只限制攻击掷骰优势"],
+  ],
+  "BG3-002": [
+    ["normal", "非荣誉 · 目标生命值不超过 50% 时附加 1d4 穿刺"],
+    ["honour", "荣誉 · 整个字段被覆盖，优势时的 7 穿刺属于猩红残暴"],
+  ],
+  "BG3-003": [
+    ["tooltip", "面板 · 两次 Bludgeoning 都在参数内"],
+    ["hits", "执行 · Cast2 中两处 Bludgeoning 都在右括号外"],
+  ],
+  "BG3-004": [
+    ["hits", "两击都检查具体的 PRONE，只有骰数从 2d4 变为 4d4"],
+    ["prone", "PRONE_ICE 继承的状态组包含 SG_Prone，技能没有检查这个组"],
+  ],
+  "BG3-005": [
+    ["mockery", "恶毒嘲笑 · 两个 IF 之间是逗号，解析器只执行第一条的条件判断"],
+    ["toll", "亡者丧钟 · 分号将施加标记的条件单独分开"],
+    ...crime,
+  ],
+  marker: [["flags", "隐藏状态提示、战斗日志和头像标记"], ...crime],
+};
+
+const contextNotes = new Map([
+  ["Target_TollTheDead", { id: "BG3-005", label: "对照", text: "无强力戏法且目标豁免成功时，亡者丧钟会施加袭击判定标记。实测卡尔豁免成功后，伊卡隆喊出“袭击！”并触发交谈。"}],
+  ["SAVED_AGAINST_HOSTILE_SPELL", { id: "marker", label: "脚本", text: "队员对队外角色施加此标记时，剧情脚本会尝试登记袭击。是否触发犯罪反应还取决于目标是否在战斗中等条件。"}],
+  ["MAG_WYR_Orin_Bhaalist_Dagger_Passive", { id: "BG3-002", label: "关联", text: "猩红诡计的弱肉强食在荣誉规则下失效。证据是这件武器的字段覆盖，不能套用到其他武器。"}],
+]);
+
+function add(parent, tag, name, text) {
+  const el = document.createElement(tag);
+  if (name) el.className = name;
+  if (text) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+export function renderBugNotes(host, key, source = "stats") {
+  const related = source === "stats" && contextNotes.get(key);
+  const notes = related ? [related] : bugNotes(key, source);
+  host.replaceChildren();
+  host.hidden = !notes.length;
+  host.dataset.context = related ? "related" : "bug";
+  for (const note of notes) {
+    const row = add(host, "div", "entry-note");
+    if (!related) row.dataset.bug = note.id;
+    add(row, "strong", "entry-note-label", note.label || "Bug");
+    const body = add(row, "div", "entry-note-body");
+    add(body, "span", "", note.text);
+    const details = add(body, "details", "bug-proof");
+    add(details, "summary", "", "代码证据");
+    for (const [ref, title] of proofs[note.id]) {
+      const {path, key: field, code} = excerpts[ref];
+      add(details, "div", "proof-title", title);
+      add(details, "div", "proof-path", field ? path + " › " + field : path);
+      add(details, "pre", "", field ? code.replaceAll(";", ";\n") : code);
+    }
+    if (note.id === "BG3-003")
+      add(details, "div", "", "DX11 参数解析模拟读到类型 0，修正括号后为 3（钝击）。尚未验证抗性和免疫结算。");
+    if (note.id === "BG3-005")
+      add(details, "div", "", "实测仅对比基础恶毒嘲笑和亡者丧钟，未读取内部犯罪登记。继承同一字段的变体未逐一实测。");
+  }
+}

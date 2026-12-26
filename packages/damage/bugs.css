@@ -26,3 +26,32 @@
 .entry-note-label::after {
   content: "：";
 }
+.entry-note + .entry-note {
+  border-top: 1px solid #eadab9;
+  padding-top: 8px;
+}
+.entry-note-body { min-width: 0; flex: 1; }
+.entry-notes .bug-proof { margin: 4px 0 0; color: #493820; }
+.entry-notes .bug-proof summary {
+  background: transparent;
+  color: #82500d;
+  padding: 2px 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.entry-notes .bug-proof summary:hover { text-decoration: underline; }
+.entry-notes .bug-proof .proof-title { margin: 12px 0 2px; font-weight: 600; }
+.entry-notes .proof-path { font-size: 12px; color: #66583f; }
+.entry-notes .bug-proof pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 5px 0 9px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: #ffffffd9;
+  color: #233650;
+  font: 12px/1.6 Consolas, monospace;
+}
+.entry-notes[data-context="related"] { background: #f1f6ff; border-color: #b7ccee; color: #314669; }
+.entry-notes[data-context="related"] :is(.entry-note-label,.bug-proof,.proof-path,summary) { color: #354f7b; }

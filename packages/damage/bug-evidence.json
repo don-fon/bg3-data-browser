@@ -1,0 +1,84 @@
+{
+  "club": {
+    "id": "TWN_RatCatcher",
+    "key": "WeaponFunctors",
+    "honour": false,
+    "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › TWN_RatCatcher",
+    "code": "DealDamage(1d6,Piercing)"
+  },
+  "rats": {
+    "id": "TWN_RatCatcher_Passive",
+    "key": "Boosts",
+    "honour": false,
+    "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › TWN_RatCatcher_Passive",
+    "code": "IF(Tagged('BEAST', context.Target)):Advantage(AttackRoll)"
+  },
+  "normal": {
+    "id": "MAG_TheCrimson_Shortsword",
+    "key": "DefaultBoosts",
+    "honour": false,
+    "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+    "code": "WeaponEnchantment(2);WeaponProperty(Magical);IF(HasHPPercentageEqualOrLessThan(50, context.Target)):WeaponDamage(1d4, Piercing)"
+  },
+  "honour": {
+    "id": "MAG_TheCrimson_Shortsword",
+    "key": "DefaultBoosts",
+    "honour": true,
+    "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+    "code": "WeaponEnchantment(2);WeaponProperty(Magical);IF(HasStatus('MAG_THE_CRIMSON_VICIOUS', GetItemInEquipmentSlot(EquipmentSlot.MeleeMainHand, context.Source)) and HasAdvantage() and not HasDisadvantage()):WeaponDamage(7, Piercing)"
+  },
+  "tooltip": {
+    "id": "Target_Multiattack_Elemental_Earth",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth",
+    "code": "DealDamage(2d4+UnarmedMeleeAbilityModifier,Bludgeoning);DealDamage(2d4+UnarmedMeleeAbilityModifier,Bludgeoning)"
+  },
+  "hits": {
+    "id": "Target_Multiattack_Elemental_Earth",
+    "key": "SpellSuccess",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth",
+    "code": "IF(not HasStatus('PRONE',context.Target)):DealDamage(max(1,2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(max(1,4d4+UnarmedMeleeAbilityModifier),Bludgeoning);Cast2[IF(not HasStatus('PRONE',context.Target)):DealDamage(2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(4d4+UnarmedMeleeAbilityModifier),Bludgeoning)]"
+  },
+  "prone": {
+    "id": "PRONE_ICE",
+    "key": "StatusGroups",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_KNOCKED_DOWN.txt › PRONE",
+    "code": "SG_Prone;SG_Condition;SG_Unconscious"
+  },
+  "mockery": {
+    "id": "Target_ViciousMockery",
+    "key": "SpellFail",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery",
+    "code": "IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)"
+  },
+  "toll": {
+    "id": "Target_TollTheDead",
+    "key": "SpellFail",
+    "honour": false,
+    "path": "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Target.txt › Target_TollTheDead",
+    "code": "IF(not HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)):DealDamage(LevelMapValue(D8Cantrip)/2,Necrotic,Magical);IF(HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)):DealDamage(LevelMapValue(D12Cantrip)/2,Necrotic,Magical);IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL, 100, 0);"
+  },
+  "flags": {
+    "id": "SAVED_AGAINST_HOSTILE_SPELL",
+    "key": "StatusPropertyFlags",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › SAVED_AGAINST_HOSTILE_SPELL",
+    "code": "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+  },
+  "assault": {
+    "path": "Shared.pak › Mods/Shared/Story/RawFiles/Goals/GLO_Spells.txt",
+    "code": "DB_CRIME_SavedAgainstHostileSpellStatuses(\"SAVED_AGAINST_HOSTILE_SPELL\",\"Assault\");"
+  },
+  "event": {
+    "path": "Shared.pak › Mods/Shared/Story/RawFiles/Goals/GLO_Spells.txt",
+    "code": "IF\nStatusApplied((CHARACTER)_Character,_Status,(CHARACTER)_Caster,_StoryID)\nAND\nDB_PartyMembers(_Caster)\nAND\nNOT DB_PartyMembers(_Character)\nAND\nDB_CRIME_SavedAgainstHostileSpellStatuses(_Status,\"Assault\")\nAND\nIsCharacter(_Character,1)\nTHEN\nPROC_CRIME_TryRegisterAssaultLikeCrime(_Caster,_Character,_StoryID,\"\");"
+  },
+  "crime": {
+    "path": "Shared.pak › Mods/Shared/Story/RawFiles/Goals/_CRIME_CrimeTriggers.txt",
+    "code": "PROC\nPROC_CRIME_TryRegisterAssaultLikeCrime((CHARACTER)_Assailant,(GUIDSTRING)_NPC,(INTEGER)_StoryActionID,(STRING)_AssaultCrimeSuffix)\nAND\nNOT DB_Is_InCombat(_NPC,_)\nAND\nNOT DB_IgnoreAssaultFor(_Assailant,(CHARACTER)_NPC)\nAND\nIsCharacter(_NPC,1)\nAND\nIsDead(_Assailant,0)\nAND\nIsDead(_NPC,0)\nAND\nIsPartyMember((CHARACTER)_NPC,1,0)\nTHEN\nPROC_CrimeRegisterAssault(_Assailant,_NPC,_AssaultCrimeSuffix,_StoryActionID);"
+  }
+}

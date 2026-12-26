@@ -35,7 +35,7 @@ export const bugs = [
       "Target_DirtyTrick_Vicious",
     ],
     graph: [],
-    text: "解析模拟显示，SpellFail 中逗号后的条件被忽略，该语句不会施加 SAVED_AGAINST_HOSTILE_SPELL。实战影响待验证。",
+    text: "没有强力戏法时，目标豁免成功后会漏掉袭击标记。实测卡尔豁免恶毒嘲笑后未开战，豁免亡者丧钟后触发了袭击反应。",
   },
 ];
 
