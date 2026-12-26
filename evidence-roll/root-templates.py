@@ -1,14 +1,21 @@
 """Read localization, status and skill references from local BG3 item templates."""
 import struct
+import uuid as guid
 
 
 def _text(value):
     return value.rstrip(b"\0").decode("utf8", "replace")
 
 
-def parse(content, resources=False):
-    """Return GameObjects templates or script resource bindings from an uncompressed LSF v7 file."""
-    if content[:8] != b"LSOF\x07\0\0\0":
+def tag_uuid(raw):
+    # Larian GUIDs store the last four 16-bit words little-endian too.
+    return str(guid.UUID(bytes_le=raw[:8] + b"".join(raw[i:i+2][::-1] for i in range(8,16,2))))
+
+
+def parse(content, resources=False, tag=False):
+    """Read v7 templates and script resources or v6/v7 tag definitions."""
+    versions = (6, 7) if tag else (7,)
+    if len(content) < 64 or content[:4] != b"LSOF" or struct.unpack_from("<I", content, 4)[0] not in versions:
         return []
     sizes = struct.unpack_from("<10I", content, 16)
     if any(sizes[1::2]):
@@ -32,6 +39,23 @@ def parse(content, resources=False):
             bucket.append(content[start:start + length].decode("utf8"))
             start += length
         names.append(bucket)
+    if tag:
+        # Tag definitions have one root. Its Name precedes any category names.
+        record = {}
+        offset = values
+        fmt = "<IIiI" if metadata == 1 else "<IIi"
+        for attr, packed, link, *pos in struct.iter_unpack(fmt, content[attrs:values]):
+            field = names[attr >> 16][attr & 65535]
+            if pos:
+                offset = values + pos[0]
+            length = packed >> 6
+            raw = content[offset:offset + length]
+            offset += length
+            if field == "Name" and (pos or link == 0):
+                record.setdefault("name", _text(raw))
+            if packed & 63 == 31 and length == 16:
+                record.setdefault("uuid", tag_uuid(raw))
+        return record
     if metadata not in (0, 2):
         return []
     # LSF v7 compact nodes store the parent index after the first attribute index.
@@ -68,18 +92,20 @@ def parse(content, resources=False):
         value = content[offset:offset + length]
         offset += length
         kind = nodes_by_index[index][0]
-        if index in config_nodes or kind in ("Action", "Attributes", "Status", "Parameter", "Script"):
+        if index in config_nodes or kind in ("Action", "Attributes", "Status", "Parameter", "Script", "Tag"):
             owner = index
             chain = []
             while owner >= 0 and owner not in gameobjects:
                 name, owner = nodes_by_index[owner]
                 chain.append(name)
             if owner in gameobjects and chain[-1] in (
-                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", config
+                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "Tags", config
             ):
                 dtype = packed & 63
                 if dtype in (20, 21, 22, 23):
                     text = _text(value)
+                elif kind == "Tag" and dtype == 31 and length == 16:
+                    text = tag_uuid(value)
                 elif dtype == 19:
                     text = "true" if any(value) else "false"
                 elif dtype in (1, 2, 3, 4, 5):
@@ -174,7 +200,7 @@ def parse(content, resources=False):
     groups = {}
     for i, (kind, owner) in enumerate(nodes_by_index):
         if owner in gameobjects and kind in (
-            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", config
+            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "Tags", config
         ):
             groups.setdefault(owner, []).append(kind)
     result = []
@@ -201,7 +227,7 @@ def parse(content, resources=False):
                 "parent": _text(node.get("ParentTemplateId", b"")),
                 "fields": {
                     field: node[field]
-                    for field in ("DisplayName", "Description", "Icon", "CanBePickedUp", "Equipment", "IsLootable", "IsEquipmentLootable")
+                    for field in ("DisplayName", "Description", "Icon", "CanBePickedUp", "ContainerAutoAddOnPickup", "ContainerContentFilterCondition", "Equipment", "IsLootable", "IsEquipmentLootable")
                     if field in node
                 },
                 "statuses": statuses.get(index, []),

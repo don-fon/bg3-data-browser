@@ -33,6 +33,7 @@ type Raw = [
   string[][],
 ];
 export type TemplateNode = {
+  tagName?: string;
   name: string;
   fields: Record<string, string>;
   children: TemplateNode[];

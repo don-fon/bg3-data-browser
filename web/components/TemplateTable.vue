@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import type { TemplateNode } from "../pages/explorer/catalog";
 import actionTypes from "../pages/explorer/action-types.json";
 
@@ -9,9 +10,48 @@ const props = defineProps<{
   number?: number | null;
 }>();
 defineEmits<{ select: [id: string] }>();
+// A single display order for scalar and nested rows. Stable sorting keeps list order.
+const order = [
+  "MapKey",
+  "Name",
+  "Stats",
+  "TemplateName",
+  "ParentTemplateId",
+  "ConstellationConfigName",
+  "ConstellationConfigGlobalParameters",
+  "DisplayName",
+  "Description",
+  "Icon",
+  "CanBePickedUp",
+];
+const rank = (name: string) => {
+  const index = order.indexOf(name);
+  return index < 0 ? order.length : index;
+};
+const rows = computed(() =>
+  [
+    ...Object.entries(props.node.fields).map(([name, value]) => ({
+      name,
+      value,
+      id: name,
+    })),
+    ...props.node.children.map((child, id) => ({
+      name: child.name,
+      child,
+      id,
+    })),
+  ].sort((a, b) => rank(a.name) - rank(b.name)),
+);
 // Named properties stay in the key column even when their value is a table.
 function isItem(name: string) {
-  return ["Action", "Script", "Parameter", "Status", "ConstellationConfigParameter"].includes(name);
+  return [
+    "Action",
+    "Tag",
+    "Script",
+    "Parameter",
+    "Status",
+    "ConstellationConfigParameter",
+  ].includes(name);
 }
 function ordinal(child: TemplateNode) {
   const siblings = props.node.children.filter((x) => x.name === child.name);
@@ -32,48 +72,63 @@ function ordinal(child: TemplateNode) {
       </tr>
     </thead>
     <tbody>
-      <tr v-for="(value, key) in node.fields" :key="key">
-        <th scope="row">{{ key }}</th>
-        <td>
-          <span
-            v-if="key === 'ActionType' && Object.hasOwn(actions, value)"
-            class="action-value"
-          >
-            <span class="literal">{{ value }}</span>
-            <span class="action-info" title="页面注释">{{ actions[value] }}</span>
-          </span>
-          <button
-            v-else-if="links.includes(value)"
-            class="code-id"
-            @click="$emit('select', value)"
-          >
-            {{ value }}
-          </button>
-          <span
-            v-else
-            :class="{ literal: /^(true|false|-?\d+(\.\d+)?)$/.test(value) }"
-            >{{ value || '""' }}</span
-          >
-        </td>
-      </tr>
-      <tr v-for="(child, i) in node.children" :key="i">
-        <th v-if="!isItem(child.name)" class="branch" scope="row">
-          {{ child.name }}
-        </th>
-        <td :colspan="isItem(child.name) ? 2 : 1" class="nested">
-          <span
-            v-if="!child.children.length && !Object.keys(child.fields).length"
-            class="empty-list"
-            >[]</span
-          >
-          <TemplateTable
-            v-else
-            :number="ordinal(child)"
-            :node="child"
-            :links="links"
-            @select="$emit('select', $event)"
-          />
-        </td>
+      <tr v-for="row in rows" :key="row.id">
+        <template v-if="'value' in row">
+          <th scope="row">{{ row.name }}</th>
+          <td>
+            <span
+              v-if="
+                row.name === 'ActionType' && Object.hasOwn(actions, row.value)
+              "
+              class="action-value"
+            >
+              <span class="literal">{{ row.value }}</span>
+              <span class="action-info" title="页面注释">{{
+                actions[row.value]
+              }}</span>
+            </span>
+            <span v-else-if="node.tagName && row.name === 'Object'" class="action-value">
+              <span>{{ row.value }}</span>
+              <span class="action-info" title="标签名">{{ node.tagName }}</span>
+            </span>
+            <button
+              v-else-if="links.includes(row.value)"
+              class="code-id"
+              @click="$emit('select', row.value)"
+            >
+              {{ row.value }}
+            </button>
+            <span
+              v-else
+              :class="{
+                literal: /^(true|false|-?\d+(\.\d+)?)$/.test(row.value),
+              }"
+              >{{ row.value || '""' }}</span
+            >
+          </td>
+        </template>
+        <template v-else>
+          <th v-if="!isItem(row.name)" class="branch" scope="row">
+            {{ row.name }}
+          </th>
+          <td :colspan="isItem(row.name) ? 2 : 1" class="nested">
+            <span
+              v-if="
+                !row.child.children.length &&
+                !Object.keys(row.child.fields).length
+              "
+              class="empty-list"
+              >[]</span
+            >
+            <TemplateTable
+              v-else
+              :number="ordinal(row.child)"
+              :node="row.child"
+              :links="links"
+              @select="$emit('select', $event)"
+            />
+          </td>
+        </template>
       </tr>
     </tbody>
   </table>

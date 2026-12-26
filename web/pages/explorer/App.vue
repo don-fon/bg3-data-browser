@@ -272,11 +272,8 @@ const parents = computed(() =>
               }}</small>
               <b v-if="!active.v" class="unusual">非常规</b>
               <h1>{{ active.n }}</h1>
-              <span v-if="active.en && active.en !== active.n">{{
-                active.en
-              }}</span>
+              <CopyId :key="active.id" :id="active.code || active.id" />
             </div>
-            <CopyId :key="active.id" :id="active.code || active.id" />
           </header>
           <section
             v-if="members.length > 1 || (active.container && members.length)"

@@ -94,35 +94,41 @@ const itemMatchers = {
   营地补给: ({ e }) => Number(e?.SupplyValue) > 0,
   涂层: ({ e }) => e?.UseConditions?.trim() === "HasCoatableWeapon()",
   药水: ({ e }) => e?.ItemUseType === "Potion",
+  炼金材料: ({ tags }) => tags.has("ALCH_INGREDIENT") || tags.has("ALCH_EXTRACT"),
   卷轴: ({ parents }) => parents.includes("_MagicScroll"),
   魔杖: ({ parents }) => parents.includes("_Wand"),
   箭矢: ({ e }) => e?.ItemUseType === "Arrow",
   爆炸物: ({ explosive }) => explosive,
   读物: ({ use }) => use.has("Book"),
-  炼金材料: ({ parents, tags }) =>
-    parents.some((id) => /^(?:_Ingredient$|_Alchemy_|BASE_ALCH_)/.test(id)) ||
-    tags.some((t) => /Ingredient/.test(t)),
-  染料: ({ parents }) => parents.includes("_Dyes"),
+  染料: ({ tags }) => tags.has("DYE"),
+  钥匙: ({ tags }) => tags.has("KEY"),
   容器: ({ parents, use, pickable }) =>
     parents.includes("_Container") || (pickable && use.has("OpenClose")),
   其他: () => true,
 };
 export const itemOrder = Object.keys(itemMatchers);
 
-function objectGroup(e, use, pickable, explosive) {
+function objectGroup(e, use, pickable, explosive, tags, templateNames) {
   const context = {
     e, use, pickable, explosive,
     parents: e?.inheritanceChain().map(entryId) ?? [],
-    tags: tokens(e?.ObjectCategory),
+    tags,
   };
   const group = itemOrder.find((name) => itemMatchers[name](context));
+  if (group === "营地补给") {
+    if (templateNames.has("BASE_CONS_Food")) return [group, "食物"];
+    if (templateNames.has("BASE_CONS_Drink")) return [group, "饮品"];
+    return [group, "其他"];
+  }
+  if (group === "炼金材料")
+    return [group, tags.has("ALCH_INGREDIENT") ? "原材料" : "提取物"];
   return group === "读物" ? [group, use.has("Recipe") ? "配方" : "普通读物"] : group;
 }
 
-export function definitionPaths(e, type, useActions = new Set(), pickable = false, explosive = false) {
+export function definitionPaths(e, type, useActions = new Set(), pickable = false, explosive = false, tags = new Set(), templateNames = new Set()) {
   switch (type) {
     case "物品":
-      return [[type].concat(objectGroup(e, useActions, pickable, explosive))];
+      return [[type].concat(objectGroup(e, useActions, pickable, explosive, tags, templateNames))];
     case "武器": {
       const prof = tokens(e.raw("Proficiency Group")).find(
         (p) => proficiencies[p],
@@ -187,8 +193,13 @@ function fieldRule(field, labels, label, fallback) {
 }
 const itemRules = {
   营地补给: "SupplyValue > 0",
+  食物: "RootTemplate 继承链包含 BASE_CONS_Food",
+  饮品: "RootTemplate 继承链包含 BASE_CONS_Drink",
   涂层: "UseConditions = HasCoatableWeapon()",
   药水: "ItemUseType = Potion",
+  炼金材料: "RootTemplate 标签含 ALCH_INGREDIENT 或 ALCH_EXTRACT",
+  原材料: "RootTemplate 标签含 ALCH_INGREDIENT",
+  提取物: "RootTemplate 标签含 ALCH_EXTRACT",
   卷轴: "Stats 继承链包含 _MagicScroll",
   魔杖: "Stats 继承链包含 _Wand",
   箭矢: "ItemUseType = Arrow",
@@ -197,9 +208,8 @@ const itemRules = {
   读物: "OnUsePeaceActions 含 ActionType = 11（Book）",
   普通读物: "同组动作不含 Recipe（30）",
   配方: "同组动作还含 Recipe（30）",
-  炼金材料:
-    "继承链含 _Ingredient 或以 _Alchemy_、BASE_ALCH_ 开头的定义，或 ObjectCategory 含 Ingredient",
-  染料: "Stats 继承链包含 _Dyes",
+  染料: "RootTemplate 标签含 DYE",
+  钥匙: "RootTemplate 标签含 KEY",
   容器: "Stats 继承链包含 _Container，或有效模板的 CanBePickedUp = true 且 OnUsePeaceActions 含 OpenClose（1）",
   其他: "不符合其他物品分类条件",
 };
@@ -219,6 +229,9 @@ export function categoryBasis(path) {
     case "Stats":
       return "Stats 文件为 " + ({物品:"Object", 武器:"Weapon", 防具:"Armor"})[group] + ".txt";
     case "物品":
+      if (group === "营地补给" && child === "其他")
+        return "SupplyValue > 0，RootTemplate 继承链不含 BASE_CONS_Food 或 BASE_CONS_Drink";
+      if (group === "炼金材料" && child) return itemRules[child];
       rules.push(itemRules[group], itemRules[child]);
       break;
     case "武器":

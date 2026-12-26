@@ -267,6 +267,13 @@ def collect(data_dir, scan=False, cache_only=False):
     (cache / "item-scripts.json").write_text(json.dumps(script_index(packages, read_package, parse_templates), ensure_ascii=False), encoding="utf8")
     # Include parents without Stats records. Keep the explorer index separate
     # from the direct grant evidence used by the damage graph.
+    tag_names = {}
+    for package in packages:
+        for path, content in read_package(package, lambda p: "/Tags/" in p and p.endswith(".lsf")):
+            tag = parse_templates(content, tag=True)
+            if tag and tag.get("uuid") and tag.get("name"):
+                tag_names[tag["uuid"]] = tag["name"]
+    (cache / "tags.json").write_text(json.dumps(tag_names, ensure_ascii=False), encoding="utf8")
     template_index = {}
     (cache / "item-roots.json").write_text(json.dumps(dict(roots=roots, overrides=overrides, grenadeDefault=grenade_default, texts=texts, english=english, treasure=treasure), ensure_ascii=False), encoding="utf8")
     pending = set(item_uuid.values()) | set(roots) | set(overrides)
@@ -279,12 +286,18 @@ def collect(data_dir, scan=False, cache_only=False):
             tree = t["tree"]
             props = dict(tree["fields"])
             for key, raw in t["fields"].items():
-                if key == "CanBePickedUp":
+                if key in ("CanBePickedUp", "ContainerAutoAddOnPickup"):
                     props[key] = "true" if raw == b"\x01" else "false"
                     continue
                 handle = re.search(rb"h[a-f0-9g]{36}", raw)
                 props[key] = handle[0].decode() if handle else raw.rstrip(b"\0").decode("utf8", "replace")
             groups = list(tree["children"])
+            for group in groups:
+                if group["name"] == "Tags":
+                    for tag in group["children"]:
+                        name = tag_names.get(tag["fields"].get("Object"))
+                        if name:
+                            tag["tagName"] = name
             for name in t["groups"]:
                 if not any(g["name"] == name for g in groups):
                     groups.append({"name": name, "fields": {}, "children": []})

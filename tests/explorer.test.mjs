@@ -107,6 +107,11 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.results [title="Throw_Throw"] .variant-count').waitFor();
       for (const [id, path] of [
         ["DEC_HAG_Tea_Pot_A", ["物品", "其他"]],
+        ["CONS_GEN_Food_Plate_Roast_Beef_Joint_A", ["物品", "营地补给", "食物"]],
+        ["CONS_Drink_Valuable_Marsember_Ice_Wine", ["物品", "营地补给", "饮品"]],
+        ["CONS_FOOD_Vegetable_Horseradish_A", ["物品", "营地补给", "其他"]],
+        ["UNI_WYR_SharessCaress_RoomsKey", ["物品", "钥匙"]],
+        ["LOOT_Dye_BlackBlue_01", ["物品", "染料"]],
         ["MAG_BasicEnchanted_Quarterstaff", ["武器", "简易近战武器", "长棍"]],
       ]) {
         await search.fill(id==="MAG_BasicEnchanted_Quarterstaff"?"马友夫初始法杖":id);
@@ -165,6 +170,15 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator(".code td .code-id").filter({hasText:"d13587f4"}).click();
       await selected("LOOT_SCROLL_WallOfStone");
       await page.locator(".hero h1").filter({hasText:"石墙术卷轴"}).waitFor();
+      await open("template:b7543ff4-5010-4c01-9bcd-4da1047aebfc");
+      await selected("CONT_GEN_AlchemyPouch");
+      await page.locator(".root-template").getByText("Tagged('ALCH_INGREDIENT') or Tagged('ALCH_EXTRACT')", { exact: true }).waitFor();
+      await search.fill("ALCH_Ingredient_Part_BehirScales");
+      await page.locator('.results [title="ALCH_Ingredient_Part_BehirScales"]').click();
+      await selected("ALCH_Ingredient_Part_BehirScales");
+      await page.locator(".group-heading").filter({ hasText: "原材料" }).waitFor();
+      await page.locator(".root-template button.parent-row").click();
+      await page.locator('.parent-template [data-node="Tag"] .action-info').filter({ hasText: "ALCH_INGREDIENT" }).waitFor();
       await search.fill("毛绒熊");
       await page.locator('.results [title="S_HAG_TeddyBear"]').click();
       await selected("S_HAG_TeddyBear");
@@ -450,10 +464,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.tabs [title="ENSNARING_STRIKE"]').click();
       await selected("ENSNARING_STRIKE");
       assert.equal(await page.locator(".hero h1").textContent(), "捕获");
-      assert.equal(
-        await page.locator(".identity > span").textContent(),
-        "Ensnared",
-      );
+      assert.doesNotMatch(await page.locator(".hero").innerText(), /Ensnared/);
       assert.equal(await page.locator(".hero small").textContent(), "状态");
       assert.equal(await page.locator(".description h2").count(), 0);
       const source = page.locator(
@@ -566,8 +577,21 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("template:0177208c-b7f1-4bac-8238-4a67686b9f9e");
       await selected("CONT_Barrel_Alcohol_A_002");
       assert.equal(await page.locator("summary").filter({ hasText: "脚本参数" }).count(), 0);
+      const checkConfigOrder = async () => {
+        const keys = page.locator('[data-node="GameObjects"] > tbody > tr > th');
+        await keys.filter({ hasText: "ConstellationConfigGlobalParameters" }).first().waitFor();
+        const names = (await keys.allTextContents()).map(x => x.trim());
+        const i = names.indexOf("ConstellationConfigName");
+        assert.ok(i >= 0);
+        assert.equal(names[i+1], "ConstellationConfigGlobalParameters");
+        assert.ok(names.indexOf("DisplayName") > i+1);
+      };
+      await open("template:278271f9-3fbc-4cf7-a5dc-b36527f521b2");
+      await selected("GRN_Bomb_A");
+      await checkConfigOrder();
       await open("template:10b6acda-aa4e-46b1-aa9a-e45ab914a28d");
       await selected("GRN_StrangeLoot_B");
+      await checkConfigOrder();
       await preview.locator('[title="Projectile_VacuumBulb"]').waitFor();
       await page.locator('.root-template tr').filter({hasText:/ConstellationConfigName\s*Grenade/}).first().waitFor();
       const projectile = page.locator('[data-node="ConstellationConfigParameter"] [data-node="Value"] [data-node="Scalar"] [data-node="Scalar"] [data-node="String"] button');
@@ -678,10 +702,16 @@ test("each definition exposes only its own variants and direct grants", async ()
         "状态",
         "被动",
       ]);
+      await open("template:68f342f3-8690-494f-8bd8-7086a262ed58");
+      await selected("BOOK_LOW_SorcerousSundries_MagicHistory1");
+      assert.doesNotMatch(await page.locator(".hero").innerText(), /Magical Histories/);
+      assert.ok(await page.locator(".identity h1 + .copy-id").evaluate(button =>
+        button.getBoundingClientRect().top >= button.previousElementSibling.getBoundingClientRect().bottom &&
+        button.scrollWidth <= button.clientWidth));
       await open("template:1e8e2d4d-904d-4367-ad28-30012915f458");
       await selected("MAG_BasicEnchanted_Quarterstaff");
       const staffId = "MAG_BasicEnchanted_Quarterstaff";
-      assert.match(await page.locator(".hero").innerText(), /Melf's First Staff/);
+      assert.doesNotMatch(await page.locator(".hero").innerText(), /Melf's First Staff/);
       assert.equal(await page.locator(".description > code").count(), 0);
       assert.equal(await page.locator(".copy-id").getAttribute("title"), staffId);
       await search.fill("Melf's First Staff");

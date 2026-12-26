@@ -69,11 +69,13 @@ export function templateFacts(template, rows) {
       .filter((x) => x.name === "OnUsePeaceActions")
       .flatMap((g) => g.children.map((x) => actions[x.fields.ActionType])),
   );
+  const tags = new Set(groups.filter(g => g.name === "Tags")
+    .flatMap(g => g.children.map(tag => tag.tagName).filter(Boolean)));
   const scripts = scriptBindings(chain, library);
   const effects = grants(groups, rows, fields.ConstellationConfigName, scripts);
   const explosive = fields.ConstellationConfigName === "Grenade" ||
     effects.throwEffects.length > 0 || effects.explosionEffects.length > 0;
-  return { fields, groups, use, explosive, effects };
+  return { fields, groups, use, explosive, tags, effects };
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
@@ -87,8 +89,9 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
   for (const uuid of candidates) {
     const [root] = effectiveTemplates(templates[uuid] ?? [], uuid);
     if (!root) continue;
-    const template = withInheritance(root, templates);
-    const { fields, groups, use, explosive, effects } = templateFacts(template, rows);
+    const templateNames = new Set();
+    const template = withInheritance(root, templates, templateNames);
+    const { fields, groups, use, explosive, tags, effects } = templateFacts(template, rows);
     const code = fields.Name || uuid;
     const row = rows[fields.Stats];
     const stats = row && ["防具", "武器", "物品"].includes(row.t) ? row : null;
@@ -98,7 +101,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     const canonical = stats?.uuid === uuid;
     const paths = definitionPaths(
       stats ? idx.get(stats.id) : undefined, type, use,
-      fields.CanBePickedUp === "true", explosive,
+      fields.CanBePickedUp === "true", explosive, tags, templateNames,
     );
     const proof = placed
       ? overrides[uuid].placement
@@ -139,7 +142,9 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       granted,
       paths,
       [...use],
-      groups,
+      // Tag-driven categories are already part of paths. Ignore unrelated
+      // instance tags when grouping otherwise identical templates.
+      groups.filter(g => g.name !== "Tags"),
       visible,
     ]);
     items.push({

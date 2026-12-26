@@ -7,13 +7,21 @@ import { readFileSync } from "node:fs";
 
 test("item conflicts follow sidebar order and tooltips only describe conditions", () => {
   const item = { inheritanceChain: () => [], ObjectCategory: "DyeBlue" };
-  const path = (actions) => definitionPaths(item, "物品", new Set(actions), true)[0][1];
+  const tags = new Set();
+  const path = (actions) => definitionPaths(item, "物品", new Set(actions), true, false, tags)[0][1];
   assert.equal(path([]), "其他");
   item.inheritanceChain = () => ["Shared.pak › Object.txt › _Dyes"];
+  assert.equal(path([]), "其他");
+  tags.add("KEY");
+  assert.equal(path([]), "钥匙");
+  tags.clear();
+  tags.add("DYE");
   assert.equal(path(["OpenClose"]), "染料");
   assert.equal(path(["OpenClose", "Book"]), "读物");
   assert.equal(path(["Book", "Throw"]), "读物");
   assert.equal(definitionPaths(item, "物品", new Set(["Book"]), true, true)[0][1], "爆炸物");
+  assert.equal(itemOrder.indexOf("炼金材料"), itemOrder.indexOf("药水") + 1);
+  assert.ok(itemOrder.indexOf("炼金材料") < itemOrder.indexOf("爆炸物"));
   assert.ok(itemOrder.indexOf("涂层") < itemOrder.indexOf("药水"));
   assert.equal(categoryBasis(["物品", "药水"]), "ItemUseType = Potion");
   item.ItemUseType = "Potion";
@@ -43,7 +51,7 @@ for (const mode of ["honour", "standard"]) {
     const {items, unlocked} = JSON.parse(source.slice(source.indexOf("=")+1,-1));
     for (const item of items.filter(x => x.t === "物品")) {
       const chain = stats.get(item.statsId, { honour: mode === "honour" })?.inheritanceChain().map(entryId) || [];
-      for (const [label, parent] of [["魔杖", "_Wand"], ["卷轴", "_MagicScroll"], ["染料", "_Dyes"]]) {
+      for (const [label, parent] of [["魔杖", "_Wand"], ["卷轴", "_MagicScroll"]]) {
         assert.equal(item.paths[0][1] === label, chain.includes(parent), item.code);
       }
     }
@@ -77,9 +85,26 @@ for (const mode of ["honour", "standard"]) {
     }
     for (const i of [1,2,3,4])
       assert.deepEqual(byCode.get("S_CRE_Brewery_KoboldBarrel0" + i).explosionEffects, []);
+    const visibleItems = items.filter(x=>x.v && x.group===x.id && x.t==="物品");
+    for (const [group, count] of [["钥匙",237],["染料",42],["营地补给",211]])
+      assert.equal(visibleItems.filter(x=>x.paths[0][1]===group).length,count,group);
+    const supplies = visibleItems.filter(x=>x.paths[0][1]==="营地补给");
+    for (const [label,count] of [["食物",141],["饮品",64],["其他",6]])
+      assert.equal(supplies.filter(x=>x.paths[0][2]===label).length,count,label);
+    assert.deepEqual(byCode.get("BASE_LOOT_Dye").paths, [["物品","染料"]]);
+    const materials = items.filter(x=>x.v && x.group===x.id && x.paths[0][1]==="炼金材料");
+    assert.equal(materials.length, 144);
+    for (const [label, count] of [["原材料",81],["提取物",63]])
+      assert.equal(materials.filter(x=>x.paths[0][2]===label).length, count);
+    for (const code of ["ALCH_Ingredient_Part_BehirScales", "LOOT_Alchemy_Machine_Flask_A"])
+      assert.deepEqual(byCode.get(code).paths, [["物品","炼金材料","原材料"]]);
+    assert.deepEqual(byCode.get("LOOT_Alchemy_Crystal_PurpleFluoriteShard").paths, [["物品","其他"]]);
     const explosives = items.filter(x=>x.v && x.group===x.id && x.paths[0][1]==="爆炸物");
-    assert.equal(explosives.length, 56);
-    for (const code of ["UNI_WYR_ExplosiveToy", "ALCH_Ingredient_Part_OchreJellySlime",
+    assert.equal(explosives.length, 55);
+    const slime = byCode.get("ALCH_Ingredient_Part_OchreJellySlime");
+    assert.deepEqual(slime.paths, [["物品","炼金材料","原材料"]]);
+    assert.ok(slime.throwEffects.includes("Projectile_HAG_HagGrenade_Fire"));
+    for (const code of ["UNI_WYR_ExplosiveToy",
       "LOW_Poison_Paralytic_KarabasansGift", "S_LOW_SerialKiller_KarabasanGiftFromDolor"])
       assert.ok(explosives.some(x=>x.code===code), code);
     assert.equal(byCode.get("S_CRE_Brewery_KoboldBarrel02").paths[0][1], "容器");
@@ -126,10 +151,10 @@ for (const mode of ["honour", "standard"]) {
       ["ALCH_Solution_Oil_AttackBuff", "物品", "涂层"],
       ["ALCH_Solution_Oil_DamageAttackBuff", "物品", "涂层"],
       ["OBJ_Oil_Of_The_Basilisk", "物品", "药水"],
-      ["OBJ_Camp_Pack", "物品", "营地补给"],
-      ["OBJ_Camp_Pack_Greater", "物品", "营地补给"],
-      ["CONS_DRINK_Beer", "物品", "营地补给"],
-      ["CONS_FOOD_Fruit_Goodberry", "物品", "营地补给"],
+      ["OBJ_Camp_Pack", "物品", "营地补给", "其他"],
+      ["OBJ_Camp_Pack_Greater", "物品", "营地补给", "其他"],
+      ["CONS_DRINK_Beer", "物品", "营地补给", "饮品"],
+      ["CONS_FOOD_Fruit_Goodberry", "物品", "营地补给", "食物"],
       ["CONS_DRINK_Water", "物品", "爆炸物"],
       ["BGO_Spoiled_Cabbage", "物品", "其他"],
       ["OBJ_Candle", "物品", "其他"],
@@ -149,7 +174,7 @@ for (const mode of ["honour", "standard"]) {
       ["LOW_RegenerationPrevention_Grenade", "物品", "其他"],
       ["OBJ_Runepowder_Timebomb", "物品", "爆炸物"],
       ["OBJ_Backpack_CampSupplies", "物品", "容器"],
-      ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料"],
+      ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料", "原材料"],
       ["ARM_Plate_Body", "防具", "身体", "板甲"],
       ["UND_SwordInStone", "武器", "军用近战武器", "长剑"],
       ["Projectile_AcidArrow", "动作", "法术", "2环"],

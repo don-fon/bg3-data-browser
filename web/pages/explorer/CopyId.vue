@@ -31,8 +31,9 @@ async function copy() {
   display: flex;
   align-items: center;
   min-width: 0;
-  max-width: 50%;
-  padding: 5px 7px;
+  max-width: 100%;
+  padding: 3px 0;
+  font-size: 13px;
   gap: 7px;
   color: #62728a;
   white-space: nowrap;

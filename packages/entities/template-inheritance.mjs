@@ -2,9 +2,11 @@ import { effectiveTemplates } from "../stats/store.js";
 import { inheritedScripts } from "./item-scripts.mjs";
 
 // Lists are properties of GameObjects. Keep repeated children together.
-export function withInheritance(root, index) {
+export function withInheritance(root, index, templateNames) {
   const tree =
     index[root.uuid]?.find((t) => t.path === root.path)?.tree ?? root.tree;
+  // A parent can still identify a category even if all its fields are shadowed.
+  templateNames?.add(tree.fields.Name);
   const seen = new Set([root.uuid]);
   const keys = new Set([
     ...Object.keys(tree.fields),
@@ -31,6 +33,7 @@ export function withInheritance(root, index) {
       break;
     }
     const parent = matches[0];
+    templateNames?.add(parent.tree.fields.Name);
     const fields = Object.fromEntries(
       Object.entries(parent.tree.fields).filter(([key]) => !keys.has(key)),
     );

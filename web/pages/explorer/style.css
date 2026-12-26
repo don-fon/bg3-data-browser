@@ -191,8 +191,7 @@ article {
   box-shadow: 0 3px 9px #13284322;
   font-size: 24px;
 }
-.hero small,
-.hero div span {
+.hero small {
   color: #586f90;
 }
 h1 {

@@ -57,13 +57,16 @@ import { withInheritance } from "./template-inheritance.mjs";
 const templates = read(".stats-cache/templates.json");
 function objectPaths(entry, uuid, rows) {
   const use = new Set();
+  const tags = new Set();
+  const templateNames = new Set();
   let explosive = false;
   for (const root of effectiveTemplates(templates[uuid] ?? [], uuid)) {
-    const facts = templateFacts(withInheritance(root, templates), rows);
+    const facts = templateFacts(withInheritance(root, templates, templateNames), rows);
     for (const action of facts.use) use.add(action);
+    for (const tag of facts.tags) tags.add(tag);
     explosive ||= facts.explosive;
   }
-  return definitionPaths(entry, "物品", use, false, explosive);
+  return definitionPaths(entry, "物品", use, false, explosive, tags, templateNames);
 }
 const chunks = new Map();
 const ids = stats.ids.slice().sort();

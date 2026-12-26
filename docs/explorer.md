@@ -8,7 +8,7 @@
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、炼金材料（继承链或 ObjectCategory）、染料（继承 _Dyes，含除色剂）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列条件。 |
+| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0，按模板继承链细分食物、饮品和其他）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、炼金材料（有效模板标签 ALCH_INGREDIENT 或 ALCH_EXTRACT）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、染料（DYE）、钥匙（KEY）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列条件。 |
 | Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
@@ -44,6 +44,28 @@
 
 例如从玛科赫什基的马友夫强酸箭逆向查看，依次进入克雷斯卡的强酸浸润、极致灾难、克雷斯卡的恩惠、玛科赫什基。武器掉下先进入具体环位的命令术：丢弃，再查看对应的命令术。
 
+## 收纳条件与物品标签
+
+Shared.pak › Public/Shared/RootTemplates/_merged.lsf 中 CONT_GEN_AlchemyPouch 的 ContainerAutoAddOnPickup 为 true，ContainerContentFilterCondition 为 `Tagged('ALCH_INGREDIENT') or Tagged('ALCH_EXTRACT')`。查询页按这两个标签分为原材料和提取物，保留药水之后的匹配顺序。分类表达的是小袋收纳条件，不能据此推断物品一定有配方。
+
+刷新 Stats 时从 Public/*/Tags/*.lsf 建立 UUID 与 Name 的映射，模板 Tags → Tag → Object 旁注名称。读取本层或最近父层的 Tags，显式空列表清空。青足龙蛇鳞片通过 BASE_CONS_Alchemy 继承 ALCH_INGREDIENT。分类依据取模板标签，Stats 码名、ObjectCategory 均不作兜底。
+
+两套规则按常规目录去重后均为原材料 81、提取物 63。与旧规则相比，从其他加入 11 项，紫萤石碎片移至其他。钥匙和染料同样按有效模板标签匹配，其他标签仅供对照。
+
+营地补给先按 SupplyValue > 0 筛选，再检查完整 RootTemplate 继承链。即使父模板的所有字段均被覆盖，也保留其名称用于分类。包含 BASE_CONS_Food 的 141 项归食物，包含 BASE_CONS_Drink 的 64 项归饮品。其余 6 项为补给包、沉重的补给包、蓝帽子、一捆辣根、辣根和纽吉怪肉卷。
+
+| 条件 | 与当前目录对照 |
+| --- | --- |
+| CONT_GEN_Keychain 的 KEY | 从其他移入钥匙，共 237 项 |
+| UNI_CONT_GEN_LetterBox 的 BOOK 且无 SCROLL | 809 项中 772 项为读物，36 项为其他，1 项为卷轴 |
+| CONT_GEN_CampSupplySack 的 IsSupply() | 不是标签检查。FOOD 仅覆盖 211 项补给中的 69 项，还匹配 26 项其他 |
+| ARROW | 9 项与箭矢完全一致 |
+| SCROLL | 比卷轴少已署名的贸易签证，多褪色的反转卷轴 |
+| DYE | 共 42 项，含 BASE_LOOT_Dye 和除色剂 |
+| COATING | 19 项涂层中漏掉翼龙毒素 |
+| POTION | 66 项药水中仅匹配 16 项，另有 6 项非药水 |
+| EXPLOSIVES 或 GRENADE | 55 项爆炸物中匹配 23 项，另有 4 项非爆炸物 |
+
 ## 物品脚本
 
 刷新 Stats 时，evidence-roll/item-scripts.py 从 Engine、Shared、Gustav、GustavX 和补丁包的 Content 资源中建立 UUID → SourceFile 索引，并保留 itemScript 的 USING 引用、EXTERN 默认值及行号到 .stats-cache/item-scripts.json。资源路径不限于 Assets/Scripts。旧缓存需先运行 npm run stats:refresh。
@@ -72,7 +94,7 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 
 ## 词条访问记录
 
-面包屑位于详情滚动区之外。侧栏选择或新链接只设定起点，单项时隐藏。点击相关词条或来源后，记录实际访问的词条及其页面上下文。不会补入未访问的授予链节点。每个面包屑显示所选定义的游戏原名，重名时也不使用作用说明替代。名称下方用小字单独显示类型，不受是否重名或当前选中位置影响。鼠标悬停或键盘聚焦访问记录时显示完整 Stats ID，按 Esc 收起。访问记录使用单行图标导航，当前项高亮并在横向溢出时自动滚入可视区。详情标题、图标、类型与英文名取自选中的具体定义。标题右侧显示可点击复制的 Stats ID，悬停可查看完整值。侧栏副标题显示词条的 Stats ID，仍支持英文名搜索。法术（含戏法）标题区省略职业列表。职业能力保留职业标注。标题区不显示「来自」按钮。来源列表与访问记录独立展示。
+面包屑位于详情滚动区之外。侧栏选择或新链接只设定起点，单项时隐藏。点击相关词条或来源后，记录实际访问的词条及其页面上下文。不会补入未访问的授予链节点。每个面包屑显示所选定义的游戏原名，重名时也不使用作用说明替代。名称下方用小字单独显示类型，不受是否重名或当前选中位置影响。鼠标悬停或键盘聚焦访问记录时显示完整 Stats ID，按 Esc 收起。访问记录使用单行图标导航，当前项高亮并在横向溢出时自动滚入可视区。详情标题、图标和类型取自选中的具体定义。标题下方显示可点击复制的模板代码名或 Stats ID，悬停可查看完整值。英文名仅用于检索。侧栏副标题显示词条的 Stats ID，仍支持英文名搜索。法术（含戏法）标题区省略职业列表。职业能力保留职业标注。标题区不显示「来自」按钮。来源列表与访问记录独立展示。
 
 点击先前的记录会移动当前位置并保留后续记录。再次访问同一 Stats ID 会复用已有位置，避免循环。退回后打开全新的词条会替换当前位置之后的记录。切换环位、分支或规则更新当前选择。刷新和浏览器前进后退使用当前历史项的记录。点击侧栏结果始终清空此前路径，即使选择的是同一词条。
 
@@ -104,7 +126,7 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 
 物品详情首先显示模板 Name（缺失时显示 UUID），再显示来源文件路径，下方为嵌套内容。按生效 UUID 匹配 LSF，列出 GameObjects 标识、使用与破坏动作、状态列表及脚本参数，按 LSF 父节点索引生成嵌套表格。本体与父模板均省略固定的 GameObjects 标题行。分组键（OnDestroyActions、OnUsePeaceActions、Scripts、Parameters）及 Attributes 固定在左列，右列嵌套子表。集合中的 Action、Script、Parameter、Status 在子表顶部跨列显示，普通属性固定左键右值，同名兄弟分别编号，编号仅用于阅读。每个 Action 的 Attributes 和每个 Script 的 Parameters 分别归入对应父节点。此版本需刷新 Stats 缓存。模板直接引用的状态、技能 ID 可跳转。本级与继承表格中的 ActionType 在原始编号右侧以浅色小标签显示[游戏枚举名](action-types.md)，未知编号只显示原值。RootTemplate 表尾的 ParentTemplateId 行保留直接父模板 UUID，点击整行可展开或收起逐级继承的字段。默认收起，切换词条或规则时重置。无可展开字段时该行只展示原值。继承字段按来源模板名与 PAK 路径展示。MapKey、Name、ParentTemplateId 只标识模板，不继承。普通字段和同名列表按最近声明展示，保留组内所有动作，显式空组显示为 []。缺失、循环或同层多来源的父模板停止追踪并提示。此规则用于查阅定义，不模拟引擎执行。需要刷新 Stats 生成 .stats-cache/templates.json。同一 UUID 对应多个文件时，物品表与授予关系均取 Stats 层级最高的模板，同层按文件读取顺序取首项。翼龙毒素实测显示「浸染翼龙毒素」且命中后目标豁免失败获得状态，符合 SharedDev 的 TOXIN_WYVERN → TOXIN_WYVERN_DIPPED → Toxin_Wyvern_Passive → ALCH_TOXIN_WYVERN_CONDITION（体质 DC 15，继承 ALCH_TOXIN_BASIC_CONDITION 的 TickType=EndTurn，目标回合结束时由 TickFunctors 结算 1d8 毒素）。Shared 的 POISON_WYVERN_DIPPED（3d6）只保留为历史证据。未匹配到模板时仅保留 Stats 原始 UUID。旧缓存需刷新 Stats 后重建页面。
 
-RootTemplate 保留 ConstellationConfigName 和 ConstellationConfigGlobalParameters 的原始嵌套结构。仅当有效配置名为 Grenade 时，按同一 ConstellationConfigParameter 下的 Name = Projectile 和 Value → Scalar → Scalar → String → String 解析技能。GRN_StrangeLoot_B 指向 Projectile_VacuumBulb，实际效果见 Shared.pak 的 Public/Shared/Stats/Generated/Data/Spell_Projectile.txt 第 3209 行。Mods/Shared/Scripts/constellations/node/Grenade.cln 第 49 行调用 ExplodeProjectileAt。没有显式 Projectile 参数和独立 ProjectileSpell 时，从 Mods/Shared/Scripts/constellations/config/Grenade.clc 读取 Projectile 默认值，标注来源，不回填原始表格。刷新 Stats 后重新构建即可更新。
+RootTemplate 表格按字段名统一安排属性和子节点，同名节点保留原序。配置名和配置参数在同一来源内相邻显示，继承来源仍分开展示。RootTemplate 保留 ConstellationConfigName 和 ConstellationConfigGlobalParameters 的原始嵌套结构。仅当有效配置名为 Grenade 时，按同一 ConstellationConfigParameter 下的 Name = Projectile 和 Value → Scalar → Scalar → String → String 解析技能。GRN_StrangeLoot_B 指向 Projectile_VacuumBulb，实际效果见 Shared.pak 的 Public/Shared/Stats/Generated/Data/Spell_Projectile.txt 第 3209 行。Mods/Shared/Scripts/constellations/node/Grenade.cln 第 49 行调用 ExplodeProjectileAt。没有显式 Projectile 参数和独立 ProjectileSpell 时，从 Mods/Shared/Scripts/constellations/config/Grenade.clc 读取 Projectile 默认值，标注来源，不回填原始表格。刷新 Stats 后重新构建即可更新。
 
 物品模板还会从 Scripts 下的 Parameter 节点按同一节点的 MapKey 和 Value 读取 ProjectileSpell，并保留模板 UUID、来源文件及偏移。简易毒素通过物品破碎技能或涂层被动施加目标状态。地表蘸取仍在蘸取技能下展示。轰鸣剑的移动与移动法术触发分开保留，轰鸣剑伤害在技能详情切换等级。此前版本的缓存需重新运行 stats:refresh 后才能包含模板参数。
 
@@ -136,7 +158,7 @@ RootTemplate 保留 ConstellationConfigName 和 ConstellationConfigGlobalParamet
 ## 维护
 
 1. 使用 Node.js 24、Python、lz4、Pillow 和 Chrome。运行 npm ci。首次构建前按 [README](../README.md) 刷新游戏资源。刷新后保留本机 .stats-cache 和上级目录图集。
-2. packages/pak/assets.py 读取根模板、图集 UV 和英文名称。图标来自本机安装文件，缺失时查询页显示类型首字。英文名按 DisplayName 句柄关联。没有英文名时展示 ID。
+2. packages/pak/assets.py 读取根模板、图集 UV 和英文名称。图标来自本机安装文件，缺失时查询页显示类型首字。英文名按 DisplayName 句柄关联。详情标题下方统一展示代码名。
 3. packages/stats/store.js 负责有效字段和继承，packages/references/index.js 提供正反向引用，packages/damage/rules.js 维护图谱规则。原 src 入口保留转发，供分析脚本使用。
 4. packages/entities/export.mjs 生成规则索引、图谱映射及按 120 个 ID 划分的代码脚本。浏览器按需加载条目与父定义所在分块。图谱沿用原有渲染和布局，查询页使用 Vue、TypeScript 和 Vite。共享图标定位及链接在 web/shared/display.ts。
 5. npm run typecheck 和 npm test 检查类型、两套规则、离线导航、隐藏内容、物品切换与移动端宽度。测试不启动游戏。
