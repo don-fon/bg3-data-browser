@@ -295,8 +295,8 @@
 | `FightingStyle_Dueling(context.Source)` | `来源满足对决` | `honour / FightingStyle_Dueling / Boosts#0` |
 | `GreatWeaponMaster(context.Source)` | `来源满足巨武器大师` | `honour / GreatWeaponMaster_BonusDamage / Boosts#1` |
 | `HasAdvantage() and not HasDisadvantage()` | `具有优势 且 非（具有劣势）` | `honour / MAG_Blindside_Shortsword / DefaultBoosts#2` |
-| `HasAnyStatus({'HEXBLADE_BIND', 'PACT_BLADE'}, {}, {}, GetAttackWeapon())` | `攻击武器状态：至少具有一项（HEXBLADE_BIND、PACT_BLADE）` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#1` |
-| `HasAnyStatus({}, {}, {'HEXBLADE_BIND', 'PACT_BLADE'}, GetAttackWeapon())` | `攻击武器状态：均不具有（HEXBLADE_BIND、PACT_BLADE）` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#0` |
+| `HasAnyStatus({'HEXBLADE_BIND', 'PACT_BLADE'}, {}, {}, GetAttackWeapon())` | `攻击武器具有任意状态{HEXBLADE_BIND, PACT_BLADE}` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#1` |
+| `HasAnyStatus({}, {}, {'HEXBLADE_BIND', 'PACT_BLADE'}, GetAttackWeapon())` | `攻击武器不具有任意状态{HEXBLADE_BIND, PACT_BLADE}` | `honour / Target_PolearmMaster_BonusAttack / SpellSuccess#0` |
 | `HasDamageDoneForType(DamageType.Cold)` | `寒冷伤害量 > 0` | `honour / MAG_Cold_IncreaseColdDamageOnCast_Passive / Boosts#0` |
 | `HasDamageDoneForType(DamageType.Lightning)` | `闪电伤害量 > 0` | `honour / MAG_ChargedLightning_LightningBlast_Passive / StatsFunctors#1` |
 | `HasDamageDoneForType(DamageType.Necrotic)` | `黯蚀伤害量 > 0` | `honour / MAG_Druid_Spore_NecroticSpellcasting_Passive / Boosts#1` |

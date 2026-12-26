@@ -146,16 +146,16 @@ const types = new Map(
 function statusLists(args, subject) {
   if (!subject || args.length !== 4) return null;
   const parts = [];
-  const labels = ["至少具有一项", "全部具有", "均不具有"];
+  const labels = ["具有任意状态", "具有全部状态", "不具有任意状态"];
   for (let i = 0; i < 3; i++) {
     if (args[i].kind !== "list") return null;
     const ids = args[i].args.map(
       (item) => item.raw.match(/^['"]([\w-]+)['"]$/)?.[1],
     );
     if (ids.some((id) => !id)) return null;
-    if (ids.length) parts.push(labels[i] + "（" + ids.join("、") + "）");
+    if (ids.length) parts.push(subject + labels[i] + "{" + ids.join(", ") + "}");
   }
-  return parts.length ? subject + "状态：" + parts.join(" 且 ") : null;
+  return parts.length ? parts.join(" 且 ") : null;
 }
 
 function predicate(n) {

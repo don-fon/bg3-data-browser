@@ -195,15 +195,15 @@ test("verified Thoth bindings keep their subjects and parameter positions", () =
   const ids = "{'HEXBLADE_BIND', 'PACT_BLADE'}";
   assert.match(
     render("HasAnyStatus(" + ids + ", {}, {}, GetAttackWeapon())"),
-    /攻击武器状态：至少具有一项.*HEXBLADE_BIND、PACT_BLADE/,
+    /^攻击武器具有任意状态\{HEXBLADE_BIND, PACT_BLADE\}$/,
   );
   assert.match(
     render("HasAnyStatus({}, {}, " + ids + ", GetAttackWeapon())"),
-    /攻击武器状态：均不具有.*HEXBLADE_BIND、PACT_BLADE/,
+    /^攻击武器不具有任意状态\{HEXBLADE_BIND, PACT_BLADE\}$/,
   );
   assert.equal(
     render("HasAnyStatus({'A'}, {'B','C'}, {'D'}, context.Target)"),
-    "目标状态：至少具有一项（A） 且 全部具有（B、C） 且 均不具有（D）",
+    "目标具有任意状态{A} 且 目标具有全部状态{B, C} 且 目标不具有任意状态{D}",
   );
 });
 
