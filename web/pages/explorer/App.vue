@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, shallowRef, computed, watch } from "vue";
+import { ref, shallowRef, computed, watch, nextTick } from "vue";
 import { catalog, normalize, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { directRelations } from "./derivation";
@@ -22,6 +22,29 @@ const mode = ref(""),
 const index = shallowRef(new Map<string, Entry>());
 const panel = ref<HTMLElement>(),
   list = ref<HTMLElement>();
+const compact = matchMedia("(max-width: 760px)");
+const showDirectory = (p: URLSearchParams) =>
+  p.get("view") === "directory" || (!p.get("id") && !p.get("ability") && compact.matches);
+const directory = ref(showDirectory(route()));
+const canReturn = ref(false);
+let listOffset = 0;
+function openDirectory() {
+  hint.value = undefined;
+  const params = route();
+  params.set("view", "directory");
+  history.pushState({ ...history.state, fromDetail: true }, "", "#" + params);
+  directory.value = true;
+  canReturn.value = true;
+}
+function closeDirectory() {
+  if (history.state?.fromDetail) history.back();
+  else go(selected.value);
+}
+watch(directory, async (open) => {
+  if (!open && list.value) listOffset = list.value.scrollTop;
+  await nextTick();
+  if (open && list.value) list.value.scrollTop = listOffset;
+});
 const home = "UND_SwordInStone";
 const visits = shallowRef<Visit[]>([]);
 const cursor = computed(() =>
@@ -45,20 +68,27 @@ async function sync(action: Navigation = "restore") {
       index.value = data;
       mode.value = rule;
     }
+    directory.value = showDirectory(p);
+    canReturn.value = directory.value && !!p.get("id");
     const key = p.get("id") || index.value.get(home)?.users?.[0] || home;
     const id = index.value.has(key) ? key : [...index.value.values()].find(x=>x.instance && x.code===key)?.id || key;
     const requested = p.get("ability") || id;
     // Legacy links can still specify an attached definition via ability.
+    const samePage = selected.value === requested && action === "restore";
     selected.value = index.value.has(requested) ? requested : id;
     const visit = { root: selected.value, selected: selected.value };
     const saved = navigate(previous, at, visit, action);
     visits.value = saved.filter(
       (x) => index.value.has(x.root) && index.value.has(x.selected),
     );
-    const hash = "#" + new URLSearchParams({mode: rule, id: selected.value, ability: ""});
-    history.replaceState({ visits: visits.value }, "", hash);
+    const params = new URLSearchParams({mode: rule, id: selected.value, ability: ""});
+    if (directory.value) {
+      params.set("view", "directory");
+      if (!canReturn.value) params.delete("id");
+    }
+    history.replaceState({ ...history.state, visits: visits.value }, "", "#" + params);
     if (!index.value.has(selected.value)) error.value = "当前规则下没有此定义 · " + selected.value;
-    if (panel.value) panel.value.scrollTop = 0;
+    if (panel.value && !samePage) panel.value.scrollTop = 0;
   } catch (e) {
     error.value = String(e);
   }
@@ -71,11 +101,14 @@ function go(
   rule = mode.value,
   action: Navigation = "open",
 ) {
-  const hash =
-    "#" + new URLSearchParams({ mode: rule, id, ability }).toString();
+  const params = new URLSearchParams({ mode: rule, id, ability });
+  if (compact.matches && directory.value && action === "variant" && id === selected.value) {
+    params.set("view", "directory");
+    if (!canReturn.value) params.delete("id");
+  }
+  const hash = "#" + params;
   if (hash !== location.hash) history.pushState(null, "", hash);
   void sync(action);
-  if (innerWidth <= 760) panel.value?.parentElement?.scrollIntoView();
 }
 function revisit(v: Visit) {
   go(v.selected);
@@ -119,6 +152,7 @@ function choose(id: string) {
   go(id, "", mode.value, "reset");
 }
 watch(query, () => {
+  listOffset = 0;
   if (list.value) list.value.scrollTop = 0;
 });
 const members = computed(() => {
@@ -159,8 +193,19 @@ const parents = computed(() =>
 </script>
 <template>
   <nav class="topbar">
-    <strong>博德之门 3</strong><b>代码查询</b
-    ><a :href="graph(mode)">伤害联动图 ↗</a>
+    <strong>博德之门 3</strong>
+    <b :class="{ 'desktop-label': !directory || canReturn }">代码查询</b>
+    <button v-if="!directory" class="directory-toggle" aria-controls="directory" @click="openDirectory">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11" />
+      </svg>目录
+    </button>
+    <button v-else-if="canReturn" class="directory-toggle" @click="closeDirectory">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m14 6-6 6 6 6" />
+      </svg>返回
+    </button>
+    <a :href="graph(mode)">伤害联动图 ↗</a>
     <div class="modes">
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
@@ -171,15 +216,15 @@ const parents = computed(() =>
       </button>
     </div>
   </nav>
-  <main>
-    <aside>
+  <main :class="{ 'show-directory': directory }">
+    <aside id="directory">
       <div class="controls">
         <input
           type="search"
           v-model="query"
           placeholder="搜索名称、代码名或描述"
           aria-label="搜索名称、代码名或描述"
-          autofocus
+          :autofocus="!compact.matches"
         />
         <div class="filters">
           <small>{{ results.length.toLocaleString() }} 条结果</small>
@@ -187,6 +232,7 @@ const parents = computed(() =>
       </div>
       <div class="results" ref="list">
         <CategoryList
+          :directory="directory"
           :results="results"
           :index="index"
           :current="active"

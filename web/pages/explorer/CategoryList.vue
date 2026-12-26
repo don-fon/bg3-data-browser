@@ -4,6 +4,7 @@ import { categoryBasis, itemOrder } from "../../../packages/entities/definition-
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
+  directory: boolean;
   results: Entry[];
   index: Map<string, Entry>;
   current?: Entry;
@@ -166,7 +167,7 @@ function showBasis(event: Event, group: Group) {
         : rect.bottom + 6,
   };
 }
-watch(groups, hideBasis);
+watch([groups, () => props.directory], hideBasis);
 onMounted(() => {
   window.addEventListener("scroll", hideBasis, true);
   window.addEventListener("resize", hideBasis);

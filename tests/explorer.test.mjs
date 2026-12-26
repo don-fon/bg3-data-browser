@@ -32,6 +32,9 @@ test("each definition exposes only its own variants and direct grants", async ()
       if (mode === "standard")
         await page.setViewportSize({ width: 375, height: 780 });
       const search = page.getByRole("searchbox");
+      const directory = async () => {
+        if (mode === "standard") await page.locator(".directory-toggle").click();
+      };
       for (const id of [
         "Target_TrueStrike",
         "Projectile_Fireball",
@@ -100,6 +103,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(await page.locator(".hero small").textContent(), /野蛮人/);
       await open("Throw_Throw");
       await selected("Throw_Throw");
+      await directory();
       assert.deepEqual(await page.locator(".group-heading span").allTextContents(),
         ["物品", "武器", "防具", "动作", "被动", "反应", "状态"]);
       for (const label of ["动作", "非法术", "投掷 Throw"])
@@ -141,6 +145,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.results [title="Shout_Dash_BonusAction"]').click();
       await selected("Shout_Dash_BonusAction");
       assert.equal(await page.locator('.results [title="TotemSpirit_Eagle"]').count(), 0);
+      await directory();
       await search.fill("法术反制");
       for (const id of ["Target_Counterspell", "Interrupt_Counterspell"])
         await page.locator('.results [title="' + id + '"]').waitFor();
@@ -150,6 +155,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await search.fill("Interrupt_Counterspell");
       await page.locator('.results [title="Interrupt_Counterspell"]').click();
       await selected("Interrupt_Counterspell");
+      await directory();
       await page.locator('.results [title="Interrupt_CounterSpell_MindFlayer"] .unusual').waitFor();
       assert.equal(await page.locator(".hero .unusual").count(), 0);
       await search.fill("");
@@ -178,12 +184,14 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("template:b7543ff4-5010-4c01-9bcd-4da1047aebfc");
       await selected("CONT_GEN_AlchemyPouch");
       await page.locator(".root-template").getByText("Tagged('ALCH_INGREDIENT') or Tagged('ALCH_EXTRACT')", { exact: true }).waitFor();
+      await directory();
       await search.fill("ALCH_Ingredient_Part_BehirScales");
       await page.locator('.results [title="ALCH_Ingredient_Part_BehirScales"]').click();
       await selected("ALCH_Ingredient_Part_BehirScales");
-      await page.locator(".group-heading").filter({ hasText: "原材料" }).waitFor();
+      assert.ok(await page.locator(".group-heading").filter({ hasText: "原材料" }).count());
       await page.locator(".root-template button.parent-row").click();
       await page.locator('.parent-template [data-node="Tag"] .action-info').filter({ hasText: "ALCH_INGREDIENT" }).waitFor();
+      await directory();
       await search.fill("毛绒熊");
       await page.locator('.results [title="S_HAG_TeddyBear"]').click();
       await selected("S_HAG_TeddyBear");
@@ -194,6 +202,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator(".root-template button.parent-row").click();
       await page.locator(".code > header .code-id").filter({hasText: "Toy_TeddyBear_Clean"}).click();
       await selected("Toy_TeddyBear_Clean");
+      await directory();
       await search.fill("");
       await open("template:56e531e9-78e4-430b-bc98-611c1b1ccd08");
       await selected("CONS_Poison_Purple_Worm");
@@ -719,9 +728,12 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(await page.locator(".hero").innerText(), /Melf's First Staff/);
       assert.equal(await page.locator(".description > code").count(), 0);
       assert.equal(await page.locator(".copy-id").getAttribute("title"), staffId);
+      await directory();
       await search.fill("Melf's First Staff");
       assert.equal(await page.locator('.results [title="' + staffId + '"] .row-id').innerText(), staffId);
       await search.fill("");
+      await directory();
+      await selected(staffId);
       assert.match(await preview.locator(".passive").innerText(), /奥术增强.*法术豁免难度等级/s);
       assert.equal(await preview.locator(".passive .icon").count(), 0);
       assert.equal(await preview.locator(".passive + .actions button .icon").count(), 2);
@@ -1263,6 +1275,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await page.locator(".code").first().waitFor();
     assert.match(page.url(), /mode=standard/);
     await page.setViewportSize({ width: 390, height: 800 });
+    await page.locator(".directory-toggle").click();
     await search.fill("Interrupt_Smite_Divine");
     await page.locator('.results [title="Interrupt_Smite_Divine"]').click();
     await page.getByRole("button", { name: "荣誉", exact: true }).click();
