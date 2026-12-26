@@ -3,6 +3,7 @@ import { stats } from "../../evidence-roll/local-stats.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
+import { nodeNames } from "../damage/node-names.js";
 import { getGraph } from "../damage/rules.js";
 import { damageProof } from "../damage/match.js";
 import details from "../../src/entry-details.json" with { type: "json" };
@@ -256,6 +257,11 @@ for (const honour of [false, true]) {
       ),
     };
   }
+  const destinations = new Map();
+  const visibleGraph = getGraph(honour, key => !!graphIcons[key]);
+  for (const [node, { groups }] of visibleGraph.nodes)
+    for (const [, items] of groups)
+      for (const [key] of items) destinations.set(key, nodeNames[node]);
   // Disambiguate only against damage entries available in this rule set.
   for (const { key, name, proofs } of graphLinks) {
     const base = name.replace(/·后续伤害$/u, "");
@@ -264,8 +270,9 @@ for (const honour of [false, true]) {
         (graphIcons[other.key].names ?? cat.names[other.key])?.includes(base)));
     const label = unique ? base : name;
     if (unique) graphIcons[key].label = label;
+    const destination = destinations.get(key) ?? nodeNames.status;
     for (const [id, proof] of proofs)
-      (rows[id].graph ??= []).push([key, label, proof]);
+      (rows[id].graph ??= []).push([key, label, proof, destination]);
   }
   for (const row of Object.values(rows)) {
     if (!row.g) continue;

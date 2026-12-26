@@ -104,6 +104,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         /^WeaponDamage\(/,
       );
       assert.match(await links.first().getAttribute("href"), /key=Dip$/);
+      assert.equal(await links.first().innerText(), "限定伤害加值");
       await open("Throw_Throw");
       await selected("Throw_Throw");
       await currentCard.waitFor();

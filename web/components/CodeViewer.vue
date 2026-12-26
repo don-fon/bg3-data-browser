@@ -68,8 +68,9 @@ watch(
   >
     <slot />
     <div class="actions" v-if="visibleLinks.length">
-      <a v-for="[key, name] in visibleLinks" :key="key" :href="graph(mode, key)"
-        >联动图 · {{ name }} ↗</a
+      <a v-for="[key, name, , destination] in visibleLinks" :key="key" :href="graph(mode, key)" :title="name"
+        :aria-label="destination + ' · ' + name"
+        >{{ destination }}</a
       >
     </div>
   </section>

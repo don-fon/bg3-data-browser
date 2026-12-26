@@ -261,8 +261,31 @@ button:focus-visible {
   --fg: #485869;
   --bg: #edf1f5;
 }
+article .node-name {
+  display: block;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 9px 6px 4px;
+  border-radius: 0;
+  background: var(--fill);
+  color: var(--ink);
+  font: 700 18px/1.35 "Microsoft YaHei", sans-serif;
+}
+article .node-name[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+article section > h2 {
+  padding: 5px 5px 7px;
+}
+article .node-name + section > h2 {
+  padding-top: 0;
+}
 article h2 .toggle {
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: 500;
 }
 p {
   display: grid;
@@ -634,16 +657,16 @@ article[data-node="terminal"] {
   scrollbar-width: thin;
 }
 article[data-node="attack"] {
-  max-height: 300px;
+  max-height: 332px;
 }
 article[data-node="full"] {
-  max-height: 450px;
+  max-height: 482px;
 }
 article[data-node="restricted"] {
-  max-height: 180px;
+  max-height: 212px;
 }
 article[data-node="terminal"] {
-  max-height: 125px;
+  max-height: 157px;
 }
 
 #search-panel {

@@ -3,6 +3,7 @@ import { unavailable } from "../evidence-roll/unavailable.mjs";
 import catalog from "../src/source-categories.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
+import { nodeNames } from "../packages/damage/node-names.js";
 import { getGraph } from "../src/rules.js";
 import sources from "../src/sources.json" with { type: "json" };
 import { localizedGroups, localizedVariantGroups } from "../src/localized-groups.js";
@@ -1269,7 +1270,8 @@ test("real pointer and keyboard input across all views", async () => {
         assert.deepEqual(issues, [], rule + " " + issues[0]);
         for (const key of graph.nodes.keys()) {
           const card = page.locator("article[data-node=" + key + "]");
-          const toggle = card.locator("button").first();
+          const toggle = card.locator(".node-name");
+          assert.equal(await toggle.innerText(), nodeNames[key]);
           await toggle.click();
           assert.equal(await toggle.getAttribute("aria-pressed"), "true");
           await toggle.click();

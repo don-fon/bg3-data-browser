@@ -1,5 +1,6 @@
 import { openEntryDetails } from "./entry-details.js";
 import { getGraph, statusRiders, visiblePaths } from "./rules.js";
+import { nodeNames } from "../packages/damage/node-names.js";
 import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
 import sourceCatalog from "./source-categories.json";
@@ -198,7 +199,7 @@ function entryLink(key, name, honour) {
 function renderOtherRiders(honour) {
   const panel = document.createElement("div");
   panel.id = "other-riders";
-  for (const [mechanism, heading] of [["status", "移动、回合与状态"]]) {
+  for (const [mechanism, heading] of [["status", nodeNames.status]]) {
     const section = document.createElement("section");
     const title = document.createElement("h2");
     const row = document.createElement("p");
@@ -250,7 +251,7 @@ async function render(honour) {
     for (const [cardKey, node] of cards) {
       node.box.classList.toggle("pinned", cardKey === pinned);
       for (const toggle of node.box.querySelectorAll(
-        ".toggle, .markers button",
+        ".node-name, .toggle, .markers button",
       ))
         toggle.setAttribute(
           "aria-pressed",
@@ -272,6 +273,14 @@ async function render(honour) {
     const box = document.createElement("article");
     box.className = kind;
     box.dataset.node = id;
+    const heading = document.createElement("button");
+    heading.className = "node-name";
+    heading.textContent = nodeNames[id];
+    heading.setAttribute("aria-pressed", "false");
+    heading.onmouseenter = heading.onfocus = () => {
+      if (!pinned) highlight(id);
+    };
+    box.append(heading);
     let mainSection = null;
     for (const [formula, items] of groups) {
       const isSwap = id === "full" && formula === "DealDamage(SWAP)";

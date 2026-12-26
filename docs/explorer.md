@@ -120,6 +120,8 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 
 ## 联动图链接
 
+联动图节点和详情链接共用 packages/damage/node-names.js。中文主标题依次为一等至四等伤害段、触发伤害段、限定伤害加值和泛型伤害加值，各组保留公式副标题。详情链接只显示当前规则下的目标节点名，具体伤害词条名保留在悬浮提示和无障碍标签中。「移动、回合与状态」沿用独立分组名。
+
 联动图与查询页共用 packages/damage/match.js 的伤害函数匹配规则。反向引用仅用于确定候选。定向链接还要求当前模式证据链的 damage 阶段命中实际生效的定义路径、字段和行号，且可见分句符合该节点的公式。多个附伤共用字段时按目标 ID 区分分句。收起继承字段后对应链接同步消失。没有图谱候选的普通伤害只加粗代码。联动图总览入口仅保留在顶部导航。
 
 例如 Target_Dip 只提供蘸取入口，GROUND 的主手攻击不能证明蘸取火焰。DIPPED_FIRE 的 Boosts 中 WeaponDamage(1d4, Fire) 才能定位该节点。血钱的额外熟练加值段第七、八参数为 true、false，两套规则均归入 DealDamage(ExcludeDamageBonus)。

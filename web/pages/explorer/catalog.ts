@@ -72,7 +72,7 @@ export interface Entry {
   explosionEffects?: string[];
   projectileDefault?: { id: string; source: string };
   from: string[];
-  graph: [string, string, string[]][];
+  graph: [string, string, string[], string][];
   classes: string[];
   uuid: string;
   desc: string[];
