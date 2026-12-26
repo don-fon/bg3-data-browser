@@ -121,9 +121,42 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(await links.first().getAttribute("href"), /key=Dip$/);
       assert.equal(await links.first().locator("span").first().innerText(), "限定伤害加值");
       assert.equal(await links.first().locator(".damage-value").innerText(), "1d4 火焰");
-      await open("Throw_Throw");
+      const hammer = "template:596202a9-7d6b-4bcf-8748-dbf6aa55b002";
+      const weaponCode = "MAG_PHB_DwarvenThrower_Warhammer";
+      const marker = "MAG_DWARVEN_THROWER_TECHNICAL";
+      const cites = page.locator('.citation[aria-label="引用"]');
+      const citedBy = page.locator('.citation[aria-label="被引用"]');
+      await open(hammer);
+      await selected(weaponCode);
+      await page.locator(".root-template .code-id").filter({ hasText: marker }).waitFor();
+      assert.equal(await cites.locator('[title="Throw_Throw"]').count(), 0);
+      await cites.locator('[title="' + marker + '"]').click();
+      await selected(marker);
+      await citedBy.locator('[title="' + weaponCode + '"]').waitFor();
+      assert.equal(await citedBy.locator('[title="Throw_Throw_Bugbear"]').count(), 0);
+      await citedBy.getByRole("button", { name: "速览 Throw_Throw", exact: true }).click();
+      const snippet = citedBy.locator(".citation-preview");
+      const clauses = await snippet.innerText();
+      assert.ok(await snippet.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      assert.match(clauses, /SpellSuccess/);
+      assert.match(clauses, /1d8/i);
+      assert.match(clauses, /2d8/i);
+      assert.doesNotMatch(clauses, /HUNTERS_MARK|ELEMENTAL_CLEAVER/);
+      assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d8 钝击 · 2d8 钝击"]);
+      const peekWeapon = citedBy.getByRole("button", { name: "速览 " + weaponCode, exact: true });
+      await peekWeapon.click();
+      assert.match(await snippet.innerText(), /StatusList.*MAG_DWARVEN_THROWER_TECHNICAL/s);
+      await peekWeapon.click();
+      assert.equal(await snippet.count(), 0);
+      await selected(marker);
+      await citedBy.locator('[title="Throw_Throw"]').click();
       await selected("Throw_Throw");
       await currentCard.waitFor();
+      assert.deepEqual(await page.locator(".crumb").evaluateAll(nodes =>
+        nodes.map(node => node.dataset.id).slice(-3)), [hammer, marker, "Throw_Throw"]);
+      await cites.locator(".source-toggle").click();
+      for (const id of ["HUNTERS_MARK", "ELEMENTAL_CLEAVER_ACID", marker])
+        await cites.locator('[title="' + id + '"]').waitFor();
       assert.equal(await links.count(), 4);
       assert.equal(
         await page.locator('.description a[title="矮人投手·投掷"] .damage-value').innerText(),
@@ -133,6 +166,10 @@ test("each definition exposes only its own variants and direct grants", async ()
         (await currentCard.locator(".hit").allTextContents()).join(";"),
         /GROUND:|MAG_PROJECTILE_SHOES_TECHNICAL/,
       );
+      await cites.locator('[title="' + marker + '"]').click();
+      await selected(marker);
+      await citedBy.locator('[title="' + weaponCode + '"]').click();
+      await selected(weaponCode);
       await open("TotemSpirit_Bear");
       await selected("TotemSpirit_Bear");
       assert.match(await page.locator(".hero small").textContent(), /野蛮人/);

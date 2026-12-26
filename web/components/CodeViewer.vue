@@ -10,6 +10,10 @@ const props = defineProps<{
 }>();
 const result = shallowRef<Awaited<ReturnType<typeof definitions>>>();
 const error = ref("");
+const templateLinks = computed(() =>
+  [...props.entry.templateGrants, ...(props.entry.objectStatuses ?? [])]
+    .filter(id => props.index.has(id)),
+);
 const statsOpen = ref(true);
 const expanded = ref(false);
 const openTemplates = ref(new Set<string>());
@@ -23,6 +27,40 @@ const visibleBlocks = computed(() =>
         (block) => !block.inherited || expanded.value,
       ) ?? []),
 );
+function formatLink(
+  [key, name, proof, destination, labels]: Entry["graph"][number],
+  refs?: Map<string, string>,
+) {
+  if (!refs) return [];
+  const occurrences = new Map<string, number>();
+  const groups = new Map<string, { value: string; types: Set<string> }>();
+  proof.forEach((ref, i) => {
+    const part = refs.get(ref);
+    if (!part) return;
+    const [value, type] = labels[i];
+    // Keep repeated calls in one execution field. Separate outcomes and
+    // different IF guards may describe the same damage only once.
+    let occurrence = 0;
+    if (/\bDealDamage\(/.test(part)) {
+      const clause = part.trim().replace(/^Cast\d+\[([\s\S]*)\]$/, "$1");
+      const signature = ref.split("#")[0] + ":" + clause.replace(/\s+/g, "");
+      occurrence = occurrences.get(signature) ?? 0;
+      occurrences.set(signature, occurrence + 1);
+    }
+    const group = occurrence + ":" + value;
+    if (!groups.has(group)) groups.set(group, { value, types: new Set() });
+    groups.get(group)!.types.add(type);
+  });
+  const damage = Array.from(groups.values(), ({ value, types }) => {
+    if (types.has("随近战主手武器") && types.has("随远程主手武器")) {
+      types.delete("随近战主手武器");
+      types.delete("随远程主手武器");
+      types.add("随主手武器");
+    }
+    return value + " " + [...types].join("／");
+  }).join(" · ");
+  return damage ? [{ key, name, destination, damage }] : [];
+}
 const visibleLinks = computed(() => {
   const shown = new Map<string, Map<string, string>>();
   for (const block of visibleBlocks.value)
@@ -33,38 +71,20 @@ const visibleLinks = computed(() => {
           shown.get(key)!.set(field.name + "#" + i, part.text);
         }
       });
-  return props.entry.graph.flatMap(([key, name, proof, destination, labels]) => {
-    const refs = shown.get(key);
-    if (!refs) return [];
-    const occurrences = new Map<string, number>();
-    const groups = new Map<string, { value: string; types: Set<string> }>();
-    proof.forEach((ref, i) => {
-      const part = refs.get(ref);
-      if (!part) return;
-      const [value, type] = labels[i];
-      // Keep repeated calls in one execution field. Separate outcomes and
-      // different IF guards may describe the same damage only once.
-      let occurrence = 0;
-      if (/\bDealDamage\(/.test(part)) {
-        const clause = part.trim().replace(/^Cast\d+\[([\s\S]*)\]$/, "$1");
-        const signature = ref.split("#")[0] + ":" + clause.replace(/\s+/g, "");
-        occurrence = occurrences.get(signature) ?? 0;
-        occurrences.set(signature, occurrence + 1);
-      }
-      const group = occurrence + ":" + value;
-      if (!groups.has(group)) groups.set(group, { value, types: new Set() });
-      groups.get(group)!.types.add(type);
-    });
-    const damage = Array.from(groups.values(), ({ value, types }) => {
-      if (types.has("随近战主手武器") && types.has("随远程主手武器")) {
-        types.delete("随近战主手武器");
-        types.delete("随远程主手武器");
-        types.add("随主手武器");
-      }
-      return value + " " + [...types].join("／");
-    }).join(" · ");
-    return [{ key, name, destination, damage }];
-  });
+  const links = props.entry.graph.flatMap(link => formatLink(link, shown.get(link[0])));
+  // Never forward another page's inherited links.
+  for (const id of props.entry.citedBy) {
+    const caller = props.index.get(id);
+    if (!caller?.graph.length) continue;
+    const matched = new Map(caller.statements
+      .filter(row => row.checks.includes(props.entry.id))
+      .map(row => [row.ref, row.text]));
+    for (const link of caller.graph) {
+      if (!links.some(item => item.key === link[0]))
+        links.push(...formatLink(link, matched));
+    }
+  }
+  return links;
 });
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
@@ -131,7 +151,7 @@ watch(
         </header>
         <TemplateTable
           :node="template.tree"
-          :links="entry.templateGrants.filter((id) => index.has(id))"
+          :links="templateLinks"
           @select="emit('select', $event)"
         />
         <button
@@ -163,7 +183,7 @@ watch(
             </header>
             <TemplateTable
               :node="parent.tree"
-              :links="entry.templateGrants.filter((id) => index.has(id))"
+              :links="templateLinks"
               @select="emit('select', $event)"
             />
           </section>

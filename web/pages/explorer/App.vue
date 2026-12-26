@@ -179,6 +179,15 @@ const related = computed(() =>
 function openEntry(x: Entry, variant = false) {
   go(x.id, "", mode.value, variant ? "variant" : "open");
 }
+const citations = computed(() => {
+  const row = active.value;
+  if (!row) return [];
+  return (["cites", "citedBy"] as const).flatMap(direction => {
+    const entries = lookup(row[direction]).map(page => ({ page }));
+    const label = direction === "cites" ? "引用" : "被引用";
+    return entries.length ? [{ label, entries, direction } as const] : [];
+  });
+});
 const parents = computed(() =>
   active.value ? sourcePages(index.value, active.value) : [],
 );
@@ -328,7 +337,7 @@ const parents = computed(() =>
           <section v-if="active.users?.length" class="relations" aria-label="引用模板">
             <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
           </section>
-          <section v-if="active.origin || parents.length || related.length" class="relations" aria-label="来源与派生">
+          <section v-if="active.origin || parents.length || related.length || citations.length" class="relations" aria-label="来源与派生">
             <RelationRow
               v-if="active.origin || parents.length"
               :key="mode + active.id"
@@ -342,6 +351,14 @@ const parents = computed(() =>
               v-if="related.length"
               label="派生"
               :entries="related.map(page => ({ page }))"
+              @select="openEntry($event)"
+            />
+            <RelationRow
+              v-for="{ direction, label, entries } in citations"
+              :key="mode + active.id + direction"
+              :target="label === '被引用' ? active.id : undefined"
+              :label="label"
+              :entries="entries"
               @select="openEntry($event)"
             />
           </section>

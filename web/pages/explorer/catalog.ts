@@ -31,6 +31,8 @@ type Raw = [
   Entry["references"],
   string[],
   string[][],
+  string[],
+  Entry["statements"],
 ];
 export type TemplateNode = {
   tagName?: string;
@@ -67,6 +69,10 @@ export interface Entry {
   b: number;
   g: string[];
   templateGrants: string[];
+  objectStatuses?: string[];
+  cites: string[];
+  citedBy: string[];
+  statements: { ref: string; text: string; targets: string[]; checks: string[] }[];
   useEffects?: string[];
   throwEffects?: string[];
   explosionEffects?: string[];
@@ -142,6 +148,8 @@ export async function catalog(mode: string) {
     references,
     templateGrants,
     paths,
+    cites,
+    statements,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -153,6 +161,9 @@ export async function catalog(mode: string) {
       b,
       g: g || [],
       templateGrants: templateGrants || [],
+      cites: cites || [],
+      statements: statements || [],
+      citedBy: [],
       from: from || [],
       graph: graph || [],
       classes: classes || [],
@@ -208,6 +219,14 @@ export async function catalog(mode: string) {
       references: [],
       from: [],
       graph: stats?.graph || [],
+      statements: [
+        ...(item.objectStatuses || []).map((id, i) => ({
+          ref: "StatusList#" + i, text: "Status → Object = " + id, targets: [id], checks: [],
+        })),
+        ...(stats?.statements || []),
+      ],
+      cites: [...new Set([...(item.objectStatuses || []), ...(stats?.cites || [])])],
+      citedBy: [],
       search: normalize(
         [item.n, item.en, item.code, item.uuid, ...item.desc].join("|"),
       ),
@@ -226,6 +245,12 @@ export async function catalog(mode: string) {
   }
   for (const item of items) {
     for (const child of item.g) entries.get(child)?.from.push(item.id);
+  }
+  // Invert exact IDs after replacing equipment Stats with their template pages.
+  // Do not expose unconfirmed NPC callers through a regular technical helper.
+  for (const page of entries.values()) {
+    if (!page.v || page.users) continue;
+    for (const id of page.cites) entries.get(id)?.citedBy.push(page.id);
   }
   return entries;
 }

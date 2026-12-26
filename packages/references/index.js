@@ -170,7 +170,20 @@ export function referenceIndex(store, honour) {
       }
     }
   }
+  // Edges are deduplicated per field, but previews and damage proofs need each occurrence.
+  const statements = new Map();
   for (const id of store.ids) {
+    function cite(to, field, kind, index, clause) {
+      link(id, to, field, kind);
+      if (id === to || !get(to)) return;
+      if (!statements.has(id)) statements.set(id, new Map());
+      const ref = field + "#" + index;
+      const byRef = statements.get(id);
+      if (!byRef.has(ref)) byRef.set(ref, { ref, text: clause.trim(), targets: [], checks: [] });
+      const row = byRef.get(ref);
+      if (!row.targets.includes(to)) row.targets.push(to);
+      if (kind === "check" && !row.checks.includes(to)) row.checks.push(to);
+    }
     for (const path of store.versions?.(id) ?? []) {
       const record = store.record?.(path);
       if (record)
@@ -198,7 +211,7 @@ export function referenceIndex(store, honour) {
       }
       if (functorFields.test(field)) {
         if (isDamageClause(field, value)) hits.push(field);
-        for (const clause of value.split(";"))
+        for (const [index, clause] of value.split(";").entries())
           if (!clause.includes("AI_ONLY:")) {
             for (const match of clause.matchAll(grant)) {
               const to = match[1];
@@ -211,7 +224,8 @@ export function referenceIndex(store, honour) {
               const alreadyUnlocked = required && get(required)?.Boosts?.split(";").some(
                 boost => boost.match(/^\s*UnlockSpell\s*\(\s*['"]?([\w-]+)['"]?\s*\)\s*$/)?.[1] === to
               );
-              link(id, to, field, alreadyUnlocked ? "call" : "grant");
+              if (alreadyUnlocked) cite(to, field, "call", index, clause);
+              else link(id, to, field, "grant");
             }
             // Summon(template, duration, helper, ..., group, status, ...).
             for (const [, args] of clause.matchAll(/\bSummon\(([^()]*)\)/g)) {
@@ -226,12 +240,14 @@ export function referenceIndex(store, honour) {
                 if (get(template.status)) link(id,template.status,field,"grant",template);
           }
       }
-      if (functorFields.test(field) || field === "Conditions") {
-        for (const clause of value.split(";")) {
+      const checked = functorFields.test(field) || field === "Conditions";
+      if (checked || field.endsWith("Conditions")) {
+        for (const [index, clause] of value.split(";").entries()) {
           if (clause.includes("AI_ONLY:")) continue;
           for (const match of clause.matchAll(condition))
-            if (!/not\s+$/.test(clause.slice(0, match.index)))
-              link(id, match[1], field, "check");
+            // Negative checks are navigable but never imply a granting path.
+            cite(match[1], field, checked && !/\bnot\s*\(*\s*$/i.test(clause.slice(0, match.index))
+              ? "check" : "mention", index, clause);
         }
       }
     }
@@ -369,7 +385,8 @@ export function referenceIndex(store, honour) {
       if (route.length >= maxDepth) continue;
       const candidates = [];
       for (const edge of outgoing.get(id) ?? [])
-        candidates.push({ edge, direction: "out", next: edge.to });
+        if (edge.kind !== "mention")
+          candidates.push({ edge, direction: "out", next: edge.to });
       for (const edge of incoming.get(id) ?? [])
         if (
           edge.kind === "grant" ||
@@ -396,6 +413,7 @@ export function referenceIndex(store, honour) {
     damage,
     incoming,
     outgoing,
+    statements,
     locate,
     codeAt,
     referencesOf,

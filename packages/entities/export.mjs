@@ -268,11 +268,16 @@ for (const honour of [false, true]) {
     return idx.get(id).origin(field).value.split(";")[i];
   };
   const gated = new Map();
+  // Critical variants can inherit the exact same passive-gated damage field.
+  const gateKey = (id, ref) => {
+    const source = idx.get(id).origin(ref.split("#")[0]);
+    return [source.definition ?? source.path, source.line, ref].join("#");
+  };
   for (const { proofs, inTrace } of graphLinks) {
     for (const [id, proof] of proofs) for (const ref of proof) {
       const part = clause(id, ref);
       const passive = part.match(/\bHasPassive\('([^']+)'/)?.[1];
-      if (passive && inTrace.has(passive)) gated.set(id + "#" + ref, passive);
+      if (passive && inTrace.has(passive)) gated.set(gateKey(id, ref), passive);
     }
   }
   const destinations = new Map();
@@ -291,7 +296,7 @@ for (const honour of [false, true]) {
     const destination = destinations.get(key) ?? nodeNames.status;
     for (const [id, refs] of proofs) {
       const proof = refs.filter(ref => {
-        const passive = gated.get(id + "#" + ref);
+        const passive = gated.get(gateKey(id, ref));
         return !passive || inTrace.has(passive);
       });
       const labels = proof.map(ref => damageLabel(clause(id, ref)));
@@ -385,6 +390,10 @@ for (const honour of [false, true]) {
       rows[id].references,
       rows[id].templateGrants,
       t === "物品" ? objectPaths(idx.get(id), uuid, rows) : definitionPaths(idx.get(id), t),
+      [...new Set((idx.outgoing.get(id) ?? [])
+        .filter(edge => ["check", "mention", "call"].includes(edge.kind) && rows[edge.to])
+        .map(edge => edge.to))],
+      [...(idx.statements.get(id)?.values() ?? [])],
     ],
   );
 

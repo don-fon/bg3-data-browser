@@ -124,6 +124,13 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
         ...direct,
       ]),
     ];
+    // StatusList attaches to the object itself. Keep it out of the
+    // player's granted skills, search ownership and visibility seeds.
+    const objectStatuses = [...new Set(groups
+      .filter(group => group.name === "StatusList")
+      .flatMap(group => group.children.filter(node => node.name === "Status"))
+      .map(node => node.fields.Object)
+      .filter(id => rows[id]?.t === "状态"))];
     const slot = 10000 + Math.floor(items.length / 80);
     if (!chunks.has(slot)) chunks.set(slot, {});
     chunks.get(slot)[uuid] = { templates: [template] };
@@ -163,6 +170,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       desc: desc ? [desc] : [],
       g: granted,
       templateGrants: direct,
+      objectStatuses,
       useEffects,
       throwEffects,
       explosionEffects,

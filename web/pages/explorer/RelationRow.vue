@@ -4,7 +4,8 @@ import { normalize, type Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
-  label: "来源" | "派生" | "引用模板";
+  label: "来源" | "派生" | "引用模板" | "引用" | "被引用";
+  target?: string;
   origin?: Entry["origin"];
   entries: { page: Entry; summoned?: boolean }[];
 }>();
@@ -13,7 +14,10 @@ const open = defineModel<boolean>("open", { default: false });
 const query = ref("");
 const evidenceOpen = ref(false);
 const originParts = computed(() => props.origin?.[0].split(" · ") ?? []);
-const collapsible = computed(() => props.label !== "派生" && props.entries.length > 3);
+const citation = computed(() => ["引用", "被引用"].includes(props.label));
+const collapsible = computed(() =>
+  props.label !== "派生" && props.entries.length > (citation.value ? 4 : 3),
+);
 const filterable = computed(() => collapsible.value && props.entries.length > 12);
 const visible = computed(() => {
   const term = normalize(query.value);
@@ -21,6 +25,11 @@ const visible = computed(() => {
     ? props.entries.filter(({ page }) => page.search.includes(term))
     : props.entries;
 });
+const preview = ref("");
+const caller = computed(() => visible.value.find(({ page }) => page.id === preview.value)?.page);
+const snippets = computed(() =>
+  caller.value?.statements.filter(row => row.targets.includes(props.target!)) ?? [],
+);
 const name = (x: Entry) => props.label === "来源" && x.origin && !x.v ? x.origin[0] + " · " + x.id : x.n;
 const duplicates = computed(() => {
   const seen = new Set<string>(), repeated = new Set<string>();
@@ -33,7 +42,7 @@ const duplicates = computed(() => {
 });
 </script>
 <template>
-  <div class="relation-row" :class="label === '来源' ? 'sources' : 'derived'">
+  <div class="relation-row" :aria-label="citation ? label : undefined" :class="label === '来源' ? 'sources' : citation ? 'citation' : 'derived'">
     <span class="axis">{{ label }}</span>
     <div class="tabs" :class="{ choices: label === '派生' }">
       <button
@@ -55,7 +64,7 @@ const duplicates = computed(() => {
         v-if="collapsible"
         class="source-toggle"
         :aria-expanded="open"
-        @click="open = !open; query = ''"
+        @click="open = !open; query = ''; preview = ''"
       >
         <template v-if="!open">
           <EntityIcon :item="entries[0].page" />
@@ -65,21 +74,32 @@ const duplicates = computed(() => {
       </button>
       <template v-if="!collapsible || open">
         <div v-if="filterable" class="source-filter">
-          <input type="text" aria-label="筛选来源" placeholder="筛选来源" v-model="query" />
+          <input type="text" :aria-label="'筛选' + label" :placeholder="'筛选' + label" v-model="query" />
           <small>{{ visible.length }} / {{ entries.length }}</small>
         </div>
-        <button
-          v-for="{ page: x, summoned } of visible"
-          :key="x.id"
-          :title="x.code || x.id"
-          @click="emit('select', x)"
-        >
-          <EntityIcon :item="x" />
-          <span>{{ name(x) }}<em v-if="label !== '派生' && duplicates.has(name(x))">{{ x.code || x.id }}</em></span>
-          <small v-if="summoned">施加给召唤物</small>
-          <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
-        </button>
-        <small v-if="filterable && !visible.length">没有匹配的来源</small>
+        <div v-for="{ page: x, summoned } of visible" :key="x.id" :class="target ? 'citation-pair' : 'plain'">
+          <button
+            :title="x.code || x.id"
+            @click="emit('select', x)"
+          >
+            <EntityIcon :item="x" />
+            <span>{{ name(x) }}<em v-if="label !== '派生' && duplicates.has(name(x))">{{ x.code || x.id }}</em></span>
+            <small v-if="summoned">施加给召唤物</small>
+            <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
+          </button>
+          <button v-if="target" class="peek" title="速览引用语句"
+            :aria-label="'速览 ' + (x.code || x.id)" :aria-expanded="preview === x.id"
+            @click="preview = preview === x.id ? '' : x.id">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div v-if="target && caller && snippets.length" class="origin-evidence citation-preview">
+          <strong>{{ caller.code || caller.id }}</strong>
+          <code v-for="row in snippets" :key="row.ref"><b>{{ row.ref.split('#')[0] }}</b> {{ row.text }}</code>
+        </div>
+        <small v-if="filterable && !visible.length">没有匹配的{{ label }}</small>
       </template>
       <div v-if="origin && evidenceOpen" class="origin-evidence">
         <div>{{ origin[1] }}</div>
@@ -89,6 +109,17 @@ const duplicates = computed(() => {
   </div>
 </template>
 <style scoped>
+.plain { display: contents; }
+.citation-pair { display: flex; max-width: 100%; min-width: 0; }
+.citation-pair button:first-child { border-radius: 7px 0 0 7px; }
+.citation-pair .peek {
+  flex: none;
+  border-radius: 0 7px 7px 0;
+  border-left-color: #dce4ef;
+  color: #526987;
+}
+.peek[aria-expanded="true"] { background: #e3edff; color: #2353ae; }
+.citation-preview b { color: #315fa3; margin-right: 6px; }
 .origin-evidence {
   flex: 0 0 100%;
   min-width: 0;
