@@ -173,7 +173,8 @@ const containerCode = computed(() => {
 const direct = computed(() => {
   const row = active.value;
   if (!row) return [];
-  return directRelations(index.value, row, !row.v);
+  const grants = directRelations(index.value, row, !row.v);
+  return [...new Set([...grants, ...lookup(row.objectStatuses ?? [])])];
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
@@ -326,8 +327,11 @@ const parents = computed(() =>
                   .join(" · ")
               }}</small>
               <b v-if="!active.v" class="unusual">非常规</b>
-              <h1>{{ active.n }}</h1>
-              <CopyId :key="active.id" :id="active.code || active.id" />
+              <h1 v-if="active.n === (active.code || active.id)" class="code-heading">
+                <CopyId :key="active.id" :id="active.n" />
+              </h1>
+              <h1 v-else>{{ active.n }}</h1>
+              <CopyId v-if="active.n !== (active.code || active.id)" :key="active.id" :id="active.code || active.id" />
             </div>
           </header>
           <section
@@ -352,12 +356,14 @@ const parents = computed(() =>
               v-model:open="sourcesOpen"
               label="来源"
               :entries="parents"
+              :current="active"
               :origin="active.origin"
               @select="go($event.id)"
             />
             <RelationRow
               v-if="related.length"
               label="派生"
+              :current="active"
               :entries="related.map(page => ({ page }))"
               @select="openEntry($event)"
             />

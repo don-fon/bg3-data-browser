@@ -541,6 +541,28 @@ p {
 .actions {
   margin-top: 15px;
 }
+.forwarded-damage:not(:first-child) {
+  margin-top: 12px;
+  border-top: 1px solid #e6ecf6;
+  padding-top: 12px;
+}
+.forwarded-damage .actions { margin: 0; }
+.forwarded-damage .damage-condition { word-break: break-all; text-wrap: balance; }
+.damage-scope {
+  margin-top: 7px;
+  color: #526987;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.code-heading .copy-id {
+  font: inherit;
+  font-size: min(22px, 4.5vw);
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+}
+.code-heading .copy-id code { font: inherit; overflow-wrap: anywhere; text-wrap: balance; }
+.tabs > .actions .damage-condition { word-break: break-all; }
 .actions a {
   vertical-align: top;
   display: inline-flex;

@@ -34,7 +34,7 @@ function amount(raw) {
         ? values[0] + "–" + values.at(-1)
         : values.join("／");
     })
-    .replace(/max\((\d+),(.+)\)$/, "$2（至少 $1）")
+    .replace(/max\((\d+),(.+)\)$/, "$2")
     .replace(
       "max(DexterityModifier,StrengthModifier)",
       "敏捷或力量调整值（取高）",

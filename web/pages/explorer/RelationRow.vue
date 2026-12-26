@@ -35,12 +35,18 @@ const visible = computed(() => {
 });
 const preview = ref("");
 const selected = computed(() => visible.value.find(({ page }) => page.id === preview.value)?.page);
-const caller = computed(() => props.label === "引用" ? props.current : selected.value);
-const target = computed(() => props.label === "引用" ? selected.value?.id : props.current?.id);
+const forward = computed(() => props.label === "引用" || props.label === "派生");
+const caller = computed(() => forward.value ? props.current : selected.value);
+const target = computed(() => forward.value ? selected.value?.id : props.current?.id);
+function canPreview(page: Entry) {
+  if (citation.value) return true;
+  if (props.label === "派生") return props.current?.objectStatuses?.includes(page.id);
+  return props.label === "来源" && page.objectStatuses?.includes(props.current?.id ?? "");
+}
 const snippets = computed(() => {
   const id = target.value;
   if (!id || !caller.value) return [];
-  return caller.value.statements.filter(row => row.targets.includes(id)).map(row => ({
+  return caller.value.statements.filter(row => row.targets.includes(id) && (citation.value || row.ref.startsWith("StatusList#"))).map(row => ({
     ...row, tokens: row.text.split(/([\w-]+)/),
   }));
 });
@@ -99,7 +105,7 @@ const duplicates = computed(() => {
           <input ref="searchInput" @keydown.esc.stop="setFilter(false)" type="text" :aria-label="'筛选' + label" :placeholder="'筛选' + label" v-model="query" />
           <small>{{ visible.length }} / {{ entries.length }}</small>
         </div>
-        <div v-for="{ page: x, summoned } of visible" :key="x.id" :class="current ? 'citation-pair' : 'plain'">
+        <div v-for="{ page: x, summoned } of visible" :key="x.id" :class="canPreview(x) ? 'citation-pair' : 'plain'">
           <button
             :title="x.code || x.id"
             @click="emit('select', x)"
@@ -109,7 +115,7 @@ const duplicates = computed(() => {
             <small v-if="summoned">施加给召唤物</small>
             <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
           </button>
-          <button v-if="current" class="peek" title="速览引用语句"
+          <button v-if="canPreview(x)" class="peek" title="速览引用语句"
             :aria-label="'速览 ' + (x.code || x.id)" :aria-expanded="preview === x.id"
             @click="preview = preview === x.id ? '' : x.id">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

@@ -227,7 +227,7 @@ export async function catalog(mode: string) {
         })),
         ...(stats?.statements || []),
       ],
-      cites: [...new Set([...(item.objectStatuses || []), ...(stats?.cites || [])])],
+      cites: stats?.cites || [],
       citedBy: [],
       search: normalize(
         [item.n, item.en, item.code, item.uuid, ...item.desc].join("|"),
@@ -247,6 +247,9 @@ export async function catalog(mode: string) {
   }
   for (const item of items) {
     for (const child of item.g) entries.get(child)?.from.push(item.id);
+    // A template attaches these to itself, not to its wielder.
+    if (item.v) for (const id of item.objectStatuses ?? [])
+      entries.get(id)?.from.push(item.id);
   }
   // Invert exact IDs after replacing equipment Stats with their template pages.
   // Do not expose unconfirmed NPC callers through a regular technical helper.

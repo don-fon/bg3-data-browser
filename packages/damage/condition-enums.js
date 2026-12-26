@@ -190,6 +190,11 @@ export function foldEnums(node) {
   return args.length === 1 ? args[0] : { ...node, args };
 }
 
+// Mark values while they are still typed, never inside raw fallback expressions.
+export function conditionValue(value) {
+  return "<" + value + ">";
+}
+
 export function enumText({ domain, subject, values }) {
   const { label, values: table, partial } = domains[domain];
   const field = (subjects.get(subject) || "") + label;
@@ -203,7 +208,7 @@ export function enumText({ domain, subject, values }) {
     );
     if (match) return match[1];
   }
-  const labels = [...values].map((i) => Object.values(table)[i]);
+  const labels = [...values].map((i) => conditionValue(Object.values(table)[i]));
   return (
     field +
     "为" +

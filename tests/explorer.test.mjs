@@ -146,6 +146,18 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.ok(await allLinks.count());
       await currentCard.locator(".using-row [aria-expanded]").click();
       assert.equal(await links.count(), 0);
+      await open("Target_MainHandAttack");
+      await selected("Target_MainHandAttack");
+      await allLinks.first().waitFor();
+      assert.doesNotMatch((await allLinks.allTextContents()).join(" "), /至少/);
+      const cleave = "Zone_MAG_Automaton_Human_Steelwatcher_HellfireCleave";
+      await open(cleave);
+      await selected(cleave);
+      await allLinks.first().waitFor();
+      const damageText = (await allLinks.allTextContents()).join(" ");
+      assert.doesNotMatch(damageText, /SpellSuccess|SpellFail|SpellProperties/);
+      assert.match(damageText, /2d6 火焰/);
+      assert.match(damageText, /\(2d6\) ÷ 2 火焰/);
       await open("Target_Dip");
       await selected("Target_Dip");
       await currentCard.waitFor();
@@ -177,8 +189,9 @@ test("each definition exposes only its own variants and direct grants", async ()
       await currentCard.waitFor();
       const resource = links.filter({ hasText: "非（目标能支付 1 点反应资源" });
       assert.equal(await resource.count(), 2);
-      assert.match(await resource.filter({hasText: "SpellSuccess"}).innerText(), /1d10 穿刺/);
-      assert.match(await resource.filter({hasText: "SpellFail"}).innerText(), /1d10 ÷ 2 穿刺/);
+      assert.deepEqual(await resource.locator(".damage-value").allTextContents(),
+        ["1d10 穿刺", "1d10 ÷ 2 穿刺"]);
+      assert.doesNotMatch((await resource.allTextContents()).join(" "), /SpellSuccess|SpellFail/);
       await open("Target_PommelStrike");
       await selected("Target_PommelStrike");
       await currentCard.waitFor();
@@ -187,12 +200,12 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Projectile_IceKnife");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d10 穿刺", "2d6 寒冷"]);
-      assert.equal(await links.locator(".damage-condition").innerText(), "非（敏捷豁免成功（DC = 来源法术 DC））");
+      assert.equal(await links.locator(".damage-condition").innerText(), "非（<敏捷>豁免成功（DC = 来源法术 DC））");
       await open("Target_Smite_Divine");
       await selected("Target_Smite_Divine");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
-        ["非（具有标签 邪魔） 且 非（具有标签 不死生物）", "具有标签 邪魔", "具有标签 不死生物"]);
+        ["非（具有<邪魔>标签） 且 非（具有<不死生物>标签）", "具有<邪魔>标签", "具有<不死生物>标签"]);
       await open("DIPPED_FIRE");
       await selected("DIPPED_FIRE");
       await currentCard.waitFor();
@@ -208,15 +221,29 @@ test("each definition exposes only its own variants and direct grants", async ()
       const marker = "MAG_DWARVEN_THROWER_TECHNICAL";
       const cites = page.locator('.citation[aria-label="引用"]');
       const citedBy = page.locator('.citation[aria-label="被引用"]');
+      const shoes = "MAG_PROJECTILE_SHOES_TECHNICAL";
+      await open(shoes);
+      await selected(shoes);
+      const sources = page.locator(".sources");
+      await sources.locator('[title="MAG_Projectile_Shoes"]').waitFor();
+      assert.doesNotMatch(await citedBy.innerText(), /飞索鞋/);
+      assert.equal(await citedBy.locator(".actions").count(), 0);
+      assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["2d4 心灵"]);
+      assert.equal(await page.locator(".damage-scope").innerText(), "适用于 临时近战武器、心灵遥控、伟力推动、投掷");
+      await citedBy.locator(".source-toggle").click();
+      assert.equal(await citedBy.locator(".citation-pair").count(), 10);
+      await citedBy.locator('[title="Throw_Telekinesis"]').click();
+      await selected("Throw_Telekinesis");
+      const derived = page.locator(".derived");
       await open(hammer);
       await selected(weaponCode);
       await page.locator(".root-template .code-id").filter({ hasText: marker }).waitFor();
       assert.equal(await cites.locator('[title="Throw_Throw"]').count(), 0);
-      await cites.getByRole("button", { name: "速览 " + marker, exact: true }).click();
-      assert.equal(await cites.locator("code strong").innerText(), marker);
-      await cites.locator('[title="' + marker + '"]').click();
+      await derived.getByRole("button", { name: "速览 " + marker, exact: true }).click();
+      assert.equal(await derived.locator("code strong").innerText(), marker);
+      await derived.locator('[title="' + marker + '"]').click();
       await selected(marker);
-      await citedBy.locator('[title="' + weaponCode + '"]').waitFor();
+      await sources.locator('[title="' + weaponCode + '"]').waitFor();
       assert.equal(await citedBy.locator('[title="Throw_Throw_Bugbear"]').count(), 0);
       await citedBy.getByRole("button", { name: "速览 Throw_Throw", exact: true }).click();
       const snippet = citedBy.locator(".citation-preview");
@@ -227,15 +254,17 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(clauses, /2d8/i);
       assert.doesNotMatch(clauses, /HUNTERS_MARK|ELEMENTAL_CLEAVER/);
       assert.deepEqual(await snippet.locator("code strong").allTextContents(), [marker, marker]);
-      assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
-        ["目标体型为无、微型、小型或中型", "目标体型为大型、巨型或超巨型"]
-          .map(size => "来源具有标签 矮人 且 投掷物具有状态 " + marker + " 且 " + size));
-      assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
-      assert.equal(await links.first().getAttribute("href"), await links.last().getAttribute("href"));
-      const peekWeapon = citedBy.getByRole("button", { name: "速览 " + weaponCode, exact: true });
+      const forwarded = page.locator(".forwarded-damage .actions a");
+      assert.deepEqual(await forwarded.locator(".damage-condition").allTextContents(),
+        ["目标体型为<无>、<微型>、<小型>或<中型>", "目标体型为<大型>、<巨型>或<超巨型>"]
+          .map(size => "来源具有<矮人>标签 且 投掷物具有<" + marker + ">状态 且 " + size));
+      assert.deepEqual(await forwarded.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
+      assert.equal(await forwarded.first().getAttribute("href"), await forwarded.last().getAttribute("href"));
+      const peekWeapon = sources.getByRole("button", { name: "速览 " + weaponCode, exact: true });
       await peekWeapon.click();
-      assert.match(await snippet.innerText(), /StatusList.*MAG_DWARVEN_THROWER_TECHNICAL/s);
+      assert.match(await sources.locator(".citation-preview").innerText(), /StatusList.*MAG_DWARVEN_THROWER_TECHNICAL/s);
       await peekWeapon.click();
+      await citedBy.getByRole("button", { name: "速览 Throw_Throw", exact: true }).click();
       assert.equal(await snippet.count(), 0);
       await selected(marker);
       await citedBy.locator('[title="Throw_Throw"]').click();
@@ -255,7 +284,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         await cites.locator('[title="' + id + '"]').waitFor();
       assert.equal(await links.count(), 9);
       assert.equal(await links.locator(".damage-condition").filter({hasText:"HUNTERS_MARK"}).innerText(),
-        "投掷物具有投掷属性 且 目标具有来自来源的<HUNTERS_MARK>状态");
+        "投掷物具有<投掷>属性 且 目标具有来自来源的<HUNTERS_MARK>状态");
       assert.equal(await links.locator(".damage-condition").filter({ hasText: /ELEMENTAL_CLEAVER_/ }).count(), 5);
       assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
       assert.deepEqual(
@@ -268,7 +297,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.ok(await allLinks.count() > await links.count());
       await cites.locator('[title="' + marker + '"]').click();
       await selected(marker);
-      await citedBy.locator('[title="' + weaponCode + '"]').click();
+      await sources.locator('[title="' + weaponCode + '"]').click();
       await selected(weaponCode);
       await open("TotemSpirit_Bear");
       await selected("TotemSpirit_Bear");
@@ -776,7 +805,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await page.locator(".trail").count(), 0);
       const directIds = () =>
         page
-          .locator(".choices button")
+          .locator(".choices button:not(.peek)")
           .evaluateAll((nodes) => nodes.map((n) => n.title).sort());
       const preview = page.getByRole("region", { name: "物品技能" });
       await open("template:0177208c-b7f1-4bac-8238-4a67686b9f9e");
@@ -844,7 +873,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.deepEqual(await preview.locator(".passive button").evaluateAll(
         (nodes) => nodes.map((n) => n.title).sort()
       ), ["CRE_LathandersBlessing_Passive", "CRE_LathandersLight_Passive"]);
-      assert.deepEqual(await directIds(), []);
+      assert.deepEqual(await directIds(), ["GROUNDED", "LEVITATE"]);
       await preview.locator('[title="Target_ConcussiveSmash"]').click();
       await selected("Target_ConcussiveSmash");
       await page

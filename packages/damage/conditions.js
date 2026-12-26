@@ -1,5 +1,5 @@
 import { closingParen, damageSyntax } from "./functor.js";
-import { foldEnums, enumText } from "./condition-enums.js";
+import { foldEnums, enumText, conditionValue } from "./condition-enums.js";
 
 // Read expressions as data. Unsupported syntax must never produce a partial predicate.
 export function parseCondition(source) {
@@ -94,16 +94,16 @@ const noArgs = new Map(
     IsSpell: "是法术",
     IsCantrip: "是戏法",
     IsCritical: "是重击",
-    IsMiss: "具有（Miss 或 Dodge）标记",
-    IsCriticalMiss: "满足 IsCriticalMiss 判定",
+    IsMiss: "具有（<Miss> 或 <Dodge>）标记",
+    IsCriticalMiss: "满足<IsCriticalMiss>判定",
     IsCharismaModifierPositive: "来源的魅力调整值 > 0",
     HasAdvantage: "具有优势",
     HasDisadvantage: "具有劣势",
     SpellAttackCheck: "满足法术威力判定",
     Self: "来源有效且与目标相同",
-    Combat: "战斗中（Combat）",
-    Enemy: "敌对（Enemy）",
-    Summon: "召唤物判定（Summon）",
+    Combat: "战斗中（<Combat>）",
+    Enemy: "敌对（<Enemy>）",
+    Summon: "召唤物判定（<Summon>）",
     HasHexStatus: "目标受到来源的脆弱诅咒",
     IsClericCantrip: "法术为圣火术、亡者丧钟或肌腱爆裂",
   }),
@@ -172,7 +172,7 @@ function predicate(n) {
   if (!count && noArgs.has(name)) return noArgs.get(name);
   if (!count) {
     const type = types.get(name.match(/^IsDamageType(\w+)$/)?.[1]);
-    if (type) return type + "伤害量 > 0";
+    if (type) return conditionValue(type) + "伤害量 > 0";
   }
   if (count === 1 && a === "context.Source" && sourceRequirements.has(name))
     return "来源满足" + sourceRequirements.get(name);
@@ -207,9 +207,9 @@ function predicate(n) {
       b +
       " 米内来源的敌人至少有 " +
       args[3].raw +
-      " 名，且其中至少一名没有 " +
-      id +
-      " 状态"
+      " 名，且其中至少一名没有" +
+      conditionValue(id) +
+      "状态"
     );
   if (
     name === "SavingThrow" &&
@@ -222,16 +222,16 @@ function predicate(n) {
   )
     return (
       entity(args[4].raw) +
-      "的敏捷豁免成功（DC = " +
+      "的<敏捷>豁免成功（DC = " +
       b +
       "，本次调用未指定优势或劣势）"
     );
   if (count === 1) {
     if (name === "ReverberationBlastRequirement" && entity(a))
-      return entity(a) + "的 MAG_THUNDER_REVERBERATION 持续值 ≥ 5";
+      return entity(a) + "的<MAG_THUNDER_REVERBERATION>状态持续值 ≥ 5";
     if (name === "UndeadOrFiend" && entity(a))
-      return entity(a) + "是（不死生物 或 邪魔）";
-    if (name === "SpellId" && id) return "技能 ID 为 " + id;
+      return entity(a) + "是（<不死生物> 或 <邪魔>）";
+    if (name === "SpellId" && id) return "技能 ID 为" + conditionValue(id);
     if (name === "TotalDamageDoneGreaterThan" && number)
       return "已造成总伤害 > " + a;
     if (name === "CharacterLevelGreaterThan" && number)
@@ -240,16 +240,16 @@ function predicate(n) {
       return entity(a) + "生命值百分比（不含临时生命值）= 100%";
     if (name === "IsConcentrating" && entity(a)) return entity(a) + "正在专注";
     if (name === "Combat" && entity(a)) return entity(a) + "处于战斗中";
-    if (name === "IsImmuneToStatus" && id) return "免疫状态 " + id;
+    if (name === "IsImmuneToStatus" && id) return "免疫" + conditionValue(id) + "状态";
     if (name === "HasDamageEffectFlag" && a === "DamageFlags.Hit")
-      return "具有 DamageFlags.Hit 标记";
+      return "具有<DamageFlags.Hit>标记";
     const type = types.get(a.match(/^DamageType\.(\w+)$/)?.[1]);
-    if (type && name === "HasDamageDoneForType") return type + "伤害量 > 0";
+    if (type && name === "HasDamageDoneForType") return conditionValue(type) + "伤害量 > 0";
   }
   if (count === 2 && entity(b)) {
     if (name === "HasWeaponProperty" && a === "WeaponProperties.Thrown")
-      return entity(b) + "具有投掷属性";
-    if (name === "HasPassive" && id) return entity(b) + "具有被动 " + id;
+      return entity(b) + "具有<投掷>属性";
+    if (name === "HasPassive" && id) return entity(b) + "具有" + conditionValue(id) + "被动";
     if (number && name === "HasHPPercentageEqualOrLessThan")
       return entity(b) + "生命值百分比 ≤ " + a + "%";
     if (number && name === "HasHPPercentageWithoutTemporaryHPEqualOrLessThan")
@@ -264,14 +264,14 @@ function predicate(n) {
     (/^\d+$/.test(b) || b === "SourceSpellDC()")
   )
     return (
-      "敏捷豁免成功（DC = " +
+      "<敏捷>豁免成功（DC = " +
       (b === "SourceSpellDC()" ? "来源法术 DC" : b) +
       "）"
     );
   if (id && (count === 1 || (count === 2 && entity(b)))) {
     const subject = entity(b) ?? "";
-    if (name === "Tagged") return subject + "具有标签 " + (tags.get(id) || id);
-    if (name === "HasStatus") return subject + "具有状态 " + id;
+    if (name === "Tagged") return subject + "具有" + conditionValue(tags.get(id) || id) + "标签";
+    if (name === "HasStatus") return subject + "具有" + conditionValue(id) + "状态";
   }
   if (
     name === "HasStatus" &&
@@ -280,7 +280,7 @@ function predicate(n) {
     entity(b) &&
     ["context.Source", "GetSummoner(context.Source)"].includes(c.replace(/\s/g, ""))
   )
-    return entity(b) + "具有来自" + entity(c) + "的<" + id + ">状态";
+    return entity(b) + "具有来自" + entity(c) + "的" + conditionValue(id) + "状态";
   return null;
 }
 

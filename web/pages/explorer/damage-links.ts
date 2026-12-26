@@ -1,0 +1,89 @@
+import type { Entry } from "./catalog";
+import { damageCondition } from "../../../packages/damage/conditions.js";
+
+export function formatLink(
+  [key, name, proof, destination, labels]: Entry["graph"][number],
+  refs?: Map<string, string>,
+) {
+  if (!refs) return [];
+  type Group = { value: string; types: Set<string> };
+  const cases = new Map<string, { condition: string; byField: Map<string, Map<string, Group>> }>();
+  const occurrences = new Map<string, number>();
+  proof.forEach((ref, i) => {
+    const part = refs.get(ref);
+    if (!part) return;
+    const [value, type] = labels[i];
+    // Equal amounts or translated captions do not imply equal guards.
+    const guard = damageCondition(part);
+    const condition = guard.text;
+    const raw = guard.scope ? guard.scope + "IF(" + guard.raw + ")" : guard.raw;
+    if (!cases.has(raw)) cases.set(raw, { condition, byField: new Map() });
+    const byField = cases.get(raw)!.byField;
+    const field = ref.split("#")[0];
+    if (!byField.has(field)) byField.set(field, new Map());
+    const groups = byField.get(field)!;
+    let occurrence = 0;
+    if (/\bDealDamage\(/.test(part)) {
+      const clause = part.trim().replace(/^Cast\d+\[([\s\S]*)\]$/, "$1");
+      const signature = ref.split("#")[0] + ":" + clause.replace(/\s+/g, "");
+      occurrence = occurrences.get(signature) ?? 0;
+      occurrences.set(signature, occurrence + 1);
+    }
+    const group = occurrence + ":" + value;
+    if (!groups.has(group)) groups.set(group, { value, types: new Set() });
+    groups.get(group)!.types.add(type);
+  });
+  function amount(groups: Map<string, Group>) {
+    return Array.from(groups.values(), ({ value, types }) => {
+      if (types.has("随近战主手") && types.has("随远程主手武器")) {
+        types.delete("随近战主手");
+        types.delete("随远程主手武器");
+        types.add("随主手武器");
+      }
+      return value + " " + [...types].join("／");
+    }).join(" · ");
+  }
+  // An identical IF can deal different damage on success and failure.
+  // SpellSuccess does not imply a hit: SpellRoll can itself be a negated save.
+  return [...cases].flatMap(([raw, { condition, byField }]) => {
+    const amounts = new Set(Array.from(byField.values(), amount));
+    return Array.from(amounts, damage => ({
+      key, name, destination, damage, condition, raw,
+    }));
+  });
+}
+
+// Keep each caller in one row. Only merge variants with identical damage evidence.
+export function callerGroups(row: Entry, callers: Entry[]) {
+  type Group = { pages: Entry[]; links: ReturnType<typeof formatLink> };
+  const groups = new Map<string, Group>();
+  for (const caller of callers) {
+    const matched = new Map(caller.statements
+      .filter(statement => statement.checks.includes(row.id))
+      .map(statement => [statement.ref, statement.text]));
+    const evidence = caller.graph.flatMap(link => {
+      const refs = link[2].filter(ref => matched.has(ref));
+      return refs.length ? [{ link, refs }] : [];
+    });
+    if (!evidence.length) continue;
+    const id = JSON.stringify(evidence.map(({ link, refs }) => [
+      link[3], refs.map(ref => [ref.split("#")[0], matched.get(ref)]),
+    ]));
+    const links = evidence.flatMap(({ link }) => formatLink(link, matched));
+    const group = groups.get(id);
+    if (!group) groups.set(id, { pages: [caller], links });
+    else {
+      group.pages.push(caller);
+      // Prefer an exact graph entry over a generic node jump.
+      links.forEach((link, i) => {
+        if (group.links[i]?.key.startsWith("node:") && !link.key.startsWith("node:"))
+          group.links[i] = link;
+      });
+    }
+  }
+  return [...groups.values()].map(({ pages, links }) => ({
+    links,
+    names: [...new Set(pages.map(page => page.n))].join("、"),
+    codes: pages.map(page => page.code || page.id).join("\n"),
+  }));
+}

@@ -3,8 +3,8 @@ import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
 import { scopedParts } from "../../packages/damage/functor.js";
-import { damageCondition } from "../../packages/damage/conditions.js";
-import { graph } from "../shared/display";
+import { callerGroups, formatLink } from "../pages/explorer/damage-links";
+import DamageLinks from "./DamageLinks.vue";
 const props = defineProps<{
   entry: Entry;
   index: Map<string, Entry>;
@@ -29,61 +29,6 @@ const visibleBlocks = computed(() =>
         (block) => !block.inherited || expanded.value,
       ) ?? []),
 );
-function formatLink(
-  [key, name, proof, destination, labels]: Entry["graph"][number],
-  refs?: Map<string, string>,
-) {
-  if (!refs) return [];
-  type Group = { value: string; types: Set<string> };
-  const cases = new Map<string, { condition: string; byField: Map<string, Map<string, Group>> }>();
-  const occurrences = new Map<string, number>();
-  proof.forEach((ref, i) => {
-    const part = refs.get(ref);
-    if (!part) return;
-    const [value, type] = labels[i];
-    // Equal amounts or translated captions do not imply equal guards.
-    const guard = damageCondition(part);
-    const condition = guard.text;
-    const raw = guard.scope ? guard.scope + "IF(" + guard.raw + ")" : guard.raw;
-    if (!cases.has(raw)) cases.set(raw, { condition, byField: new Map() });
-    const byField = cases.get(raw)!.byField;
-    const field = ref.split("#")[0];
-    if (!byField.has(field)) byField.set(field, new Map());
-    const groups = byField.get(field)!;
-    let occurrence = 0;
-    if (/\bDealDamage\(/.test(part)) {
-      const clause = part.trim().replace(/^Cast\d+\[([\s\S]*)\]$/, "$1");
-      const signature = ref.split("#")[0] + ":" + clause.replace(/\s+/g, "");
-      occurrence = occurrences.get(signature) ?? 0;
-      occurrences.set(signature, occurrence + 1);
-    }
-    const group = occurrence + ":" + value;
-    if (!groups.has(group)) groups.set(group, { value, types: new Set() });
-    groups.get(group)!.types.add(type);
-  });
-  function amount(groups: Map<string, Group>) {
-    return Array.from(groups.values(), ({ value, types }) => {
-      if (types.has("随近战主手") && types.has("随远程主手武器")) {
-        types.delete("随近战主手");
-        types.delete("随远程主手武器");
-        types.add("随主手武器");
-      }
-      return value + " " + [...types].join("／");
-    }).join(" · ");
-  }
-  // An identical IF can deal different damage on success and failure.
-  // SpellSuccess does not imply a hit: SpellRoll can itself be a negated save.
-  return [...cases].flatMap(([raw, { condition, byField }]) => {
-    const fields = Array.from(byField, ([field, groups]) => ({ field, damage: amount(groups) }));
-    if (new Set(fields.map(x => x.damage)).size === 1)
-      return [{ key, name, destination, damage: fields[0].damage, condition, raw }];
-    return fields.map(({ field, damage }) => ({
-      key, name, destination, damage,
-      condition: [field, condition].filter(Boolean).join(" · "),
-      raw: field + " " + raw,
-    }));
-  });
-}
 const visibleLinks = computed(() => {
   const shown = new Map<string, Map<string, string>>();
   for (const block of visibleBlocks.value)
@@ -96,21 +41,11 @@ const visibleLinks = computed(() => {
         }
       });
     }
-  const links = props.entry.graph.flatMap(link => formatLink(link, shown.get(link[0])));
-  // Never forward another page's inherited links.
-  for (const id of props.entry.citedBy) {
-    const caller = props.index.get(id);
-    if (!caller?.graph.length) continue;
-    const matched = new Map(caller.statements
-      .filter(row => row.checks.includes(props.entry.id))
-      .map(row => [row.ref, row.text]));
-    for (const link of caller.graph) {
-      if (!links.some(item => item.key === link[0] && item.destination === link[3]))
-        links.push(...formatLink(link, matched));
-    }
-  }
-  return links;
+  return props.entry.graph.flatMap(link => formatLink(link, shown.get(link[0])));
 });
+const forwarded = computed(() => callerGroups(props.entry,
+  props.entry.citedBy.flatMap(id => props.index.get(id) ?? []),
+));
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
   if (id !== (props.entry.statsId || props.entry.id)) return emit("select", id);
@@ -143,18 +78,14 @@ watch(
 </script>
 <template>
   <section
-    v-if="$slots.default || visibleLinks.length"
+    v-if="entry.desc.length || entry.code || visibleLinks.length || forwarded.length"
     :class="{ description: !!$slots.default }"
   >
     <slot />
-    <div class="actions" v-if="visibleLinks.length">
-      <a v-for="{ key, name, destination, damage, condition, raw } in visibleLinks"
-        :key="key + ':' + destination + ':' + raw" :href="graph(mode, key, destination)" :title="name"
-        :aria-label="[destination, name, condition, damage].filter(Boolean).join(' · ')">
-        <span>{{ destination }}</span>
-        <span class="damage-value">{{ damage }}</span>
-        <span v-if="condition" class="damage-condition" :title="raw">{{ condition }}</span>
-      </a>
+    <DamageLinks :links="visibleLinks" :mode="mode" />
+    <div v-for="group in forwarded" :key="group.codes" class="forwarded-damage">
+      <DamageLinks :links="group.links" :mode="mode" />
+      <div class="damage-scope" :title="group.codes">适用于 {{ group.names }}</div>
     </div>
   </section>
   <slot name="notes" />

@@ -27,16 +27,16 @@ test("nested boolean conditions keep negation, precedence and exact argument lis
   assert.equal(render(other), other);
   assert.equal(render("Character()"), "是角色");
   assert.equal(render("Character(context.Source)"), "Character(context.Source)");
-  assert.equal(render("Tagged('FIEND')"), "具有标签 邪魔");
-  assert.equal(render("Tagged('UNDEAD')"), "具有标签 不死生物");
+  assert.equal(render("Tagged('FIEND')"), "具有<邪魔>标签");
+  assert.equal(render("Tagged('UNDEAD')"), "具有<不死生物>标签");
   assert.equal(
     render("not SizeEqualOrGreater(Size.Large)"),
-    "目标体型为无、微型、小型或中型",
+    "目标体型为<无>、<微型>、<小型>或<中型>",
   );
-  assert.equal(render("IsDamageTypeFire()"), "火焰伤害量 > 0");
+  assert.equal(render("IsDamageTypeFire()"), "<火焰>伤害量 > 0");
   assert.equal(
     render("SpellDamageTypeIs(DamageType.Fire)"),
-    "法术伤害类型为火焰",
+    "法术伤害类型为<火焰>",
   );
 });
 
@@ -45,27 +45,27 @@ test("size predicates exclude None before negation and only combine for one enti
     render(
       "SizeEqualOrGreater(Size.Small) and not SizeEqualOrGreater(Size.Large)",
     ),
-    "目标体型为小型或中型",
+    "目标体型为<小型>或<中型>",
   );
   assert.equal(
     render("not TargetSizeEqualOrSmaller(Size.Small)"),
-    "目标体型为无、中型、大型、巨型或超巨型",
+    "目标体型为<无>、<中型>、<大型>、<巨型>或<超巨型>",
   );
   assert.equal(
     render("TargetSizeEqualOrSmaller(Size.Small) or SizeGreater(Size.Large)"),
-    "目标体型为微型、小型、巨型或超巨型",
+    "目标体型为<微型>、<小型>、<巨型>或<超巨型>",
   );
   assert.equal(
     render(
       "not (SizeEqualOrGreater(Size.Medium) or TargetSizeEqualOrSmaller(Size.Small))",
     ),
-    "目标体型为无",
+    "目标体型为<无>",
   );
   assert.equal(
     render(
       "SizeGreater(Size.Huge, context.Source) and TargetSizeEqualOrSmaller(Size.Tiny)",
     ),
-    "来源体型为超巨型 且 目标体型为微型",
+    "来源体型为<超巨型> 且 目标体型为<微型>",
   );
   assert.equal(
     render(
@@ -119,7 +119,7 @@ test("all size bounds match the game comparisons before and after negation", () 
     render(
       "SizeEqualOrGreater(Size.Small) and (IsCritical() and not SizeEqualOrGreater(Size.Large))",
     ),
-    "目标体型为小型或中型 且 是重击",
+    "目标体型为<小型>或<中型> 且 是重击",
   );
 });
 
@@ -142,30 +142,42 @@ test("enum sets respect field identity, native lookup failures and bit flags", (
     render(
       "IsSpellSchool(SpellSchool.Evocation) or IsSpellSchool(SpellSchool.Abjuration)",
     ),
-    "法术学派为塑能或防护",
+    "法术学派为<塑能>或<防护>",
   );
   assert.equal(
     render(
       "SpellDamageTypeIs(DamageType.Fire) or SpellDamageTypeIs(DamageType.Acid)",
     ),
-    "法术伤害类型为火焰或强酸",
+    "法术伤害类型为<火焰>或<强酸>",
   );
   assert.equal(
     render("not SpellDamageTypeIs(DamageType.Fire)"),
-    "非（法术伤害类型为火焰）",
+    "非（法术伤害类型为<火焰>）",
   );
   assert.equal(
     render("not HasObscuredState(ObscuredState.Clear)"),
-    "非（目标遮蔽状态为无遮挡）",
+    "非（目标遮蔽状态为<无遮挡>）",
   );
   assert.equal(
     render("IsDamageTypeFire() and HasDamageDoneForType(DamageType.Cold)"),
-    "火焰伤害量 > 0 且 寒冷伤害量 > 0",
+    "<火焰>伤害量 > 0 且 <寒冷>伤害量 > 0",
   );
   assert.equal(
     render("IsWeaponAttack() or (IsMeleeAttack() and IsCritical())"),
     "是武器攻击 或 （是近战攻击 且 是重击）",
   );
+});
+
+test("translated identifiers use a single pair of angle brackets", () => {
+  for (const [raw, text] of [
+    ["Tagged('DWARF',context.Source)", "来源具有<矮人>标签"],
+    ["Tagged('UNKNOWN_TAG')", "具有<UNKNOWN_TAG>标签"],
+    ["HasPassive('PotentCantrip',context.Source)", "来源具有<PotentCantrip>被动"],
+    ["HasStatus('BURNING',context.Target)", "目标具有<BURNING>状态"],
+    ["IsImmuneToStatus('BURNING')", "免疫<BURNING>状态"],
+    ["SpellId('Throw_Throw')", "技能 ID 为<Throw_Throw>"],
+    ["HasDamageEffectFlag(DamageFlags.Hit)", "具有<DamageFlags.Hit>标记"],
+  ]) assert.equal(render(raw), text);
 });
 
 test("verified Thoth bindings keep their subjects and parameter positions", () => {
@@ -192,13 +204,13 @@ test("verified Thoth bindings keep their subjects and parameter positions", () =
     render(
       "HasEnemyWithinRange('SG_Incapacitated', 3, nil, 2, context.Target, context.Source)",
     ),
-    /目标周围 3 米.*至少有 2 名.*至少一名没有 SG_Incapacitated/,
+    /目标周围 3 米.*至少有 2 名.*至少一名没有<SG_Incapacitated>状态/,
   );
   assert.match(
     render(
       "not SavingThrow(Ability.Dexterity, 13, false, false, context.Source)",
     ),
-    /^非（来源的敏捷豁免成功.*13.*未指定优势或劣势/,
+    /^非（来源的<敏捷>豁免成功.*13.*未指定优势或劣势/,
   );
   const ids = "{'HEXBLADE_BIND', 'PACT_BLADE'}";
   assert.match(
