@@ -112,17 +112,22 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["CONS_FOOD_Vegetable_Horseradish_A", ["物品", "营地补给", "其他"]],
         ["UNI_WYR_SharessCaress_RoomsKey", ["物品", "钥匙"]],
         ["LOOT_Dye_BlackBlue_01", ["物品", "染料"]],
-        ["MAG_BasicEnchanted_Quarterstaff", ["武器", "简易近战武器", "长棍"]],
+        ["MAG_BasicEnchanted_Quarterstaff", ["武器", "简易近战武器"]],
       ]) {
         await search.fill(id==="MAG_BasicEnchanted_Quarterstaff"?"马友夫初始法杖":id);
         await page.locator('.results [title="' + id + '"]').waitFor();
         assert.deepEqual(await page.locator(".group-heading span").allTextContents(), path);
+        if (path.at(-1) === "其他") {
+          await page.locator(".group-heading").last().hover();
+          assert.equal(await page.locator("#category-basis").count(), 0);
+          await page.mouse.move(0, 0);
+        }
       }
       const club = page.locator(".group-heading").last();
       await club.hover();
       const basis = page.locator("#category-basis");
       await basis.waitFor();
-      assert.match(await basis.innerText(), /Weapon Group = SimpleMeleeWeapon[\s\S]*Proficiency Group.*Quarterstaffs/);
+      assert.equal(await basis.innerText(), "Weapon Group = SimpleMeleeWeapon");
       await club.press("Escape");
       await basis.waitFor({ state: "hidden" });
       await search.fill("GRN_StrangeLoot_B");
@@ -960,7 +965,12 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("ARM_MartialArtsLethality_1_Passive");
     assert.equal(await page.locator(".results button[title]").count(), 1);
     await search.fill("");
-    for (const name of ["武器", "军用近战武器", "长剑"]) await heading(name).click();
+    for (const name of ["武器", "军用近战武器"]) await heading(name).click();
+    const martial = heading("军用近战武器").locator("..");
+    assert.equal(await heading("长剑").count(), 0);
+    await martial.locator("button[title]").first().waitFor();
+    while (!(await martial.locator('[title="UNI_UND_SwordInStone_SwordReward"]').count())
+      && await martial.locator(".more").count()) await martial.locator(".more").click();
     await page.locator('.results [title="UNI_UND_SwordInStone_SwordReward"]').waitFor();
     await search.fill("火球术");
     await heading("3环").waitFor();

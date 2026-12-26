@@ -7,41 +7,6 @@ const weapons = {
   SimpleRangedWeapon: "简易远程武器",
   MartialRangedWeapon: "军用远程武器",
 };
-const proficiencies = {
-  Spears: "矛",
-  Maces: "硬头锤",
-  Daggers: "匕首",
-  Quarterstaffs: "长棍",
-  Glaives: "长柄刀",
-  Greatswords: "巨剑",
-  Sickles: "镰刀",
-  Shortswords: "短剑",
-  Warhammers: "战锤",
-  Handaxes: "手斧",
-  Longswords: "长剑",
-  Clubs: "短棒",
-  Shortbows: "短弓",
-  Halberds: "戟",
-  HeavyCrossbows: "重弩",
-  Flails: "链枷",
-  Longbows: "长弓",
-  Tridents: "三叉戟",
-  Morningstars: "晨星",
-  Battleaxes: "战斧",
-  HandCrossbows: "手弩",
-  Pikes: "长枪",
-  Scimitars: "弯刀",
-  Rapiers: "刺剑",
-  Greataxes: "巨斧",
-  Mauls: "巨锤",
-  Greatclubs: "巨棒",
-  LightHammers: "轻锤",
-  Warpicks: "战镐",
-  LightCrossbows: "轻弩",
-  Darts: "飞镖",
-  Javelins: "标枪",
-  Slings: "投石索",
-};
 const armor = {
   Helmet: "头部",
   Breast: "身体",
@@ -129,18 +94,8 @@ export function definitionPaths(e, type, useActions = new Set(), pickable = fals
   switch (type) {
     case "物品":
       return [[type].concat(objectGroup(e, useActions, pickable, explosive, tags, templateNames))];
-    case "武器": {
-      const prof = tokens(e.raw("Proficiency Group")).find(
-        (p) => proficiencies[p],
-      );
-      return [
-        [
-          type,
-          weapons[e.raw("Weapon Group")] || "其他武器",
-          proficiencies[prof] || "其他",
-        ],
-      ];
-    }
+    case "武器":
+      return [[type, weapons[e.raw("Weapon Group")] || "其他武器"]];
     case "防具":
       return [
         [
@@ -206,106 +161,46 @@ const itemRules = {
   爆炸物:
     "ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade",
   读物: "OnUsePeaceActions 含 ActionType = 11（Book）",
-  普通读物: "同组动作不含 Recipe（30）",
-  配方: "同组动作还含 Recipe（30）",
+  普通读物: "OnUsePeaceActions 不含 Recipe（30）",
+  配方: "OnUsePeaceActions 含 Recipe（30）",
   染料: "RootTemplate 标签含 DYE",
   钥匙: "RootTemplate 标签含 KEY",
   容器: "Stats 继承链包含 _Container，或有效模板的 CanBePickedUp = true 且 OnUsePeaceActions 含 OpenClose（1）",
-  其他: "不符合其他物品分类条件",
 };
 const passiveRules = {
   开关被动: "Properties 含 IsToggled",
   事件触发: "Properties 不含 IsToggled，且 StatsFunctorContext 有事件",
   常驻被动:
     "Properties 不含 IsToggled，StatsFunctorContext 无事件，且 Boosts 非空",
-  其他: "Properties 不含 IsToggled，StatsFunctorContext 无事件，且 Boosts 为空",
 };
 /** @param {string[]} path */
 export function categoryBasis(path) {
   const [type, group, child] = path;
-  if (!group) return "";
-  const rules = [];
+  const label = child ?? group;
+  if (!label || label.startsWith("其他")) return "";
   switch (type) {
     case "Stats":
       return "Stats 文件为 " + ({物品:"Object", 武器:"Weapon", 防具:"Armor"})[group] + ".txt";
     case "物品":
-      if (group === "营地补给" && child === "其他")
-        return "SupplyValue > 0，RootTemplate 继承链不含 BASE_CONS_Food 或 BASE_CONS_Drink";
-      if (group === "炼金材料" && child) return itemRules[child];
-      rules.push(itemRules[group], itemRules[child]);
-      break;
+      return itemRules[label] ?? "";
     case "武器":
-      rules.push(
-        fieldRule(
-          "Weapon Group",
-          weapons,
-          group,
-          "Weapon Group 为空或未匹配已知武器组",
-        ),
-      );
-      if (child) {
-        const key = Object.keys(proficiencies).find(
-          (id) => proficiencies[id] === child,
-        );
-        rules.push(
-          key
-            ? "Proficiency Group 首个匹配的熟练项为 " + key
-            : "Proficiency Group 无匹配的熟练项",
-        );
-      }
-      break;
+      return fieldRule("Weapon Group", weapons, group, "");
     case "防具":
-      rules.push(fieldRule("Slot", armor, group, "Slot 为空或未匹配已知部位"));
-      if (child)
-        rules.push(
-          fieldRule(
-            "ArmorType",
-            body,
-            child,
-            "ArmorType 为空或未匹配已知护甲类型",
-          ),
-        );
-      break;
+      return child
+        ? fieldRule("ArmorType", body, child, "")
+        : fieldRule("Slot", armor, group, "");
     case "动作":
-      if (group === "法术") {
-        rules.push("SpellFlags 含 IsSpell");
-        if (child)
-          rules.push(
-            child === "戏法"
-              ? "Level = 0 或未填写"
-              : child === "其他环位"
-                ? "Level 不在 0 至 6 之间"
-                : "Level = " + child.slice(0, -1),
-          );
-      } else {
-        rules.push("SpellFlags 不含 IsSpell");
-        if (child)
-          rules.push(
-            fieldRule(
-              "SpellType",
-              actions,
-              child,
-              child === "其他" ? "SpellType 为空" : "SpellType = " + child,
-            ),
-          );
-      }
-      break;
+      if (!child) return group === "法术" ? "SpellFlags 含 IsSpell" : "SpellFlags 不含 IsSpell";
+      if (group === "法术")
+        return child === "戏法" ? "Level = 0 或未填写" : "Level = " + child.slice(0, -1);
+      return fieldRule("SpellType", actions, child, "SpellType = " + child);
     case "被动":
-      rules.push(passiveRules[group]);
-      if (child) rules.push("StatsFunctorContext 含 " + child);
-      break;
+      return child ? "StatsFunctorContext 含 " + child : passiveRules[group] ?? "";
     case "反应":
-      rules.push(
-        group === "其他"
-          ? "InterruptContext 无事件"
-          : "InterruptContext 含 " + group,
-      );
-      break;
+      return "InterruptContext 含 " + group;
     case "状态":
-      rules.push(
-        group === "其他" ? "StatusType 为空" : "StatusType = " + group,
-      );
-      break;
+      return "StatusType = " + group;
+    default:
+      return "";
   }
-  return rules.filter(Boolean).join("\n");
 }

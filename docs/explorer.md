@@ -8,8 +8,8 @@
 
 | 定义 | 目录字段 |
 |---|---|
-| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0，按模板继承链细分食物、饮品和其他）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、炼金材料（有效模板标签 ALCH_INGREDIENT 或 ALCH_EXTRACT）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、染料（DYE）、钥匙（KEY）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列条件。 |
-| Weapon | Weapon Group → Proficiency Group 中的具体武器种类 |
+| Object | 物品按侧栏一级子分类的顺序取首个匹配项。营地补给（SupplyValue > 0，按模板继承链细分食物、饮品和其他）、涂层（UseConditions = HasCoatableWeapon()）、药水（ItemUseType = Potion）、炼金材料（有效模板标签 ALCH_INGREDIENT 或 ALCH_EXTRACT）、卷轴（继承 _MagicScroll）、魔杖（继承 _Wand）、箭矢（Arrow）、爆炸物（ProjectileSpell、ExplosionProjectile 或 ItemProjectileSpell 引用有效技能，或 ConstellationConfigName = Grenade）、读物（Book，有 Recipe 时归配方）、染料（DYE）、钥匙（KEY）、容器（继承 _Container 或可拾取且有 OpenClose）、其他。判断和排序共用 definition-paths.mjs 的 itemOrder。动作读取有效模板的 OnUsePeaceActions。悬浮提示只列当前分类的条件，省略父级条件。「其他」类不显示提示。 |
+| Weapon | 只按 Weapon Group 分组，展开后直接列出武器。Proficiency Group 保留在代码表中 |
 | Armor | Slot，身体再按 ArmorType 细分 |
 | Spell | SpellFlags 含 IsSpell 时按 Level 分环，其他按 SpellType |
 | Passive | Properties 含 IsToggled 优先，其次按 StatsFunctorContext 事件，再区分有 Boosts 的常驻被动和其他被动 |
@@ -28,13 +28,47 @@
 
 已修正的误分类中，OBJ_Wall_Of_Stone 是石墙术生成墙段的属性定义。Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Wall.txt 的 Wall_WallOfStone 以 ItemWall = WallOfStone 引用 Public/SharedDev/ItemWallTemplates/ItemWallTemplates.lsx。其中 HighLeft 指向 VFX_Static_Wall_Spell_Stone_A_HighLeft_A（12daecf2-d13f-4b61-ae70-728336c6c7dd），模板 Stats = OBJ_Wall_Of_Stone。Object.txt 中该定义继承 OBJ_GenericImmutableObjectHeavy，Vitality 30、Armor 15，力场和雷鸣易伤。其 RootTemplate 与 OBJ_Scroll_WallOfStone 共用 d13587f4-a1f4-4833-bd1e-da1c7951d680，后者才是 LOOT_SCROLL_WallOfStone 的 Stats。仅以 LearnSpell 兜底会把墙段当作卷轴。两套目录另有 OBJ_Scrolls_FindFamiliar、UND_Wand_Fireballs_Snapped、UNI_TWN_Scroll_FleshToGold 的模板 Stats 为空或不同，不能仅凭不一致判错。
 
-在侧栏悬停子分类或用键盘聚焦时显示分类依据，包含上级条件及当前字段、取值或兜底规则。浏览时折叠的唯一子类沿用完整路径的依据，检索时逐层显示。按 Esc、移开指针或滚动可关闭提示。
+在侧栏悬停子分类或用键盘聚焦时，只显示当前层级的字段和条件。浏览时即使唯一子类已折叠，也以可见分类为准。「其他」「其他武器」「其他环位」均不显示提示。按 Esc、移开指针或滚动可关闭提示。
 
 多个事件分别列出同一定义，父目录与总数按目录入口去重。浏览时各层自动省略唯一子分类，保留其下全部词条与分支。检索时保留完整分类路径，即使只命中一条定义也展示所有层级。每组先展示 50 个词条。搜索时展开命中分组，清空后恢复原有折叠状态。查询字段为中英文名称、代码名、描述和物品模板 UUID。
 
 来源与分类独立。职业、种族、专长与威能用于来源核查，不作为目录。保留原始归属路径用于同名提示与数据审计。离线行的第 14 号索引保留来源分类，第 22 号索引是查询目录路径数组。NPC 装备排查见 [装备来源排查](npc-equipment.md)。
 
 升环与授予关系在同一个队列中遍历，隐藏中间节点可继续传递引用。详见[升环与后续效果审计](upcast-audit.md)。
+
+### 「物品 → 其他」候选分类（待定）
+
+基于 `abf93a9` 的常规目录，按侧栏分组去重，荣誉与非荣誉各有 694 项归入「其他」。以下仅记录调研结果，尚未启用。若采纳，建议在现有具名分类之后、「其他」之前匹配，保留已有归类。
+
+首批候选在这 694 项中互不重叠，合计 287 项。若全部采纳，「其他」预计剩余 407 项。
+
+| 候选分类 | 项数 | 判断依据 |
+| --- | ---: | --- |
+| 画作 | 89 | Stats 继承链含 `OBJ_PaintingCanvas` |
+| 瓶罐 | 38 | Stats 继承链含 `OBJ_Bottle` |
+| 文书 | 35 | Stats 继承链含 `_Book` |
+| 身体部位 | 26 | Stats 继承链含 `_BodyParts` |
+| 腐烂食物 | 21 | `ObjectCategory = RottenFood` |
+| 宝石 | 19 | RootTemplate 继承链含 `BASE_LOOT_Gem` |
+| 蜡烛 | 18 | 有效标签 `CANDLE` |
+| 工具 | 16 | Stats 继承链含 `_Tool` |
+| 玩具 | 13 | Stats 继承链含 `_Toys` |
+| 实验器皿 | 12 | Stats 继承链含 `OBJ_Laboratory_Glass` |
+
+另有四类备选，数量均按原始 694 项独立统计。焚香与厨具重叠 2 项。
+
+| 候选分类 | 项数 | 判断依据 |
+| --- | ---: | --- |
+| 厨具 | 41 | Stats 继承链中有 ID 以 `OBJ_KitchenwareGeneric` 开头 |
+| 杯具 | 22 | Stats 继承链含 `OBJ_Cup` |
+| 骨骼 | 12 | 有效标签 `BONE` |
+| 焚香 | 9 | 有效标签 `INCENSE` |
+
+决定前需核对的边界如下。
+
+- `_Book` 也匹配大量读物、卷轴和容器。剩余文书包括银行通行证、悬赏海报和机械图纸等没有阅读动作的物品。
+- 瓶罐与染料、炼金材料重叠。玩具与意外泰迪熊、可储物的毛绒熊重叠。画作与读物、腐烂食物与营地补给也有交集。
+- 工具包含破损鲁特琴和战鼓，骨骼包含埃赛尔婶婶的护符。分类名与实际用途可能不完全一致。
 
 ## 归属和直接关系
 

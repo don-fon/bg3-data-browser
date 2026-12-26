@@ -129,15 +129,20 @@ for (const mode of ["honour", "standard"]) {
     assert.deepEqual(byCode.get("GRN_UNI_BrilliantRetort").throwEffects, ["Projectile_UNI_BrilliantRetort"]);
     assert.equal(byCode.get("GRN_Bomb_Orthon").projectileDefault, undefined);
     const groups = new Set(
-      rows.flatMap((row) => row[22].map((path) => JSON.stringify(path))),
+      [...rows.map(row => row[22]), ...items.map(item => item.paths)].flatMap(paths => paths.map(path => JSON.stringify(path))),
     );
     for (const key of groups) {
       const path = JSON.parse(key);
+      if (path[0] === "武器") assert.equal(path.length, 2, key);
       for (let depth = 2; depth <= path.length; depth++) {
         const basis = categoryBasis(path.slice(0, depth));
+        if (path[depth - 1].startsWith("其他")) {
+          assert.equal(basis, "", key);
+          continue;
+        }
         assert.ok(basis && !basis.includes("undefined"), key);
-        if (depth > 2)
-          assert.notEqual(basis, categoryBasis(path.slice(0, depth - 1)), key);
+        const parent = categoryBasis(path.slice(0, depth - 1));
+        if (parent) assert.ok(!basis.includes(parent), key);
       }
     }
     for (const [id, ...path] of [
@@ -176,7 +181,7 @@ for (const mode of ["honour", "standard"]) {
       ["OBJ_Backpack_CampSupplies", "物品", "容器"],
       ["ALCH_Ingredient_Herb_NightOrchid", "物品", "炼金材料", "原材料"],
       ["ARM_Plate_Body", "防具", "身体", "板甲"],
-      ["UND_SwordInStone", "武器", "军用近战武器", "长剑"],
+      ["UND_SwordInStone", "武器", "军用近战武器"],
       ["Projectile_AcidArrow", "动作", "法术", "2环"],
       ["Projectile_MAG_MelfsMagicArrow", "动作", "法术", "2环"],
       [

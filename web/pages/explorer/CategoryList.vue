@@ -100,7 +100,6 @@ const groups = computed(() => {
   function compact(group: Group) {
     while (!props.term && !group.items.length && group.children.length === 1) {
       const child = group.children[0];
-      group.basis = child.basis;
       group.items = child.items;
       group.children = child.children;
     }
