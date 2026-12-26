@@ -139,15 +139,7 @@ watch(trail, () => {
 });
 const lookup = (ids: string[]) =>
   ids.map((id) => index.value.get(id)).filter((x): x is Entry => !!x);
-const featured = [
-  home,
-  "MAG_Giantslayer_Greatsword",
-  "Target_Smite_Divine",
-  "Projectile_EldritchBlast",
-  "MAG_Spellbreaker_Battleaxe",
-  "Interrupt_Smite_Divine",
-];
-const results = computed(() => searchEntries(index.value, query.value, featured));
+const results = computed(() => searchEntries(index.value, query.value));
 function choose(id: string) {
   go(id, "", mode.value, "reset");
 }
@@ -336,13 +328,14 @@ const parents = computed(() =>
           <section v-if="active.users?.length" class="relations" aria-label="引用模板">
             <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
           </section>
-          <section v-if="parents.length || related.length" class="relations" aria-label="来源与派生">
+          <section v-if="active.origin || parents.length || related.length" class="relations" aria-label="来源与派生">
             <RelationRow
-              v-if="parents.length"
+              v-if="active.origin || parents.length"
               :key="mode + active.id"
               v-model:open="sourcesOpen"
               label="来源"
               :entries="parents"
+              :origin="active.origin"
               @select="go($event.id)"
             />
             <RelationRow
@@ -366,13 +359,6 @@ const parents = computed(() =>
               @open="openEntry"
             />
             <p v-for="line of active.desc" :class="{ lore: itemSkills.length }">{{ line }}</p>
-            <details v-if="active.origin">
-              <summary>来源 · {{ active.origin[0] }}</summary>
-              <p>{{ active.origin[1] }}</p>
-              <code style="white-space: pre-wrap; overflow-wrap: anywhere">{{
-                active.origin[2]
-              }}</code>
-            </details>
           </CodeViewer>
           <details
             class="linked"

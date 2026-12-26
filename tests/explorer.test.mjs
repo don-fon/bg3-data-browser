@@ -44,6 +44,20 @@ test("each definition exposes only its own variants and direct grants", async ()
         await selected(id);
         assert.equal(await page.locator(".hero small").textContent(), "技能");
       }
+      await open("Shout_TAD_PsionicOverload");
+      await selected("Shout_TAD_PsionicOverload");
+      const origin = page.locator(".sources .origin-toggle");
+      assert.equal(await origin.locator("small").innerText(), "威能树");
+      assert.match(await origin.innerText(), /夺心魔威能/);
+      assert.equal(await page.locator(".sources").count(), 1);
+      assert.doesNotMatch(await page.locator(".sources").innerText(), /没有匹配/);
+      await origin.click();
+      const evidence = page.locator(".origin-evidence");
+      assert.match(await evidence.innerText(), /TadpolePowersTree\.lsx/);
+      assert.match(await evidence.innerText(), /Shout_TAD_PsionicOverload/);
+      assert.ok(await evidence.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      await origin.click();
+      await evidence.waitFor({ state: "hidden" });
       const links = page.locator(".description .actions a");
       const currentCard = page.locator(".content > .code-card");
       for (const id of [
@@ -109,6 +123,12 @@ test("each definition exposes only its own variants and direct grants", async ()
       for (const label of ["动作", "非法术", "投掷 Throw"])
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
       await page.locator('.results [title="Throw_Throw"] .variant-count').waitFor();
+      await search.fill("灵能过载");
+      for (const id of ["Shout_MF_PsionicOverload", "Shout_TAD_PsionicOverload"]) {
+        const row = page.locator('.results [title="' + id + '"]');
+        await row.waitFor();
+        assert.deepEqual(await row.locator("small").allTextContents(), [id]);
+      }
       for (const [id, path] of [
         ["DEC_HAG_Tea_Pot_A", ["物品", "其他"]],
         ["ARM_ChainShirt_Shar", ["防具", "身体", "中甲"]],
@@ -983,6 +1003,10 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("");
     for (const name of ["武器", "近战", "长剑"]) await heading(name).click();
     assert.equal(await heading("军用近战武器").count(), 0);
+    const swords = await heading("长剑").locator("..").locator(".result-name").allTextContents();
+    assert.ok(swords.length > 10);
+    const pinyin = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true });
+    assert.deepEqual(swords, [...swords].sort(pinyin.compare));
     await page.locator('.results [title="UNI_UND_SwordInStone_SwordReward"]').waitFor();
     await search.fill("火球术");
     await heading("3环").waitFor();

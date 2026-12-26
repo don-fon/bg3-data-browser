@@ -5,11 +5,14 @@ import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
   label: "来源" | "派生" | "引用模板";
+  origin?: Entry["origin"];
   entries: { page: Entry; summoned?: boolean }[];
 }>();
 const emit = defineEmits<{ select: [entry: Entry] }>();
 const open = defineModel<boolean>("open", { default: false });
 const query = ref("");
+const evidenceOpen = ref(false);
+const originParts = computed(() => props.origin?.[0].split(" · ") ?? []);
 const collapsible = computed(() => props.label !== "派生" && props.entries.length > 3);
 const filterable = computed(() => collapsible.value && props.entries.length > 12);
 const visible = computed(() => {
@@ -33,6 +36,21 @@ const duplicates = computed(() => {
   <div class="relation-row" :class="label === '来源' ? 'sources' : 'derived'">
     <span class="axis">{{ label }}</span>
     <div class="tabs" :class="{ choices: label === '派生' }">
+      <button
+        v-if="origin"
+        class="origin-toggle"
+        :aria-expanded="evidenceOpen"
+        :title="origin[1]"
+        @click="evidenceOpen = !evidenceOpen"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/>
+          </svg>
+        </span>
+        <span>{{ originParts[0] }}</span>
+        <small v-if="originParts.length > 1">{{ originParts.slice(1).join(" · ") }}</small>
+      </button>
       <button
         v-if="collapsible"
         class="source-toggle"
@@ -61,12 +79,33 @@ const duplicates = computed(() => {
           <small v-if="summoned">施加给召唤物</small>
           <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
         </button>
-        <small v-if="!visible.length">没有匹配的来源</small>
+        <small v-if="filterable && !visible.length">没有匹配的来源</small>
       </template>
+      <div v-if="origin && evidenceOpen" class="origin-evidence">
+        <div>{{ origin[1] }}</div>
+        <code>{{ origin[2] }}</code>
+      </div>
     </div>
   </div>
 </template>
 <style scoped>
+.origin-evidence {
+  flex: 0 0 100%;
+  min-width: 0;
+  border-top: 1px solid #e8edf4;
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #526987;
+  overflow-wrap: anywhere;
+}
+.origin-evidence code {
+  display: block;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  color: #243451;
+}
+.origin-toggle::after,
 .source-toggle::after {
   content: "";
   width: 6px;
@@ -77,6 +116,7 @@ const duplicates = computed(() => {
   margin: 0 3px;
   flex: none;
 }
+.origin-toggle[aria-expanded="true"]::after,
 .source-toggle[aria-expanded="true"]::after {
   transform: translateY(2px) rotate(225deg);
 }

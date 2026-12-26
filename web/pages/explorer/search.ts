@@ -1,20 +1,15 @@
 import { normalize, type Entry } from "./catalog";
 
-export function searchEntries(
-  index: Map<string, Entry>,
-  query: string,
-  featured: string[],
-) {
+const pinyin = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true });
+const displayName = (x: Entry) => x.variant?.[1] || x.n;
+
+export function searchEntries(index: Map<string, Entry>, query: string) {
   const term = normalize(query);
   const rank = new Map<Entry, number>();
   for (const x of index.values()) {
     if (!term) {
       if (!x.v || x.users) continue;
-      const priority = featured.indexOf(x.statsId || x.id);
-      rank.set(
-        x,
-        priority >= 0 ? priority : x.graph.length && x.icon ? 100 : 200,
-      );
+      rank.set(x, 0);
       continue;
     }
     if (term.includes("|") || !x.search.includes(term)) continue;
@@ -32,24 +27,22 @@ export function searchEntries(
               : 3,
     );
   }
-  const results = [...rank.keys()].sort(
-    (a, b) =>
-      rank.get(a)! - rank.get(b)! ||
-      Number(!!b.v) - Number(!!a.v) ||
-      (term ? a.n.length - b.n.length : 0),
-  );
+  const priority = (a: Entry, b: Entry) =>
+    rank.get(a)! - rank.get(b)! || Number(!!b.v) - Number(!!a.v);
+
+  // Pick the best matching variant before sorting by the displayed name.
   const grouped = new Map<string, Entry>();
-  for (const x of results) {
+  for (const x of rank.keys()) {
     const key = x.directoryKey;
-    if (grouped.has(key)) continue;
-    const main = index.get(x.family);
-    // Browsing uses the base entry. A better variant match opens that exact definition.
-    grouped.set(
-      key,
-      main?.directoryKey === key && (!term || rank.get(main) === rank.get(x))
-        ? main
-        : x,
-    );
+    const previous = grouped.get(key);
+    if (!previous || priority(x, previous) < 0 ||
+        (x.id === x.family && priority(x, previous) === 0))
+      grouped.set(key, x);
   }
-  return [...grouped.values()];
+  return [...grouped.values()].sort((a, b) =>
+    priority(a, b) ||
+    pinyin.compare(displayName(a), displayName(b)) ||
+    pinyin.compare(a.code || a.id, b.code || b.id) ||
+    pinyin.compare(a.id, b.id),
+  );
 }

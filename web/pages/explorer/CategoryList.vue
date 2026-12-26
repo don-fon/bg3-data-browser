@@ -108,24 +108,6 @@ const groups = computed(() => {
   roots.sort(sort).forEach(compact);
   return roots;
 });
-const duplicates = computed(() => {
-  const seen = new Set(),
-    dups = new Set();
-  for (const x of props.results) {
-    const key = x.n + "|" + x.t;
-    if (seen.has(key)) dups.add(key);
-    seen.add(key);
-  }
-  return dups;
-});
-function sourceLabel(x: Entry) {
-  const origin =
-    x.owners[0]?.[0] ||
-    x.from.find(
-      (id) => props.index.get(id)?.v && props.index.get(id)?.n !== x.n,
-    );
-  return x.classes[0] || props.index.get(origin || "")?.n || "";
-}
 const expanded = ref(new Set<string>()),
   collapsed = ref(new Set<string>()),
   limits = ref<Record<string, number>>({});
@@ -227,9 +209,7 @@ const displayed = computed(() => {
               {{ index.get(x.family)?.members.length }} 变体
             </b> </span
           ><small v-if="!x.users" class="row-id">{{ x.code || x.id }}</small
-          ><small v-if="duplicates.has(x.n + '|' + x.t) && sourceLabel(x)">{{
-            sourceLabel(x)
-          }}</small></span
+          ></span
         >
       </button>
       <button
