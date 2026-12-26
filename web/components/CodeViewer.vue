@@ -102,7 +102,7 @@ const visibleLinks = computed(() => {
       .filter(row => row.checks.includes(props.entry.id))
       .map(row => [row.ref, row.text]));
     for (const link of caller.graph) {
-      if (!links.some(item => item.key === link[0]))
+      if (!links.some(item => item.key === link[0] && item.destination === link[3]))
         links.push(...formatLink(link, matched));
     }
   }
@@ -146,7 +146,7 @@ watch(
     <slot />
     <div class="actions" v-if="visibleLinks.length">
       <a v-for="{ key, name, destination, damage, condition, raw } in visibleLinks"
-        :key="key + ':' + raw" :href="graph(mode, key)" :title="name"
+        :key="key + ':' + destination + ':' + raw" :href="graph(mode, key, destination)" :title="name"
         :aria-label="[destination, name, condition, damage].filter(Boolean).join(' · ')">
         <span>{{ destination }}</span>
         <span class="damage-value">{{ damage }}</span>

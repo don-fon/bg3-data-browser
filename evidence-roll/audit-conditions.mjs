@@ -2,17 +2,22 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { stats } from "./local-stats.mjs";
 import {
   parseCondition,
+  embeddedGuards,
   damageCondition,
   translateCondition,
 } from "../packages/damage/conditions.js";
 
+import { classifyDamage, damageContext } from "../packages/damage/match.js";
+import { isDamageClause } from "../packages/references/index.js";
+
+const unresolved = [];
 const counts = new Map();
 const lines = [
   "# 伤害条件清单",
   "",
   "在项目目录运行 npm run build 后执行 node evidence-roll/audit-conditions.mjs 重建。",
   "",
-  "按规则、Stats ID、有效字段和分号位置去重。先统计联动证据分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。",
+  "按规则、Stats ID、有效字段和分号位置去重。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。",
   "",
 ];
 const examples = new Map();
@@ -39,15 +44,53 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       .trim()
       .replace(/;$/, ""),
   );
+  const origins = damageContext(stats, !mode);
+  const published = new Map(
+    data.map((row) => [row[0], new Set((row[9] || []).flatMap((x) => x[2]))]),
+  );
   let total = 0,
     guarded = 0,
     partial = 0,
-    ids = 0;
-  for (const row of data) {
-    const proof = new Set((row[9] || []).flatMap((x) => x[2]));
+    invalid = 0,
+    ids = 0,
+    linked = 0,
+    pending = unresolved.length;
+  for (const id of [...stats.ids].sort()) {
+    const entry = stats.get(id, { honour: !mode });
+    if (!entry) continue;
+    const proof = new Set();
+    for (const field of entry.fieldNames()) {
+      const value = entry.raw(field);
+      if (!value || !isDamageClause(field, value)) continue;
+      value.split(";").forEach((part, index) => {
+        if (!isDamageClause(field, part)) return;
+        const result = classifyDamage(field, part, entry, origins);
+        const ref = field + "#" + index;
+        if (!result) throw Error("Skipped damage clause: " + id + "/" + ref);
+        if (!result.formula) {
+          const origin = entry.origin(field);
+          unresolved.push([
+            rule,
+            id,
+            ref,
+            result.reason,
+            origin.path + " L" + origin.line,
+            part,
+          ]);
+          if (published.get(id)?.has(ref))
+            throw Error("Unresolved proof " + id + "/" + ref);
+        }
+        add("分区匹配式", result.formula || "待核实", mode);
+        proof.add(ref);
+      });
+    }
+    for (const ref of published.get(id) ?? []) {
+      linked++;
+      if (!proof.has(ref))
+        throw Error("Missing damage proof " + id + "/" + ref);
+    }
     if (!proof.size) continue;
     ids++;
-    const entry = stats.get(row[0], { honour: !mode });
     for (const ref of proof) {
       total++;
       const [field, index] = ref.split("#");
@@ -55,8 +98,18 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       if (!/\bIF\s*\(/.test(part)) continue;
       guarded++;
       add("分句所在字段", field, mode);
-      const { raw, text } = damageCondition(part);
-      const root = parseCondition(raw);
+      const { raw, text, root } = damageCondition(part);
+      if (!root) {
+        invalid++;
+        for (const guard of embeddedGuards(part)) {
+          walk(guard, "分句内 ", mode);
+          translateCondition(guard, (n) => add("保留原文的调用", n.raw, mode));
+        }
+        add("整句保留原文", part, mode);
+        if (!examples.has(part))
+          examples.set(part, [part, rule + " / " + id + " / " + ref]);
+        continue;
+      }
       walk(root, "分句内 ", mode);
       let kept = false;
       translateCondition(root, (n) => {
@@ -65,7 +118,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       });
       if (kept) partial++;
       if (!examples.has(raw))
-        examples.set(raw, [text, rule + " / " + row[0] + " / " + ref]);
+        examples.set(raw, [text, rule + " / " + id + " / " + ref]);
     }
     for (const field of entry.fieldNames()) {
       if (!/Conditions?$|Roll$/.test(field) || !entry.raw(field)) continue;
@@ -91,10 +144,27 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       guarded +
       " 条带 IF，" +
       partial +
-      " 条含保留原文的部分。",
+      " 条含未译部分，" +
+      invalid +
+      " 条整句保留。已关联 " +
+      linked +
+      " 条。待核实 " +
+      (unresolved.length - pending) +
+      " 条。",
   );
 }
 const cell = (s) => "`" + s.replaceAll("|", "\\|") + "`";
+lines.push(
+  "",
+  "## 待核实的伤害分句",
+  "",
+  "未计入任何伤害段。保留有效定义与继承字段的原始位置。",
+  "",
+  "| 规则 | Stats ID | 分句 | 原因 | 原始位置 | 代码 |",
+  "|---|---|---|---|---|---|",
+);
+for (const row of unresolved)
+  lines.push("| " + row.map(cell).join(" | ") + " |");
 for (const [section, rows] of counts) {
   const functions = section.endsWith("函数");
   const label = functions

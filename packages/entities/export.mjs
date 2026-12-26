@@ -4,9 +4,9 @@ import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { nodeNames } from "../damage/node-names.js";
-import { getGraph } from "../damage/rules.js";
+import { getGraph, getCatalog } from "../damage/rules.js";
 import { damageLabel } from "../damage/label.js";
-import { damageProof } from "../damage/match.js";
+import { classifyDamage,damageContext,damageProof,selectEffect } from "../damage/match.js";
 import details from "../../src/entry-details.json" with { type: "json" };
 import { collectGroups } from "../../src/localized-groups.js";
 import riders from "../../src/batch-riders.json" with { type: "json" };
@@ -97,17 +97,17 @@ for (const honour of [false, true]) {
     links = {},
     seeds = new Set(),
     reviewed = new Set();
-  const graph = getGraph(honour);
+  const graph = getCatalog(honour);
   const labels = new Map();
-  for (const [node, { groups }] of graph.nodes)
-    for (const [formula, items] of groups)
-      for (const [key, name] of items) {
-        if (!labels.has(key)) labels.set(key, { name, node, formulas: [] });
-        labels.get(key).formulas.push(formula);
+  for (const {groups} of graph.nodes.values())
+    for (const [,items] of groups)
+      for (const [key,name,channels] of items) {
+        if (!labels.has(key)) labels.set(key,{name,channels:new Set()});
+        for (const channel of channels) labels.get(key).channels.add(channel);
       }
   for (const r of riders)
     if (r.node === "status" && r.modes.includes(mode))
-      labels.set(r.key, { name: r.label, node: "", formulas: ["status"] });
+      labels.set(r.key,{name:r.label,channels:new Set(r.contexts)});
   for (const [key] of labels) {
     const steps = details.traces[mode][key];
     const names = cat.names[key] ?? [];
@@ -200,6 +200,7 @@ for (const honour of [false, true]) {
       seeds.add(id);
   }
   const routes = applyVisibility(rows, idx, seeds, unavailable, technical);
+  const damageOrigins = damageContext(stats,honour);
   const graphIcons = {};
   const graphLinks = [];
   for (const [key, { keys, id }] of Object.entries(links)) {
@@ -239,8 +240,32 @@ for (const honour of [false, true]) {
     );
     // A named item or tooltip in the trace does not prove that its damage
     // can run. Technical steps may still implement a visible player's skill.
-    const proofs = targets.filter(k => routes.has(k)).map(k =>
-      [k, damageProof(idx.get(k), steps, meta.formulas)]);
+    const candidatesById = targets
+      .filter((k) => routes.has(k))
+      .map((k) => {
+        const entry = idx.get(k);
+        const parts = damageProof(entry, steps).flatMap((ref) => {
+          const [field, index] = ref.split("#");
+          const part = entry.raw(field).split(";")[index];
+          const result = classifyDamage(field, part, entry, damageOrigins);
+          return result?.node ? [{ id: k, ref, part, result }] : [];
+        });
+        return [k, parts];
+      });
+    const selection = selectEffect(
+      candidatesById.flatMap(([, parts]) => parts),
+      meta.channels,
+    );
+    const placements = [
+      ...new Map(
+        selection.map(({ result }) => [result.formula, result]),
+      ).values(),
+    ];
+    const selected = new Set(selection);
+    const proofs = candidatesById.map(([k, parts]) => [
+      k,
+      parts.filter((p) => selected.has(p)).map((p) => p.ref),
+    ]);
     if (!proofs.some(([, proof]) => proof.length)) continue;
     const candidates = [named, id, ...keys].filter(k => rows[k]?.v);
     if (!candidates.length) continue;
@@ -250,6 +275,7 @@ for (const honour of [false, true]) {
       !hiddenNames.has(name) || candidates.some(k => rows[k].n === name));
     graphLinks.push({ key, name: meta.name, proofs, inTrace });
     graphIcons[key] = {
+      placements,
       id: rows[id]?.v ? id : candidates[0],
       excluded,
       names: names && names.length !== cat.names[key].length
@@ -281,10 +307,10 @@ for (const honour of [false, true]) {
     }
   }
   const destinations = new Map();
-  const visibleGraph = getGraph(honour, key => !!graphIcons[key]);
+  const visibleGraph = getGraph(honour, key => graphIcons[key]?.placements);
   for (const [node, { groups }] of visibleGraph.nodes)
-    for (const [, items] of groups)
-      for (const [key] of items) destinations.set(key, nodeNames[node]);
+    for (const [formula, items] of groups)
+      for (const [key] of items) destinations.set(key+"#"+formula, nodeNames[node]);
   // Disambiguate only against damage entries available in this rule set.
   for (const { key, name, proofs, inTrace } of graphLinks) {
     const base = name.replace(/·后续伤害$/u, "");
@@ -293,14 +319,40 @@ for (const honour of [false, true]) {
         (graphIcons[other.key].names ?? cat.names[other.key])?.includes(base)));
     const label = unique ? base : name;
     if (unique) graphIcons[key].label = label;
-    const destination = destinations.get(key) ?? nodeNames.status;
     for (const [id, refs] of proofs) {
       const proof = refs.filter(ref => {
         const passive = gated.get(gateKey(id, ref));
         return !passive || inTrace.has(passive);
       });
-      const labels = proof.map(ref => damageLabel(clause(id, ref)));
-      (rows[id].graph ??= []).push([key, label, proof, destination, labels]);
+      const byNode = new Map();
+      for (const ref of proof) {
+        const part = clause(id, ref);
+        const { formula } = classifyDamage(
+          ref.split("#")[0],
+          part,
+          idx.get(id),
+          damageOrigins,
+        );
+        const destination =
+          formula === "status"
+            ? nodeNames.status
+            : destinations.get(key + "#" + formula);
+        if (!destination)
+          throw Error("Unplaced proof " + key + " " + formula + " " + id);
+        if (!byNode.has(destination)) byNode.set(destination, []);
+        byNode.get(destination).push(ref);
+      }
+      // Keep navigation-only rows used by the item and source index.
+      if (!proof.length)
+        byNode.set(
+          destinations.get(key + "#" + graphIcons[key].placements[0].formula) ??
+            nodeNames.status,
+          [],
+        );
+      for (const [destination, parts] of byNode) {
+        const labels = parts.map((ref) => damageLabel(clause(id, ref)));
+        (rows[id].graph ??= []).push([key, label, parts, destination, labels]);
+      }
     }
   }
   for (const row of Object.values(rows)) {

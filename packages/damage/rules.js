@@ -1,7 +1,56 @@
 import batchRiders from "../../src/batch-riders.json" with { type: "json" };
 
-function attackRules(honour, context) {
-  const nodes = new Map();
+// The catalogue supplies channel and display order. Actual owners come from
+// the classified effective clauses. Rebuild before computing edges/merges.
+function project(nodes, context, lookup) {
+  const projected = new Map();
+  const kinds = {
+    attack: "source",
+    full: "source",
+    spell: "source",
+    restricted: "limit",
+    terminal: "terminal",
+    passive: "event",
+    received: "event",
+    bonus: "bonus",
+    attackBonus: "bonus",
+  };
+  function insert(key, label) {
+    for (const { node, formula } of lookup(key) ?? []) {
+      if (node === "status") continue;
+      if (node === "attackBonus" && lookup(key).length > 1) {
+        const channel =
+          formula === "CharacterUnarmedDamage()"
+            ? "unarmed"
+            : formula === "EntityThrowDamage()"
+              ? "throw"
+              : "weapon";
+        if (context !== channel) continue;
+      }
+      const owner = node === "full" && nodes.has("spell") ? "spell" : node;
+      if (!projected.has(owner))
+        projected.set(owner, { kind: kinds[owner], groups: [] });
+      const groups = projected.get(owner).groups;
+      let group = groups.find((g) => g[0] === formula);
+      if (!group) {
+        group = [formula, []];
+        groups.push(group);
+      }
+      if (!group[1].some(([ref]) => ref === key)) group[1].push([key, label]);
+    }
+  }
+  for (const { groups } of nodes.values())
+    for (const [, items] of groups)
+      for (const [key, label] of items) insert(key, label);
+  // A reactivated spell in the old status catalogue still executes SpellProperties.
+  if (context === "save")
+    for (const { key, node, label } of batchRiders)
+      if (node === "status") insert(key, label);
+  return projected;
+}
+
+function attackRules(honour, context, lookup) {
+  let nodes = new Map();
   function add(id, kind, groups) {
     nodes.set(id, { kind, groups });
   }
@@ -344,6 +393,7 @@ function attackRules(honour, context) {
     if (owner) owner.groups.push(["DealDamage(SWAP)", counter]);
   }
 
+  if (lookup) nodes = project(nodes,context,lookup);
   const links = [
     ["spell", "bonus"],
     ["spell", "passive"],
@@ -371,7 +421,16 @@ function attackRules(honour, context) {
 }
 
 // Each attack channel is a section in the same source and bonus nodes.
-export function getGraph(honour, include = () => true) {
+export function getCatalog(honour) {
+  return assemble(honour, () => true);
+}
+
+export function getGraph(honour, lookup) {
+  if (!lookup) throw Error("Graph requires classified damage evidence");
+  return assemble(honour, key => !!lookup(key), lookup);
+}
+
+function assemble(honour, include, lookup) {
   const nodes = new Map(),
     edges = new Map(),
     edgeScopes = new Map();
@@ -384,7 +443,7 @@ export function getGraph(honour, include = () => true) {
     "missile",
     "save",
   ]) {
-    const attack = attackRules(honour, context);
+    const attack = attackRules(honour, context, lookup);
     for (const [id, node] of attack.nodes) {
       node.groups = node.groups
         .map(([title, items]) => [title, items.filter(([key]) => include(key))])

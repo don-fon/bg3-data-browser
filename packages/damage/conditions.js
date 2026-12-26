@@ -153,7 +153,8 @@ function statusLists(args, subject) {
       (item) => item.raw.match(/^['"]([\w-]+)['"]$/)?.[1],
     );
     if (ids.some((id) => !id)) return null;
-    if (ids.length) parts.push(subject + labels[i] + "{" + ids.join(", ") + "}");
+    if (ids.length)
+      parts.push(subject + labels[i] + "{" + ids.join(", ") + "}");
   }
   return parts.length ? parts.join(" 且 ") : null;
 }
@@ -298,19 +299,9 @@ export function translateCondition(root, fallback = () => {}) {
   return render(foldEnums(root));
 }
 
-// Scan balanced delimiters before parsing. A second guard or an unfamiliar
-// wrapper must not silently drop a predicate.
-export function damageCondition(part) {
-  const invalid = { raw: part, text: part, root: null, scope: "" };
-  const prefix = part.match(/^\s*((?:(?:TARGET|AOE|GROUND):\s*)*)IF\s*\(/);
-  if (!prefix) {
-    if (/\bIF\s*\(/.test(part)) return invalid;
-    const scope = /^\s*GROUND:/.test(part) ? "GROUND" : "";
-    return { raw: scope, text: scope, root: null, scope: "" };
-  }
+function closingParen(part, start) {
   let depth = 1,
     quote = "";
-  const start = prefix[0].length;
   for (let i = start; i < part.length; i++) {
     const c = part[i];
     if (quote) {
@@ -318,26 +309,57 @@ export function damageCondition(part) {
       else if (quote === c) quote = "";
     } else if (c === "'" || c === '"') quote = c;
     else if (c === "(") depth++;
-    else if (c === ")" && --depth === 0) {
-      const tail = part.slice(i + 1);
-      if (!/^\s*:\s*\w+\s*\(/.test(tail) || /\bIF\s*\(/.test(tail))
-        return invalid;
-      try {
-        const raw = part.slice(start, i);
-        const root = parseCondition(raw);
-        const scope = prefix[1].replace(/\s/g, "");
-        return {
-          raw,
-          root,
-          scope,
-          text:
-            (scope.includes("GROUND:") ? "GROUND · " : "") +
-            translateCondition(root),
-        };
-      } catch {
-        return invalid;
-      }
-    }
+    else if (c === ")" && --depth === 0) return i;
   }
-  return invalid;
+  return -1;
+}
+
+// Inventory ambiguous clauses without assigning all their guards to the damage.
+export function embeddedGuards(part) {
+  const guards = [];
+  const pattern = /\bIF\s*\(/g;
+  let match;
+  while ((match = pattern.exec(part))) {
+    const end = closingParen(part, pattern.lastIndex);
+    if (end < 0) throw new SyntaxError("Unclosed IF");
+    guards.push(parseCondition(part.slice(pattern.lastIndex, end)));
+    pattern.lastIndex = end + 1;
+  }
+  return guards;
+}
+
+// Scan balanced delimiters before parsing. A second guard or an unfamiliar
+// wrapper must not silently drop a predicate.
+export function damageCondition(part) {
+  const invalid = { raw: part, text: part, root: null, scope: "" };
+  const prefix = part.match(
+    /^\s*((?:Cast\d+\[\s*)?(?:(?:TARGET|AOE|GROUND|AI_IGNORE):\s*)*)IF\s*\(/,
+  );
+  if (!prefix) {
+    if (/\bIF\s*\(/.test(part)) return invalid;
+    const scope = /^\s*GROUND:/.test(part) ? "GROUND" : "";
+    return { raw: scope, text: scope, root: null, scope: "" };
+  }
+  const start = prefix[0].length;
+  const i = closingParen(part, start);
+  if (i < 0) return invalid;
+  const tail = part.slice(i + 1);
+  if (!/^\s*:\s*\w+\s*\(/.test(tail) || /\bIF\s*\(/.test(tail)) return invalid;
+  try {
+    const raw = part.slice(start, i);
+    const root = parseCondition(raw);
+    const scope = prefix[1].replace(/\s/g, "");
+    return {
+      raw,
+      root,
+      scope,
+      text:
+        (scope.match(/^Cast\d+/)?.[0] ? scope.split("[")[0] + " · " : "") +
+        (scope.includes("AI_IGNORE:") ? "AI_IGNORE · " : "") +
+        (scope.includes("GROUND:") ? "GROUND · " : "") +
+        translateCondition(root),
+    };
+  } catch {
+    return invalid;
+  }
 }

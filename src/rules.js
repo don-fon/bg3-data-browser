@@ -1,6 +1,6 @@
 import mapping from "../.stats-cache/graph-icons.json" with { type: "json" };
 import riders from "./batch-riders.json" with { type: "json" };
-import { getGraph as candidates } from "../packages/damage/rules.js";
+import { getGraph as buildGraph } from "../packages/damage/rules.js";
 import { entryId } from "./stats-store.js";
 import { graphEntries } from "./stats.js";
 
@@ -9,12 +9,18 @@ export function visibleEntry(key, honour) {
 }
 
 export function getGraph(honour) {
-  return candidates(honour, (key) => !!visibleEntry(key, honour));
+  return buildGraph(honour, (key) => visibleEntry(key, honour)?.placements);
 }
 
 export function statusRiders(honour) {
   return riders
-    .filter((r) => r.node === "status" && visibleEntry(r.key, honour))
+    .filter(
+      (r) =>
+        r.node === "status" &&
+        visibleEntry(r.key, honour)?.placements.some(
+          (p) => p.node === "status",
+        ),
+    )
     .map((r) => ({
       ...r,
       label: visibleEntry(r.key, honour).label ?? r.label,

@@ -2,9 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import details from "../src/entry-details.json" with { type: "json" };
+import { nodeNames } from "../packages/damage/node-names.js";
 import { getGraph } from "../src/rules.js";
-import { matchesFormula } from "../packages/damage/match.js";
+import { matchesFormula, damageContext, classifyDamage } from "../packages/damage/match.js";
 import { stats } from "../evidence-roll/local-stats.mjs";
+import { isDamageClause } from "../packages/references/index.js";
 import { entryId } from "../packages/stats/store.js";
 
 test("graph formula checks distinguish functors, weapon bases and positional flags", () => {
@@ -53,6 +55,112 @@ test("graph formula checks distinguish functors, weapon bases and positional fla
   );
 });
 
+test("engine weapon sources and limits classify independently of graph membership", () => {
+  const classify = (part) => classifyDamage("SpellSuccess", part);
+  for (const amount of [
+    "MainMeleeWeapon+5",
+    "(MainMeleeWeapon)/2",
+    "(2d8+MainRangedWeapon)/2",
+    "max(1,MainMeleeWeapon+1d8)",
+  ]) {
+    assert.equal(
+      classify("DealDamage(" + amount + ",Slashing)").formula,
+      "DealDamage(MainWeapon)",
+    );
+  }
+  assert.equal(
+    classify("DealDamage(1d8, MainMeleeWeaponDamageType)").node,
+    "full",
+  );
+  assert.equal(
+    classify("DealDamage(1d8,Bludgeoning,,,0,,,,,,MainMeleeWeapon)").node,
+    "attack",
+  );
+  for (const part of [
+    "DealDamage(0)",
+    "DealDamage(1,Fire,,,0,,false,true)",
+    "DealDamage(1,Fire,,,0,,true,unknown)",
+    "DealDamage(1,Fire),DealDamage(2,Fire)",
+  ]) {
+    assert.ok(classify(part).reason);
+    assert.equal(classify(part).formula, null);
+  }
+  assert.equal(
+    classifyDamage(
+      "OnApplyFunctors",
+      "DealDamage(1,Fire)",
+      { id: "X" },
+      new Map([["X", new Set(["status", "OnDamage"])]]),
+    ).formula,
+    null,
+  );
+});
+
+for (const honour of [false, true])
+  test(
+    "exclusive effective damage partitions including unlisted definitions honour=" +
+      honour,
+    () => {
+      const origins = damageContext(stats, honour);
+      const seen = new Set();
+      let total = 0,
+        pending = 0;
+      const result = (id, f, i = 0) => {
+        const entry = stats.get(id, { honour });
+        return classifyDamage(f, entry.raw(f).split(";")[i], entry, origins);
+      };
+      for (const id of stats.ids) {
+        const entry = stats.get(id, { honour });
+        if (!entry) continue;
+        for (const field of entry.fieldNames()) {
+          const value = entry.raw(field);
+          if (!value || !isDamageClause(field, value)) continue;
+          for (const part of value.split(";")) {
+            if (!isDamageClause(field, part)) continue;
+            total++;
+            const c = classifyDamage(field, part, entry, origins);
+            assert.ok(c);
+            if (c.reason) {
+              pending++;
+              assert.equal(c.formula, null);
+              continue;
+            }
+            assert.ok(c.formula && c.node);
+            seen.add(c.formula);
+          }
+        }
+      }
+      assert.equal(total, honour ? 4876 : 4783);
+      assert.equal(pending, 12);
+      assert.ok(seen.has("status"));
+      assert.equal(
+        result("MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE", "OnApplyFunctors")
+          .node,
+        "passive",
+      );
+      assert.equal(result("BURNING", "OnApplyFunctors").node, "status");
+      assert.equal(
+        result("MAG_Acid_AcidMeleeCounter_Cloak_Passive", "StatsFunctors")
+          .formula,
+        "DealDamage(SWAP)",
+      );
+      assert.equal(
+        result("ColossusSlayer", "StatsFunctors").node,
+        honour ? "terminal" : "passive",
+      );
+      const leech = "Target_MAG_WeaponAction_Leech";
+      assert.equal(result(leech, "SpellSuccess", 1).node, "attack");
+      assert.equal(result(leech, "SpellSuccess", 2).node, "full");
+      assert.equal(
+        result(
+          "Zone_MAG_Automaton_Human_Steelwatcher_HellfireCleave",
+          "SpellFail",
+        ).node,
+        "attack",
+      );
+    },
+  );
+
 for (const mode of ["honour", "standard"])
   test(mode + " graph links require more than inherited descriptions", () => {
     const file = readFileSync(
@@ -60,6 +168,7 @@ for (const mode of ["honour", "standard"])
       "utf8",
     );
     const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));
+    const origins = damageContext(stats,mode === "honour");
     const byId = new Map(rows.map((x) => [x[0], x]));
     const has = (id, key) => byId.get(id)[9]?.some(([k]) => k === key);
     const proof = (id, key) =>
@@ -84,6 +193,26 @@ for (const mode of ["honour", "standard"])
     assert.deepEqual(labels("Interrupt_SneakAttack", "Sneak_Attack"), [
       ["1d6–6d6", "随近战主手"], ["1d6–6d6", "随远程主手武器"],
     ]);
+    const dest = (id, key) => byId.get(id)[9].find((r) => r[0] === key)[3];
+    assert.equal(
+      dest(
+        "Target_PolearmMaster_BonusAttack",
+        "Target_PolearmMaster_BonusAttack",
+      ),
+      "一等伤害段",
+    );
+    assert.equal(
+      dest("MAG_ForcefulSneakAttack_Passive", "ForcefulSneak"),
+      mode === "honour" ? "四等伤害段" : "触发伤害段",
+    );
+    assert.equal(
+      dest("Interrupt_SneakAttack", "ForcefulSneak"),
+      mode === "honour" ? "四等伤害段" : "二等伤害段",
+    );
+    assert.deepEqual(
+      proof("Target_MAG_WeaponAction_Leech", "Target_MAG_WeaponAction_Leech"),
+      ["SpellSuccess#2"],
+    );
     const formulas = new Map();
     for (const { groups } of getGraph(mode === "honour").nodes.values())
       for (const [title, items] of groups)
@@ -94,7 +223,7 @@ for (const mode of ["honour", "standard"])
     ]);
     const proven = new Set();
     for (const row of rows)
-      for (const [k, , parts] of row[9] || []) {
+      for (const [k, , parts, destination] of row[9] || []) {
         const id = row[0];
         const entry = stats.get(id, { honour: mode === "honour" });
         for (const part of parts) {
@@ -113,10 +242,12 @@ for (const mode of ["honour", "standard"])
           );
           assert.ok(
             (formulas.get(k) || ["status"]).some((f) =>
-              matchesFormula(f, name, origin.value.split(";")[i], entry),
+              matchesFormula(f, name, origin.value.split(";")[i], entry, origins),
             ),
             k,
           );
+          const owner = classifyDamage(name,origin.value.split(";")[i],entry,origins).node;
+          assert.equal(destination,nodeNames[owner==="received"?"passive":owner], id+" "+part);
           proven.add(k);
         }
       }

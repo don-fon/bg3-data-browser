@@ -567,7 +567,8 @@ async function render(honour) {
   );
   board.style.visibility = "";
   const focusKey=query.get('key')
-  const link=focusKey && [...document.querySelectorAll('a[data-keys]')].find(a=>JSON.parse(a.dataset.keys).includes(focusKey))
+  const matches = focusKey ? [...document.querySelectorAll('a[data-keys]')].filter(a=>JSON.parse(a.dataset.keys).includes(focusKey)) : [];
+  const link = matches.find(a=>nodeNames[a.closest("article")?.dataset.node] === query.get("destination")) ?? matches[0];
   if(link){
     const node=link.closest('[data-node]')?.dataset.node
     if(node)pin(node,link.closest('p')?.dataset.channel??link.closest('section')?.dataset.channel,focusKey)

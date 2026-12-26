@@ -39,7 +39,7 @@ export function descriptionEntries(entries, ids) {
   });
 }
 
-const functorFields =
+export const functorFields =
   /^(?:SpellSuccess|SpellProperties|SpellFail|Properties|Success|Failure|Boosts|DefaultBoosts|BoostsOnEquip(?:Main|Off)Hand|WeaponFunctors|StatsFunctors|OnApplyFunctors|OnRemoveFunctors|OnApplySuccess|OnApplyFail|OnTickSuccess|OnTickFail|TickFunctors|ToggleOnFunctors|ToggleOffFunctors|OriginSpellSuccess|OriginSpellFail|OriginSpellProperties|ThrowableSpellSuccess|ThrowableSpellProperties|AuraStatuses)$/;
 const listFields =
   /^(?:Passives(?:OnEquip|MainHand|OffHand)?|StatusOnEquip|StatusInInventory|ItemWallStatus|InterruptPrototype|ConcentrationSpellID|ContainerSpells)$/;

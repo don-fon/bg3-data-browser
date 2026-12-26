@@ -1,4 +1,4 @@
-import { nodePattern } from "../packages/damage/match.js";
+import { isDamageClause } from "../packages/references/index.js";
 import { referenceIndex } from "../src/stat-references.js";
 import { discoverTexts, trace } from "./trace-stats.mjs";
 import { stats, records } from "./local-stats.mjs";
@@ -68,7 +68,7 @@ if (scan) {
     if (!modes.length) modes = modesAll;
     const contexts = scopes.filter((item) => !modes.includes(item));
     const paths = unique(ids.flatMap(stats.versions));
-    const pattern = nodePattern(node);
+    // This catalogue supplies candidates. Effective clauses determine their nodes at build time.
     let label = title;
     for (const mode of modes) {
       const active = ids
@@ -76,10 +76,10 @@ if (scan) {
         .filter(Boolean);
       if (
         !active.some((entry) =>
-          values(entry).some((value) => pattern.test(value)),
+          entry.fieldNames().some(field => isDamageClause(field, entry.raw(field) || "")),
         )
       )
-        throw Error(mode + " " + key + " lacks " + node);
+        throw Error(mode + " " + key + " lacks executable damage");
       label ||= active.find((entry) => entry.DisplayName)?.DisplayName.trim();
     }
     if (!label) throw Error("Missing label " + key);

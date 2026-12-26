@@ -1,42 +1,10 @@
-import { isDamageClause } from "../references/index.js";
-
-const expected = {
-  attackBonus:
-    /\b(?:WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage)\(/,
-  taken: /\bDamageTakenBonus\(/,
-  bonus: /\bDamageBonus\(/,
-  restricted:
-    /\bDealDamage\([^;]*,\s*true(?:,\s*false(?:,\s*(?:true|false))?)?\)/,
-  terminal: /\bDealDamage\([^;]*true,\s*true\)/,
-};
-export function nodePattern(node) {
-  return expected[node] ?? /\bDealDamage\(/;
-}
+import { isDamageClause, functorFields } from "../references/index.js";
 
 export function isStrictOrProportionalWeaponDamage(amount) {
   if (!/\b(?:MainMeleeWeapon|MainRangedWeapon|MainWeapon)\b/.test(amount))
     return false;
   return !/[+-]/.test(amount);
 }
-
-// Match the actual group selected by getGraph(mode), not a substring of a
-// different functor (e.g. WeaponDamage inside CharacterWeaponDamage).
-const first = {
-  MainWeapon: /^(?:\(*max\([^,]+,\s*)?Main(?:Melee|Ranged)?Weapon\b/,
-  OffhandWeapon: /^(?:max\([^,]+,\s*)?Offhand(?:Melee|Ranged)?Weapon\b/,
-  UnarmedDamage: /^(?:MartialArts)?UnarmedDamage\b/,
-  ImprovisedWeapon: /^ImprovisedWeapon\b/,
-  ThrownWeapon: /^ThrownWeapon\b/,
-  SWAP: /^(?:SWAP|OBSERVER_SOURCE)\s*,/,
-};
-const boosts = new Set([
-  "WeaponDamage()",
-  "CharacterWeaponDamage()",
-  "CharacterUnarmedDamage()",
-  "EntityThrowDamage()",
-  "DamageBonus()",
-  "DamageTakenBonus()",
-]);
 
 // Commas inside max(), LevelMapValue(), etc. do not occupy argument slots.
 export function argumentsOf(call) {
@@ -54,54 +22,214 @@ export function argumentsOf(call) {
   return args;
 }
 
-export function matchesFormula(formula, field, part, entry) {
-  if (!isDamageClause(field, part)) return false;
-  if (boosts.has(formula)) {
-    const node =
-      formula === "DamageBonus()"
-        ? "bonus"
-        : formula === "DamageTakenBonus()"
-          ? "taken"
-          : "attackBonus";
-    return (
-      nodePattern(node).test(part) &&
-      new RegExp("\\b" + formula.slice(0, -2) + "\\(").test(part)
-    );
+// Reverse the direct ApplyStatus edge only. A normal duration effect can be
+// applied by many unrelated spells and is not itself an OnDamage functor.
+export function damageContext(stats, honour) {
+  const origins = new Map();
+  for (const id of stats.ids) {
+    const e = stats.get(id, { honour });
+    if (!e) continue;
+    for (const field of e.fieldNames()) {
+      const value = e.raw(field);
+      if (!functorFields.test(field) || !/\bApplyStatus\s*\(/.test(value))
+        continue;
+      for (const part of value.split(";")) {
+        if (part.includes("AI_ONLY:")) continue;
+        for (const hit of part.matchAll(/\bApplyStatus\s*\(/g)) {
+          const args = argumentsOf(part.slice(hit.index + hit[0].length));
+          if (/^(SELF|TARGET|SWAP|OWNER|OBSERVER_SOURCE)$/.test(args[0]))
+            args.shift();
+          const [status, , duration] = args;
+          if (
+            !status ||
+            !stats
+              .get(status, { honour })
+              ?.OnApplyFunctors?.includes("DealDamage")
+          )
+            continue;
+          if (!origins.has(status)) origins.set(status, new Set());
+          const event =
+            field === "StatsFunctors" &&
+            /^(OnDamage|OnDamaged)$/.test(e.StatsFunctorContext);
+          origins
+            .get(status)
+            .add(event && duration === "0" ? e.StatsFunctorContext : "status");
+        }
+      }
+    }
   }
-  if (!nodePattern("full").test(part)) return false;
-  const call = part.match(/\bDealDamage\s*\(\s*(.*)/s)?.[1];
-  if (!call) return false;
-  if (formula === "status") return true;
-  if (formula === "OnDamage")
-    return (
-      field === "OnApplyFunctors" ||
-      (field === "StatsFunctors" &&
-        /\bOnDamaged?\b/.test(entry?.StatsFunctorContext))
+  return origins;
+}
+
+const weaponSources = new Map([
+  ["MainWeapon", "MainWeapon"],
+  ["MainMeleeWeapon", "MainWeapon"],
+  ["MainRangedWeapon", "MainWeapon"],
+  ["OffhandWeapon", "OffhandWeapon"],
+  ["OffhandMeleeWeapon", "OffhandWeapon"],
+  ["OffhandRangedWeapon", "OffhandWeapon"],
+  ["SourceWeapon", "SourceWeapon"],
+  ["UnarmedDamage", "UnarmedDamage"],
+  ["ThrownWeapon", "ThrownWeapon"],
+  ["ImprovisedWeapon", "ImprovisedWeapon"],
+]);
+const pending = (reason) => ({ formula: null, node: null, reason });
+const route = (node, formula) => ({ node, formula });
+const status = () => route("status", "status");
+
+// Exactly one result per executable clause. No graph key, label or requested
+// destination is available here. Unresolved cases are still audited.
+export function classifyDamage(field, part, entry, origins) {
+  if (!isDamageClause(field, part)) return null;
+  const calls = [
+    ...part.matchAll(
+      /\b(DealDamage|WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DamageBonus|DamageTakenBonus)\s*\(/g,
+    ),
+  ];
+  if (calls.length !== 1) return pending("分句含多个伤害调用");
+  const [hit] = calls;
+  if (hit[1] !== "DealDamage")
+    return route(
+      /^Damage/.test(hit[1]) ? "bonus" : "attackBonus",
+      hit[1] + "()",
     );
-  const kind = formula.match(/^DealDamage\((.+)\)$/)?.[1];
-  if (!kind) return false;
-  if (first[kind]) return first[kind].test(call);
-  const args = argumentsOf(call);
-  const excluded = /^true$/i.test(args[6]);
-  const disabled = /^true$/i.test(args[7]);
-  if (kind === "ExcludeDamageBonus")
-    return nodePattern("restricted").test(part) && excluded && !disabled;
-  if (kind === "ExcludeDamageBonus, DisableOnDamage")
-    return nodePattern("terminal").test(part) && excluded && disabled;
-  return (
-    kind === "n" &&
-    !excluded &&
-    !disabled &&
-    !isStrictOrProportionalWeaponDamage(args[0] ?? "") &&
-    !Object.entries(first).some(
-      ([key, pattern]) => key !== "MainWeapon" && pattern.test(call),
-    )
+  const args = argumentsOf(part.slice(hit.index + hit[0].length));
+  const target = /^(SELF|SWAP|OBSERVER_SOURCE)$/.test(args[0])
+    ? args.shift()
+    : "";
+  if (args[0] === "0") return pending("零值调用，未确认是否产生伤害事件");
+  if (
+    !args[0] ||
+    (/\)\s*,\s*\w+\)\]?\s*$/.test(part.slice(hit.index)) &&
+      args.length === 1) ||
+    /::\s*DealDamage/.test(part) ||
+    /\)\s*,\s*IF\s*\(/.test(part)
+  )
+    return pending("调用分隔符或参数异常");
+  if ([args[6], args[7]].some((v) => v && !/^(true|false)$/i.test(v)))
+    return pending("限制参数不是布尔值");
+  const excluded = /^true$/i.test(args[6]),
+    disabled = /^true$/i.test(args[7]);
+  if (disabled && !excluded) return pending("单独禁用 OnDamage");
+  // bg3_dx11 1040AE5..1040C7E searches substrings, not just the first term.
+  const implicit = [...weaponSources.keys()].filter((token) =>
+    args[0].includes(token),
   );
+  const source = args[10] || implicit[0];
+  if (
+    implicit.length > 1 ||
+    (source && !weaponSources.has(source)) ||
+    (args[10] && implicit.length && implicit[0] !== args[10])
+  )
+    return pending("武器来源冲突或未识别");
+  let event = field === "StatsFunctors" ? entry?.StatsFunctorContext : "";
+  if (field === "OnApplyFunctors") {
+    const via = origins?.get(entry?.id);
+    if (via?.size > 1) return pending("状态同时具有多种直接触发路径");
+    event = via?.values().next().value;
+    if (!event || event === "status") return status();
+  } else if (/^(?:OnTick|Tick|OnRemove|OnApply)/.test(field)) return status();
+  if (event?.includes(";")) {
+    const flags = [
+      ...part.matchAll(
+        /\bcontext\.HasContextFlag\(StatsFunctorContext\.(\w+)\)/g,
+      ),
+    ];
+    if (
+      flags.length === 1 &&
+      part.trim().startsWith("IF(" + flags[0][0] + " and ") &&
+      event.split(";").includes(flags[0][1])
+    )
+      event = flags[0][1];
+    else if (event.split(";").every((v) => v.startsWith("OnStatus")))
+      return status();
+    else return pending("多个触发上下文");
+  }
+  if (
+    event?.startsWith("OnStatus") ||
+    event === "OnLongRest" ||
+    (event === "OnDamaged" && /^IsFallDamage\(\)/.test(entry?.Conditions)) ||
+    (event === "OnAttacked" &&
+      !target &&
+      /\bIsLastConditionRollSuccess\(ConditionRollType\.ConditionSavingThrow\)/.test(
+        entry?.Conditions,
+      ))
+  )
+    return status();
+  if (source && (excluded || event || target))
+    return pending("武器来源叠加限制、事件或重定向");
+  if (excluded)
+    return disabled
+      ? route("terminal", "DealDamage(ExcludeDamageBonus, DisableOnDamage)")
+      : route("restricted", "DealDamage(ExcludeDamageBonus)");
+  if (source === "SourceWeapon") return pending("来源武器手位不明");
+  if (source)
+    return route("attack", "DealDamage(" + weaponSources.get(source) + ")");
+  if (target === "SWAP" || target === "OBSERVER_SOURCE")
+    return route("full", "DealDamage(SWAP)");
+  if (event === "OnDamage" || event === "OnDamaged")
+    return route(event === "OnDamage" ? "passive" : "received", "OnDamage");
+  if (field === "StatsFunctors" && !["OnAttack", "OnCast"].includes(event))
+    return pending("无法确认触发上下文");
+  return route("full", "DealDamage(n)");
+}
+
+export function matchesFormula(formula, field, part, entry, origins) {
+  return (
+    !!formula &&
+    classifyDamage(field, part, entry, origins)?.formula === formula
+  );
+}
+// Choose the named effect within a trace without using its legacy graph node.
+// A spell's ordinary weapon hit, a surface preview and an equipment boost
+// can all be present in the same trace as its extra damage.
+export function selectEffect(parts, channels) {
+  const active = selectDirect(parts, channels);
+  // Keep matching ground variants for the same definition and field family.
+  return parts.filter(
+    (p) =>
+      active.includes(p) ||
+      (p.part.includes("GROUND:") &&
+        !p.part.includes("CastOffhand[") &&
+        active.some(
+          (q) =>
+            q.id === p.id &&
+            q.result.formula === p.result.formula &&
+            !q.part.includes("GROUND:"),
+        )),
+  );
+}
+function selectDirect(parts, channels) {
+  const direct = parts.filter((p) => !p.part.includes("GROUND:"));
+  const active = direct.length ? direct : parts;
+  const thrown = active.filter(
+    (p) => p.result.formula === "DealDamage(ThrownWeapon)",
+  );
+  if (thrown.length && channels.has("throw")) return thrown;
+  const extras = active.filter((p) => p.result.node !== "attack");
+  if (!extras.length) {
+    const primary = active.filter((p) => !p.part.includes("CastOffhand["));
+    return primary.length ? primary : active;
+  }
+  const damage = extras.filter(
+    (p) => !["attackBonus", "bonus", "status"].includes(p.result.node),
+  );
+  const boost = extras.filter((p) => p.result.node === "bonus");
+  const unarmed = extras.filter(
+    (p) => p.result.formula === "CharacterUnarmedDamage()",
+  );
+  if (unarmed.length && channels.size === 1 && channels.has("unarmed"))
+    return unarmed;
+  if (damage.length) return damage;
+  if (boost.length) return boost;
+  if (extras.some((p) => p.result.node === "status"))
+    return extras.filter((p) => p.result.node === "status");
+  return extras;
 }
 
 // A link is justified by a specific clause in a winning field. The client
 // checks visibility separately when the user expands inherited fields.
-export function damageProof(entry, steps, formulas) {
+export function damageProof(entry, steps) {
   const proof = new Set();
   for (const step of steps) {
     if (step.stage !== "damage") continue;
@@ -128,11 +256,7 @@ export function damageProof(entry, steps, formulas) {
     // Shared spells such as Throw_Throw carry several riders in different fields.
     const scoped = candidates.some((c) => c.targeted);
     for (const { field, i, part, targeted } of candidates)
-      if (
-        (!scoped || targeted) &&
-        formulas.some((f) => matchesFormula(f, field, part, entry))
-      )
-        proof.add(field + "#" + i);
+      if (!scoped || targeted) proof.add(field + "#" + i);
   }
   return [...proof];
 }

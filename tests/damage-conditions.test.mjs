@@ -6,6 +6,7 @@ import {
   parseCondition,
   translateCondition,
   damageCondition,
+  embeddedGuards,
 } from "../packages/damage/conditions.js";
 
 const render = (text) => translateCondition(parseCondition(text));
@@ -229,6 +230,25 @@ test("unknown signatures, malformed guards and multiple IFs cannot silently lose
     "Unknown('):') 且 是攻击",
   );
   assert.equal(damageCondition("DealDamage(1)").text, "");
+});
+
+test("all matched definitions include cast and AI scopes, ambiguous guards stay separate", () => {
+  assert.equal(
+    damageCondition("Cast2[IF(IsAttack()):DealDamage(1)]").text,
+    "Cast2 · 是攻击",
+  );
+  assert.equal(
+    damageCondition("AI_IGNORE:TARGET:AOE:IF(IsSpell()):DealDamage(1)").text,
+    "AI_IGNORE · 是法术",
+  );
+  const combined =
+    "IF(IsSpell()):DealDamage(1), IF(not IsSpell()):ApplyStatus(X,100,0)";
+  assert.equal(damageCondition(combined).text, combined);
+  assert.deepEqual(
+    embeddedGuards(combined).map((n) => n.raw),
+    ["IsSpell()", "not IsSpell()"],
+  );
+  assert.throws(() => embeddedGuards("IF(IsAttack()"));
 });
 
 test("all effective damage guards and separate condition fields match the reviewed inventory", () => {

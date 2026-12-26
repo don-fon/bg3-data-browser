@@ -416,7 +416,8 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
         "DealDamage(ThrownWeapon)",
       ],
     );
-    assert.deepEqual([...nodes.get("attack").contexts], contexts);
+    // Conjure Barrage reads the weapon source even on its saving-throw branch.
+    assert.deepEqual([...nodes.get("attack").contexts], [...contexts, "save"]);
     assert.deepEqual(
       nodes.get("full").groups.map(([title, items]) => [title, items.length > 0]),
       [
