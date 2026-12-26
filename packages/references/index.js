@@ -1,3 +1,4 @@
+import { damageSyntax } from "../damage/functor.js";
 import generalOrigins from "../../evidence-roll/general-origins.json" with {type:"json"};
 import extraSources from "../../evidence-roll/status-origins.json" with {type:"json"};
 import { effectiveTemplates, entryId, recordLines } from "../stats/store.js";
@@ -213,7 +214,7 @@ export function referenceIndex(store, honour) {
         if (isDamageClause(field, value)) hits.push(field);
         for (const [index, clause] of value.split(";").entries())
           if (!clause.includes("AI_ONLY:")) {
-            for (const match of clause.matchAll(grant)) {
+            for (const match of damageSyntax(clause).matchAll(grant)) {
               const to = match[1];
               // A caller requiring the passive that already unlocks this spell
               // references it without providing another way to acquire it.
@@ -244,7 +245,7 @@ export function referenceIndex(store, honour) {
       if (checked || field.endsWith("Conditions")) {
         for (const [index, clause] of value.split(";").entries()) {
           if (clause.includes("AI_ONLY:")) continue;
-          for (const match of clause.matchAll(condition))
+          for (const match of damageSyntax(clause).matchAll(condition))
             // Negative checks are navigable but never imply a granting path.
             cite(match[1], field, checked && !/\bnot\s*\(*\s*$/i.test(clause.slice(0, match.index))
               ? "check" : "mention", index, clause);

@@ -1,0 +1,250 @@
+{
+  "sha256": "96c77045bd06acf4821a0e3c7a44938b51adba19b41d696289693878177c2791",
+  "unicorn": "2.1.4",
+  "inputs": {
+    "Target_Multiattack_Elemental_Earth": {
+      "field": "SpellSuccess",
+      "value": "IF(not HasStatus('PRONE',context.Target)):DealDamage(max(1,2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(max(1,4d4+UnarmedMeleeAbilityModifier),Bludgeoning);Cast2[IF(not HasStatus('PRONE',context.Target)):DealDamage(2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(4d4+UnarmedMeleeAbilityModifier),Bludgeoning)]",
+      "line": 9555,
+      "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth",
+      "control": "IF(not HasStatus('PRONE',context.Target)):DealDamage(max(1,2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(max(1,4d4+UnarmedMeleeAbilityModifier),Bludgeoning);Cast2[IF(not HasStatus('PRONE',context.Target)):DealDamage(2d4+UnarmedMeleeAbilityModifier,Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(4d4+UnarmedMeleeAbilityModifier,Bludgeoning)]",
+      "originalResult": [
+        {
+          "cast": "",
+          "condition": [
+            "not HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "max(1,2d4+UnarmedMeleeAbilityModifier)",
+            "Bludgeoning"
+          ],
+          "tail": "",
+          "typeByte": 3,
+          "magical": 0
+        },
+        {
+          "cast": "",
+          "condition": [
+            "HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "max(1,4d4+UnarmedMeleeAbilityModifier)",
+            "Bludgeoning"
+          ],
+          "tail": "",
+          "typeByte": 3,
+          "magical": 0
+        },
+        {
+          "cast": "Cast2",
+          "condition": [
+            "not HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "2d4+UnarmedMeleeAbilityModifier"
+          ],
+          "tail": "Bludgeoning)",
+          "typeByte": 0,
+          "magical": 0
+        },
+        {
+          "cast": "Cast2",
+          "condition": [
+            "HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "4d4+UnarmedMeleeAbilityModifier"
+          ],
+          "tail": "Bludgeoning)",
+          "typeByte": 0,
+          "magical": 0
+        }
+      ],
+      "controlResult": [
+        {
+          "cast": "",
+          "condition": [
+            "not HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "max(1,2d4+UnarmedMeleeAbilityModifier)",
+            "Bludgeoning"
+          ],
+          "tail": "",
+          "typeByte": 3,
+          "magical": 0
+        },
+        {
+          "cast": "",
+          "condition": [
+            "HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "max(1,4d4+UnarmedMeleeAbilityModifier)",
+            "Bludgeoning"
+          ],
+          "tail": "",
+          "typeByte": 3,
+          "magical": 0
+        },
+        {
+          "cast": "Cast2",
+          "condition": [
+            "not HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "2d4+UnarmedMeleeAbilityModifier",
+            "Bludgeoning"
+          ],
+          "tail": "",
+          "typeByte": 3,
+          "magical": 0
+        },
+        {
+          "cast": "Cast2",
+          "condition": [
+            "HasStatus('PRONE',context.Target)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "4d4+UnarmedMeleeAbilityModifier",
+            "Bludgeoning"
+          ],
+          "tail": "",
+          "typeByte": 3,
+          "magical": 0
+        }
+      ]
+    },
+    "Target_ViciousMockery": {
+      "field": "SpellFail",
+      "value": "IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)",
+      "line": 6172,
+      "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery",
+      "control": "IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical); IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)",
+      "originalResult": [
+        {
+          "cast": "",
+          "condition": [
+            "HasPassive('PotentCantrip',context.Source)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "(LevelMapValue(D4Cantrip))/2",
+            "Psychic",
+            "Magical"
+          ],
+          "tail": "IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)",
+          "typeByte": 10,
+          "magical": 1
+        }
+      ],
+      "controlResult": [
+        {
+          "cast": "",
+          "condition": [
+            "HasPassive('PotentCantrip',context.Source)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "(LevelMapValue(D4Cantrip))/2",
+            "Psychic",
+            "Magical"
+          ],
+          "tail": "",
+          "typeByte": 10,
+          "magical": 1
+        },
+        {
+          "cast": "",
+          "condition": [
+            "not HasPassive('PotentCantrip',context.Source)"
+          ],
+          "call": "ApplyStatus",
+          "args": [
+            "SAVED_AGAINST_HOSTILE_SPELL",
+            "100",
+            "0"
+          ],
+          "tail": ""
+        }
+      ]
+    },
+    "Target_Bite_Wolf_Dire": {
+      "field": "SpellSuccess",
+      "value": "IF(not HasPassive('PrimalStrike',context.Source)):DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing);IF(HasPassive('PrimalStrike',context.Source))::DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)",
+      "line": 8654,
+      "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Bite_Wolf_Dire",
+      "control": "IF(not HasPassive('PrimalStrike',context.Source)):DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing);IF(HasPassive('PrimalStrike',context.Source)):DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)",
+      "originalResult": [
+        {
+          "cast": "",
+          "condition": [
+            "not HasPassive('PrimalStrike',context.Source)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier",
+            "Piercing"
+          ],
+          "tail": "",
+          "typeByte": 2,
+          "magical": 0
+        },
+        {
+          "cast": "",
+          "condition": [
+            "HasPassive('PrimalStrike',context.Source)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier",
+            "Piercing",
+            "Magical"
+          ],
+          "tail": "",
+          "typeByte": 2,
+          "magical": 1
+        }
+      ],
+      "controlResult": [
+        {
+          "cast": "",
+          "condition": [
+            "not HasPassive('PrimalStrike',context.Source)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier",
+            "Piercing"
+          ],
+          "tail": "",
+          "typeByte": 2,
+          "magical": 0
+        },
+        {
+          "cast": "",
+          "condition": [
+            "HasPassive('PrimalStrike',context.Source)"
+          ],
+          "call": "DealDamage",
+          "args": [
+            "2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier",
+            "Piercing",
+            "Magical"
+          ],
+          "tail": "",
+          "typeByte": 2,
+          "magical": 1
+        }
+      ]
+    }
+  }
+}

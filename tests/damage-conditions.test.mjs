@@ -243,7 +243,7 @@ test("all matched definitions include cast and AI scopes, ambiguous guards stay 
   );
   const combined =
     "IF(IsSpell()):DealDamage(1), IF(not IsSpell()):ApplyStatus(X,100,0)";
-  assert.equal(damageCondition(combined).text, combined);
+  assert.equal(damageCondition(combined).text, "是法术");
   assert.deepEqual(
     embeddedGuards(combined).map((n) => n.raw),
     ["IsSpell()", "not IsSpell()"],

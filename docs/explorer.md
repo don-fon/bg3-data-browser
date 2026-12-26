@@ -122,7 +122,7 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 
 ## 联动图可见性
 
-[伤害条件清单及原文对照](damage-conditions.md)遍历两套规则下的所有有效 Stats 字段（包括继承、隐藏和未上图的定义），调用 `classifyDamage` 检查每条可执行伤害分句，含待核实及状态组。已上图证据另行核对。匹配不代表自动上图。双冒号或多个 IF 等归属不明确的分句保留原文，审计仍逐个解析其中的 IF。独立条件和掷骰只统计语法，不计入翻译覆盖率。修改映射后运行 npm run build 和 node evidence-roll/audit-conditions.mjs，复核差异。测试通过 --check 核对清单。
+[伤害条件清单及原文对照](damage-conditions.md)遍历两套规则下的所有有效 Stats 字段（包括继承、隐藏和未上图的定义），调用 `classifyDamage` 检查每条可执行伤害分句，含待核实及状态组。已上图证据另行核对。匹配不代表自动上图。[非常规语法对照实验](../evidence-roll/functor-syntax/README.md)覆盖双冒号、逗号连接的 IF 和 Cast2 内提前闭合的调用。原始字段保留不变。未验证的多条件语法仍回退到原文。独立条件和掷骰只统计语法，不计入翻译覆盖率。修改映射后运行 npm run build 和 node evidence-roll/audit-conditions.mjs，复核差异。测试通过 --check 核对清单。
 
 `packages/damage/conditions.js` 解析伤害分句的 IF，保留 not、and、or 优先级、嵌套调用和参数顺序。悬浮条件可看原文。按调用签名翻译，未知调用原样保留，语法不完整则整句回退。未指定对象时不补写主语。独立的 Conditions、SpellRoll、TargetConditions 等字段不合入 IF。链接下方展示的是分句条件，不能据此推断发动技能的全部要求。
 
@@ -155,7 +155,7 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 | 荣誉 | 72 | 6 | 6 | 21 | 5 | 88 | 198 |
 | 非荣誉 | 72 | 6 | 0 | 37 | 5 | 87 | 207 |
 
-此外，两种规则均补入原先漏掉的 `Zone_MAG_Automaton_Human_Steelwatcher_HellfireCleave` 的 SpellFail 半伤。待核实清单保留零伤害与原文异常的分句，等待运行时验证。
+此外，两种规则均补入原先漏掉的 `Zone_MAG_Automaton_Human_Steelwatcher_HellfireCleave` 的 SpellFail 半伤。固定零伤害暂时排除，不推断它们能否触发加值或事件。每套规则排除灵魂释放两处、火炬菇爆炸的 SpellFail 和剧情徒手打击的 SpellProperties 各一处，具体代码与位置见[清单](damage-conditions.md)。动态表达式在实战中可能取零的情况不在此列。
 
 ## 联动图链接
 

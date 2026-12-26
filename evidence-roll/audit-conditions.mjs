@@ -10,14 +10,16 @@ import {
 import { classifyDamage, damageContext } from "../packages/damage/match.js";
 import { isDamageClause } from "../packages/references/index.js";
 
-const unresolved = [];
+import { scopedParts } from "../packages/damage/functor.js";
+const unresolved = [],
+  excluded = [];
 const counts = new Map();
 const lines = [
   "# 伤害条件清单",
   "",
   "在项目目录运行 npm run build 后执行 node evidence-roll/audit-conditions.mjs 重建。",
   "",
-  "按规则、Stats ID、有效字段和分号位置去重。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。",
+  "按规则、Stats ID、有效字段和分号位置去重。[非常规语法模拟证据](../evidence-roll/functor-syntax/README.md)。固定零伤害单列，不计入分区、条件或待核实统计。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。",
   "",
 ];
 const examples = new Map();
@@ -54,7 +56,8 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
     invalid = 0,
     ids = 0,
     linked = 0,
-    pending = unresolved.length;
+    pending = unresolved.length,
+    skipped = excluded.length;
   for (const id of [...stats.ids].sort()) {
     const entry = stats.get(id, { honour: !mode });
     if (!entry) continue;
@@ -69,16 +72,17 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
         if (!result) throw Error("Skipped damage clause: " + id + "/" + ref);
         if (!result.formula) {
           const origin = entry.origin(field);
-          unresolved.push([
+          (result.excluded ? excluded : unresolved).push([
             rule,
             id,
             ref,
-            result.reason,
+            result.reason || result.excluded,
             origin.path + " L" + origin.line,
             part,
           ]);
           if (published.get(id)?.has(ref))
             throw Error("Unresolved proof " + id + "/" + ref);
+          if (result.excluded) return;
         }
         add("分区匹配式", result.formula || "待核实", mode);
         proof.add(ref);
@@ -94,7 +98,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
     for (const ref of proof) {
       total++;
       const [field, index] = ref.split("#");
-      const part = entry.raw(field).split(";")[index];
+      const part = scopedParts(entry.raw(field))[index];
       if (!/\bIF\s*\(/.test(part)) continue;
       guarded++;
       add("分句所在字段", field, mode);
@@ -150,21 +154,28 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       linked +
       " 条。待核实 " +
       (unresolved.length - pending) +
+      " 条。另排除固定零伤害 " +
+      (excluded.length - skipped) +
       " 条。",
   );
 }
 const cell = (s) => "`" + s.replaceAll("|", "\\|") + "`";
-lines.push(
-  "",
-  "## 待核实的伤害分句",
-  "",
-  "未计入任何伤害段。保留有效定义与继承字段的原始位置。",
-  "",
-  "| 规则 | Stats ID | 分句 | 原因 | 原始位置 | 代码 |",
-  "|---|---|---|---|---|---|",
-);
-for (const row of unresolved)
-  lines.push("| " + row.map(cell).join(" | ") + " |");
+for (const [title, rows] of [
+  ["暂时排除的固定零伤害", excluded],
+  ["待核实的伤害分句", unresolved],
+]) {
+  if (!rows.length) continue;
+  lines.push(
+    "",
+    "## " + title,
+    "",
+    "未计入任何伤害段。保留有效定义与继承字段的原始位置。",
+    "",
+    "| 规则 | Stats ID | 分句 | 原因 | 原始位置 | 代码 |",
+    "|---|---|---|---|---|---|",
+  );
+  for (const row of rows) lines.push("| " + row.map(cell).join(" | ") + " |");
+}
 for (const [section, rows] of counts) {
   const functions = section.endsWith("函数");
   const label = functions

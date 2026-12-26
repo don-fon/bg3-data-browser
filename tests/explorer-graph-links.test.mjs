@@ -77,7 +77,6 @@ test("engine weapon sources and limits classify independently of graph membershi
     "attack",
   );
   for (const part of [
-    "DealDamage(0)",
     "DealDamage(1,Fire,,,0,,false,true)",
     "DealDamage(1,Fire,,,0,,true,unknown)",
     "DealDamage(1,Fire),DealDamage(2,Fire)",
@@ -104,7 +103,7 @@ for (const honour of [false, true])
       const origins = damageContext(stats, honour);
       const seen = new Set();
       let total = 0,
-        pending = 0;
+        excluded = 0, pending = 0;
       const result = (id, f, i = 0) => {
         const entry = stats.get(id, { honour });
         return classifyDamage(f, entry.raw(f).split(";")[i], entry, origins);
@@ -120,6 +119,7 @@ for (const honour of [false, true])
             total++;
             const c = classifyDamage(field, part, entry, origins);
             assert.ok(c);
+            if (c.excluded) { excluded++; assert.equal(c.formula,null); continue; }
             if (c.reason) {
               pending++;
               assert.equal(c.formula, null);
@@ -131,7 +131,8 @@ for (const honour of [false, true])
         }
       }
       assert.equal(total, honour ? 4876 : 4783);
-      assert.equal(pending, 12);
+      assert.equal(excluded, 4);
+      assert.equal(pending, 0);
       assert.ok(seen.has("status"));
       assert.equal(
         result("MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE", "OnApplyFunctors")

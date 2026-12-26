@@ -2,6 +2,7 @@
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
+import { scopedParts } from "../../packages/damage/functor.js";
 import { damageCondition } from "../../packages/damage/conditions.js";
 import { graph } from "../shared/display";
 const props = defineProps<{
@@ -86,13 +87,15 @@ function formatLink(
 const visibleLinks = computed(() => {
   const shown = new Map<string, Map<string, string>>();
   for (const block of visibleBlocks.value)
-    for (const field of block.fields)
+    for (const field of block.fields) {
+      const scoped = scopedParts(field.parts.map(p => p.text).join(";"));
       field.parts.forEach((part, i) => {
         for (const key of part.keys) {
           if (!shown.has(key)) shown.set(key, new Map());
-          shown.get(key)!.set(field.name + "#" + i, part.text);
+          shown.get(key)!.set(field.name + "#" + i, scoped[i]);
         }
       });
+    }
   const links = props.entry.graph.flatMap(link => formatLink(link, shown.get(link[0])));
   // Never forward another page's inherited links.
   for (const id of props.entry.citedBy) {

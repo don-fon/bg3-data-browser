@@ -1,3 +1,4 @@
+import { closingParen, damageSyntax } from "./functor.js";
 import { foldEnums, enumText } from "./condition-enums.js";
 
 // Read expressions as data. Unsupported syntax must never produce a partial predicate.
@@ -299,21 +300,6 @@ export function translateCondition(root, fallback = () => {}) {
   return render(foldEnums(root));
 }
 
-function closingParen(part, start) {
-  let depth = 1,
-    quote = "";
-  for (let i = start; i < part.length; i++) {
-    const c = part[i];
-    if (quote) {
-      if (c === "\\") i++;
-      else if (quote === c) quote = "";
-    } else if (c === "'" || c === '"') quote = c;
-    else if (c === "(") depth++;
-    else if (c === ")" && --depth === 0) return i;
-  }
-  return -1;
-}
-
 // Inventory ambiguous clauses without assigning all their guards to the damage.
 export function embeddedGuards(part) {
   const guards = [];
@@ -331,6 +317,7 @@ export function embeddedGuards(part) {
 // Scan balanced delimiters before parsing. A second guard or an unfamiliar
 // wrapper must not silently drop a predicate.
 export function damageCondition(part) {
+  part = damageSyntax(part);
   const invalid = { raw: part, text: part, root: null, scope: "" };
   const prefix = part.match(
     /^\s*((?:Cast\d+\[\s*)?(?:(?:TARGET|AOE|GROUND|AI_IGNORE):\s*)*)IF\s*\(/,

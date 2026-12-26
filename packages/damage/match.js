@@ -1,3 +1,4 @@
+import { damageSyntax } from "./functor.js";
 import { isDamageClause, functorFields } from "../references/index.js";
 
 export function isStrictOrProportionalWeaponDamage(amount) {
@@ -81,6 +82,7 @@ const status = () => route("status", "status");
 // destination is available here. Unresolved cases are still audited.
 export function classifyDamage(field, part, entry, origins) {
   if (!isDamageClause(field, part)) return null;
+  part = damageSyntax(part);
   const calls = [
     ...part.matchAll(
       /\b(DealDamage|WeaponDamage|CharacterWeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DamageBonus|DamageTakenBonus)\s*\(/g,
@@ -97,7 +99,7 @@ export function classifyDamage(field, part, entry, origins) {
   const target = /^(SELF|SWAP|OBSERVER_SOURCE)$/.test(args[0])
     ? args.shift()
     : "";
-  if (args[0] === "0") return pending("零值调用，未确认是否产生伤害事件");
+  if (args[0] === "0") return { formula: null, node: null, excluded: "固定零伤害，暂不研究触发行为" };
   if (
     !args[0] ||
     (/\)\s*,\s*\w+\)\]?\s*$/.test(part.slice(hit.index)) &&

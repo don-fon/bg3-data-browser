@@ -2,43 +2,27 @@
 
 在项目目录运行 npm run build 后执行 node evidence-roll/audit-conditions.mjs 重建。
 
-按规则、Stats ID、有效字段和分号位置去重。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。
+按规则、Stats ID、有效字段和分号位置去重。[非常规语法模拟证据](../evidence-roll/functor-syntax/README.md)。固定零伤害单列，不计入分区、条件或待核实统计。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。
 
-- honour 共 2284 个定义、4876 条伤害分句，其中 1255 条带 IF，249 条含未译部分，6 条整句保留。已关联 432 条。待核实 12 条。
-- standard 共 2229 个定义、4783 条伤害分句，其中 1222 条带 IF，241 条含未译部分，6 条整句保留。已关联 432 条。待核实 12 条。
+- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，249 条含未译部分，0 条整句保留。已关联 432 条。待核实 0 条。另排除固定零伤害 4 条。
+- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，241 条含未译部分，0 条整句保留。已关联 432 条。待核实 0 条。另排除固定零伤害 4 条。
 
-## 待核实的伤害分句
+## 暂时排除的固定零伤害
 
 未计入任何伤害段。保留有效定义与继承字段的原始位置。
 
 | 规则 | Stats ID | 分句 | 原因 | 原始位置 | 代码 |
 |---|---|---|---|---|---|
-| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `零值调用，未确认是否产生伤害事件` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
-| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `零值调用，未确认是否产生伤害事件` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
-| `honour` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `零值调用，未确认是否产生伤害事件` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
-| `honour` | `Target_Bite_Wolf_Dire` | `SpellSuccess#1` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Bite_Wolf_Dire L8654` | `IF(HasPassive('PrimalStrike',context.Source))::DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)` |
-| `honour` | `Target_DirtyTrick_Vicious` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `honour` | `Target_EPI_DivineViciousMockery` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `honour` | `Target_HAG_ViciousMockery` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `honour` | `Target_LOW_ViciousMockery_Trap` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `honour` | `Target_Multiattack_Elemental_Earth` | `SpellSuccess#2` | `调用分隔符或参数异常` | `Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth L9555` | `Cast2[IF(not HasStatus('PRONE',context.Target)):DealDamage(2d4+UnarmedMeleeAbilityModifier),Bludgeoning)` |
-| `honour` | `Target_Multiattack_Elemental_Earth` | `SpellSuccess#3` | `调用分隔符或参数异常` | `Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth L9555` | `IF(HasStatus('PRONE',context.Target)):DealDamage(4d4+UnarmedMeleeAbilityModifier),Bludgeoning)]` |
-| `honour` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `零值调用，未确认是否产生伤害事件` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
-| `honour` | `Target_ViciousMockery` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `零值调用，未确认是否产生伤害事件` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
-| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `零值调用，未确认是否产生伤害事件` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
-| `standard` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `零值调用，未确认是否产生伤害事件` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
-| `standard` | `Target_Bite_Wolf_Dire` | `SpellSuccess#1` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Bite_Wolf_Dire L8654` | `IF(HasPassive('PrimalStrike',context.Source))::DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)` |
-| `standard` | `Target_DirtyTrick_Vicious` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `standard` | `Target_EPI_DivineViciousMockery` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `standard` | `Target_HAG_ViciousMockery` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `standard` | `Target_LOW_ViciousMockery_Trap` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
-| `standard` | `Target_Multiattack_Elemental_Earth` | `SpellSuccess#2` | `调用分隔符或参数异常` | `Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth L9555` | `Cast2[IF(not HasStatus('PRONE',context.Target)):DealDamage(2d4+UnarmedMeleeAbilityModifier),Bludgeoning)` |
-| `standard` | `Target_Multiattack_Elemental_Earth` | `SpellSuccess#3` | `调用分隔符或参数异常` | `Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth L9555` | `IF(HasStatus('PRONE',context.Target)):DealDamage(4d4+UnarmedMeleeAbilityModifier),Bludgeoning)]` |
-| `standard` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `零值调用，未确认是否产生伤害事件` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
-| `standard` | `Target_ViciousMockery` | `SpellFail#0` | `调用分隔符或参数异常` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery L6172` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` |
+| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
+| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
+| `honour` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，暂不研究触发行为` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
+| `honour` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
+| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
+| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
+| `standard` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，暂不研究触发行为` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
+| `standard` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
 
-## 分区匹配式（18）
+## 分区匹配式（17）
 
 | 名称或调用 | 荣誉 | 非荣誉 |
 |---|---:|---:|
@@ -54,12 +38,11 @@
 | `DealDamage(SWAP)` | 25 | 25 |
 | `DealDamage(ThrownWeapon)` | 36 | 36 |
 | `DealDamage(UnarmedDamage)` | 50 | 50 |
-| `DealDamage(n)` | 2260 | 2371 |
+| `DealDamage(n)` | 2268 | 2379 |
 | `EntityThrowDamage()` | 19 | 19 |
 | `OnDamage` | 26 | 42 |
 | `WeaponDamage()` | 107 | 96 |
 | `status` | 346 | 330 |
-| `待核实` | 12 | 12 |
 
 ## 分句所在字段（15）
 
@@ -121,7 +104,7 @@
 | `HasObscuredState/1` | 5 | 5 |
 | `HasObscuredState/2` | 1 | 1 |
 | `HasPassive/1` | 2 | 2 |
-| `HasPassive/2` | 78 | 78 |
+| `HasPassive/2` | 73 | 73 |
 | `HasSpellFlag/1` | 1 | 0 |
 | `HasStatus/1` | 187 | 186 |
 | `HasStatus/2` | 432 | 427 |
@@ -192,7 +175,7 @@
 | `AoEConditions` | 21 | 20 |
 | `BoostConditions` | 18 | 18 |
 | `Conditions` | 115 | 129 |
-| `CycleConditions` | 1314 | 1294 |
+| `CycleConditions` | 1312 | 1292 |
 | `EnableCondition` | 43 | 43 |
 | `ExtraProjectileTargetConditions` | 98 | 97 |
 | `ForkingConditions` | 2 | 2 |
@@ -203,12 +186,12 @@
 | `OriginTargetConditions` | 1 | 1 |
 | `RemoveConditions` | 72 | 66 |
 | `RequirementConditions` | 176 | 176 |
-| `SpellRoll` | 1550 | 1523 |
-| `TargetConditions` | 1570 | 1534 |
+| `SpellRoll` | 1549 | 1522 |
+| `TargetConditions` | 1568 | 1532 |
 | `ThrowableSpellRoll` | 34 | 34 |
 | `ThrowableTargetConditions` | 33 | 33 |
 
-## 独立字段内函数（145 个函数，172 种签名）
+## 独立字段内函数（145 个函数，171 种签名）
 
 | 函数 / 参数个数 | 荣誉 | 非荣誉 |
 |---|---:|---:|
@@ -219,7 +202,7 @@
 | `AdvantageOnRestrained/0` | 12 | 12 |
 | `Ally/0` | 209 | 207 |
 | `AnyEntityIsItem/0` | 46 | 46 |
-| `Attack/1` | 1196 | 1187 |
+| `Attack/1` | 1195 | 1186 |
 | `Attack/2` | 6 | 6 |
 | `AttackedWithPassiveSourceWeapon/0` | 6 | 17 |
 | `CalculateSpellDC/2` | 60 | 58 |
@@ -230,18 +213,18 @@
 | `CanStand/1` | 3 | 3 |
 | `CanThrowWeight/0` | 13 | 13 |
 | `CanUseWeaponActions/0` | 70 | 70 |
-| `Character/0` | 1134 | 1111 |
+| `Character/0` | 1133 | 1110 |
 | `ChargedLightningAuraRequirement/0` | 1 | 1 |
 | `Combat/0` | 4 | 4 |
 | `Combat/1` | 1 | 1 |
-| `Dead/0` | 2467 | 2425 |
+| `Dead/0` | 2464 | 2422 |
 | `Dead/1` | 3 | 3 |
 | `DisadvantageOnFrightened/0` | 14 | 13 |
 | `DisadvantageOnRestrained/0` | 12 | 12 |
 | `DistanceToTargetGreaterOrEqual/1` | 1 | 1 |
 | `DistanceToTargetGreaterThan/1` | 4 | 4 |
 | `DistanceToTargetLessThan/1` | 1 | 1 |
-| `Enemy/0` | 1535 | 1509 |
+| `Enemy/0` | 1533 | 1507 |
 | `Enemy/2` | 1 | 1 |
 | `FreshCorpse/0` | 2 | 2 |
 | `GetActiveWeapon/0` | 1 | 1 |
@@ -266,7 +249,6 @@
 | `HasEnemyWithinRange/6` | 4 | 4 |
 | `HasHPLessThan/1` | 1 | 1 |
 | `HasHPMoreThan/1` | 1 | 1 |
-| `HasHPPercentageEqualOrLessThan/1` | 1 | 1 |
 | `HasHPPercentageEqualOrLessThan/2` | 5 | 5 |
 | `HasHPPercentageLessThan/1` | 1 | 1 |
 | `HasHPPercentageWithoutTemporaryHPEqualOrLessThan/2` | 2 | 4 |
@@ -284,7 +266,7 @@
 | `HasPassive/2` | 119 | 119 |
 | `HasSavingThrowWithAbility/1` | 3 | 3 |
 | `HasSpellFlag/1` | 1 | 2 |
-| `HasStatus/1` | 289 | 290 |
+| `HasStatus/1` | 288 | 289 |
 | `HasStatus/2` | 49 | 49 |
 | `HasStatus/3` | 5 | 5 |
 | `HasStringInSpellRoll/1` | 3 | 3 |
@@ -355,7 +337,7 @@
 | `SavingThrow/2` | 572 | 550 |
 | `SavingThrow/3` | 19 | 19 |
 | `SavingThrow/4` | 45 | 44 |
-| `Self/0` | 1206 | 1175 |
+| `Self/0` | 1205 | 1174 |
 | `Self/2` | 47 | 47 |
 | `ShoveCheck/0` | 1 | 1 |
 | `SizeEqualOrGreater/1` | 1 | 1 |
@@ -372,7 +354,7 @@
 | `StatusId/1` | 2 | 2 |
 | `Summon/0` | 3 | 3 |
 | `Surface/1` | 6 | 6 |
-| `Tagged/1` | 301 | 302 |
+| `Tagged/1` | 299 | 300 |
 | `Tagged/2` | 15 | 17 |
 | `TargetSizeEqualOrSmaller/1` | 3 | 4 |
 | `TelekinesisCheck/0` | 18 | 18 |
@@ -402,7 +384,7 @@
 | `AttackType.RangedOffHandWeaponAttack` | 81 | 80 |
 | `AttackType.RangedSpellAttack` | 167 | 164 |
 | `AttackType.RangedUnarmedAttack` | 51 | 51 |
-| `AttackType.RangedWeaponAttack` | 147 | 146 |
+| `AttackType.RangedWeaponAttack` | 146 | 145 |
 | `ConditionRollType.ConditionSavingThrow` | 3 | 3 |
 | `DamageFlags.AttackAdvantage` | 2 | 2 |
 | `DamageFlags.AttackDisadvantage` | 4 | 4 |
@@ -464,7 +446,7 @@
 | `context.AttackWeapon.IsValid` | 6 | 6 |
 | `context.HitDescription.ThrownObject` | 506 | 506 |
 | `context.PreferredCastingAbility` | 1 | 1 |
-| `context.Source` | 219 | 216 |
+| `context.Source` | 214 | 211 |
 | `context.Target` | 125 | 117 |
 | `context.Target.IsValid` | 12 | 12 |
 | `false` | 133 | 133 |
@@ -529,14 +511,7 @@
 | `context.HasContextFlag(StatsFunctorContext.OnDamaged)` | 1 | 1 |
 | `context.Target.IsValid` | 12 | 12 |
 
-## 整句保留原文（2）
-
-| 名称或调用 | 荣誉 | 非荣誉 |
-|---|---:|---:|
-| `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` | 5 | 5 |
-| `IF(HasPassive('PrimalStrike',context.Source))::DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)` | 1 | 1 |
-
-## 分句条件对照（266）
+## 分句条件对照（264）
 
 每种写法给出一个可复查的位置，# 后为从 0 开始的分句序号。
 
@@ -638,8 +613,6 @@
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and HasStatus('HUNTERS_MARK',context.Target,context.Source)` | `投掷物具有投掷属性 且 目标具有来自 context.Source 的状态 HUNTERS_MARK` | `honour / Throw_FrenziedThrow / SpellSuccess#7` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject) and not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `投掷物具有投掷属性 且 非（（具有优势 或 HasAllyWithinRange('SG_Incapacitated',1.5)） 且 非（具有劣势））` | `honour / Throw_LOW_NineFingers_SneakyDagger / SpellSuccess#1` |
 | `HasWeaponProperty(WeaponProperties.Thrown,context.HitDescription.ThrownObject)` | `投掷物具有投掷属性` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellSuccess#2` |
-| `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` | `IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)` | `honour / Target_DirtyTrick_Vicious / SpellFail#0` |
-| `IF(HasPassive('PrimalStrike',context.Source))::DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)` | `IF(HasPassive('PrimalStrike',context.Source))::DealDamage(2d6+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier,Piercing,Magical)` | `honour / Target_Bite_Wolf_Dire / SpellSuccess#1` |
 | `IsAttack()` | `是攻击` | `honour / TAD_PSIONIC_OVERLOAD / Boosts#0` |
 | `IsAttackType(AttackType.MeleeOffHandWeaponAttack)` | `攻击类型为近战副手武器攻击` | `honour / ColossusSlayer / StatsFunctors#2` |
 | `IsAttackType(AttackType.MeleeWeaponAttack)` | `攻击类型为近战主手武器攻击` | `honour / Brute_Bugbear / StatsFunctors#0` |
