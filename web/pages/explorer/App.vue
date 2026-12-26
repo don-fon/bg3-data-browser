@@ -192,7 +192,12 @@ const citations = computed(() => {
   const row = active.value;
   if (!row) return [];
   return (["cites", "citedBy"] as const).flatMap(direction => {
-    const entries = lookup(row[direction]).map(page => ({ page }));
+    // Deduplicate navigation only. Damage evidence still needs the full citation index.
+    const shown = direction === "cites"
+      ? related.value.filter(page => page.t === "状态")
+      : row.t === "状态" ? parents.value.map(({ page }) => page) : [];
+    const ids = new Set(shown.map(page => page.id));
+    const entries = lookup(row[direction]).filter(page => !ids.has(page.id)).map(page => ({ page }));
     const label = direction === "cites" ? "引用" : "被引用";
     return entries.length ? [{ label, entries, direction } as const] : [];
   });

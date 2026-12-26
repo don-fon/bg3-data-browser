@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, nextTick, ref, useId, watch } from "vue";
 import { normalize, type Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 
@@ -11,6 +11,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ select: [entry: Entry] }>();
 const open = defineModel<boolean>("open", { default: false });
+const panelId = useId();
 const query = ref("");
 const filtering = ref(false);
 const searchInput = ref<HTMLInputElement>();
@@ -34,6 +35,22 @@ const visible = computed(() => {
     : props.entries;
 });
 const preview = ref("");
+const previewId = useId();
+const panel = ref<HTMLElement>();
+watch(query, () => { preview.value = ""; });
+function closePreview() {
+  panel.value?.querySelector<HTMLButtonElement>('.peek[aria-expanded="true"]')?.focus({ preventScroll: true });
+  preview.value = "";
+}
+async function togglePreview(id: string) {
+  preview.value = preview.value === id ? "" : id;
+  await nextTick();
+  const active = panel.value?.querySelector<HTMLElement>(".citation-preview");
+  if (!active) return;
+  const trigger = panel.value?.querySelector<HTMLElement>(".previewing");
+  active.scrollIntoView({ block: "nearest" });
+  trigger?.scrollIntoView({ block: "nearest" });
+}
 const selected = computed(() => visible.value.find(({ page }) => page.id === preview.value)?.page);
 const forward = computed(() => props.label === "引用" || props.label === "派生");
 const caller = computed(() => forward.value ? props.current : selected.value);
@@ -46,9 +63,18 @@ function canPreview(page: Entry) {
 const snippets = computed(() => {
   const id = target.value;
   if (!id || !caller.value) return [];
-  return caller.value.statements.filter(row => row.targets.includes(id) && (citation.value || row.ref.startsWith("StatusList#"))).map(row => ({
+  return caller.value.statements.filter(row => row.targets.includes(id) && (citation.value !== row.ref.startsWith("StatusList#"))).map(row => ({
     ...row, tokens: row.text.split(/([\w-]+)/),
   }));
+});
+const fields = computed(() => {
+  const groups = new Map<string, typeof snippets.value>();
+  for (const row of snippets.value) {
+    const field = row.ref.split("#")[0];
+    if (!groups.has(field)) groups.set(field, []);
+    groups.get(field)!.push(row);
+  }
+  return groups;
 });
 const name = (x: Entry) => props.label === "来源" && x.origin && !x.v ? x.origin[0] + " · " + x.id : x.n;
 const duplicates = computed(() => {
@@ -60,6 +86,11 @@ const duplicates = computed(() => {
   }
   return repeated;
 });
+const namedByCode = (x: Entry) => name(x) === (x.code || x.id) || name(x).endsWith(" · " + (x.code || x.id));
+const showCode = (x: Entry) => !namedByCode(x) &&
+  (collapsible.value || (props.label !== "派生" && duplicates.value.has(name(x))));
+const compactPreview = computed(() => !forward.value && selected.value &&
+  (namedByCode(selected.value) || showCode(selected.value)));
 </script>
 <template>
   <div class="relation-row" :aria-label="citation ? label : undefined" :class="label === '来源' ? 'sources' : citation ? 'citation' : 'derived'">
@@ -83,17 +114,18 @@ const duplicates = computed(() => {
       <button
         v-if="collapsible"
         class="source-toggle"
+        :aria-controls="panelId"
         :aria-expanded="open"
         @click="open = !open; filtering = false; query = ''; preview = ''"
       >
-        <template v-if="!open">
-          <EntityIcon :item="entries[0].page" />
-          <span>{{ name(entries[0].page) }}</span>
-        </template>
-        <small>{{ open ? "收起" : "等 " + entries.length + " 个" }}</small>
+        <EntityIcon :item="entries[0].page" />
+        <span>{{ name(entries[0].page) }}</span>
+        <small>等 {{ entries.length }} 个</small>
       </button>
+      <div ref="panel" :id="panelId" @keydown.esc="closePreview" :class="collapsible ? 'relation-list' : 'plain'" :hidden="collapsible && !open">
       <template v-if="!collapsible || open">
-        <button v-if="filterable" ref="filterButton" class="filter-toggle"
+        <div v-if="filterable" class="filter-bar">
+        <button ref="filterButton" class="filter-toggle"
           :aria-label="(filtering ? '关闭筛选' : '展开筛选') + label"
           :aria-expanded="filtering" @click="setFilter(!filtering)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -101,34 +133,52 @@ const duplicates = computed(() => {
             <path d="M3 4h18v2l-7 8v5l-4 2v-7L3 6z"/>
           </svg>
         </button>
-        <div v-if="filterable && filtering" class="source-filter">
+        <div v-if="filtering" class="source-filter">
           <input ref="searchInput" @keydown.esc.stop="setFilter(false)" type="text" :aria-label="'筛选' + label" :placeholder="'筛选' + label" v-model="query" />
           <small>{{ visible.length }} / {{ entries.length }}</small>
         </div>
-        <div v-for="{ page: x, summoned } of visible" :key="x.id" :class="canPreview(x) ? 'citation-pair' : 'plain'">
+        </div>
+        <template v-for="{ page: x, summoned } of visible" :key="x.id">
+        <div :class="[canPreview(x) ? 'citation-pair' : 'plain', { previewing: preview === x.id }]">
           <button
             :title="x.code || x.id"
             @click="emit('select', x)"
           >
             <EntityIcon :item="x" />
-            <span>{{ name(x) }}<em v-if="label !== '派生' && duplicates.has(name(x))">{{ x.code || x.id }}</em></span>
+            <span>{{ name(x) }}<em v-if="showCode(x)">{{ x.code || x.id }}</em></span>
             <small v-if="summoned">施加给召唤物</small>
             <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
           </button>
           <button v-if="canPreview(x)" class="peek" title="速览引用语句"
             :aria-label="'速览 ' + (x.code || x.id)" :aria-expanded="preview === x.id"
-            @click="preview = preview === x.id ? '' : x.id">
+            :aria-controls="preview === x.id ? previewId : undefined"
+            @click="togglePreview(x.id)">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
             </svg>
           </button>
         </div>
-        <div v-if="target && caller && snippets.length" class="origin-evidence citation-preview">
-          <strong>{{ caller.code || caller.id }}</strong>
-          <code v-for="row in snippets" :key="row.ref"><b>{{ row.ref.split('#')[0] }}</b> <template v-for="(token, i) in row.tokens" :key="i"><strong v-if="token === target">{{ token }}</strong><template v-else>{{ token }}</template></template></code>
-        </div>
+        <section v-if="preview === x.id && caller && snippets.length" :id="previewId"
+          class="citation-preview" :class="{ compact: compactPreview }" aria-label="引用语句速览">
+          <header>
+            <span v-if="!compactPreview">{{ caller.code || caller.id }}</span>
+            <button aria-label="关闭速览" @click="closePreview">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="m4 4 8 8m0-8-8 8"/>
+              </svg>
+            </button>
+          </header>
+          <div v-for="[field, rows] in fields" :key="field" class="preview-field">
+            <b>{{ field }}</b>
+            <div>
+              <code v-for="row in rows" :key="row.ref"><template v-for="(token, i) in row.tokens" :key="i"><strong v-if="token === target">{{ token }}</strong><template v-else>{{ token }}</template></template></code>
+            </div>
+          </div>
+        </section>
+        </template>
         <small v-if="filterable && !visible.length">没有匹配的{{ label }}</small>
       </template>
+      </div>
       <div v-if="origin && evidenceOpen" class="origin-evidence">
         <div>{{ origin[1] }}</div>
         <code>{{ origin[2] }}</code>
@@ -138,6 +188,45 @@ const duplicates = computed(() => {
 </template>
 <style scoped>
 .plain { display: contents; }
+.tabs .source-toggle {
+  width: 100%;
+  padding-inline: 9px 12px;
+  gap: 8px;
+}
+.source-toggle span:not(.icon) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tabs .source-toggle::after { margin-left: auto; }
+.tabs .source-toggle[aria-expanded="true"] {
+  color: #244e98;
+  background: #edf3ff;
+}
+.relation-list:not([hidden]) {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  /* Fill the other half of a row before the full-width preview. */
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 6px;
+  align-items: stretch;
+}
+.relation-list .citation-pair button:first-child { flex: 1; }
+.relation-list button:not(.peek, .filter-toggle) > span:not(.icon) {
+  min-width: 0;
+  flex: 1;
+}
+.relation-list em {
+  color: #607798;
+  overflow-wrap: anywhere;
+}
+.relation-list .citation-preview, .relation-list > small { grid-column: 1 / -1; }
+.filter-bar { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
+.filter-bar .source-filter { min-width: 0; }
+.filter-bar .source-filter small { white-space: nowrap; }
+.relation-list em { text-wrap: balance; }
 .citation-pair { display: flex; max-width: 100%; min-width: 0; }
 .citation-pair button:first-child { border-radius: 7px 0 0 7px; }
 .citation-pair .peek {
@@ -146,10 +235,59 @@ const duplicates = computed(() => {
   border-left-color: #dce4ef;
   color: #526987;
 }
-.peek[aria-expanded="true"] { background: #e3edff; color: #2353ae; }
-.citation-preview code strong { font-weight: 700; color: #163d86; }
-.citation-preview code { line-height: 1.7; }
-.citation-preview b { color: #315fa3; margin-right: 6px; }
+.tabs .previewing > button { background: #eaf1ff; color: #214c9e; border-color: #b6ccf5; }
+.tabs .previewing .peek { background: #315fb7; color: white; border-color: #315fb7; }
+.citation-preview {
+  flex: 0 0 100%;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #cdddf6;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: #fcfdff;
+  scroll-margin-block: 10px;
+}
+.citation-preview header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 6px 3px 12px;
+  color: #244a8c;
+  background: #eef4ff;
+  font: 600 13px/1.5 Consolas, monospace;
+}
+.citation-preview header button {
+  flex: none;
+  background: transparent;
+  min-height: 28px;
+  padding: 5px;
+}
+.citation-preview header button:hover { background: #dce8fd; }
+.preview-field {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid #dfe8f6;
+  font: 12px/1.7 Consolas, monospace;
+}
+.citation-preview.compact { position: relative; }
+.compact header { position: absolute; top: 4px; right: 5px; background: transparent; padding: 0; }
+.compact header + .preview-field { border-top: 0; padding-right: 40px; }
+.preview-field b { color: #506a93; }
+.preview-field code {
+  display: block;
+  font: inherit;
+  white-space: pre-wrap;
+  color: #243451;
+}
+.preview-field code + code { border-top: 1px solid #dfe8f6; margin-top: 8px; padding-top: 8px; }
+.preview-field strong { font-weight: 700; color: #154ca9; background: #e4edff; }
+@media (max-width: 900px) {
+  .compact header + .preview-field { padding-right: 10px; }
+  .compact header + .preview-field b { padding-right: 32px; }
+  .preview-field { grid-template-columns: minmax(0,1fr); gap: 3px; padding: 8px 10px; }
+}
 .origin-evidence {
   flex: 0 0 100%;
   min-width: 0;
