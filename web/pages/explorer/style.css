@@ -555,13 +555,13 @@ p {
   border-radius: 6px;
 }
 .actions .damage-condition {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
   color: #526987;
   font-size: 12px;
 }
-.damage-condition + .damage-value {
-  font-weight: 600;
-}
 .actions .damage-value {
+  font-weight: 600;
   color: #324966;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;

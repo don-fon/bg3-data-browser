@@ -1,0 +1,65 @@
+Shared.pak Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn d57caf2681482156fa20452bff493cbe5d4609ff5ea9c7eeb81f803ea08642b7
+  77 function FightingStyle_Dueling(entity)
+  78 	-- Default to Target, like cpp functions
+  79     entity = entity or context.Target
+  80     local hasNonVersatileWeapon = WieldingWeapon('Melee', false, false, entity) & ~WieldingWeapon('Versatile', false, false, entity) & ~WieldingWeapon('Twohanded', false, false, entity) & ~WieldingWeapon('Melee', true, false, entity) & ~WieldingWeapon('Ammunition', true, false, entity)
+  81     local hasVersatileWeapon = WieldingWeapon('Versatile', false, false, entity) & WieldingWeapon('Melee', false, false, entity) & HasShieldEquipped(entity)
+  82     return hasNonVersatileWeapon | hasVersatileWeapon
+  83 end
+  97 function GreatWeaponMaster(entity)
+  98     local entity = entity or context.Source
+  99     local weapon = context.AttackWeapon
+ 100
+ 101     local isHeavy = HasWeaponProperty(WeaponProperties.Heavy, weapon)
+ 102     local isTwoHanded = HasWeaponProperty(WeaponProperties.Twohanded, weapon)
+ 103     local isMelee = HasWeaponProperty(WeaponProperties.Melee, weapon)
+ 104     local isVersatile = HasWeaponProperty(WeaponProperties.Versatile, weapon)
+ 105     local isOffhandMelee = WieldingWeapon('Melee', true, false, entity)
+ 106     local isOffhandAmmunition = WieldingWeapon('Ammunition', true, false, entity)
+ 107     local hasShield = HasShieldEquipped(entity)
+ 108
+ 109     return IsProficientWith(entity, weapon) & ((isTwoHanded & isMelee) | (isVersatile & ~isOffhandMelee & ~isOffhandAmmunition & ~hasShield))
+ 110 end
+ 111
+ 112 function Sharpshooter(entity)
+ 113     entity = entity or context.Source
+ 114     return WieldingWeapon('Ammunition', false, false, entity) & IsRangedWeaponAttack() & IsProficientWith(entity, GetAttackWeapon(entity))
+ 115 end
+ 233 function IsRangedWeaponAttack()
+ 234     result = context.HitDescription.AttackType == AttackType.RangedWeaponAttack
+ 235     or context.HitDescription.AttackType == AttackType.RangedOffHandWeaponAttack
+ 236     return ConditionResult(result)
+ 966 function HasEnemyWithinRange(exclusionStatus, distance, tag, NumberOfEnemy, target, source)
+ 967     distance = distance or 1.5
+ 968     NumberOfEnemy = NumberOfEnemy or 1
+ 969     target = target or context.Target
+ 970     source = source or context.Source
+ 971
+ 972     local errorTrue = {ConditionError("HasAllyWithinRange", {ConditionErrorData.MakeFromNumber(distance, EErrorDataType.Distance)})}
+ 973     local errorFalse = {ConditionError("HasNotAllyWithinRange", {ConditionErrorData.MakeFromNumber(distance, EErrorDataType.Distance)})}
+ 974
+ 975     local enemies = GetEnemiesWithinRange(distance, target, source)
+ 976     if enemies ~= nil then
+ 977         -- Only do the check when we are surounded by more than or equal the NumberOfEnemy
+ 978         if #enemies.Enemies >= NumberOfEnemy then
+ 979             for _, entity in ipairs(enemies.Enemies) do
+ 980                 -- ensure entity does not have the excluded status
+ 981                 local noExcludedStatus = ConditionResult(exclusionStatus == nil)
+ 982                 if exclusionStatus then
+ 983                     noExcludedStatus = ~HasStatus(exclusionStatus, entity)
+ 984                 end
+ 985
+ 986                 -- filter by tag if provided
+ 987                 local hasTag = ConditionResult(tag == nil)
+ 988                 if tag then
+ 989                     hasTag = Tagged(tag, entity)
+ 990                 end
+ 991
+ 992                 if noExcludedStatus.Result and hasTag.Result then
+ 993                     return ConditionResult(true, errorFalse, errorTrue)
+ 994                 end
+ 995             end
+ 996         end
+ 997     end
+ 998     return ConditionResult(false, errorFalse, errorTrue)
+ 999 end
