@@ -88,7 +88,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.ok(await evidence.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       await origin.click();
       await evidence.waitFor({ state: "hidden" });
-      const links = page.locator(".description .actions a");
+      const allLinks = page.locator(".description .actions a");
+      const links = page.locator('.description .actions a:not([href*="key=node%3A"])');
       const currentCard = page.locator(".content > .code-card");
       for (const id of [
         "UND_SwordInStone",
@@ -105,7 +106,7 @@ test("each definition exposes only its own variants and direct grants", async ()
           ["Projectile_Fireball", "ACID_ARROW"].includes(id),
           id,
         );
-        assert.equal((await links.count()) > 0, id === "ACID_ARROW", id);
+        assert.equal((await allLinks.count()) > 0, ["Projectile_Fireball", "ACID_ARROW"].includes(id), id);
         if (id === "ACID_ARROW")
           assert.equal(
             new URL(
@@ -117,15 +118,23 @@ test("each definition exposes only its own variants and direct grants", async ()
       }
       await currentCard.locator(".using-row [aria-expanded]").click();
       await currentCard.locator(".inherited .hit").first().waitFor();
-      assert.equal(await links.count(), 0);
+      assert.ok(await allLinks.count());
       await currentCard.locator(".using-row [aria-expanded]").click();
       assert.equal(await links.count(), 0);
       await open("Target_Dip");
       await selected("Target_Dip");
       await currentCard.waitFor();
       assert.match(await currentCard.innerText(), /GROUND:DealDamage/);
-      assert.equal(await currentCard.locator(".hit").count(), 0);
-      assert.equal(await links.count(), 0);
+      assert.ok(await currentCard.locator(".hit").count());
+      assert.match(await allLinks.first().innerText(), /一等伤害段/);
+      await open("Target_HeatMetal");
+      await selected("Target_HeatMetal");
+      const heat = allLinks.filter({hasText:"Character()"}).first();
+      await heat.waitFor();
+      const target = await browser.newPage();
+      await target.goto(new URL(await heat.getAttribute("href"), page.url()).href);
+      await target.locator('article[data-node="full"].pinned').waitFor({timeout:5000});
+      await target.close();
       for (const [id, expected] of [
         ["Projectile_ArrowOfDragonSlaying", "远程主手武器伤害 随武器 · 远程主手武器伤害 随武器"],
         ["Target_FlurryOfBlows", "徒手伤害 钝击 · 徒手伤害 钝击"],
@@ -227,10 +236,10 @@ test("each definition exposes only its own variants and direct grants", async ()
         await page.locator('.description a[title="矮人投手·投掷"] .damage-value').allTextContents(),
         ["1d8 钝击", "2d8 钝击"],
       );
-      assert.doesNotMatch(
-        (await currentCard.locator(".hit").allTextContents()).join(";"),
-        /GROUND:|MAG_PROJECTILE_SHOES_TECHNICAL/,
-      );
+      const hits = (await currentCard.locator(".hit").allTextContents()).join(";");
+      assert.match(hits, /GROUND:/);
+      assert.match(hits, /MAG_PROJECTILE_SHOES_TECHNICAL/);
+      assert.ok(await allLinks.count() > await links.count());
       await cites.locator('[title="' + marker + '"]').click();
       await selected(marker);
       await citedBy.locator('[title="' + weaponCode + '"]').click();
@@ -769,7 +778,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await projectile.click();
       await selected("Projectile_VacuumBulb");
       await currentCard.locator(".hit").filter({hasText:"DealDamage(1,Force)"}).waitFor();
-      assert.equal(await links.count(), 0);
+      assert.ok(await allLinks.count());
       await page.locator('.sources button[title="GRN_StrangeLoot_B"]').waitFor();
       await open("template:0e54d347-dffa-4d13-92c0-74c82decefba");
       await selected("CONS_Hag_Heart_Of_Stone");

@@ -569,7 +569,16 @@ async function render(honour) {
   const focusKey=query.get('key')
   const matches = focusKey ? [...document.querySelectorAll('a[data-keys]')].filter(a=>JSON.parse(a.dataset.keys).includes(focusKey)) : [];
   const link = matches.find(a=>nodeNames[a.closest("article")?.dataset.node] === query.get("destination")) ?? matches[0];
-  if(link){
+  if (focusKey?.startsWith("node:")) {
+    const id = focusKey.split(":")[1];
+    const target = id === "status" ? document.querySelector("#other-riders") : cards.get(id)?.box;
+    if (target) {
+      if (id !== "status") pin(id);
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"nearest",inline:"nearest"});
+    }
+  } else if(link){
     const node=link.closest('[data-node]')?.dataset.node
     if(node)pin(node,link.closest('p')?.dataset.channel??link.closest('section')?.dataset.channel,focusKey)
     link.classList.add('target-entry')

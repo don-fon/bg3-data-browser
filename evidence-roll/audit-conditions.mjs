@@ -48,7 +48,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
   );
   const origins = damageContext(stats, !mode);
   const published = new Map(
-    data.map((row) => [row[0], new Set((row[9] || []).flatMap((x) => x[2]))]),
+    data.map((row) => [row[0], new Set([...(row[9] || []), ...(row[25] || [])].flatMap((x) => x[2]))]),
   );
   let total = 0,
     guarded = 0,

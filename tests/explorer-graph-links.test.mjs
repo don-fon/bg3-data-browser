@@ -223,6 +223,25 @@ for (const mode of ["honour", "standard"])
       "DealDamage(ExcludeDamageBonus)",
     ]);
     const proven = new Set();
+    let total = 0;
+    for (const row of rows) {
+      const covered = new Set((row[9] || []).flatMap(link => link[2]));
+      for (const [key, , refs, destination, labels] of row[25] || []) {
+        const entry = stats.get(row[0], { honour: mode === "honour" });
+        assert.equal(labels.length, refs.length);
+        for (const ref of refs) {
+          assert.ok(!covered.has(ref));
+          covered.add(ref);
+          const [field, i] = ref.split("#");
+          const owner = classifyDamage(field, entry.raw(field).split(";")[i], entry, origins).node;
+          const node = owner === "received" ? "passive" : owner;
+          assert.equal(key, "node:" + node + ":" + row[0]);
+          assert.equal(destination, nodeNames[node]);
+        }
+      }
+      total += covered.size;
+    }
+    assert.equal(total, mode === "honour" ? 4872 : 4779);
     for (const row of rows)
       for (const [k, , parts, destination] of row[9] || []) {
         const id = row[0];

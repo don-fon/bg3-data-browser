@@ -5,7 +5,7 @@ import {
   recordLines,
   isHonour,
 } from "../../../packages/stats/store.js";
-import { isDamageClause } from "../../../packages/references/index.js";
+
 import type { Sprite } from "../../shared/display";
 type Raw = [
   string,
@@ -33,6 +33,7 @@ type Raw = [
   string[][],
   string[],
   Entry["statements"],
+  Entry["graph"],
 ];
 export type TemplateNode = {
   tagName?: string;
@@ -150,6 +151,7 @@ export async function catalog(mode: string) {
     paths,
     cites,
     statements,
+    nodeLinks,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -165,7 +167,7 @@ export async function catalog(mode: string) {
       statements: statements || [],
       citedBy: [],
       from: from || [],
-      graph: graph || [],
+      graph: [...(graph || []), ...(nodeLinks || [])],
       classes: classes || [],
       uuid,
       desc: desc || [],
@@ -366,9 +368,7 @@ export async function definitions(
                   .filter(([, , proof]) => proof.includes(name + "#" + i))
                   .map(([key]) => key)
               : [];
-            const hit = entry.graph.length
-              ? keys.length > 0
-              : isDamageClause(name, text);
+            const hit = keys.length > 0;
             return { text, hit, keys };
           }),
         });

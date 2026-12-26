@@ -5,6 +5,8 @@ import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { nodeNames } from "../damage/node-names.js";
 import { getGraph, getCatalog } from "../damage/rules.js";
+import { isDamageClause } from "../references/index.js";
+import { scopedParts } from "../damage/functor.js";
 import { damageLabel } from "../damage/label.js";
 import { classifyDamage,damageContext,damageProof,selectEffect } from "../damage/match.js";
 import details from "../../src/entry-details.json" with { type: "json" };
@@ -355,6 +357,31 @@ for (const honour of [false, true]) {
       }
     }
   }
+  // Preserve curated links. Each remaining effective clause links directly
+  // to its classified node, without adding an item or guessing a channel.
+  for (const row of Object.values(rows)) {
+    const entry = idx.get(row.id);
+    const covered = new Set((row.graph ?? []).flatMap(link => link[2]));
+    const groups = new Map();
+    for (const field of entry.fieldNames()) {
+      const value = entry.raw(field);
+      if (!value || !isDamageClause(field, value)) continue;
+      scopedParts(value).forEach((part, i) => {
+        const ref = field + "#" + i;
+        if (covered.has(ref)) return;
+        const result = classifyDamage(field, part, entry, damageOrigins);
+        if (!result?.formula) return;
+        const node = result.node === "received" ? "passive" : result.node;
+        if (node !== "status" && !visibleGraph.nodes.has(node))
+          throw Error("Missing graph destination " + node + " " + row.id);
+        if (!groups.has(node)) groups.set(node, ["node:" + node + ":" + row.id, row.n, [], nodeNames[node], []]);
+        const link = groups.get(node);
+        link[2].push(ref);
+        link[4].push(damageLabel(part));
+      });
+    }
+    if (groups.size) row.nodeLinks = [...groups.values()];
+  }
   for (const row of Object.values(rows)) {
     if (!row.g) continue;
     for (const id of row.g) if (rows[id]) (rows[id].from ??= []).push(row.id);
@@ -446,6 +473,7 @@ for (const honour of [false, true]) {
         .filter(edge => ["check", "mention", "call"].includes(edge.kind) && rows[edge.to])
         .map(edge => edge.to))],
       [...(idx.statements.get(id)?.values() ?? [])],
+      rows[id].nodeLinks,
     ],
   );
 
