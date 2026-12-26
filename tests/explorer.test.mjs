@@ -96,6 +96,21 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(await currentCard.innerText(), /GROUND:DealDamage/);
       assert.equal(await currentCard.locator(".hit").count(), 0);
       assert.equal(await links.count(), 0);
+      for (const [id, expected] of [
+        ["Projectile_ArrowOfDragonSlaying", "远程主手武器伤害 随武器 · 远程主手武器伤害 随武器"],
+        ["Target_FlurryOfBlows", "徒手伤害 钝击 · 徒手伤害 钝击"],
+        ["Projectile_IceKnife", "1d10 穿刺 · 2d6 寒冷"],
+        ["Target_PommelStrike", "临时武器 钝击"],
+      ]) {
+        await open(id);
+        await selected(id);
+        await currentCard.waitFor();
+        if (id === "Projectile_ArrowOfDragonSlaying") {
+          assert.equal(await links.count(), 0);
+          await currentCard.locator(".using-row [aria-expanded]").click();
+        }
+        assert.equal(await links.locator(".damage-value").innerText(), expected, id);
+      }
       await open("DIPPED_FIRE");
       await selected("DIPPED_FIRE");
       await currentCard.waitFor();
@@ -104,11 +119,16 @@ test("each definition exposes only its own variants and direct grants", async ()
         /^WeaponDamage\(/,
       );
       assert.match(await links.first().getAttribute("href"), /key=Dip$/);
-      assert.equal(await links.first().innerText(), "限定伤害加值");
+      assert.equal(await links.first().locator("span").first().innerText(), "限定伤害加值");
+      assert.equal(await links.first().locator(".damage-value").innerText(), "1d4 火焰");
       await open("Throw_Throw");
       await selected("Throw_Throw");
       await currentCard.waitFor();
       assert.equal(await links.count(), 4);
+      assert.equal(
+        await page.locator('.description a[title="矮人投手·投掷"] .damage-value').innerText(),
+        "1d8 钝击 · 2d8 钝击",
+      );
       assert.doesNotMatch(
         (await currentCard.locator(".hit").allTextContents()).join(";"),
         /GROUND:|MAG_PROJECTILE_SHOES_TECHNICAL/,

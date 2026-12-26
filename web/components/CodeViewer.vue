@@ -24,12 +24,47 @@ const visibleBlocks = computed(() =>
       ) ?? []),
 );
 const visibleLinks = computed(() => {
-  const keys = new Set(
-    visibleBlocks.value.flatMap((b) =>
-      b.fields.flatMap((f) => f.parts.flatMap((p) => p.keys)),
-    ),
-  );
-  return props.entry.graph.filter(([key]) => keys.has(key));
+  const shown = new Map<string, Map<string, string>>();
+  for (const block of visibleBlocks.value)
+    for (const field of block.fields)
+      field.parts.forEach((part, i) => {
+        for (const key of part.keys) {
+          if (!shown.has(key)) shown.set(key, new Map());
+          shown.get(key)!.set(field.name + "#" + i, part.text);
+        }
+      });
+  return props.entry.graph.flatMap(([key, name, proof, destination, labels]) => {
+    const refs = shown.get(key);
+    if (!refs) return [];
+    const occurrences = new Map<string, number>();
+    const groups = new Map<string, { value: string; types: Set<string> }>();
+    proof.forEach((ref, i) => {
+      const part = refs.get(ref);
+      if (!part) return;
+      const [value, type] = labels[i];
+      // Keep repeated calls in one execution field. Separate outcomes and
+      // different IF guards may describe the same damage only once.
+      let occurrence = 0;
+      if (/\bDealDamage\(/.test(part)) {
+        const clause = part.trim().replace(/^Cast\d+\[([\s\S]*)\]$/, "$1");
+        const signature = ref.split("#")[0] + ":" + clause.replace(/\s+/g, "");
+        occurrence = occurrences.get(signature) ?? 0;
+        occurrences.set(signature, occurrence + 1);
+      }
+      const group = occurrence + ":" + value;
+      if (!groups.has(group)) groups.set(group, { value, types: new Set() });
+      groups.get(group)!.types.add(type);
+    });
+    const damage = Array.from(groups.values(), ({ value, types }) => {
+      if (types.has("随近战主手武器") && types.has("随远程主手武器")) {
+        types.delete("随近战主手武器");
+        types.delete("随远程主手武器");
+        types.add("随主手武器");
+      }
+      return value + " " + [...types].join("／");
+    }).join(" · ");
+    return [{ key, name, destination, damage }];
+  });
 });
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
@@ -68,10 +103,12 @@ watch(
   >
     <slot />
     <div class="actions" v-if="visibleLinks.length">
-      <a v-for="[key, name, , destination] in visibleLinks" :key="key" :href="graph(mode, key)" :title="name"
-        :aria-label="destination + ' · ' + name"
-        >{{ destination }}</a
-      >
+      <a v-for="{ key, name, destination, damage } in visibleLinks"
+        :key="key" :href="graph(mode, key)" :title="name"
+        :aria-label="[destination, name, damage].join(' · ')">
+        <span>{{ destination }}</span>
+        <span class="damage-value">{{ damage }}</span>
+      </a>
     </div>
   </section>
   <p v-if="error" role="alert">{{ error }}</p>

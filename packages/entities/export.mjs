@@ -5,6 +5,7 @@ import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { nodeNames } from "../damage/node-names.js";
 import { getGraph } from "../damage/rules.js";
+import { damageLabel } from "../damage/label.js";
 import { damageProof } from "../damage/match.js";
 import details from "../../src/entry-details.json" with { type: "json" };
 import { collectGroups } from "../../src/localized-groups.js";
@@ -247,7 +248,7 @@ for (const honour of [false, true]) {
     const hiddenNames = new Set(excluded.map(k => rows[k]?.n));
     const names = cat.names[key]?.filter(name =>
       !hiddenNames.has(name) || candidates.some(k => rows[k].n === name));
-    graphLinks.push({ key, name: meta.name, proofs });
+    graphLinks.push({ key, name: meta.name, proofs, inTrace });
     graphIcons[key] = {
       id: rows[id]?.v ? id : candidates[0],
       excluded,
@@ -260,13 +261,27 @@ for (const honour of [false, true]) {
       ),
     };
   }
+  // An optional passive can inject its own damage into a broader action.
+  // When it has its own graph link, only that link owns the gated clause.
+  const clause = (id, ref) => {
+    const [field, i] = ref.split("#");
+    return idx.get(id).origin(field).value.split(";")[i];
+  };
+  const gated = new Map();
+  for (const { proofs, inTrace } of graphLinks) {
+    for (const [id, proof] of proofs) for (const ref of proof) {
+      const part = clause(id, ref);
+      const passive = part.match(/\bHasPassive\('([^']+)'/)?.[1];
+      if (passive && inTrace.has(passive)) gated.set(id + "#" + ref, passive);
+    }
+  }
   const destinations = new Map();
   const visibleGraph = getGraph(honour, key => !!graphIcons[key]);
   for (const [node, { groups }] of visibleGraph.nodes)
     for (const [, items] of groups)
       for (const [key] of items) destinations.set(key, nodeNames[node]);
   // Disambiguate only against damage entries available in this rule set.
-  for (const { key, name, proofs } of graphLinks) {
+  for (const { key, name, proofs, inTrace } of graphLinks) {
     const base = name.replace(/·后续伤害$/u, "");
     const unique = base !== name && !graphLinks.some(other =>
       other.key !== key && (other.name.split("·")[0] === base ||
@@ -274,8 +289,14 @@ for (const honour of [false, true]) {
     const label = unique ? base : name;
     if (unique) graphIcons[key].label = label;
     const destination = destinations.get(key) ?? nodeNames.status;
-    for (const [id, proof] of proofs)
-      (rows[id].graph ??= []).push([key, label, proof, destination]);
+    for (const [id, refs] of proofs) {
+      const proof = refs.filter(ref => {
+        const passive = gated.get(id + "#" + ref);
+        return !passive || inTrace.has(passive);
+      });
+      const labels = proof.map(ref => damageLabel(clause(id, ref)));
+      (rows[id].graph ??= []).push([key, label, proof, destination, labels]);
+    }
   }
   for (const row of Object.values(rows)) {
     if (!row.g) continue;

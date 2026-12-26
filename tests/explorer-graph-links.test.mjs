@@ -69,6 +69,21 @@ for (const mode of ["honour", "standard"])
     assert.equal(proof("Throw_Throw", "Dwarven_Thrower").length, 2);
     assert.equal(proof("Throw_Throw", "HuntersMarkThrow").length, 1);
     assert.equal(proof("Throw_Throw", "batch:BURNING").length, 0);
+    for (const row of rows) {
+      for (const [key, , refs, , labels] of row[9] || []) {
+        assert.equal(labels.length, refs.length, key);
+        for (const [value, type] of labels) {
+          assert.ok(value && type, row[0]);
+          assert.doesNotMatch(value + type, /[a-ce-zA-Z]/, row[0]);
+        }
+      }
+    }
+    const labels = (id, key) => byId.get(id)[9].find(t => t[0] === key)[4];
+    assert.deepEqual(labels("Throw_Throw", "Dwarven_Thrower"), [["1d8", "钝击"], ["2d8", "钝击"]]);
+    assert.deepEqual(labels("Interrupt_SneakAttack", "ForcefulSneak"), [["1d4", "力场"]]);
+    assert.deepEqual(labels("Interrupt_SneakAttack", "Sneak_Attack"), [
+      ["1d6–6d6", "随近战主手武器"], ["1d6–6d6", "随远程主手武器"],
+    ]);
     const formulas = new Map();
     for (const { groups } of getGraph(mode === "honour").nodes.values())
       for (const [title, items] of groups)

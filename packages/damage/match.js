@@ -39,7 +39,7 @@ const boosts = new Set([
 ]);
 
 // Commas inside max(), LevelMapValue(), etc. do not occupy argument slots.
-function argumentsOf(call) {
+export function argumentsOf(call) {
   let depth = 0,
     start = 0;
   const args = [];

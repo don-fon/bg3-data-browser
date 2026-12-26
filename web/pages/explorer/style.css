@@ -542,10 +542,21 @@ p {
   margin-top: 15px;
 }
 .actions a {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  max-width: 100%;
+  line-height: 1.6;
   background: #edf3ff;
   font-size: 13px;
   padding: 5px 10px;
   border-radius: 6px;
+}
+.actions .damage-value {
+  color: #324966;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 details {
   margin-top: 14px;
