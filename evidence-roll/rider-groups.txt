@@ -1,4 +1,13 @@
 # node | applicability | wiki | official item name (if applicable) | game IDs | optional text IDs
+attackBonus | weapon unarmed | Infernal_Fury | 地狱狂怒 | Karlach_Infernal_Fury ORI_KARLACH_INFERNAL_FURY
+attackBonus | weapon | Lightning_Jabber | 闪电混语 | MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON MAG_Kuotoa_Lightning_Spear
+restricted | throw | Lightning_Jabber | 闪电混语·投掷 | MAG_LIGHTNING_THROW MAG_LightningThrow_Passive MAG_Kuotoa_Lightning_Spear Throw_Throw
+attackBonus | weapon | Wrath | 狂怒 | MAG_VIOLENCE
+attackBonus | weapon | Prepare | 准备就绪 | FullSwing_Passive FULL_SWING
+attackBonus | weapon | Blightbringer | 瘟疫使者 | MAG_SMALL_CREATURE_SLAYER_BLESS MAG_BG_BlightBringer_Shortbow
+bonus | all | Ring_of_Absolute_Force | 至上真神力量之戒 | UND_AbsoluteRing_Passive UND_KC_RingOfAbsolute
+attackBonus | weapon | Blade_of_Oppressed_Souls | 哭泣 | UND_NERE_SWORD_PSYCHIC_DAMAGE MAG_Illithid_MindOverload_Weapon_Longsword MAG_Ketheric_Warhammer
+attackBonus | weapon | Myrkulite_Scourge | 米尔寇的残忍链枷 | WPN_SkullFlail_1
 attackBonus | weapon | Duelling | | FightingStyle_Dueling
 attackBonus | weapon | Great_Weapon_Master:_All_In | | GreatWeaponMaster_BonusDamage
 attackBonus | weapon | Sharpshooter:_All_In | | Sharpshooter_AllIn
@@ -85,15 +94,15 @@ terminal | weapon honour | Touch_of_Death | | Interrupt_ChannelDivinity_TouchOfD
 castHit | weapon | Duellist%27s_Prerogative | 决斗者的特权 | Interrupt_TheDueller_WitheringCut
 castHit | weaponSpell standard | Booming_Blade | 轰鸣剑·命中雷鸣段 | Target_BoomingBlade_ClassSpell
 terminal | weaponSpell honour | Booming_Blade | 轰鸣剑·命中雷鸣段 | Target_BoomingBlade_ClassSpell
-counter | all | Armour_of_Agathys | | ArmorOfAgathys
-counter | all | Fire_Shield | 火焰护盾·冷焰／暖焰 | FireShield_Chill FireShield_Warm
-counter | all | Fleshmelter_Cloak | 血肉消熔披风 | MAG_Acid_AcidMeleeCounter_Cloak_Passive MAG_Acid_AcidMeleeCounter_Cloak
-counter | all | Bonespike_Garb | 骨刺装束 | MAG_Barbarian_Armor_BoneSpike_Passive MAG_Barbarian_BoneSpike_Armor
+counter | weapon unarmed weaponSpell spellAttack | Armour_of_Agathys | | ArmorOfAgathys
+counter | weapon unarmed weaponSpell spellAttack | Fire_Shield | 火焰护盾·冷焰／暖焰 | FireShield_Chill FireShield_Warm
+counter | weapon unarmed weaponSpell spellAttack | Fleshmelter_Cloak | 血肉消熔披风 | MAG_Acid_AcidMeleeCounter_Cloak_Passive MAG_Acid_AcidMeleeCounter_Cloak
+counter | weapon unarmed weaponSpell spellAttack | Bonespike_Garb | 骨刺装束 | MAG_Barbarian_Armor_BoneSpike_Passive MAG_Barbarian_BoneSpike_Armor
 counter | all | Ironvine_Shield | 铁藤盾牌 | MAG_Druid_Ironvine_Shield_Passive MAG_Druid_Ironvine_Shield
-counter | all | Flawed_Helldusk_Armour | 幽狱护甲 | MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive MAG_Lesser_Infernal_Plate_Armor
+counter | weapon unarmed weaponSpell spellAttack | Flawed_Helldusk_Armour | 幽狱护甲 | MAG_Lesser_Infernal_Plate_Armor_FireDamage_Passive MAG_Lesser_Infernal_Plate_Armor
 counter | all | Robust_Chain_Shirt | 强健链甲衫 | MAG_LowHP_CounterOnDamage_Passive MAG_LowHP_CounterOnDamage_ChainShirt
-counter | all | Obsidian_Laced_Robe | 黑曜石花边长袍 | MAG_Heat_Fire_Robe_Passive MAG_Heat_Fire_Robe
-counter | all | Psionic_Backlash | 心灵反冲 | Interrupt_TAD_PsionicBacklash
+counter | weaponSpell spellAttack missile save | Obsidian_Laced_Robe | 黑曜石花边长袍 | MAG_Heat_Fire_Robe_Passive MAG_Heat_Fire_Robe
+counter | weaponSpell spellAttack missile save | Psionic_Backlash | 心灵反冲 | Interrupt_TAD_PsionicBacklash
 status | all | Reverberation | 残响 | MAG_Thunder_Reverberation MAG_THUNDER_REVERBERATION
 status | all | Mental_Fatigue | 精神疲劳 | MAG_MentalFatigue_PsychicDischarge_Passive MAG_PSYCHIC_MENTAL_FATIGUE
 status | all | Booming_Blade | 轰鸣剑 · 移动雷鸣段 | BOOMING_BLADE_DAMAGE BOOMING_BLADE_5_DAMAGE BOOMING_BLADE_11_DAMAGE | BOOMING_BLADE_DAMAGE
@@ -127,7 +136,7 @@ status | all | Wyvern_Toxin | 翼龙毒素·后续伤害 | ALCH_TOXIN_WYVERN_CON
 status | all | Purple_Worm_Toxin | 紫虫毒素·后续伤害 | ALCH_TOXIN_PURPLEWORM_CONDITION
 status | all | Bleeding | | BLEEDING
 status | all | Burning | | BURNING
-counter | all | Holy_Rebuke | | HolyRebuke Target_HolyRebuke HOLY_REBUKE | Target_HolyRebuke
+counter | weapon unarmed weaponSpell spellAttack | Holy_Rebuke | | HolyRebuke Target_HolyRebuke HOLY_REBUKE | Target_HolyRebuke
 castHit | weapon | Arrow_of_Smokepowder | 烟粉箭·爆炸 | Projectile_ArrowOfSmokepowder
 castHit | weapon | Arrow_of_Wraith%27s_Embrace | | Projectile_ArrowOfWraithsEmbrace
 castHit | weapon | Flashing_Dawn | | Target_MAG_WeaponAction_FlashingDawn MAG_Dawn_Morningstar MAG_RadiantLight_Morningstar

@@ -320,7 +320,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await cites.locator("input").count(), 0);
       for (const id of ["HUNTERS_MARK", "ELEMENTAL_CLEAVER_ACID", marker])
         await cites.locator('[title="' + id + '"]').waitFor();
-      assert.equal(await links.count(), 9);
+      assert.equal(await links.count(), 10);
+      assert.equal(await links.locator(".damage-condition").filter({ hasText: "MAG_LIGHTNING_THROW" }).count(), 1);
       assert.equal(await links.locator(".damage-condition").filter({hasText:"HUNTERS_MARK"}).innerText(),
         "投掷物具有<投掷>属性 且 目标具有来自来源的<HUNTERS_MARK>状态");
       assert.equal(await links.locator(".damage-condition").filter({ hasText: /ELEMENTAL_CLEAVER_/ }).count(), 5);

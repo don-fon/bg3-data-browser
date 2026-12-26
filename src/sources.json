@@ -921,6 +921,72 @@
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WYRM_Commander_Longsword"
     ]
   },
+  "batch:Karlach_Infernal_Fury": {
+    "wiki": "https://bg3.wiki/wiki/Infernal_Fury",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › Karlach_Infernal_Fury",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY"
+    ]
+  },
+  "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": {
+    "wiki": "https://bg3.wiki/wiki/Lightning_Jabber",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear"
+    ]
+  },
+  "batch:MAG_LIGHTNING_THROW": {
+    "wiki": "https://bg3.wiki/wiki/Lightning_Jabber",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LIGHTNING_THROW",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw"
+    ]
+  },
+  "batch:MAG_VIOLENCE": {
+    "wiki": "https://bg3.wiki/wiki/Wrath",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE"
+    ]
+  },
+  "batch:FullSwing_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Prepare",
+    "paths": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › FULL_SWING"
+    ]
+  },
+  "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": {
+    "wiki": "https://bg3.wiki/wiki/Blightbringer",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow"
+    ]
+  },
+  "batch:UND_AbsoluteRing_Passive": {
+    "wiki": "https://bg3.wiki/wiki/Ring_of_Absolute_Force",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UND_KC_RingOfAbsolute"
+    ]
+  },
+  "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": {
+    "wiki": "https://bg3.wiki/wiki/Blade_of_Oppressed_Souls",
+    "paths": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Illithid_MindOverload_Weapon_Longsword",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Ketheric_Warhammer"
+    ]
+  },
+  "batch:WPN_SkullFlail_1": {
+    "wiki": "https://bg3.wiki/wiki/Myrkulite_Scourge",
+    "paths": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1"
+    ]
+  },
   "batch:FightingStyle_Dueling": {
     "wiki": "https://bg3.wiki/wiki/Duelling",
     "paths": [

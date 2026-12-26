@@ -219,7 +219,6 @@ function attackRules(honour, context, lookup) {
         ["Sneak_Attack", "偷袭·反应"],
         ["ForcefulSneak", "追猎手套"],
         ["Divine_Strike", "神圣打击：黯蚀"],
-        ["Swarmkeeper", "虫群·攻击"],
       );
     add("full", "source", [["DealDamage(n)", full]]);
     add("restricted", "limit", [
@@ -263,7 +262,11 @@ function attackRules(honour, context, lookup) {
     ]);
     if (!honour)
       add("full", "source", [
-        ["DealDamage(n)", [["BrawlerThrow", "酒馆殴斗者·投掷"]]],
+        ["DealDamage(n)", [
+          ["BrawlerThrow", "酒馆殴斗者·投掷"],
+          ["Sneak_Attack", "偷袭·反应"],
+          ["ForcefulSneak", "追猎手套"],
+        ]],
       ]);
   }
   // OnCastHit excludes active Sneak Attack. The gloves also have a direct OnDamage path.
@@ -277,6 +280,17 @@ function attackRules(honour, context, lookup) {
         ],
       ],
     ]);
+  }
+  // Gathered Swarm checks weapon, melee, unarmed or an Attack in SpellRoll.
+  // Honour changes the outgoing damage flags, not the trigger.
+  if (attackRoll) {
+    const owner = honour ? "terminal" : spell ? "spell" : "full";
+    const formula = honour ? "DealDamage(ExcludeDamageBonus, DisableOnDamage)" : "DealDamage(n)";
+    if (!nodes.has(owner)) add(owner, honour ? "terminal" : "source", []);
+    const items = [["Swarmkeeper", "虫群·攻击"]];
+    if (honour && (context === "weapon" || hybrid))
+      items.push(["Colossus_Slayer", "巨像屠夫"]);
+    nodes.get(owner).groups.push([formula, items]);
   }
   const eventRiders = [];
   if (attackRoll) eventRiders.push(["Craterflesh_Gloves", "剜肉手套"]);
@@ -386,11 +400,14 @@ function attackRules(honour, context, lookup) {
     group[1].push([key, label]);
   }
   const counter = batchRiders
-    .filter((rider) => rider.node === "counter" && rider.modes.includes(mode))
+    .filter(({ node, modes, contexts }) =>
+      node === "counter" && modes.includes(mode) &&
+      (contexts.includes("all") || contexts.includes(context)))
     .map(({ key, label }) => [key, label]);
   if (counter.length) {
+    if (!nodes.has("full") && !nodes.has("spell")) add("full", "source", []);
     const owner = nodes.get("full") ?? nodes.get("spell");
-    if (owner) owner.groups.push(["DealDamage(SWAP)", counter]);
+    owner.groups.push(["DealDamage(SWAP)", counter]);
   }
 
   if (lookup) nodes = project(nodes,context,lookup);

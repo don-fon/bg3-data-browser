@@ -26220,6 +26220,640 @@
           ],
           "templates": []
         }
+      ],
+      "batch:Karlach_Infernal_Fury": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › Karlach_Infernal_Fury",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 410
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 4444,
+              "target": "Karlach_Infernal_Fury"
+            },
+            {
+              "field": "DisplayName",
+              "line": 4436,
+              "handle": "h90c7c73egf320g4a2dg97aag080c478075a9"
+            },
+            {
+              "field": "Description",
+              "line": 4437,
+              "handle": "h5484526eg3d0cg4d8agacd3g6d44b3e77561"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 4438
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Object.txt › GLO_SoulCoin",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1149,
+              "target": "ORI_KARLACH_INFERNAL_FURY"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "8c68e68d-96d4-45d6-804c-5f31ac948ff3",
+              "status": "ORI_KARLACH_INFERNAL_FURY",
+              "offset": 1026198,
+              "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 9975
+            },
+            {
+              "field": "using",
+              "target": "WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE"
+            },
+            {
+              "field": "Description",
+              "line": 9972,
+              "handle": "h79a63f93g3c06g4501ga60cg323f2e19864e"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 9973
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 2319,
+              "handle": "ha8c8943bg6c6dg44c3g93d1g6ad135fadaae"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 589,
+              "target": "MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "5dc55fa5-40df-4e67-ab78-d9320176e614",
+              "status": "MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+              "offset": 2843939,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_LIGHTNING_THROW": [
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 7
+            },
+            {
+              "field": "SpellSuccess",
+              "line": 9
+            },
+            {
+              "field": "SpellProperties",
+              "line": 7,
+              "target": "MAG_LIGHTNING_THROW"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LIGHTNING_THROW",
+          "stage": "link",
+          "fields": [],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_FireThrow_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "Description",
+              "line": 4380,
+              "handle": "hfeda547ege905g4b4bgb842gf3b6812ecae3"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 4392,
+              "handle": "h27bc7938gb294g4d7ag940ege7e61b0ea379"
+            },
+            {
+              "field": "using",
+              "target": "MAG_FireThrow_Passive"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 4393
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 589,
+              "target": "MAG_LIGHTNING_THROW"
+            },
+            {
+              "field": "PassivesOnEquip",
+              "line": 591,
+              "target": "MAG_LightningThrow_Passive"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "5dc55fa5-40df-4e67-ab78-d9320176e614",
+              "status": "MAG_LIGHTNING_THROW",
+              "offset": 2843978,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_VIOLENCE": [
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 2001
+            },
+            {
+              "field": "DisplayName",
+              "line": 1993,
+              "handle": "h39f37b67g23e4g41fcg9357g9fd3e4a2e0a3"
+            },
+            {
+              "field": "Description",
+              "line": 1994,
+              "handle": "h75d93606g8b1cg4cf9g9d7fga8ed5ac3f524"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Violence_ViolenceOnDash_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 948,
+              "target": "MAG_VIOLENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Violence_ViolenceOnDamaged_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 958,
+              "target": "MAG_VIOLENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "TickFunctors",
+              "line": 2042,
+              "target": "MAG_VIOLENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_ViolenceOnDash_Boots",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 841,
+              "target": "MAG_Violence_ViolenceOnDash_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_LowHP_Violence_Clothes",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 820,
+              "target": "MAG_Violence_ViolenceOnDamaged_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_ViolenceOnDamaged_Helmet",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "StatusOnEquip",
+              "line": 831,
+              "target": "MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:FullSwing_Passive": [
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 228
+            },
+            {
+              "field": "DisplayName",
+              "line": 221,
+              "handle": "h231bab7cg6576g4ff8g8b1bg6dd26756c296"
+            },
+            {
+              "field": "Description",
+              "line": 222,
+              "handle": "h37f8464fg36e3g4fa3g927ag2e5995f28de6"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 223
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › FULL_SWING",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 1616,
+              "target": "FullSwing_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Shout.txt › Shout_FullSwing",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 3625,
+              "target": "FULL_SWING"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 143,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_1",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_2",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_REF",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WYRM_UndeadBane_GreatAxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 753,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WATCHER_Human_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 1113,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_SpiritualStand_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 1304,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_PHB_Defender_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe_2"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe_1"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamage_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe_1"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UNI_SuperheavyWeapon",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 426,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 12430
+            },
+            {
+              "field": "DisplayName",
+              "line": 12427,
+              "handle": "hab5ce2b2g7984g4a3ag8e30g62b8ab525400"
+            },
+            {
+              "field": "Description",
+              "line": 12428,
+              "handle": "h81255ea0gc7b9g404ag831dg351149e99a54"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1191,
+              "target": "MAG_SMALL_CREATURE_SLAYER_BLESS"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "9eed107f-ff11-4f50-ac7a-6a8b8344e148",
+              "status": "MAG_SMALL_CREATURE_SLAYER_BLESS",
+              "offset": 3274489,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:UND_AbsoluteRing_Passive": [
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 598
+            },
+            {
+              "field": "DisplayName",
+              "line": 595,
+              "handle": "h2639ffe7g77a9g4dc2gb95cgc219e4f0ca7f"
+            },
+            {
+              "field": "Description",
+              "line": 596,
+              "handle": "hd8f5c814gc998g4b5bga85fg28466ae520df"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 597
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UND_KC_RingOfAbsolute",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 586,
+              "target": "UND_AbsoluteRing_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": [
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 2313
+            },
+            {
+              "field": "DisplayName",
+              "line": 2307,
+              "handle": "h22bfa6bdg38edg4080g836ag14c860d96f06"
+            },
+            {
+              "field": "Description",
+              "line": 2308,
+              "handle": "ha15fdcdagd449g4232g892eg1b3e3bc92325"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 2309
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Illithid_MindOverload_Weapon_Longsword",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 343,
+              "target": "UND_NERE_SWORD_PSYCHIC_DAMAGE"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "0a024202-84d0-4466-a958-76b2a163781c",
+              "status": "UND_NERE_SWORD_PSYCHIC_DAMAGE",
+              "offset": 2199168,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Ketheric_Warhammer",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1473,
+              "target": "UND_NERE_SWORD_PSYCHIC_DAMAGE"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "1f8252a3-3227-48a3-b500-996e571cac68",
+              "status": "UND_NERE_SWORD_PSYCHIC_DAMAGE",
+              "offset": 2352044,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:WPN_SkullFlail_1": [
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "DefaultBoosts",
+              "line": 73
+            },
+            {
+              "field": "DisplayName",
+              "handle": "h27fcf680g86f5g43abg9fd1gb2ce4c18c289"
+            }
+          ],
+          "templates": []
+        }
       ]
     },
     "honour": {
@@ -53745,6 +54379,684 @@
           ],
           "templates": []
         }
+      ],
+      "batch:Karlach_Infernal_Fury": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › Karlach_Infernal_Fury",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 410
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 4444,
+              "target": "Karlach_Infernal_Fury"
+            },
+            {
+              "field": "DisplayName",
+              "line": 4436,
+              "handle": "h90c7c73egf320g4a2dg97aag080c478075a9"
+            },
+            {
+              "field": "Description",
+              "line": 4437,
+              "handle": "h5484526eg3d0cg4d8agacd3g6d44b3e77561"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 4438
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Object.txt › GLO_SoulCoin",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1149,
+              "target": "ORI_KARLACH_INFERNAL_FURY"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "8c68e68d-96d4-45d6-804c-5f31ac948ff3",
+              "status": "ORI_KARLACH_INFERNAL_FURY",
+              "offset": 1026198,
+              "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 9975
+            },
+            {
+              "field": "using",
+              "target": "WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE"
+            },
+            {
+              "field": "Description",
+              "line": 9972,
+              "handle": "h79a63f93g3c06g4501ga60cg323f2e19864e"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 9973
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 2319,
+              "handle": "ha8c8943bg6c6dg44c3g93d1g6ad135fadaae"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 589,
+              "target": "MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "5dc55fa5-40df-4e67-ab78-d9320176e614",
+              "status": "MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+              "offset": 2843939,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_LIGHTNING_THROW": [
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 7
+            },
+            {
+              "field": "SpellSuccess",
+              "line": 9
+            },
+            {
+              "field": "SpellProperties",
+              "line": 7,
+              "target": "MAG_LIGHTNING_THROW"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LIGHTNING_THROW",
+          "stage": "link",
+          "fields": [],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_FireThrow_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "Description",
+              "line": 4380,
+              "handle": "hfeda547ege905g4b4bgb842gf3b6812ecae3"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 4392,
+              "handle": "h27bc7938gb294g4d7ag940ege7e61b0ea379"
+            },
+            {
+              "field": "using",
+              "target": "MAG_FireThrow_Passive"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 4393
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 589,
+              "target": "MAG_LIGHTNING_THROW"
+            },
+            {
+              "field": "PassivesOnEquip",
+              "line": 591,
+              "target": "MAG_LightningThrow_Passive"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "5dc55fa5-40df-4e67-ab78-d9320176e614",
+              "status": "MAG_LIGHTNING_THROW",
+              "offset": 2843978,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_VIOLENCE": [
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 2001
+            },
+            {
+              "field": "DisplayName",
+              "line": 1993,
+              "handle": "h39f37b67g23e4g41fcg9357g9fd3e4a2e0a3"
+            },
+            {
+              "field": "Description",
+              "line": 1994,
+              "handle": "h75d93606g8b1cg4cf9g9d7fga8ed5ac3f524"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Violence_ViolenceOnDash_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 948,
+              "target": "MAG_VIOLENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Violence_ViolenceOnDamaged_Passive",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 958,
+              "target": "MAG_VIOLENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "TickFunctors",
+              "line": 2042,
+              "target": "MAG_VIOLENCE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_ViolenceOnDash_Boots",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 841,
+              "target": "MAG_Violence_ViolenceOnDash_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_LowHP_Violence_Clothes",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 820,
+              "target": "MAG_Violence_ViolenceOnDamaged_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_ViolenceOnDamaged_Helmet",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "StatusOnEquip",
+              "line": 831,
+              "target": "MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:FullSwing_Passive": [
+        {
+          "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 523
+            },
+            {
+              "field": "using",
+              "target": "FullSwing_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 221,
+              "handle": "h231bab7cg6576g4ff8g8b1bg6dd26756c296"
+            },
+            {
+              "field": "Description",
+              "line": 222,
+              "handle": "h37f8464fg36e3g4fa3g927ag2e5995f28de6"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 223
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › FULL_SWING",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 1616,
+              "target": "FullSwing_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Shout.txt › Shout_FullSwing",
+          "stage": "provider",
+          "fields": [
+            {
+              "field": "SpellProperties",
+              "line": 3625,
+              "target": "FULL_SWING"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 143,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_1",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_2",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Greataxe_REF",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WYRM_UndeadBane_GreatAxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 753,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_WATCHER_Human_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 1113,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_SpiritualStand_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 1304,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_PHB_Defender_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe_2"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "UND_DuergarRaft_PestKillerAxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UND_DuergarRaft_PestKillerAxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe_1"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamage_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_LowHP_IncreaseDamage_Greataxe"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › MAG_LowHP_IncreaseDamage_Greataxe",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "WPN_Greataxe_1"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Weapon.txt › UNI_SuperheavyWeapon",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "BoostsOnEquipMainHand",
+              "line": 426,
+              "target": "Shout_FullSwing"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 12430
+            },
+            {
+              "field": "DisplayName",
+              "line": 12427,
+              "handle": "hab5ce2b2g7984g4a3ag8e30g62b8ab525400"
+            },
+            {
+              "field": "Description",
+              "line": 12428,
+              "handle": "h81255ea0gc7b9g404ag831dg351149e99a54"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1191,
+              "target": "MAG_SMALL_CREATURE_SLAYER_BLESS"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "9eed107f-ff11-4f50-ac7a-6a8b8344e148",
+              "status": "MAG_SMALL_CREATURE_SLAYER_BLESS",
+              "offset": 3274489,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        },
+        {
+          "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_BG_BlightBringer_Shortbow"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:UND_AbsoluteRing_Passive": [
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 598
+            },
+            {
+              "field": "DisplayName",
+              "line": 595,
+              "handle": "h2639ffe7g77a9g4dc2gb95cgc219e4f0ca7f"
+            },
+            {
+              "field": "Description",
+              "line": 596,
+              "handle": "hd8f5c814gc998g4b5bga85fg28466ae520df"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 597
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UND_KC_RingOfAbsolute",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 586,
+              "target": "UND_AbsoluteRing_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": [
+        {
+          "path": "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 2313
+            },
+            {
+              "field": "DisplayName",
+              "line": 2307,
+              "handle": "h22bfa6bdg38edg4080g836ag14c860d96f06"
+            },
+            {
+              "field": "Description",
+              "line": 2308,
+              "handle": "ha15fdcdagd449g4232g892eg1b3e3bc92325"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 2309
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Illithid_MindOverload_Weapon_Longsword",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 343,
+              "target": "UND_NERE_SWORD_PSYCHIC_DAMAGE"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "0a024202-84d0-4466-a958-76b2a163781c",
+              "status": "UND_NERE_SWORD_PSYCHIC_DAMAGE",
+              "offset": 2199168,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Ketheric_Warhammer",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1473,
+              "target": "UND_NERE_SWORD_PSYCHIC_DAMAGE"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "1f8252a3-3227-48a3-b500-996e571cac68",
+              "status": "UND_NERE_SWORD_PSYCHIC_DAMAGE",
+              "offset": 2352044,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:WPN_SkullFlail_1": [
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "DefaultBoosts",
+              "line": 73
+            },
+            {
+              "field": "DisplayName",
+              "handle": "h27fcf680g86f5g43abg9fd1gb2ce4c18c289"
+            }
+          ],
+          "templates": []
+        }
       ]
     }
   },
@@ -55355,6 +56667,70 @@
     ],
     "batch:COL_NECROMANCERCAGE_DRAIN": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › COL_NECROMANCERCAGE_DRAIN"
+    ],
+    "batch:Karlach_Infernal_Fury": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › Karlach_Infernal_Fury",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Spear_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
+    ],
+    "batch:MAG_LIGHTNING_THROW": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LIGHTNING_THROW",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_THROW",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_FireThrow_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Spear_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw"
+    ],
+    "batch:MAG_VIOLENCE": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE"
+    ],
+    "batch:FullSwing_Passive": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › FULL_SWING"
+    ],
+    "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_UNDEAD_SLAYER_BLESS",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortbow_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Shortbow",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
+    ],
+    "batch:UND_AbsoluteRing_Passive": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UND_KC_RingOfAbsolute",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Ring_Magic",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Ring",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Ring",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Body"
+    ],
+    "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Illithid_MindOverload_Weapon_Longsword",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Longsword_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Longsword",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Ketheric_Warhammer",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Warhammer_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Warhammer"
+    ],
+    "batch:WPN_SkullFlail_1": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Flail_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Flail",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
     ]
   },
   "primary": {
@@ -56465,6 +57841,45 @@
     ],
     "batch:COL_NECROMANCERCAGE_DRAIN": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › COL_NECROMANCERCAGE_DRAIN"
+    ],
+    "batch:Karlach_Infernal_Fury": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › Karlach_Infernal_Fury",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear"
+    ],
+    "batch:MAG_LIGHTNING_THROW": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LIGHTNING_THROW",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Kuotoa_Lightning_Spear",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Throw.txt › Throw_Throw"
+    ],
+    "batch:MAG_VIOLENCE": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE"
+    ],
+    "batch:FullSwing_Passive": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › FULL_SWING"
+    ],
+    "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow"
+    ],
+    "batch:UND_AbsoluteRing_Passive": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UND_KC_RingOfAbsolute"
+    ],
+    "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Illithid_MindOverload_Weapon_Longsword",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Ketheric_Warhammer"
+    ],
+    "batch:WPN_SkullFlail_1": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1"
     ]
   },
   "localization": {
@@ -57381,6 +58796,34 @@
     ],
     "batch:COL_NECROMANCERCAGE_DRAIN": [
       "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › COL_NECROMANCERCAGE_DRAIN"
+    ],
+    "batch:Karlach_Infernal_Fury": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON"
+    ],
+    "batch:MAG_LIGHTNING_THROW": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive"
+    ],
+    "batch:MAG_VIOLENCE": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE"
+    ],
+    "batch:FullSwing_Passive": [
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive",
+      "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › FullSwing_Passive"
+    ],
+    "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS"
+    ],
+    "batch:UND_AbsoluteRing_Passive": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive"
+    ],
+    "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": [
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE"
+    ],
+    "batch:WPN_SkullFlail_1": [
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1"
     ]
   },
   "records": {
@@ -79853,6 +81296,757 @@
           "text": "进入<LSTag Type=\"Status\" Tooltip=\"RAGE\">狂暴</LSTag>状态并增大体型。发动投掷攻击时，你的狂暴伤害加值翻倍。"
         }
       ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › Karlach_Infernal_Fury": {
+      "code": "new entry \"Karlach_Infernal_Fury\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"habba730bge8fbg4c91g83edg592d8179f5dc;1\"\r\ndata \"Properties\" \"IsHidden\"\r\ndata \"Boosts\" \"IF(HasStatus('SG_Rage', context.Source)):CharacterWeaponDamage(1d4,Fire);IF(HasStatus('SG_Rage', context.Source)):CharacterUnarmedDamage(1d4, Fire);IF(HasHPPercentageLessThan(25,context.Source)):CharacterWeaponDamage(1d4,Fire);IF(HasHPPercentageLessThan(25,context.Source)):CharacterUnarmedDamage(1d4, Fire)\"",
+      "line": 406,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "habba730bge8fbg4c91g83edg592d8179f5dc",
+          "text": "地狱狂怒"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › ORI_KARLACH_INFERNAL_FURY": {
+      "code": "new entry \"ORI_KARLACH_INFERNAL_FURY\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h90c7c73egf320g4a2dg97aag080c478075a9;2\"\r\ndata \"Description\" \"h5484526eg3d0cg4d8agacd3g6d44b3e77561;4\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Fire)\"\r\ndata \"Icon\" \"GenericIcon_DamageType_Fire\"\r\ndata \"SoundStart\" \"Misc_Status_KarlachInfernal_Start\"\r\ndata \"SoundLoop\" \"Misc_Status_KarlachInfernal_MO\"\r\ndata \"SoundStop\" \"Misc_Status_KarlachInfernal_End\"\r\ndata \"StackId\" \"ORI_KARLACH_INFERNAL_FURY\"\r\ndata \"Passives\" \"Karlach_Infernal_Fury\"\r\ndata \"StatusEffect\" \"b7eed9a0-e40e-40ed-a3fa-9e74d5f358df\"",
+      "line": 4433,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h90c7c73egf320g4a2dg97aag080c478075a9",
+          "text": "地狱狂怒"
+        },
+        {
+          "field": "Description",
+          "handle": "h5484526eg3d0cg4d8agacd3g6d44b3e77561",
+          "text": "被俘虏灵魂的憎恨和痛苦能为卡菈克的地狱机器提供燃料。<br><br>当她处于<LSTag Type=\"Status\" Tooltip=\"RAGE\">狂暴</LSTag>状态或生命值低于25%时，武器和徒手攻击造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Object.txt › GLO_SoulCoin": {
+      "code": "new entry \"GLO_SoulCoin\"\r\ntype \"Object\"\r\nusing \"OBJ_GenericDrinkItem\"\r\ndata \"RootTemplate\" \"8c68e68d-96d4-45d6-804c-5f31ac948ff3\"\r\ndata \"ValueOverride\" \"100\"\r\ndata \"Weight\" \"0.005\"\r\ndata \"Vitality\" \"-1\"\r\ndata \"UseCosts\" \"BonusActionPoint:1\"\r\ndata \"UseConditions\" \"IsKarlach()\"",
+      "line": 1146,
+      "templateStatuses": [
+        {
+          "uuid": "8c68e68d-96d4-45d6-804c-5f31ac948ff3",
+          "status": "ORI_KARLACH_INFERNAL_FURY",
+          "offset": 1026198,
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ],
+      "templates": [
+        {
+          "uuid": "8c68e68d-96d4-45d6-804c-5f31ac948ff3",
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "8c68e68d-96d4-45d6-804c-5f31ac948ff3",
+              "Name": "LOOT_SoulCoin",
+              "Stats": "GLO_SoulCoin",
+              "ParentTemplateId": "c9e45e5a-f089-480b-ab3a-7f5f76dccc3b"
+            },
+            "children": [
+              {
+                "name": "OnUsePeaceActions",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Action",
+                    "fields": {
+                      "ActionType": "7"
+                    },
+                    "children": [
+                      {
+                        "name": "Attributes",
+                        "fields": {
+                          "Animation": "",
+                          "Conditions": "Tagged('REALLY_KARLACH', context.Source)",
+                          "Consume": "true",
+                          "IsHiddenStatus": "false",
+                          "StatsId": "ORI_KARLACH_INFERNAL_FURY",
+                          "StatusDuration": "-1"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h33123e04g11bag4036ga140g0a55ea19e00d",
+          "text": "灵魂钱币",
+          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h14fe62d8g01e4g4e5fg8dcagefdc267f8f31",
+          "text": "这枚钱币发出了奇怪而令人费解的低语，让愤怒和绝望在你的脑海中蔓延。",
+          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": {
+      "code": "new entry \"MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE\"\r\ndata \"Description\" \"h79a63f93g3c06g4501ga60cg323f2e19864e;2\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Lightning)\"\r\ndata \"StackId\" \"MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON\"\r\ndata \"Boosts\" \"WeaponDamage(1d4, Lightning)\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting\"",
+      "line": 9968,
+      "texts": [
+        {
+          "field": "Description",
+          "handle": "h79a63f93g3c06g4501ga60cg323f2e19864e",
+          "text": "蓝色的闪电掠过武器表面。额外造成 [1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE": {
+      "code": "new entry \"WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"ha8c8943bg6c6dg44c3g93d1g6ad135fadaae;2\"\r\ndata \"Description\" \"h6211231dge12fg40e0gb1bdg49a59b42b91c;2\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6, Lightning)\"\r\ndata \"Icon\" \"statIcons_LightOfCreation\"\r\ndata \"StackId\" \"WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE\"\r\ndata \"StackPriority\" \"10\"\r\ndata \"Boosts\" \"WeaponDamage(1d6, Lightning)\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting\"",
+      "line": 2316,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha8c8943bg6c6dg44c3g93d1g6ad135fadaae",
+          "text": "动电电流"
+        },
+        {
+          "field": "Description",
+          "handle": "h6211231dge12fg40e0gb1bdg49a59b42b91c",
+          "text": "蓝色闪电从长戟表面飞掠而过。造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_LIGHTNING_THROW": {
+      "code": "new entry \"MAG_LIGHTNING_THROW\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"MAG_FIRE_THROW\"\r\ndata \"DisplayName\" \"h8584f9d4g7d74g430fg8781g23742a343f72;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Lightning)\"\r\ndata \"Icon\" \"GenericIcon_DamageType_Lightning\"\r\ndata \"StackId\" \"MAG_LIGHTNING_THROW\"",
+      "line": 9905,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h8584f9d4g7d74g430fg8781g23742a343f72",
+          "text": "投掷：闪电伤害"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_FIRE_THROW": {
+      "code": "new entry \"MAG_FIRE_THROW\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hff20dc94gf553g4830ga727gd26c466e90f4;2\"\r\ndata \"Description\" \"h888b7919ga078g4c61g95e6g0c70bc1cdc05;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Fire)\"\r\ndata \"Icon\" \"GenericIcon_DamageType_Fire\"\r\ndata \"StackId\" \"MAG_FIRE_THROW\"\r\ndata \"StatusPropertyFlags\" \"IgnoreResting;DisableOverhead;DisableCombatlog;DisablePortraitIndicator\"",
+      "line": 9886,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hff20dc94gf553g4830ga727gd26c466e90f4",
+          "text": "投掷：火焰伤害"
+        },
+        {
+          "field": "Description",
+          "handle": "h888b7919ga078g4c61g95e6g0c70bc1cdc05",
+          "text": "向目标发射时，额外造成 [1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_LightningThrow_Passive": {
+      "code": "new entry \"MAG_LightningThrow_Passive\"\r\ntype \"PassiveData\"\r\nusing \"MAG_FireThrow_Passive\"\r\ndata \"DisplayName\" \"h27bc7938gb294g4d7ag940ege7e61b0ea379;1\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Lightning)\"",
+      "line": 4389,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h27bc7938gb294g4d7ag940ege7e61b0ea379",
+          "text": "投掷：闪电伤害"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_FireThrow_Passive": {
+      "code": "new entry \"MAG_FireThrow_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"haa570060gbf61g4d83ga5b6gf6477f4d7827;1\"\r\ndata \"Description\" \"hfeda547ege905g4b4bgb842gf3b6812ecae3;1\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Fire)\"",
+      "line": 4377,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "haa570060gbf61g4d83ga5b6gf6477f4d7827",
+          "text": "投掷：火焰伤害"
+        },
+        {
+          "field": "Description",
+          "handle": "hfeda547ege905g4b4bgb842gf3b6812ecae3",
+          "text": "向目标发射时，额外造成 [1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_VIOLENCE": {
+      "code": "new entry \"MAG_VIOLENCE\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h39f37b67g23e4g41fcg9357g9fd3e4a2e0a3;3\"\r\ndata \"Description\" \"h75d93606g8b1cg4cf9g9d7fga8ed5ac3f524;6\"\r\ndata \"Icon\" \"statIcons_Violence\"\r\ndata \"SoundLoop\" \"Misc_Status_Violence\"\r\ndata \"SoundStop\" \"Misc_Status_Violence_Stop\"\r\ndata \"StackId\" \"MAG_VIOLENCE\"\r\ndata \"StackType\" \"Additive\"\r\ndata \"TickType\" \"EndTurn\"\r\ndata \"Boosts\" \"IF(IsMeleeWeaponAttack()):CharacterWeaponDamage(1)\"\r\ndata \"StatusPropertyFlags\" \"MultiplyEffectsByDuration\"\r\ndata \"ApplyEffect\" \"6757b0ff-7bc8-489b-b474-e6c7b867cef3\"\r\ndata \"StatusEffect\" \"2dfef979-a542-4b9e-8854-436216f2836b\"",
+      "line": 1990,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h39f37b67g23e4g41fcg9357g9fd3e4a2e0a3",
+          "text": "狂怒"
+        },
+        {
+          "field": "Description",
+          "handle": "h75d93606g8b1cg4cf9g9d7fga8ed5ac3f524",
+          "text": "在此状态持续期间，你的近战武器伤害每回合额外获得+1的加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Violence_ViolenceOnDash_Passive": {
+      "code": "new entry \"MAG_Violence_ViolenceOnDash_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h50236966g3c25g443fgbf7dg4fec2e748697;2\"\r\ndata \"Description\" \"hff00e271g9b99g4046gbf4egb2d148a83708;8\"\r\ndata \"DescriptionParams\" \"2\"\r\ndata \"StatsFunctorContext\" \"OnCast\"\r\ndata \"Conditions\" \"SpellCategoryIs(SpellCategory.Dash) and Combat()\"\r\ndata \"StatsFunctors\" \"ApplyStatus(MAG_VIOLENCE,100,3);ApplyStatus(MAG_VIOLENCE_DURATION_TECHNICAL, 100, 1)\"",
+      "line": 941,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h50236966g3c25g443fgbf7dg4fec2e748697",
+          "text": "兴奋激发"
+        },
+        {
+          "field": "Description",
+          "handle": "hff00e271g9b99g4046gbf4egb2d148a83708",
+          "text": "当你使用<LSTag Type=\"Spell\" Tooltip=\"Shout_Dash\">疾走</LSTag>时，获得[1]回合<LSTag Type=\"Status\" Tooltip=\"MAG_VIOLENCE\">狂怒</LSTag>。每回合只可生效一次。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › MAG_Violence_ViolenceOnDamaged_Passive": {
+      "code": "new entry \"MAG_Violence_ViolenceOnDamaged_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h422ede82g0401g4897gbd92gb159321b6308;2\"\r\ndata \"Description\" \"h61122704g0f3cg4122g8b4dg7b670e40d5c0;6\"\r\ndata \"DescriptionParams\" \"2\"\r\ndata \"Properties\" \"OncePerTurn\"\r\ndata \"StatsFunctorContext\" \"OnDamaged\"\r\ndata \"Conditions\" \"Enemy()\"\r\ndata \"StatsFunctors\" \"ApplyStatus(MAG_VIOLENCE,100, 2);ApplyStatus(MAG_VIOLENCE_DURATION_TECHNICAL, 100, 1)\"",
+      "line": 950,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h422ede82g0401g4897gbd92gb159321b6308",
+          "text": "以牙还牙"
+        },
+        {
+          "field": "Description",
+          "handle": "h61122704g0f3cg4122g8b4dg7b670e40d5c0",
+          "text": "当敌人伤害装备者时，装备者获得1回合<LSTag Type=\"Status\" Tooltip=\"MAG_VIOLENCE\">狂怒</LSTag>。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL": {
+      "code": "new entry \"MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hb86457edg7402g4de9g86a3gbf035a3bae95;2\"\r\ndata \"Description\" \"h924abaebg4147g456cg93b3g1e72df079c76;2\"\r\ndata \"StackId\" \"MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL\"\r\ndata \"TickType\" \"StartTurn\"\r\ndata \"TickFunctors\" \"IF(not Dead() and Combat() and HasHPPercentageWithoutTemporaryHPEqualOrLessThan(50)):ApplyStatus(MAG_VIOLENCE,100,1)\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead;IgnoreResting\"",
+      "line": 2035,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb86457edg7402g4de9g86a3gbf035a3bae95",
+          "text": "背水一战"
+        },
+        {
+          "field": "Description",
+          "handle": "h924abaebg4147g456cg93b3g1e72df079c76",
+          "text": "战斗时，如果生物的<LSTag Tooltip=\"HitPoints\">生命值</LSTag>在回合开始时小于等于50% ，则获得<LSTag Type=\"Status\" Tooltip=\"MAG_VIOLENCE\">狂怒</LSTag>状态，持续1回合。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_ViolenceOnDash_Boots": {
+      "code": "new entry \"MAG_Violence_ViolenceOnDash_Boots\"\r\ntype \"Armor\"\r\nusing \"_Foot_Magic\"\r\ndata \"RootTemplate\" \"edb7385a-e4d4-4fb7-ad9f-a9910e4b9e97\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"a229f048-70b0-4b0c-88cb-29b5c6bdb2d0\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_Violence_ViolenceOnDash_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 834,
+      "templateStatuses": [
+        {
+          "uuid": "edb7385a-e4d4-4fb7-ad9f-a9910e4b9e97",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 12204304,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "templates": [
+        {
+          "uuid": "edb7385a-e4d4-4fb7-ad9f-a9910e4b9e97",
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "edb7385a-e4d4-4fb7-ad9f-a9910e4b9e97",
+              "Name": "ARM_Shoes_Barbarian_Magic",
+              "Stats": "MAG_Violence_ViolenceOnDash_Boots",
+              "ParentTemplateId": "97f37571-35e8-4cc8-8b0d-ff92d20ae0bb"
+            },
+            "children": [
+              {
+                "name": "OnUsePeaceActions",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Action",
+                    "fields": {
+                      "ActionType": "7"
+                    },
+                    "children": [
+                      {
+                        "name": "Attributes",
+                        "fields": {
+                          "Animation": "06346da5-2ed5-4af1-b803-4066a505e662",
+                          "Conditions": "Tagged('REALLY_GALE', context.Source) and not Tagged('ORI_GALE_DONEWITHITEMS', context.Source)",
+                          "Consume": "true",
+                          "IsHiddenStatus": "false",
+                          "StatsId": "ORI_GALE_AVATAR_CONSUMEITEM",
+                          "StatusDuration": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Tags",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Tag",
+                    "fields": {
+                      "Object": "7b96246c-54ba-43ea-b01d-4e0b20ad35f1"
+                    },
+                    "children": [],
+                    "tagName": "ORI_GALE_CONSUMABLEARTEFACT"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hde1f05begbcd1g4525g9d6dge930d75b365d",
+          "text": "破阵战靴",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hb5bb79a1g117dg45b3g8f10g5e2ddc50cacd",
+          "text": "由轻质皮草缝制而成，旨在提高装备者冲进战斗的速度。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_LowHP_Violence_Clothes": {
+      "code": "new entry \"MAG_Violence_LowHP_Violence_Clothes\"\r\ntype \"Armor\"\r\nusing \"_Armor_Magic_Robe\"\r\ndata \"RootTemplate\" \"5fc2fcce-810d-47d2-824c-f6acf7b81a22\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"be545ee9-311c-4ab8-ab14-fefcc552cace\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"PassivesOnEquip\" \"MAG_Violence_ViolenceOnDamaged_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 813,
+      "templateStatuses": [
+        {
+          "uuid": "5fc2fcce-810d-47d2-824c-f6acf7b81a22",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 8843556,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "templates": [
+        {
+          "uuid": "5fc2fcce-810d-47d2-824c-f6acf7b81a22",
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "5fc2fcce-810d-47d2-824c-f6acf7b81a22",
+              "Name": "ARM_Barbarian_Magic",
+              "Stats": "MAG_Violence_LowHP_Violence_Clothes",
+              "ParentTemplateId": "686a3c43-b494-4fcd-bda7-acb399cdee5a"
+            },
+            "children": [
+              {
+                "name": "OnUsePeaceActions",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Action",
+                    "fields": {
+                      "ActionType": "7"
+                    },
+                    "children": [
+                      {
+                        "name": "Attributes",
+                        "fields": {
+                          "Animation": "06346da5-2ed5-4af1-b803-4066a505e662",
+                          "Conditions": "Tagged('REALLY_GALE', context.Source) and not Tagged('ORI_GALE_DONEWITHITEMS', context.Source)",
+                          "Consume": "true",
+                          "StatsId": "ORI_GALE_AVATAR_CONSUMEITEM",
+                          "StatusDuration": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Tags",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Tag",
+                    "fields": {
+                      "Object": "7b96246c-54ba-43ea-b01d-4e0b20ad35f1"
+                    },
+                    "children": [],
+                    "tagName": "ORI_GALE_CONSUMABLEARTEFACT"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h13ece476g2d0cg4282g8375g30a5223761fc",
+          "text": "吸血服",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h4dd0d082gb542g4134gb0acg9703f32eabb9",
+          "text": "魔法的嗡鸣为这件粗纺服装上的每一根骨头注入了力量。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › MAG_Violence_ViolenceOnDamaged_Helmet": {
+      "code": "new entry \"MAG_Violence_ViolenceOnDamaged_Helmet\"\r\ntype \"Armor\"\r\nusing \"_Head_Magic\"\r\ndata \"RootTemplate\" \"b2ac96aa-5f04-49fb-800c-ab51a2bdb3c6\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"ValueUUID\" \"240eb257-ef20-4877-89bd-6956b4b7c41a\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_Violence_LowHP_Violence_Passive\"\r\ndata \"StatusOnEquip\" \"MAG_RAGE_LOWHP_VIOLENCE_TECHNICAL\"\r\ndata \"Unique\" \"1\"",
+      "line": 823,
+      "templateStatuses": [
+        {
+          "uuid": "b2ac96aa-5f04-49fb-800c-ab51a2bdb3c6",
+          "status": "ORI_GALE_AVATAR_CONSUMEITEM",
+          "offset": 10823241,
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ],
+      "templates": [
+        {
+          "uuid": "b2ac96aa-5f04-49fb-800c-ab51a2bdb3c6",
+          "path": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "b2ac96aa-5f04-49fb-800c-ab51a2bdb3c6",
+              "Name": "ARM_Helmet_Barbarian_Magic",
+              "Stats": "MAG_Violence_ViolenceOnDamaged_Helmet",
+              "ParentTemplateId": "c58a1f91-ec1b-49c8-96ab-d94d4be4b584"
+            },
+            "children": [
+              {
+                "name": "OnUsePeaceActions",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Action",
+                    "fields": {
+                      "ActionType": "7"
+                    },
+                    "children": [
+                      {
+                        "name": "Attributes",
+                        "fields": {
+                          "Animation": "06346da5-2ed5-4af1-b803-4066a505e662",
+                          "Conditions": "Tagged('REALLY_GALE', context.Source) and not Tagged('ORI_GALE_DONEWITHITEMS', context.Source)",
+                          "Consume": "true",
+                          "IsHiddenStatus": "false",
+                          "StatsId": "ORI_GALE_AVATAR_CONSUMEITEM",
+                          "StatusDuration": "0"
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Tags",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Tag",
+                    "fields": {
+                      "Object": "7b96246c-54ba-43ea-b01d-4e0b20ad35f1"
+                    },
+                    "children": [],
+                    "tagName": "ORI_GALE_CONSUMABLEARTEFACT"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h95ccb55ag6618g4d14ga06cgbd2fd0989876",
+          "text": "狂怒头盔",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h9b91dbdegc617g4a73g8d4dgcdd0e5cf38aa",
+          "text": "每次受到攻击，头盔似乎都会变得更加紧实，使装备者的视野愈发狭窄。",
+          "template": "Shared.pak › Public/Shared/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt › FullSwing_Passive": {
+      "code": "new entry \"FullSwing_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h231bab7cg6576g4ff8g8b1bg6dd26756c296;2\"\r\ndata \"Description\" \"h37f8464fg36e3g4fa3g927ag2e5995f28de6;1\"\r\ndata \"DescriptionParams\" \"DealDamage(max(1,StrengthModifier), MainMeleeWeaponDamageType)\"\r\ndata \"Icon\" \"unknown\"\r\ndata \"Properties\" \"IsHidden\"\r\ndata \"StatsFunctorContext\" \"OnAttack\"\r\ndata \"Conditions\" \"(HasDamageEffectFlag(DamageFlags.Hit) or HasDamageEffectFlag(DamageFlags.Critical)) and IsMeleeAttack() and IsProficientWithEquippedWeapon() and not (IsCriticalMiss() or IsMiss())\"\r\ndata \"StatsFunctors\" \"DealDamage(max(1,StrengthModifier), MainMeleeWeaponDamageType);\"",
+      "line": 219,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h231bab7cg6576g4ff8g8b1bg6dd26756c296",
+          "text": "准备就绪"
+        },
+        {
+          "field": "Description",
+          "handle": "h37f8464fg36e3g4fa3g927ag2e5995f28de6",
+          "text": "近战攻击造成额外[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Honour/Stats/Generated/Data/Passive.txt › FullSwing_Passive": {
+      "code": "new entry \"FullSwing_Passive\"\r\ntype \"PassiveData\"\r\nusing \"FullSwing_Passive\"\r\ndata \"Boosts\" \"IF(IsMeleeWeaponAttack() and IsProficientWithEquippedWeapon()):CharacterWeaponDamage(max(1,StrengthModifier))\"\r\ndata \"StatsFunctorContext\" \"\"\r\ndata \"Conditions\" \"\"\r\ndata \"StatsFunctors\" \"\"",
+      "line": 520,
+      "texts": []
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › FULL_SWING": {
+      "code": "new entry \"FULL_SWING\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hed41c98fgf1a2g43bcgaf56g463cbcc26da4;2\"\r\ndata \"Description\" \"h2acaaedcg6333g4ff5g9dfag520ba5ad1fd1;4\"\r\ndata \"DescriptionParams\" \"DealDamage(max(1,StrengthModifier), MainMeleeWeaponDamageType)\"\r\ndata \"Icon\" \"statIcons_FullSwing\"\r\ndata \"StackId\" \"FULLSWING\"\r\ndata \"TickType\" \"EndTurn\"\r\ndata \"Passives\" \"FullSwing_Passive\"\r\ndata \"StatusEffect\" \"321a8da6-6f2c-4798-bf0d-34c5562458c8\"",
+      "line": 1607,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hed41c98fgf1a2g43bcgaf56g463cbcc26da4",
+          "text": "准备就绪"
+        },
+        {
+          "field": "Description",
+          "handle": "h2acaaedcg6333g4ff5g9dfag520ba5ad1fd1",
+          "text": "近战攻击造成额外[1]。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Shout.txt › Shout_FullSwing": {
+      "code": "new entry \"Shout_FullSwing\"\r\ntype \"SpellData\"\r\ndata \"SpellType\" \"Shout\"\r\ndata \"Cooldown\" \"OncePerShortRest\"\r\ndata \"AIFlags\" \"CanNotUse\"\r\ndata \"SpellProperties\" \"ApplyStatus(FULL_SWING,100,1)\"\r\ndata \"TargetConditions\" \"Self()\"\r\ndata \"Icon\" \"Action_FullSwing\"\r\ndata \"DisplayName\" \"hdaa552fdgfa13g49bdgbc02g2b63b4757bac;2\"\r\ndata \"Description\" \"hec9b71f9g1faeg487fgaa2eg85b0b9444976;7\"\r\ndata \"DescriptionParams\" \"Distance(6);DealDamage(max(1,StrengthModifier), MainMeleeWeaponDamageType)\"\r\ndata \"TooltipStatusApply\" \"ApplyStatus(FULL_SWING,100,1)\"\r\ndata \"CastSound\" \"Action_Cast_Surge\"\r\ndata \"TargetSound\" \"Action_Impact_Surge\"\r\ndata \"PreviewCursor\" \"Cast\"\r\ndata \"CastTextEvent\" \"Cast\"\r\ndata \"UseCosts\" \"Movement:6\"\r\ndata \"SpellAnimation\" \"5e57443f-284e-47b2-915e-5b6417db269c,,;d8b7f668-db2b-43b0-9707-5da2ed2cf27e,,;7521e279-1bb3-4105-b32d-8206234836a3,,;d172e037-7041-4352-9a20-5f4b185f9ef1,,;5bcdefbb-2194-46c2-ac77-0b2d8472a5f7,,;,,;0b07883a-08b8-43b6-ac18-84dc9e84ff50,,;,,;,,\"\r\ndata \"SpellFlags\" \"IsDefaultWeaponAction\"\r\ndata \"RequirementConditions\" \"CanAttack(context.Target) and not HasStatus('ENCUMBERED_LIGHT') and not HasStatus('ENCUMBERED_HEAVY') and not HasStatus('ENCUMBERED_MAX') and not Immobilized() and CanUseWeaponActions() and IsProficientWithEquippedWeapon()\"\r\ndata \"PrepareEffect\" \"9342eaf4-6a20-44c6-a740-863b0f9c2475\"\r\ndata \"CastEffect\" \"c96318ca-93b5-470b-be9e-6a51c7a8ccf9\"",
+      "line": 3620,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hdaa552fdgfa13g49bdgbc02g2b63b4757bac",
+          "text": "准备"
+        },
+        {
+          "field": "Description",
+          "handle": "hec9b71f9g1faeg487fgaa2eg85b0b9444976",
+          "text": "牺牲[1]<LSTag Tooltip=\"MovementSpeed\">移动速度</LSTag>，本回合你的近战武器能造成一个额外的[2]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SMALL_CREATURE_SLAYER_BLESS": {
+      "code": "new entry \"MAG_SMALL_CREATURE_SLAYER_BLESS\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"MAG_UNDEAD_SLAYER_BLESS\"\r\ndata \"DisplayName\" \"hab5ce2b2g7984g4a3ag8e30g62b8ab525400;1\"\r\ndata \"Description\" \"h81255ea0gc7b9g404ag831dg351149e99a54;1\"\r\ndata \"StackId\" \"MAG_SMALL_CREATURE_SLAYER_BLESS\"\r\ndata \"Boosts\" \"IF(Tagged('DWARF', context.Target) or Tagged('GNOME', context.Target)):WeaponDamage(1d4, Piercing)\"",
+      "line": 12423,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hab5ce2b2g7984g4a3ag8e30g62b8ab525400",
+          "text": "瘟疫使者"
+        },
+        {
+          "field": "Description",
+          "handle": "h81255ea0gc7b9g404ag831dg351149e99a54",
+          "text": "对抗侏儒或矮人时，这件武器的攻击以及伤害掷骰会获得+ [1]加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_UNDEAD_SLAYER_BLESS": {
+      "code": "new entry \"MAG_UNDEAD_SLAYER_BLESS\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h7fa313e9gb2cag42e7g8e54g268b629cfc6d;2\"\r\ndata \"Description\" \"h72384fb0gfb27g4c21gbbb3ge9a9f73a6d38;1\"\r\ndata \"DescriptionParams\" \"1d4\"\r\ndata \"Icon\" \"GenericIcon_Intent_Buff\"\r\ndata \"StackId\" \"MAG_UNDEAD_SLAYER_BLESS\"\r\ndata \"Boosts\" \"IF(Tagged('UNDEAD', context.Target)):WeaponAttackRollBonus(1d4);IF(Tagged('UNDEAD', context.Target)):WeaponDamage(1d4, Piercing)\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting\"",
+      "line": 6697,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h7fa313e9gb2cag42e7g8e54g268b629cfc6d",
+          "text": "亡魂鞭笞"
+        },
+        {
+          "field": "Description",
+          "handle": "h72384fb0gfb27g4c21gbbb3ge9a9f73a6d38",
+          "text": "对抗不死生物时，这件武器的攻击以及伤害掷骰会获得+[1]加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow": {
+      "code": "new entry \"MAG_BG_BlightBringer_Shortbow\"\r\ntype \"Weapon\"\r\nusing \"WPN_Shortbow_1\"\r\ndata \"RootTemplate\" \"9eed107f-ff11-4f50-ac7a-6a8b8344e148\"\r\ndata \"ValueUUID\" \"81764c3c-c7a9-49a7-b145-d31ffd5aebe1\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"PassivesOnEquip\" \"MAG_BG_BlightBringer_Passive;MAG_BG_SlowedOnCrit_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 1188,
+      "templateStatuses": [
+        {
+          "uuid": "9eed107f-ff11-4f50-ac7a-6a8b8344e148",
+          "status": "MAG_SMALL_CREATURE_SLAYER_BLESS",
+          "offset": 3274489,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "templates": [
+        {
+          "uuid": "9eed107f-ff11-4f50-ac7a-6a8b8344e148",
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "9eed107f-ff11-4f50-ac7a-6a8b8344e148",
+              "Name": "MAG_BG_BlightBringer_Shortbow",
+              "Stats": "MAG_BG_BlightBringer_Shortbow",
+              "ParentTemplateId": "a46173b7-afd6-48e0-9c76-817acd027574"
+            },
+            "children": [
+              {
+                "name": "StatusList",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Status",
+                    "fields": {
+                      "Object": "MAG_SMALL_CREATURE_SLAYER_BLESS"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "Tags",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Tag",
+                    "fields": {
+                      "Object": "983087c8-c9d3-4a87-bc69-65f9329666c8"
+                    },
+                    "children": [],
+                    "tagName": "ACT3_LOW_TRESSYMTRADE_MAGICITEM"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "heb5a4744gec4dg408eg8467gc44c4b8ec801",
+          "text": "瘟疫使者",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h391ce412g53c1g49cbgac0dgf02e054f8a8c",
+          "text": "地精萨满奇卢克·红鼠通过一系列愈发令人作呕的仪式（包括但不限于使用侏儒骨灰、用矮人牧师尸体养蚕等）制作出了这把致命的弓。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_BG_BlightBringer_Shortbow": {
+      "code": "new entry \"MAG_BG_BlightBringer_Shortbow\"\r\ntype \"Weapon\"\r\nusing \"MAG_BG_BlightBringer_Shortbow\"\r\ndata \"ValueLevel\" \"4\"",
+      "line": 148,
+      "templateStatuses": [
+        {
+          "uuid": "9eed107f-ff11-4f50-ac7a-6a8b8344e148",
+          "status": "MAG_SMALL_CREATURE_SLAYER_BLESS",
+          "offset": 3274489,
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "heb5a4744gec4dg408eg8467gc44c4b8ec801",
+          "text": "瘟疫使者",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h391ce412g53c1g49cbgac0dgf02e054f8a8c",
+          "text": "地精萨满奇卢克·红鼠通过一系列愈发令人作呕的仪式（包括但不限于使用侏儒骨灰、用矮人牧师尸体养蚕等）制作出了这把致命的弓。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Passive.txt › UND_AbsoluteRing_Passive": {
+      "code": "new entry \"UND_AbsoluteRing_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h2639ffe7g77a9g4dc2gb95cgc219e4f0ca7f;2\"\r\ndata \"Description\" \"hd8f5c814gc998g4b5bga85fg28466ae520df;3\"\r\ndata \"DescriptionParams\" \"1\"\r\ndata \"Boosts\" \"IF(HasDamageDoneForType(DamageType.Thunder)):DamageBonus(1, Thunder)\"",
+      "line": 593,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h2639ffe7g77a9g4dc2gb95cgc219e4f0ca7f",
+          "text": "至上真神的雷霆"
+        },
+        {
+          "field": "Description",
+          "handle": "hd8f5c814gc998g4b5bga85fg28466ae520df",
+          "text": "当装备者带有至上真神的烙印时，其雷鸣法术以及攻击造成额外的[1]雷鸣伤害。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Armor.txt › UND_KC_RingOfAbsolute": {
+      "code": "new entry \"UND_KC_RingOfAbsolute\"\r\ntype \"Armor\"\r\nusing \"_Ring_Magic\"\r\ndata \"RootTemplate\" \"c7a58f48-f24f-4139-b0f0-8b12e1bf074e\"\r\ndata \"ItemGroup\" \"\"\r\ndata \"Rarity\" \"Uncommon\"\r\ndata \"Boosts\" \"UnlockSpell(Zone_UND_KC_RingOfAbsolute_Thunderwave)\"\r\ndata \"PassivesOnEquip\" \"UND_AbsoluteRing_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 579,
+      "templates": [
+        {
+          "uuid": "c7a58f48-f24f-4139-b0f0-8b12e1bf074e",
+          "path": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "c7a58f48-f24f-4139-b0f0-8b12e1bf074e",
+              "Name": "UNI_UND_KC_RingOfAbsolute",
+              "Stats": "UND_KC_RingOfAbsolute",
+              "ParentTemplateId": "2a4b298c-88cb-4951-b244-2e65e6819945"
+            },
+            "children": []
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hf1f8d6e5gfebag494cg989dgd6c5c616ce0a",
+          "text": "至上真神力量之戒",
+          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h463df3bfg181dg4d0agb9d1g8ae4aad865ef",
+          "text": "黑暗似乎从这枚戒指中绽放，至上真神的狰狞徽记则让它更加骇人。但对于烙印者而言这代表着无比的潜力。",
+          "template": "Gustav.pak › Public/Gustav/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › UND_NERE_SWORD_PSYCHIC_DAMAGE": {
+      "code": "new entry \"UND_NERE_SWORD_PSYCHIC_DAMAGE\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h22bfa6bdg38edg4080g836ag14c860d96f06;2\"\r\ndata \"Description\" \"ha15fdcdagd449g4232g892eg1b3e3bc92325;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Psychic)\"\r\ndata \"Icon\" \"statIcons_SwordOfScreams\"\r\ndata \"StackId\" \"UND_NERE_SWORD_PSYCHIC_DAMAGE\"\r\ndata \"StackPriority\" \"10\"\r\ndata \"Boosts\" \"WeaponDamage(1d4, Psychic)\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting\"",
+      "line": 2304,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h22bfa6bdg38edg4080g836ag14c860d96f06",
+          "text": "哭泣"
+        },
+        {
+          "field": "Description",
+          "handle": "ha15fdcdagd449g4232g892eg1b3e3bc92325",
+          "text": "逝去灵魂的哭嚎四下弥漫。造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › OBJ_GenericDrinkItem": {
+      "code": "new entry \"OBJ_GenericDrinkItem\"\r\ntype \"Object\"\r\nusing \"_Drink\"",
+      "line": 3167,
+      "texts": []
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Head_Magic": {
+      "code": "new entry \"_Head_Magic\"\r\ntype \"Armor\"\r\nusing \"ARM_Hat\"\r\ndata \"Level\" \"1\"\r\ndata \"ValueLevel\" \"4\"\r\ndata \"ValueUUID\" \"f0e7be35-8be4-483d-afa8-dc9a104ea758\"\r\ndata \"ValueScale\" \"1\"\r\ndata \"Rarity\" \"Uncommon\"",
+      "line": 968,
+      "texts": []
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Object.txt › _Drink": {
+      "code": "new entry \"_Drink\"\r\ntype \"Object\"\r\nusing \"_Consumable\"\r\ndata \"GameSize\" \"Tiny\"\r\ndata \"ComboCategory\" \"Drink\"\r\ndata \"NecroticResistance\" \"\"\r\ndata \"RadiantResistance\" \"\"",
+      "line": 3159,
+      "texts": []
     }
   }
 }

@@ -1,0 +1,113 @@
+# 图谱收录与渠道复核
+
+在项目根目录运行 npm run build，再运行 node evidence-roll/audit-graph.mjs。加 --check 核对已提交的报告。两套规则的逐条证据在 .stats-cache/graph-audit-{honour,standard}.tsv，包含原始语句、来源行、实际渠道与推断值。
+
+按图中实际使用的键计数，合并展示前去重。按有效 Stats ID、字段和分句位置核对伤害代码。包含常规物品模板解锁的内容及图中已验证的技术实现，不将目录隐藏的独立定义直接当作候选。
+
+| 项目 | 荣誉 | 非荣誉 |
+|---|---:|---:|
+| 有向图键 | 246 | 246 |
+| 独立状态键 | 19 | 19 |
+| 人工渠道（分句） | 142 | 139 |
+| 伤害段候选（分句） | 736 | 726 |
+| 加值或事件候选（分句） | 66 | 66 |
+| 同族待查（分句） | 140 | 101 |
+| 同源字段（分句） | 113 | 174 |
+| 已收其他段（分句） | 26 | 27 |
+| 明确排除（分句） | 6 | 6 |
+| 渠道吻合（分句） | 275 | 266 |
+| 独立状态（分句） | 25 | 25 |
+| 独立状态待查（分句） | 140 | 140 |
+| 纯主手（分句） | 177 | 176 |
+
+## 自动判定边界
+
+限定加值看 WeaponDamage、CharacterWeaponDamage、CharacterUnarmedDamage、EntityThrowDamage。技能先看 Throw 类型，再看有效 SpellRoll 的 AttackType 与 SpellFlags 的 IsSpell。无嵌套攻击的普通豁免法术可以推断为 save。仅在单一渠道与推断一致时计入吻合。不同标签共享同一键和分区时合并渠道集合，冰刃术的主次目标仍需分开看。
+
+武器渠道与攻击掷骰分开。有效 SpellRoll 只含豁免且成功、失败、属性字段无额外 Attack 调用时不显示攻击掷骰图标。参见 CommonConditions.khn 的 HasAttackRoll 和 evidence-roll/data.txt 第 225 行。武器渠道中符合该条件的定义如下。
+
+- honour Projectile_ArrowOfSmokepowder、Target_MAG_WeaponAction_GrandSlam、Zone_ArcaneShot_PiercingArrow
+- standard Projectile_ArrowOfSmokepowder、Target_MAG_WeaponAction_GrandSlam、Zone_ArcaneShot_PiercingArrow
+
+按施加者或事件判断的被动、反应、跨渠道加值、范围次目标、自动命中和嵌套攻击保留人工复核。渠道吻合只说明静态字段一致，不证明运行时触发。
+
+## 两套规则差异
+
+- 仅荣誉 DivineSmiteHigh、DivineSmiteLow、DivineSmiteReaction
+- 仅非荣誉 Crimson_Mischief、DivineSmite、Divine_Strike
+- 独立状态键差异 无
+
+| 同键渠道差异 | 仅荣誉 | 仅非荣誉 |
+|---|---|---|
+| Blooded_Greataxe | — | weaponSpell |
+| Crimson_Mischief_Vicious | — | weaponSpell |
+| Dragons_Grasp | — | weaponSpell |
+| Firestoker | — | weaponSpell |
+| Gaping_Wounds | missile, save | — |
+| Render_of_Mind_and_Body | — | weaponSpell |
+| batch:DEN_CapturedGoblin_MurderDagger | — | weaponSpell |
+| batch:UND_DuergarRaft_PestKillerAxe | — | weaponSpell |
+| batch:UND_KC_Elder_Warpick | — | weaponSpell |
+
+至圣斩在荣誉下按环位与反应拆分。Interrupt_DivineStrike_Necrotic 在荣誉下仍有其他键收录。荣誉的猩红诡计见 [BG3-002](bugs.md)。独立状态不参与边计算。
+
+## 复核处理
+
+- ColossusSlayer 的 Conditions 要求 IsWeaponAttack()。荣誉 StatsFunctors 第 0–3 段均为 true,true，仍造成伤害，补入武器与法术·斩击的四等伤害段。非荣誉仍为触发伤害段。
+- Interrupt_GatheredSwarm_Bee_Attack、Interrupt_GatheredSwarm_Jellyfish_Attack、Interrupt_GatheredSwarm_Moth_Attack 均在 Properties 第 1 段造成伤害。荣誉的两个限制参数均为 true，补入四等。两套规则的 Conditions 都允许武器、近战、徒手或 SpellRoll 含 Attack，保留命中、非致死、角色与非物品限制。图中渠道表示可能的父动作，无法保证每个投掷目标都满足条件。
+- 同键渠道差异共 9 组。复查保留的八组 weaponSpell 差异来自荣誉改用 WeaponDamage()，只附着于武器段。开放伤口非荣誉由 GAPING_WOUND_DAMAGE.OnApplyFunctors 结算，荣誉改用 GAPING_WOUND.Boosts 的 DamageTakenBonus(2)。
+- Interrupt_SneakAttack.Conditions 在两套规则都允许 IsThrowAttackRoll()。普通 Throw_Throw 使用 RangedUnarmedAttack，符合 IsRangedAttack()。补齐非荣誉投掷的反应偷袭和追猎手套。其他要求仍需满足。
+- 反击按来袭动作筛选。铁藤盾牌保留普通投掷，六组 IsMeleeAttack() 反击排除普通远程投掷。黑曜石花边长袍与心灵反冲限定法术渠道。具体攻击类型见 [CommonConditions 摘录](../evidence-roll/condition-evidence/helpers.txt#L174)。近战临时武器与普通投掷的掷骰不同。
+- Karlach_Infernal_Fury.Boosts 的狂暴与生命值低于 25% 分别包含武器和徒手 1d4 火焰，未实测两个条件同时满足时的叠加。闪电混语分为 MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON 的 WeaponDamage(1d4, Lightning) 和 Throw_Throw.SpellProperties 第 5 段检测 MAG_LIGHTNING_THROW 的三等伤害段（从 0 计）。
+- 另补狂怒、准备就绪、瘟疫使者、至上真神力量之戒、哭泣和米尔寇的残忍链枷。FullSwing_Passive 在非荣誉用 DealDamage，荣誉用 CharacterWeaponDamage。MAG_GITHYANKI_PSYCHIC_DAMAGE 与哭泣共用同源伤害字段。
+
+### 92a 候选处理记录
+
+- 两套规则各余 66 条加值或事件候选。以下是本轮快照，表格和 TSV 保留未单独收录的定义。
+- 40 条重复。五种 TotemSpirit 狂暴各两档，按伤害条件和数值核对后与 Rage_Rage_Boosts 及其 _2 版相同，投掷固定值分别为 2、3。
+- 8 条暂不收。四件手术器械的 Boosts 限 ACT2_TWN_HOSPITAL_NURSE，ACCURSED_SPECTER 与 RAGE_BOAR 共三条为召唤物自身加值，REDUCE 为减值。
+- 18 条待查。自然秩序有 SWAP 与普通结算，鞭刑女士之灾和莎尔的保护含 SELF，影贼分武器与徒手两条，传染打击需区分独立被动和器械条件。以上六条须核实目标或渠道。
+- 另十二条需确认实际授予或激活路径。包括致命拳脚两档、汹涌地狱火、地狱灼烧、动电电流高阶版、飞行攻击、燃烧、风驰电掣、无形杀戮、跨位面杀手、侍女的毒药与至上黑夜。准确 ID 见下表。
+
+## 收录候选
+
+先排除与图中同一字段同一行的继承语句、主动排除的剑舞和纯主手，再区分已上图的其他分句、同族变体与独立状态。剩余定义只作候选，仍需核对是否同机制、普通攻击、重复变体或只对召唤物生效。正向检查每个在图键的常规入口和各分区的有效证据，缺失时脚本报错。
+
+下表优先列出加值及受击事件，数字为待查分句数。完整列表含已上图及未上图分句，见 TSV。
+
+| Stats ID | 名称 | 荣誉 | 非荣誉 |
+|---|---|---:|---:|
+| ACCURSED_SPECTER | 诅咒幽魂 | 1 | 1 |
+| ARM_MartialArtsLethality_1_Passive | 致命拳脚 | 1 | 1 |
+| ARM_MartialArtsLethality_2_Passive | 致命拳脚 | 1 | 1 |
+| BURNING_HELLFIRE | 汹涌地狱火 | 1 | 1 |
+| FOR_OwlbearCubs_Armor_Passive | 自然秩序 | 1 | 1 |
+| GOB_PainPriest_Axe_Passive | 鞭刑女士之灾 | 1 | 1 |
+| HAV_MAG_INFERNAL_FIRE | 地狱灼烧 | 1 | 1 |
+| MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON | 动电电流 | 1 | 1 |
+| MAG_DarkJusticiar_Armor_Protection_Passive | 莎尔的保护 | 1 | 1 |
+| MAG_GITHBORN_FLYING_STRIKE | 飞行攻击 | 1 | 1 |
+| MAG_INFERNAL_BURNING | 燃烧 | 1 | 1 |
+| MAG_MONK_SWIFT_AS_THE_WIND | 风驰电掣 | 1 | 1 |
+| MAG_ORIN_SHAPESHIFTER_GAMBIT | 无形杀戮 | 1 | 1 |
+| MAG_PLANE_SHIFTER_SLAYER_BLESS | 跨位面杀手 | 1 | 1 |
+| MAG_POISON_POISON_WEAPON | 侍女的毒药 | 1 | 1 |
+| RAGE_BOAR | 狂暴 | 2 | 2 |
+| REDUCE | 缩小 | 1 | 1 |
+| SCL_MastiffPoachers_Ring_Passive | 影贼 | 2 | 2 |
+| TRUE_SOUL_SPEAR_WEAPON_BOOST | 至上黑夜 | 1 | 1 |
+| TWN_Hospital_Nurse_WeaponBoosts | 传染打击 | 1 | 1 |
+| TotemSpirit_Bear_Rage_Boosts | 野兽之心：蛮熊狂暴加成 | 4 | 4 |
+| TotemSpirit_Bear_Rage_Boosts_2 | 野兽之心：蛮熊狂暴加成 | 4 | 4 |
+| TotemSpirit_Eagle_Rage_Boosts | 野兽之心：飞鹰狂暴加成 | 4 | 4 |
+| TotemSpirit_Eagle_Rage_Boosts_2 | 野兽之心：飞鹰狂暴加成 | 4 | 4 |
+| TotemSpirit_Elk_Rage_Boosts | 野兽之心：麋鹿狂暴加成 | 4 | 4 |
+| TotemSpirit_Elk_Rage_Boosts_2 | 野兽之心：麋鹿狂暴加成 | 4 | 4 |
+| TotemSpirit_Tiger_Rage_Boosts | 野兽之心：猛虎狂暴加成 | 4 | 4 |
+| TotemSpirit_Tiger_Rage_Boosts_2 | 野兽之心：猛虎狂暴加成 | 4 | 4 |
+| TotemSpirit_Wolf_Rage_Boosts | 野兽之心：狂狼狂暴加成 | 4 | 4 |
+| TotemSpirit_Wolf_Rage_Boosts_2 | 野兽之心：狂狼狂暴加成 | 4 | 4 |
+| WPN_Bonesaw | 骨锯 | 1 | 1 |
+| WPN_Leech | 人工吸血器 | 1 | 1 |
+| WPN_Syringe | 注射器 | 1 | 1 |
+| WPN_Trepan | 环锯 | 1 | 1 |

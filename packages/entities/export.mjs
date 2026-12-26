@@ -124,7 +124,10 @@ for (const honour of [false, true]) {
       primary.find((id) => !technical.test(id)) ??
       list[0];
     links[key] = { id: target, keys: [...new Set([...primary, ...list])] };
-    for (const id of links[key].keys)
+    // Inherited tooltip fields alone do not grant the parent to players.
+    const parents = new Set(primary.flatMap(id => idx.get(id)?.inheritanceChain().slice(1).map(entryId) ?? []));
+    const evidence = steps.filter(step => step.stage !== "description" || !parents.has(entryId(step.path)));
+    for (const id of [...primary, ...evidence.map(step => entryId(step.path))])
       if (!unavailable.has(id)) reviewed.add(id);
   }
   for (const [i, id] of ids.entries()) {
@@ -276,7 +279,17 @@ for (const honour of [false, true]) {
     const names = cat.names[key]?.filter(name =>
       !hiddenNames.has(name) || candidates.some(k => rows[k].n === name));
     graphLinks.push({ key, name: meta.name, proofs, inTrace });
+    // A weapon channel does not imply an attack roll. Keep mixed or nested
+    // attack paths under manual control (e.g. Hail of Thorns).
+    const saveOnly = selection.every(({ id }) => {
+      const entry = idx.get(id);
+      return entry.SpellType && /\bSavingThrow\s*\(/.test(entry.SpellRoll) &&
+        !entry.SpellRoll.includes("Attack") &&
+        !["SpellProperties", "SpellSuccess", "SpellFail"].some(field =>
+          /\bAttack\s*\(/.test(entry.raw(field)));
+    });
     graphIcons[key] = {
+      saveOnly: saveOnly || undefined,
       placements,
       id: rows[id]?.v ? id : candidates[0],
       excluded,

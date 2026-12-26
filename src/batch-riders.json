@@ -1,5 +1,136 @@
 [
   {
+    "key": "batch:Karlach_Infernal_Fury",
+    "label": "地狱狂怒",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon",
+      "unarmed"
+    ],
+    "boost": [
+      "CharacterWeaponDamage",
+      "CharacterUnarmedDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+    "label": "闪电混语",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_LIGHTNING_THROW",
+    "label": "闪电混语·投掷",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "restricted",
+    "contexts": [
+      "throw"
+    ]
+  },
+  {
+    "key": "batch:MAG_VIOLENCE",
+    "label": "狂怒",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:FullSwing_Passive",
+    "label": "准备就绪",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_SMALL_CREATURE_SLAYER_BLESS",
+    "label": "瘟疫使者",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:UND_AbsoluteRing_Passive",
+    "label": "至上真神力量之戒",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
+    "key": "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE",
+    "label": "哭泣",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:WPN_SkullFlail_1",
+    "label": "米尔寇的残忍链枷",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
     "key": "batch:FightingStyle_Dueling",
     "label": "对决",
     "modes": [
@@ -1117,7 +1248,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weapon",
+      "unarmed",
+      "weaponSpell",
+      "spellAttack"
     ]
   },
   {
@@ -1129,7 +1263,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weapon",
+      "unarmed",
+      "weaponSpell",
+      "spellAttack"
     ]
   },
   {
@@ -1141,7 +1278,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weapon",
+      "unarmed",
+      "weaponSpell",
+      "spellAttack"
     ]
   },
   {
@@ -1153,7 +1293,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weapon",
+      "unarmed",
+      "weaponSpell",
+      "spellAttack"
     ]
   },
   {
@@ -1177,7 +1320,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weapon",
+      "unarmed",
+      "weaponSpell",
+      "spellAttack"
     ]
   },
   {
@@ -1189,7 +1335,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weaponSpell",
+      "spellAttack",
+      "missile",
+      "save"
     ]
   },
   {
@@ -1201,7 +1350,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weaponSpell",
+      "spellAttack",
+      "missile",
+      "save"
     ]
   },
   {
@@ -1630,7 +1782,10 @@
     ],
     "node": "counter",
     "contexts": [
-      "all"
+      "weapon",
+      "unarmed",
+      "weaponSpell",
+      "spellAttack"
     ]
   },
   {

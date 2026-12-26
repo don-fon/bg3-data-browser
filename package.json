@@ -6,6 +6,8 @@
   "scripts": {
     "stats:refresh": "python -X utf8 evidence-roll/scan-riders.py",
     "sources:classify": "node evidence-roll/classify-sources.mjs",
+    "playtest:list": "node evidence-roll/playtest.mjs",
+    "audit:graph": "node evidence-roll/audit-graph.mjs",
     "audit:visibility": "node packages/entities/export.mjs --audit",
     "typecheck": "vue-tsc --noEmit",
     "dev": "node build.mjs --serve",

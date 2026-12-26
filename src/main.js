@@ -1,5 +1,5 @@
 import { openEntryDetails } from "./entry-details.js";
-import { getGraph, statusRiders, visiblePaths } from "./rules.js";
+import { getGraph, statusRiders, visiblePaths, visibleEntry } from "./rules.js";
 import { nodeNames } from "../packages/damage/node-names.js";
 import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
@@ -157,13 +157,15 @@ function rollIcon() {
   return icon;
 }
 // Source labels describe the parent action. Riders show only the restrictions they impose.
-function labelFor(scopes, source) {
+function labelFor(scopes, source, saveOnly) {
   if (scopes.size === 2 && scopes.has("throw") && scopes.has("weapon"))
     return ["weaponThrow", "yes"];
+  if (source && scopes.has("weapon") && scopes.has("spellAttack"))
+    return ["any", scopes.has("save") ? "any" : "yes"];
   if (source) {
     const [context] = scopes;
     if (context === "missile" || context === "save") return ["spell", "no"];
-    return [context === "spellAttack" ? "spell" : context, "yes"];
+    return [context === "spellAttack" ? "spell" : context, saveOnly ? "no" : "yes"];
   }
   if (scopes.has("weapon") && scopes.has("spellAttack"))
     return ["any", scopes.has("save") ? "any" : "yes"];
@@ -343,7 +345,8 @@ async function render(honour) {
         const sourceRow = kind === "source" || kind === "limit";
         const [type, roll] = isSwap
           ? ["any", "any"]
-          : labelFor(mergedContexts, sourceRow);
+          : labelFor(mergedContexts, sourceRow,
+              entryItems.every(([id]) => visibleEntry(id, honour)?.saveOnly));
         const rowKey = type + "-" + roll;
         a.dataset.scope = types[type];
         if (!rows.has(rowKey)) {

@@ -363,15 +363,33 @@ test("honour sneak reaction and force dice have no outgoing edges", () => {
     assert.ok(has("attack", "MainHandAttack"));
     assert.ok(has("attack", "ActiveSneak"));
     assert.equal(nodes.has("terminal"), honour);
+    for (const key of ["Colossus_Slayer", "Swarmkeeper"]) {
+      const owner = honour ? "terminal" : key === "Swarmkeeper" ? "full" : "passive";
+      const entries = nodes.get(owner).groups.flatMap(([, items]) => items);
+      const item = entries.find(([id]) => id === key);
+      assert.ok(item, key);
+      assert.deepEqual([...item[2]], key === "Swarmkeeper"
+        ? ["weapon", "unarmed", "throw", "weaponSpell", "spellAttack"]
+        : ["weapon", "weaponSpell"]);
+    }
+    const channelsFor = (node, key) => nodes.get(node).groups.flatMap(([, items]) =>
+      items.filter(([id]) => id === key).flatMap(([, , channels]) => [...channels]));
     for (const id of ["Sneak_Attack", "ForcefulSneak"])
-      assert.ok(has(honour ? "terminal" : "full", id));
+      assert.deepEqual(channelsFor(honour ? "terminal" : "full", id), ["weapon", "throw"]);
+    assert.deepEqual(channelsFor("attackBonus", "batch:Karlach_Infernal_Fury"), ["weapon", "unarmed"]);
+    assert.deepEqual(channelsFor("attackBonus", "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON"), ["weapon"]);
+    assert.deepEqual(channelsFor("restricted", "batch:MAG_LIGHTNING_THROW"), ["throw"]);
+    assert.deepEqual(channelsFor(honour ? "attackBonus" : "full", "batch:FullSwing_Passive"), ["weapon"]);
+    assert.ok(channelsFor("full", "batch:MAG_Druid_Ironvine_Shield_Passive").includes("throw"));
+    assert.deepEqual(channelsFor("full", "batch:ArmorOfAgathys"), ["weapon", "unarmed", "weaponSpell", "spellAttack"]);
+    assert.deepEqual(channelsFor("full", "batch:Interrupt_TAD_PsionicBacklash"), ["weaponSpell", "spellAttack", "missile", "save"]);
     if (honour) {
       assert.ok(
         !links.some(([, to]) => ["terminal", "restricted"].includes(to)),
       );
       assert.deepEqual(
         [...nodes.get("terminal").contexts],
-        ["weapon", "throw", "weaponSpell"],
+        ["weapon", "unarmed", "throw", "weaponSpell", "spellAttack"],
       );
     }
   }
@@ -527,6 +545,13 @@ test("real pointer and keyboard input across all views", async () => {
             roll === "yes" ? 1 : 0,
           );
         }
+        for (const key of ["batch:Projectile_ArrowOfSmokepowder", "Target_MAG_WeaponAction_GrandSlam", "Zone_ArcaneShot_PiercingArrow"]) {
+          const marker = page.locator('article a[data-keys*="' + key + '"]').first()
+            .locator("xpath=ancestor::p").locator(".type");
+          assert.equal(await marker.getAttribute("data-type"), "weapon");
+          assert.equal(await marker.getAttribute("data-roll"), "no");
+          assert.equal(await marker.locator(".reticle").count(), 0);
+        }
         for (const [label, roll] of [
           ["冰刃术·主目标2段", "yes"],
           ["冰刃术·次目标", "no"],
@@ -622,7 +647,7 @@ test("real pointer and keyboard input across all views", async () => {
         }
         for (const channel of ["spellAttack", "missile", "save"]) {
           const btn = page.locator(
-            "article[data-node=full] .markers button[data-channel~=" +
+            "article[data-node=full] .markers button[data-type=spell][data-channel~=" +
               channel +
               "]",
           );

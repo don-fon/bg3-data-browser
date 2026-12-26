@@ -1,5 +1,14 @@
 {
   "categories": {
+    "batch:Karlach_Infernal_Fury": "status",
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": "melee",
+    "batch:MAG_LIGHTNING_THROW": "melee",
+    "batch:MAG_VIOLENCE": "status",
+    "batch:FullSwing_Passive": "melee",
+    "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": "ranged",
+    "batch:UND_AbsoluteRing_Passive": "ring",
+    "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": "melee",
+    "batch:WPN_SkullFlail_1": "melee",
     "batch:MAG_DEATH_DO_SHADOW_POSSESION": "status",
     "batch:MAG_DRUID_SHILLELAGH_SUPPORT": "status",
     "batch:MAG_FIRE_DIPPED_HELLFIRE": "status",

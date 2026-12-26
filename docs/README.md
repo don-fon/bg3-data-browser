@@ -4,6 +4,8 @@
 
 ## 文档索引
 
+- [伤害图谱收录与攻击渠道复核](graph-audit.md)
+
 - [升环与后续效果审计](upcast-audit.md)
 
 - [代码查询、隐藏内容与联动图跳转](explorer.md)

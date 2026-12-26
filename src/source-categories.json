@@ -394,7 +394,16 @@
     "Zone_ConjureBarrage_Ranged": "class",
     "Zone_Mag_WeaponAction_GiantBlade": "melee",
     "Zone_Mag_WeaponAction_RazorGale": "melee",
-    "Zone_SweepingAttack": "class"
+    "Zone_SweepingAttack": "class",
+    "batch:FullSwing_Passive": "melee",
+    "batch:Karlach_Infernal_Fury": "status",
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": "melee",
+    "batch:MAG_LIGHTNING_THROW": "melee",
+    "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": "ranged",
+    "batch:MAG_VIOLENCE": "status",
+    "batch:UND_AbsoluteRing_Passive": "ring",
+    "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": "melee",
+    "batch:WPN_SkullFlail_1": "melee"
   },
   "names": {
     "Arrow_of_Dragon_Slaying": [
@@ -1127,6 +1136,33 @@
     ],
     "batch:HUNTERS_MARK_SWARM_BEE": [
       "猎人印记"
+    ],
+    "batch:FullSwing_Passive": [
+      "准备就绪"
+    ],
+    "batch:Karlach_Infernal_Fury": [
+      "地狱狂怒"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": [
+      "闪电混语"
+    ],
+    "batch:MAG_LIGHTNING_THROW": [
+      "投掷：闪电伤害"
+    ],
+    "batch:MAG_SMALL_CREATURE_SLAYER_BLESS": [
+      "瘟疫使者"
+    ],
+    "batch:MAG_VIOLENCE": [
+      "狂怒"
+    ],
+    "batch:UND_AbsoluteRing_Passive": [
+      "至上真神力量之戒"
+    ],
+    "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": [
+      "哭泣"
+    ],
+    "batch:WPN_SkullFlail_1": [
+      "米尔寇的残忍链枷"
     ]
   }
 }

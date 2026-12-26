@@ -198,6 +198,8 @@ export function trace(index, primary, options = {}) {
     const origin = entry.origin(field);
     if (!origin) return;
     const path = origin.definition ?? origin.path;
+    // Keep the raw inherited value in Stats without listing a retired parent as a tooltip source.
+    if (field === "DescriptionParams" && unavailable.has(entryId(path))) return;
     const chain = entry.inheritanceChain();
     const result = row(path, stage);
     if (!result.fields.some((f) => f.field === field && f.target === target))
