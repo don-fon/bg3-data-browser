@@ -49,7 +49,16 @@ test("surface operation pages show effective calls, previews and both directions
         .click();
       const panel = p.locator(".reactions");
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
-      const expand = p.locator(".sources .source-toggle");
+      async function checkTabAlignment() {
+        const gaps = await panel.locator('header').evaluate(header => {
+          const box = header.getBoundingClientRect();
+          return [header.querySelector('button[aria-pressed]').getBoundingClientRect().left - box.left,
+            box.right - header.querySelector('.evidence-toggle').getBoundingClientRect().right];
+        });
+        assert.ok(gaps.every(gap => gap <= 16));
+      }
+      await checkTabAlignment();
+      const expand = panel.locator(".sources .source-toggle");
       if ((await expand.getAttribute("aria-expanded")) === "false")
         await expand.click();
       assert.equal(
@@ -70,6 +79,7 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.locator(".evidence").waitFor();
       await panel.getByRole('button', { name: '重叠判定', exact: true }).click();
       assert.equal(await evidence.getAttribute("aria-expanded"), "false");
+      assert.equal(await p.locator(".sources:visible").count(), 0);
       assert.deepEqual(await panel.locator(".line").evaluateAll(lines =>
         lines.map(line => [...line.querySelectorAll("button")].map(button => button.title))), [
         ["SurfaceWaterElectrified", "SurfaceWater", "SurfaceWaterElectrified"],
@@ -77,8 +87,14 @@ test("surface operation pages show effective calls, previews and both directions
         ["SurfaceWaterCloudElectrified", "SurfaceWaterCloud", "SurfaceWaterCloudElectrified"],
       ]);
       await panel.getByText("邻接来源").click();
+      assert.equal(await p.locator(".sources:visible").count(), 0);
+      await panel.getByRole("button", { name: "受影响地表" }).click();
+      await panel.locator(".sources .citation-preview").waitFor();
+      await panel.getByText("邻接来源").click();
       const steam = "SurfaceWaterCloud", electric = steam + "Electrified";
       assert.deepEqual(await panel.locator(".legend span:not(:empty)").allTextContents(), ["已有地表", "新铺地表", "结果"]);
+      const unchanged = panel.getByText("可触发，但两种地表都不变", { exact: true });
+      assert.equal(await unchanged.count(), 8);
       const pair = (old, placed) => panel.locator(".equation")
         .filter({ has: p.locator('.side [data-order="0"][title="' + old + '"]') })
         .filter({ has: p.locator('.side [data-order="1"][title="' + placed + '"]') });
@@ -91,12 +107,14 @@ test("surface operation pages show effective calls, previews and both directions
       await open("SurfaceChange_Ignite");
       await panel.getByText("邻接来源").click();
       await panel.locator(".equation").first().waitFor();
+      assert.equal(await unchanged.count(), 10);
       assert.equal(await panel.locator(".equation [title=SurfaceWaterCloud]").count(), 0);
       await open("SurfaceChange_Electrify");
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
       await panel.getByRole('button', { name: '受影响地表', exact: true }).click();
       await panel.locator('[title="SurfaceWater"]').first().click();
       await panel.locator("h3").first().waitFor();
+      await checkTabAlignment();
       assert.deepEqual(await panel.locator("header button[aria-pressed]").allInnerTexts(),
         ["重叠判定", "转化操作", "来源"]);
       assert.deepEqual(await panel.locator("h3").allTextContents(), [

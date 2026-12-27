@@ -352,7 +352,7 @@ const parents = computed(() =>
           <section v-if="active.users?.length" class="relations" aria-label="引用模板">
             <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
           </section>
-          <section v-if="active.origin || parents.length || related.length || citations.length || removals.length" class="relations" aria-label="来源与派生">
+          <section v-if="!active.operation && (active.origin || parents.length || related.length || citations.length || removals.length)" class="relations" aria-label="来源与派生">
             <RelationRow
               v-if="active.origin || parents.length"
               :key="mode + active.id"
@@ -385,7 +385,19 @@ const parents = computed(() =>
               @select="openEntry($event)"
             />
           </section>
-          <SurfaceReactions v-if="active.operation" :key="active.id" :entry="active" :index="index" @select="go($event)" />
+          <SurfaceReactions v-if="active.operation" :key="active.id" :entry="active" :index="index" @select="go($event)">
+            <template #operationSources>
+              <RelationRow
+                v-if="parents.length"
+                :key="mode + active.id"
+                v-model:open="sourcesOpen"
+                label="来源"
+                :entries="parents"
+                :current="active"
+                @select="go($event.id)"
+              />
+            </template>
+          </SurfaceReactions>
           <CodeViewer v-else
             :entry="active"
             :index="index"

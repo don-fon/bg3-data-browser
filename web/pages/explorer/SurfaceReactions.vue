@@ -35,7 +35,7 @@ const adjacent = computed(() => {
     if (row.action !== actions[operation.value]) continue;
     const steam = row.placed === "SurfaceWaterCloud" && row.neighbor === row.placed;
     add(row.placed, row.neighbor, steam ? "无法合并时可触发 · 实测"
-      : row.selected.length ? "可触发" : "通过筛选，未选中转化格");
+      : row.selected.length ? "可触发" : "可触发，但两种地表都不变");
   }
   // Negative control in surface-propagation.py, absent from positive matches.
   if (actions[operation.value] === "Electrify")
@@ -166,7 +166,6 @@ function duplicate(id: number) {
     aria-label="地表转化"
   >
     <header>
-      <strong>{{ operation ? "地表转化" : "地表交互" }}</strong>
       <template v-if="!operationInfo">
         <button
           v-for="(label, i) in tabs"
@@ -243,8 +242,9 @@ function duplicate(id: number) {
       <p v-if="!view">0x302AD62–0x302AD81 只在当前铺设层清除空结果，另一层的原有地表保留。</p>
       <p v-if="view !== 3">按单层、未锁定格模拟。未计入技能范围、连续操作、扩散及后续伤害。</p>
     </div>
-    <div v-if="operationInfo && !entry.from.length" class="hint">
-      未找到直接调用此操作的 Stats 词条
+    <div v-if="operationInfo" v-show="view === 1">
+      <slot name="operationSources" />
+      <div v-if="!entry.from.length" class="hint">未找到直接调用此操作的 Stats 词条</div>
     </div>
     <div
       v-if="
@@ -340,6 +340,7 @@ code {
   font-size: 14px;
 }
 .reactions header .evidence-toggle {
+  margin-left: auto;
   height: 32px;
   width: 32px;
   padding: 0;
@@ -366,6 +367,6 @@ p {
 }
 @media (max-width: 600px) {
   header { padding: 9px 10px; gap: 3px; }
-  header strong { flex-basis: 100%; }
+  header button { padding-inline: 6px; }
 }
 </style>
