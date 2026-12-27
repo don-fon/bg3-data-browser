@@ -96,7 +96,21 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.getByRole("button", { name: "直接转化" }).click();
       await panel.locator(".sources .citation-preview").waitFor();
       await panel.getByText("地表邻接").click();
-      assert.match(await hint.innerText(), /周围八格/);
+      assert.match(await hint.innerText(), /铺设新地表时.*周围八格.*同层.*未合并，就会触发扩散转化：\s*以相邻的已有格为起点.*周围八格.*沿可转化的同层地表继续扩散。$/);
+      const term = hint.getByRole("button", { name: "合并" });
+      const help = hint.locator(".merge-help");
+      await term.click();
+      const conditions = await help.locator("li").allTextContents();
+      assert.equal(conditions.length, 3);
+      assert.match(conditions[0], /类型相同/);
+      assert.match(conditions[1], /永久.*限时/);
+      assert.match(conditions[2], /都未绑定专注.*同一条专注记录/);
+      assert.match(await help.innerText(), /原交界处不会触发邻接转化.*6 秒和 12 秒.*还剩 12 秒/);
+      await p.keyboard.press("Escape");
+      assert.equal(await help.isVisible(), false);
+      await term.click();
+      await panel.locator(".legend").click();
+      assert.equal(await help.isVisible(), false);
       assert.doesNotMatch(await panel.innerText(), /未实测|待验证|模拟|· 实测/);
       const desktop = p.viewportSize();
       for (const width of [desktop.width, 390]) {
@@ -114,9 +128,23 @@ test("surface operation pages show effective calls, previews and both directions
       const pair = (old, placed) => panel.locator(".equation")
         .filter({ has: p.locator('.side [data-order="0"][title="' + old + '"]') })
         .filter({ has: p.locator('.side [data-order="1"][title="' + placed + '"]') });
-      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*电蒸汽[\s\S]*扩散[\s\S]*电蒸汽\s*无法合并时 \[如永久 \+ 非永久\]$/);
+      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*电蒸汽[\s\S]*扩散[\s\S]*电蒸汽\s*无法合并时$/);
       const unchanged = panel.getByText("不变", { exact: true });
       assert.equal(await unchanged.count(), 8);
+      const checkPairOrder = async () => {
+        const rows = await panel.locator(".equation").evaluateAll(nodes => nodes.map(node => ({
+          inputs: [...node.querySelectorAll("[data-order]")].map(b => b.title),
+          unchanged: node.querySelector(".result-note")?.textContent === "不变",
+        })));
+        const firstUnchanged = rows.findIndex(row => row.unchanged);
+        assert.ok(firstUnchanged > 0 && rows.slice(firstUnchanged).every(row => row.unchanged));
+        for (const [i, { inputs: [a, b] }] of rows.entries()) {
+          if (a === b) continue;
+          const reverse = rows.findIndex(r => r.inputs[0] === b && r.inputs[1] === a);
+          assert.ok(reverse >= 0 && Math.abs(reverse - i) === 1, a + " + " + b);
+        }
+      };
+      await checkPairOrder();
       const outputs = row => row.locator(".term:last-child button, .term:last-child .spread")
         .evaluateAll(nodes => nodes.map(x => x.tagName === "BUTTON" ? x.title : "扩散"));
       assert.deepEqual(await outputs(pair("SurfaceBloodElectrified", "SurfaceWater")),
@@ -144,6 +172,7 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.locator(".equation").first().waitFor();
       await checkSpreadHints();
       assert.equal(await unchanged.count(), 10);
+      await checkPairOrder();
       assert.equal(await panel.locator(".spread").count(), 100);
       assert.deepEqual(await outputs(pair("SurfaceFire", "SurfaceOil")),
         ["SurfaceFire", "扩散", "SurfaceFire", "SurfaceExplosionCloud"]);

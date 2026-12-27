@@ -38,7 +38,7 @@ const adjacent = computed(() => {
     pairs.push({
       inputs, pair, result: pair.flat(),
       action: 0, order: "", ordered: true,
-      note: steam ? "无法合并时 [如永久 + 非永久]"
+      note: steam ? "无法合并时"
         : pair.every((group, i) => group.length === 1 && group[0] === inputs[i]) ? "不变" : undefined,
     });
   }
@@ -48,7 +48,28 @@ const adjacent = computed(() => {
       inputs: [ids.indexOf("SurfaceWaterCloudElectrified"), ids.indexOf("SurfaceWaterCloud")],
       result: [], action: 0, order: "", ordered: true, outcome: "不触发",
     });
-  return pairs;
+  // Keep opposite directions together, including a non-triggering reverse case.
+  const groups = new Map<string, Row[]>();
+  for (const row of pairs) {
+    const key = [...row.inputs].sort((a, b) => a - b).join(",");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(row);
+  }
+  const changed = (row: Row) => row.pair?.findIndex((group, i) =>
+    group.length !== 1 || group[0] !== row.inputs[i]) ?? -1;
+  return [...groups.values()].map(group => {
+    group.sort((a, b) => Number(!a.pair) - Number(!b.pair) ||
+      changed(a) - changed(b) || a.inputs[0] - b.inputs[0]);
+    const first = group[0];
+    const side = changed(first);
+    return {
+      group,
+      rank: side >= 0 ? 0 : first.pair ? 1 : 2,
+      subject: first.inputs[Math.max(0, side)],
+      other: first.inputs[side === 1 ? 0 : 1],
+    };
+  }).sort((a, b) => a.rank - b.rank || a.subject - b.subject || a.other - b.other)
+    .flatMap(({ group }) => group);
 });
 const current = computed(() => ids.indexOf(props.entry.id));
 const cats = computed(() =>
@@ -99,7 +120,12 @@ type Row = {
   note?: string;
   ordered?: boolean;
 };
-const spreadHint = "扩散从紧邻新地表的已有格开始。即使起点不变，也会检查周围八格。只有能转化的同层格子才会继续向外扩散。";
+const mergeId = useId();
+const triggerStart = "铺设新地表时，若周围八格内有符合下表条件的同层地表，且两者未";
+const mergeTerm = "合并";
+const triggerEnd = "，就会触发扩散转化：";
+const spreadRule = "以相邻的已有格为起点，尝试对其周围八格施加地表转化效果，并沿可转化的同层地表继续扩散。";
+const spreadHint = triggerStart + mergeTerm + triggerEnd + "\n" + spreadRule;
 const rows = computed<Row[]>(() => {
   if (view.value === 3) return adjacent.value;
   if (operationInfo.value)
@@ -257,7 +283,21 @@ function duplicate(id: number) {
     <div v-if="operationInfo" class="hint layer-rules operation-hint">
       <div v-if="view === 1">{{ operationInfo.spreads ? "沿相连地表扩散（含斜角）" : "仅作用于指定范围" }}</div>
       <div v-else-if="view === 2">两种地表铺在同一格时发生的交互。</div>
-      <div v-else>{{ spreadHint }}</div>
+      <template v-else>
+        <div>{{ triggerStart }}<button type="button" class="merge-term" :popovertarget.attr="mergeId">{{ mergeTerm }}</button>{{ triggerEnd }}</div>
+        <div>{{ spreadRule }}</div>
+        <div :id="mergeId" popover="auto" class="merge-help" role="note" aria-label="地表合并">
+          <strong>何时合并</strong>
+          <p>铺设新地表时，游戏先检查周围八格。同层的两片地表同时满足以下条件就会合并。</p>
+          <ul>
+            <li>地表类型相同。</li>
+            <li>两片都永久，或都限时。</li>
+            <li>两片都未绑定专注，或绑定同一条专注记录。</li>
+          </ul>
+          <strong>合并后</strong>
+          <p>两片地表连成一片，原交界处不会触发邻接转化。限时地表保留较长的剩余时间。例如，两团蒸汽云分别剩余 6 秒和 12 秒，合并后整片还剩 12 秒。</p>
+        </div>
+      </template>
     </div>
     <div v-if="operationInfo" v-show="view === 1">
       <slot name="operationSources" />
@@ -369,6 +409,39 @@ code {
 .evidence {
   padding: 10px 16px;
   background: #f8faff;
+}
+.merge-term {
+  font: inherit;
+  color: #2155b2;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+.merge-term:is(:hover, :focus-visible) { text-decoration-style: solid; }
+.merge-help {
+  box-sizing: border-box;
+  width: min(330px, 100vw - 24px);
+  padding: 14px 16px;
+  color: #263e62;
+  font-size: 14px;
+  line-height: 1.65;
+  border: 1px solid #d8e2f1;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px #19325924;
+}
+.merge-help ul { margin: 8px 0; padding-inline-start: 1.3em; }
+.merge-help li + li { margin-top: 4px; }
+.merge-help p { margin: 4px 0 0; }
+@supports (position-area: bottom) {
+  .merge-help {
+    inset: auto;
+    position-area: bottom;
+    position-try-fallbacks: flip-block, bottom span-left, bottom span-right;
+    margin: 8px 12px;
+  }
 }
 .layer-rules {
   line-height: 1.65;
