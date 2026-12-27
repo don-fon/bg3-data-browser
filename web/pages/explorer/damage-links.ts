@@ -7,13 +7,24 @@ function linkable(ref: string) {
   return !/^(?:SpellFail|OriginSpellFail|OnApplyFail|OnTickFail|Failure)#/.test(ref);
 }
 
+const tickLabels: Record<string, string> = {
+  StartTurn: "回合开始", EndTurn: "回合结束", StartRound: "轮次开始", EndRound: "轮次结束",
+};
+function timingOf(field: string, tickType?: string | null) {
+  if (field.startsWith("OnApply")) return "施加时";
+  if (field.startsWith("OnRemove")) return "移除时";
+  if (/^(OnTick|Tick)/.test(field)) return tickLabels[tickType || "StartTurn"] ?? "周期触发";
+  return "";
+}
+
 export function formatLink(
   [key, name, proof, destination, labels]: Entry["graph"][number],
   refs?: Map<string, string>,
+  tickType?: string | null,
 ) {
   if (!refs) return [];
   type Group = { value: string; types: Set<string> };
-  const cases = new Map<string, { condition: string; byField: Map<string, Map<string, Group>> }>();
+  const cases = new Map<string, { condition: string; raw: string; timing: string; byField: Map<string, Map<string, Group>> }>();
   // Count individual hits before formatting joins repeated dice or alternative elements.
   const kinds = new Set<string>();
   const occurrences = new Map<string, number>();
@@ -27,9 +38,11 @@ export function formatLink(
     const guard = damageCondition(part);
     const condition = guard.text;
     const raw = guard.scope ? guard.scope + "IF(" + guard.raw + ")" : guard.raw;
-    if (!cases.has(raw)) cases.set(raw, { condition, byField: new Map() });
-    const byField = cases.get(raw)!.byField;
     const field = ref.split("#")[0];
+    const timing = timingOf(field, tickType);
+    const caseId = JSON.stringify([timing, raw]);
+    if (!cases.has(caseId)) cases.set(caseId, { condition, raw, timing, byField: new Map() });
+    const byField = cases.get(caseId)!.byField;
     if (!byField.has(field)) byField.set(field, new Map());
     const groups = byField.get(field)!;
     let occurrence = 0;
@@ -53,10 +66,11 @@ export function formatLink(
       return [value, [...types].filter(Boolean).join("／")].filter(Boolean).join(" ");
     }).join(" · ");
   }
-  return [...cases].flatMap(([raw, { condition, byField }]) => {
+  return [...cases.values()].flatMap(({ raw, timing, condition, byField }) => {
+    const phase = timing === "施加时" ? 0 : timing === "移除时" ? 2 : 1;
     const amounts = new Set(Array.from(byField.values(), amount));
     return Array.from(amounts, damage => ({
-      key, name, destination, damage, condition, raw, kinds,
+      key, name, destination, damage, condition, raw, kinds, timing, phase,
     }));
   });
 }
@@ -75,9 +89,9 @@ export function callerGroups(row: Entry, callers: Entry[]) {
     });
     if (!evidence.length) continue;
     const id = JSON.stringify(evidence.map(({ link, refs }) => [
-      link[3], refs.map(ref => [ref.split("#")[0], matched.get(ref)]),
+      caller.tickType, link[3], refs.map(ref => [ref.split("#")[0], matched.get(ref)]),
     ]));
-    const links = evidence.flatMap(({ link }) => formatLink(link, matched));
+    const links = evidence.flatMap(({ link }) => formatLink(link, matched, caller.tickType));
     const group = groups.get(id);
     if (!group) groups.set(id, { pages: [caller], links });
     else {

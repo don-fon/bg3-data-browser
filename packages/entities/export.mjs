@@ -488,6 +488,7 @@ for (const honour of [false, true]) {
         .map(edge => edge.to))],
       [...(idx.statements.get(id)?.values() ?? [])],
       rows[id].nodeLinks,
+      t === "状态" ? idx.get(id)?.raw("TickType") : undefined,
     ],
   );
 

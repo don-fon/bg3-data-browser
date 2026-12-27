@@ -42,7 +42,7 @@ const effectiveLinks = computed(() => {
         }
       });
     }
-  return props.entry.graph.flatMap(link => formatLink(link, matchedRefs.get(link[0])));
+  return props.entry.graph.flatMap(link => formatLink(link, matchedRefs.get(link[0]), props.entry.tickType));
 });
 const forwarded = computed(() => callerGroups(props.entry,
   props.entry.citedBy.flatMap(id => props.index.get(id) ?? []),
@@ -87,9 +87,9 @@ watch(
     :class="{ description: !!$slots.default }"
   >
     <slot />
-    <DamageLinks :links="effectiveLinks" :show-conditions="showConditions" :mode="mode" />
+    <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)" :links="effectiveLinks" :show-conditions="showConditions" :mode="mode" />
     <div v-for="group in forwarded" :key="group.codes" class="forwarded-damage">
-      <DamageLinks :links="group.links" :show-conditions="showConditions" :mode="mode" />
+      <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)" :links="group.links" :show-conditions="showConditions" :mode="mode" />
       <div class="damage-scope" :title="group.codes">适用于 {{ group.names }}</div>
     </div>
   </section>

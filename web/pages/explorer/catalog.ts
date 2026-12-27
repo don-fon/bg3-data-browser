@@ -7,6 +7,16 @@ import {
 } from "../../../packages/stats/store.js";
 
 import type { Sprite } from "../../shared/display";
+import { nodeNames } from "../../../packages/damage/node-names.js";
+
+// Rank direct and inherited links together. Keep clause order within a node.
+const nodeOrder = new Map<string, number>(
+  Object.values(nodeNames).map((name, rank) => [name, rank]),
+);
+function linkRank(link: Entry["graph"][number]) {
+  return nodeOrder.get(link[3]) ?? nodeOrder.size;
+}
+
 type Raw = [
   string,
   string,
@@ -34,6 +44,7 @@ type Raw = [
   string[],
   Entry["statements"],
   Entry["graph"],
+  string | null,
 ];
 export type TemplateNode = {
   tagName?: string;
@@ -79,6 +90,7 @@ export interface Entry {
   explosionEffects?: string[];
   projectileDefault?: { id: string; source: string };
   from: string[];
+  tickType?: string | null;
   graph: [string, string, string[], string, [string, string][]][];
   classes: string[];
   uuid: string;
@@ -152,6 +164,7 @@ export async function catalog(mode: string) {
     cites,
     statements,
     nodeLinks,
+    tickType,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -164,10 +177,11 @@ export async function catalog(mode: string) {
       g: g || [],
       templateGrants: templateGrants || [],
       cites: cites || [],
+      tickType,
       statements: statements || [],
       citedBy: [],
       from: from || [],
-      graph: [...(graph || []), ...(nodeLinks || [])],
+      graph: [...(graph || []), ...(nodeLinks || [])].sort((a, b) => linkRank(a) - linkRank(b)),
       classes: classes || [],
       uuid,
       desc: desc || [],

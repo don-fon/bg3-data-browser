@@ -118,7 +118,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.ok(await evidence.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       await origin.click();
       await evidence.waitFor({ state: "hidden" });
-      const allLinks = page.locator(".description .actions a");
+      const allLinks = page.locator(".description .damage-list a");
+      const conditions = page.locator(".description .damage-list .damage-condition");
       const links = page.locator('.description .actions a:not([href*="key=node%3A"])');
       const currentCard = page.locator(".content > .code-card");
       for (const id of [
@@ -155,7 +156,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         const before = await snapshot();
         assert.ok(before.length, id);
         if (id === "MAG_INFERNAL_BURNING") {
-          assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["1d4 火焰", "1d4 火焰"]);
+          assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["1d4 火焰", "1d4 火焰", "1d4 火焰"]);
           assert.equal(await currentCard.locator(".hit").count(), 0);
         }
         if (id === "Projectile_IceKnife_2")
@@ -191,9 +192,19 @@ test("each definition exposes only its own variants and direct grants", async ()
         const names = await currentCard.locator(".code th").allTextContents();
         assert.deepEqual(names.filter(name => expected.includes(name)), expected, id);
       }
+      for (const [id, burn] of [["BURNING_HELLFIRE", "6d6 火焰"], ["HAV_MAG_INFERNAL_FIRE", "1d4 火焰"]]) {
+        await open(id);
+        await selected(id);
+        await currentCard.waitFor();
+        assert.deepEqual(await page.locator(".description .damage-group h3").allTextContents(),
+          ["限定伤害加值", "移动、回合与状态"], id);
+        assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["1d4 火焰", burn, burn], id);
+        assert.deepEqual(await allLinks.locator(".damage-timing").allTextContents(), ["施加时", "回合开始"]);
+      }
       await open("ACID_ARROW");
       await selected("ACID_ARROW");
       await currentCard.waitFor();
+      assert.equal(await allLinks.locator(".damage-timing").innerText(), "回合结束");
       const acidFields = await currentCard.locator("th").allTextContents();
       const tick = acidFields.indexOf("TickType");
       assert.deepEqual(acidFields.slice(tick - 1, tick + 2), ["StatusPropertyFlags", "TickType", "TickFunctors"]);
@@ -230,7 +241,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Target_HeatMetal");
       const heat = allLinks.first();
       await heat.waitFor();
-      assert.equal(await allLinks.locator(".damage-condition").count(), 0);
+      assert.equal(await conditions.count(), 0);
       assert.doesNotMatch(await heat.getAttribute("aria-label"), /是角色/);
       const target = await browser.newPage();
       await target.goto(new URL(await heat.getAttribute("href"), page.url()).href);
@@ -257,7 +268,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("Projectile_HailOfThorns");
       await selected("Projectile_HailOfThorns");
       await currentCard.waitFor();
-      const resource = links.filter({ hasText: "目标无法支付 1 点反应资源" });
+      const resource = page.locator(".description .damage-row").filter({ hasText: "目标无法支付 1 点反应资源" });
       assert.equal(await resource.count(), 1);
       assert.deepEqual(await resource.locator(".damage-value").allTextContents(),
         ["1d10 穿刺"]);
@@ -267,16 +278,16 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Target_PommelStrike");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["临时武器 钝击", "临时武器 钝击"]);
-      assert.equal(await links.locator(".damage-condition").count(), 0);
+      assert.equal(await conditions.count(), 0);
       await open("Projectile_IceKnife");
       await selected("Projectile_IceKnife");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["1d10 穿刺", "2d6 寒冷"]);
-      assert.equal(await links.locator(".damage-condition").innerText(), "<敏捷>豁免失败（DC = 来源法术 DC）");
+      assert.equal(await conditions.innerText(), "<敏捷>豁免失败（DC = 来源法术 DC）");
       await open("Target_Smite_Divine");
       await selected("Target_Smite_Divine");
       await currentCard.waitFor();
-      assert.deepEqual(await links.locator(".damage-condition").allTextContents(),
+      assert.deepEqual(await conditions.allTextContents(),
         ["不具有<邪魔>标签 且 不具有<不死生物>标签", "具有<邪魔>标签", "具有<不死生物>标签"]);
       await open("DIPPED_FIRE");
       await selected("DIPPED_FIRE");
@@ -315,7 +326,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(await citedBy.innerText(), /飞索鞋/);
       assert.equal(await citedBy.locator(".actions").count(), 0);
       assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["2d4 心灵"]);
-      assert.equal(await allLinks.locator(".damage-condition").count(), 0);
+      assert.equal(await conditions.count(), 0);
       assert.equal(await page.locator(".damage-scope").innerText(), "适用于 临时近战武器、心灵遥控、伟力推动、投掷");
       const toggle = citedBy.locator(".source-toggle");
       const caption = await toggle.innerText();
@@ -366,7 +377,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(clauses, /HUNTERS_MARK|ELEMENTAL_CLEAVER/);
       assert.deepEqual(await snippet.locator("code strong").allTextContents(), [marker, marker]);
       const forwarded = page.locator(".forwarded-damage .actions a");
-      assert.deepEqual(await forwarded.locator(".damage-condition").allTextContents(),
+      assert.deepEqual(await page.locator(".forwarded-damage .damage-condition").allTextContents(),
         ["目标体型为<无>、<微型>、<小型>或<中型>", "目标体型为<大型>、<巨型>或<超巨型>"]
           .map(size => "来源具有<矮人>标签 且 投掷物具有<" + marker + ">状态 且 " + size));
       assert.deepEqual(await forwarded.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
@@ -394,10 +405,15 @@ test("each definition exposes only its own variants and direct grants", async ()
       for (const id of ["HUNTERS_MARK", "ELEMENTAL_CLEAVER_ACID", marker])
         await cites.locator('[title="' + id + '"]').waitFor();
       assert.equal(await links.count(), 10);
-      assert.equal(await links.locator(".damage-condition").filter({ hasText: "MAG_LIGHTNING_THROW" }).count(), 1);
-      assert.equal(await links.locator(".damage-condition").filter({hasText:"HUNTERS_MARK"}).innerText(),
+      assert.deepEqual(await page.locator(".description .damage-group").evaluateAll(groups =>
+        groups.map(group => [group.querySelector("h3").textContent, group.querySelectorAll(".damage-row").length])),
+        [["一等伤害段", 1], ["二等伤害段", 3], ["三等伤害段", 18]]);
+      assert.equal(await page.locator(".damage-row:visible").count(), 22);
+      assert.ok((await conditions.filter({hasText:"HUNTERS_MARK"}).getAttribute("title")).includes("HasStatus"));
+      assert.equal(await conditions.filter({ hasText: "MAG_LIGHTNING_THROW" }).count(), 1);
+      assert.equal(await conditions.filter({hasText:"HUNTERS_MARK"}).innerText(),
         "投掷物具有<投掷>属性 且 目标具有来自来源的<HUNTERS_MARK>状态");
-      assert.equal(await links.locator(".damage-condition").filter({ hasText: /ELEMENTAL_CLEAVER_/ }).count(), 5);
+      assert.equal(await conditions.filter({ hasText: /ELEMENTAL_CLEAVER_/ }).count(), 5);
       assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
       assert.deepEqual(
         await page.locator('.description a[title="矮人投手·投掷"] .damage-value').allTextContents(),
@@ -407,7 +423,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(hits, /GROUND:/);
       assert.match(hits, /MAG_PROJECTILE_SHOES_TECHNICAL/);
       assert.ok(await allLinks.count() > await links.count());
-      await cites.locator('[title="' + marker + '"]').click();
+      await page.locator(".damage-condition .status-link").filter({hasText: marker}).first().click();
       await selected(marker);
       await sources.locator('[title="' + weaponCode + '"]').click();
       await selected(weaponCode);
