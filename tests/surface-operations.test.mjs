@@ -100,13 +100,23 @@ test("surface operation pages show effective calls, previews and both directions
       assert.doesNotMatch(await panel.innerText(), /未实测|待验证|模拟|· 实测/);
       const steam = "SurfaceWaterCloud", electric = steam + "Electrified";
       assert.deepEqual(await panel.locator(".legend span:not(:empty)").allTextContents(), ["已有地表", "新铺地表", "结果"]);
-      const unchanged = panel.getByText("可触发，但两种地表都不变", { exact: true });
+      const unchanged = panel.getByText("双方不变", { exact: true });
       assert.equal(await unchanged.count(), 8);
       const pair = (old, placed) => panel.locator(".equation")
         .filter({ has: p.locator('.side [data-order="0"][title="' + old + '"]') })
         .filter({ has: p.locator('.side [data-order="1"][title="' + placed + '"]') });
-      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*无法合并时可触发/);
-      assert.match(await pair(steam, electric).innerText(), /可触发/);
+      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*无法合并时[\s\S]*电蒸汽[\s\S]*扩散/);
+      assert.match(await pair("SurfaceBloodElectrified", "SurfaceWater").locator(".term:last-child").innerText(), /新铺的水变为\s*带电的水/);
+      assert.match(await pair("SurfaceWater", "SurfaceWaterElectrified").locator(".term:last-child").innerText(), /已有的水变为\s*带电的水/);
+      assert.match(await pair(steam, steam).innerText(), /双方均变为/);
+      assert.equal(await panel.locator(".spread").count(), 14);
+      assert.equal(await pair(steam, electric).locator('.term:last-child [title="SurfaceWaterCloudElectrified"]').count(), 1);
+      const blood = pair("SurfaceBlood", "SurfaceWaterElectrified");
+      assert.match(await blood.innerText(), /双方不变[\s\S]*扩散/);
+      assert.match(await blood.locator(".spread").getAttribute("title"), /从已有的血液所在格/);
+      assert.match(await blood.locator(".spread").getAttribute("title"), /水可能变为带电的水/);
+      assert.match(await pair("SurfaceWaterElectrified", "SurfaceBloodSilver").locator(".spread").getAttribute("title"), /无法穿过不发生转化的格子.*紧邻起点的翼龙毒素可能被清除/);
+      assert.equal(await pair(electric, steam).locator(".spread").count(), 0);
       assert.match(await pair(electric, steam).innerText(), /不触发/);
       await pair(electric, steam).locator('[title="' + electric + '"]').click();
       const bug = p.locator('[data-bug="BG3-008"] .entry-note-body > span');
@@ -116,6 +126,11 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.getByText("地表邻接").click();
       await panel.locator(".equation").first().waitFor();
       assert.equal(await unchanged.count(), 10);
+      assert.match(await pair("SurfaceFire", "SurfaceSewer").locator(".spread").getAttribute("title"), /植物滋长可能变为火焰/);
+      assert.equal(await panel.locator(".spread").count(), 100);
+      for (const row of [pair("SurfaceFire", "SurfaceOil"), pair("SurfaceOil", "SurfaceFire")])
+        assert.deepEqual(await row.locator(".term:last-child button").evaluateAll(nodes => nodes.map(x => x.title)),
+          ["SurfaceFire", "SurfaceExplosionCloud"]);
       assert.equal(await panel.locator(".equation [title=SurfaceWaterCloud]").count(), 0);
       await open("SurfaceChange_Electrify");
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
