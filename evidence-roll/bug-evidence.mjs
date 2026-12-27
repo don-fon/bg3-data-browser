@@ -47,15 +47,19 @@ function steamTrace(file, permanentFirst) {
     r[3][0] === action[4][0] && r[4][1] === 39 && r[3][2] * r[4][2] < 0);
   const result = rows.find(r => r[1] === "result" && r.at(-1) === action.at(-1) && r[3] === 39 && r[4] === 40);
   if (!merge || !result || (merge[4][2] < 0) !== permanentFirst) throw Error("Recheck " + path);
-  return {path, code: [merge, action, result].map(row => lines[rows.indexOf(row)]).join("\n")};
+  return {path: "bg3_dx11.exe › 实测追踪", sourceFile: path, code: [merge, action, result].map(row => lines[rows.indexOf(row)]).join("\n")};
 }
 const fields = {
-  steamMerge: {path: "bg3_dx11.exe › " + asmPath, code: excerpt("03029c57 ", "03029c73 ")},
-  steamAction: {path: "bg3_dx11.exe › " + asmPath, code: [
+  steamMerge: {path: "bg3_dx11.exe › RVA 0x3029C57–0x3029C73", sourceFile: asmPath, code: excerpt("03029c57 ", "03029c73 ")},
+  steamFlags: {path: "bg3_dx11.exe › RVA 0x552C3D0、0x2CD42C4–0x2CD42D3", sourceFile: asmPath, code: [
+    excerpt("; 0x552c3d0 ", "; 0x552c3d0 "), excerpt("02cd42c4 ", "02cd42d3 "),
+  ].join("\n")},
+  steamAction: {path: "bg3_dx11.exe › RVA 0x3028DA5–0x3028DAC", sourceFile: asmPath, code: [
     excerpt("; category 13 ", "; category 13 "), excerpt("03028da5 ", "03028dac "),
   ].join("\n")},
   steamOutside: steamTrace("waukeen-electrify.jsonl", true),
   steamInside: steamTrace("waukeen-upstairs-electrify.jsonl", false),
+  steamBarrel: steamTrace("barrel-electrify.jsonl", false),
   heat3: field("Target_HeatMetal_3", "SpellProperties"),
   heat4tip: field("Target_HeatMetal_4", "TooltipDamageList"),
   heat4: field("Target_HeatMetal_4", "SpellProperties"),

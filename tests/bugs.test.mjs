@@ -11,6 +11,7 @@ test("code evidence matches the PAK field and source including Honour overrides"
     for (const [ref] of rows) {
       const {id, key, honour, path, code} = excerpts[ref];
       assert.ok(code && path, ref);
+      assert.doesNotMatch(path, /evidence-roll|\.asm\b|\.jsonl\b/);
       if (!id) continue;
       const entry = stats.get(id, {honour});
       assert.equal(entry.raw(key), code);
@@ -23,9 +24,12 @@ test("steam contact bug only appears on the ordinary steam page", () => {
   const surfaces = JSON.parse(readFileSync(new URL("../.stats-cache/surfaces.json", import.meta.url)));
   assert.deepEqual(Object.keys(surfaces).filter(id => bugNotes(id).some(b => b.id === "BG3-008")), ["SurfaceWaterCloud"]);
   assert.deepEqual(bugNotes("SurfaceChange_Electrify"), []);
+  const flags = Buffer.from(excerpts.steamFlags.code.split("\n")[0].split(" ").at(-1), "hex");
+  assert.deepEqual([2, 5, 39, 40].map(type => flags[type]), [1, 1, 1, 0]);
   for (const [ref] of proofs["BG3-008"]) {
-    const {path, code} = excerpts[ref];
-    const lines = readFileSync(new URL("../" + path.split(" › ").at(-1), import.meta.url), "utf8").split(/\r?\n/);
+    const {path, sourceFile, code} = excerpts[ref];
+    assert.match(path, /^bg3_dx11\.exe › (RVA 0x|实测追踪)/);
+    const lines = readFileSync(new URL("../" + sourceFile, import.meta.url), "utf8").split(/\r?\n/);
     for (const line of code.split("\n")) assert.ok(lines.includes(line), line);
   }
 });

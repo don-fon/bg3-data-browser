@@ -70,7 +70,8 @@ Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加�
 
 - 范围　普通蒸汽云 `SurfaceWaterCloud`。DX11 在沃金休眠地实测，未分难度复测。
 - 现象　永久云和限时云相邻时，未使用闪电技能也会出现带电蒸汽云。院外先有永久云，二楼先有限时云。两次的专注索引均为 0xFFFF。
-- 依据　[引擎指令](../evidence-roll/surface-propagation.asm)中 0x3029C5C 起的时长比较使两团云跳过合并。邻接标记 1 包含普通云 39。两次追踪均在 0x2FB19E0 捕获来自 0x3028DAC 的操作 3，随后记录到 39 → 40。见[院外记录](../evidence-roll/waukeen-electrify.jsonl)、[二楼记录](../evidence-roll/waukeen-upstairs-electrify.jsonl)和[地表研究](surfaces.md)。
+- 依据　[引擎指令](../evidence-roll/surface-propagation.asm)中 0x3029C5C 起的时长比较使两团云跳过合并。普通云的类别 13 在邻接时查找标记 1。DX11 在 0x2CD42D3 按云层类型读取 0x552C3D0，普通蒸汽云（39）与带电的水（2）、带电血液（5）同为 1，电蒸汽（40）却为 0。疑似将带电邻格标记配给了普通云。该标记仅解释邻接判定，普通云在转化前仍为 39。两次追踪均在 0x2FB19E0 捕获来自 0x3028DAC 的操作 3，随后记录到 39 → 40。见[院外记录](../evidence-roll/waukeen-electrify.jsonl)、[二楼记录](../evidence-roll/waukeen-upstairs-electrify.jsonl)和[地表研究](surfaces.md)。
+- 水桶与炼金火焰　[DX11 追踪](../evidence-roll/barrel-electrify.jsonl)中，20:14:03.183 创建永久水，.248 创建 18 秒火和 18 秒普通云 509，.281 再创建永久水和永久普通云 373。两云来源相同，专注索引均为 0xFFFF。合并检查后 .284 发起邻接操作 3，同一操作记录 39 → 40，.288 创建 12 秒电蒸汽 539。实例编号可复用。物品组合依据玩家测试上下文，追踪未记录物品 ID，圣水组合尚未对照。
 - 边界　两团限时云在二楼实测正常合并。尚未证实邻接标记的设计意图，也未定位每个创建水或火的上游脚本。
 
 ## 待验证与已排除
@@ -83,5 +84,7 @@ Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加�
 代码查询页和联动图浮窗都将 Bug 标注放在描述与代码之间。两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，点击「代码证据」查看 PAK 路径、有效字段原文或剧情脚本，截图和模拟边界保留在本文。地表按模板名匹配，其他代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
 
 [两页共用的证据展示](../packages/damage/bug-view.js)将 Bug 与关联说明分开。亡者丧钟标为对照，SAVED_AGAINST_HOSTILE_SPELL 展示剧情脚本，弱肉强食说明仅关联猩红诡计。恶毒嘲笑变体引用原始定义，实测对象为基础戏法。
+
+引擎证据在页面只显示游戏程序名和 RVA，运行时记录标为「实测追踪」。项目内的原始文件路径保存在 `sourceFile`，用于逐行校验。
 
 刷新 Stats 时，[提取脚本](../evidence-roll/bug-evidence.mjs)从本地有效字段和 Shared.pak 剧情脚本生成[离线证据](../packages/damage/bug-evidence.json)。也可以在仓库根目录运行 `node evidence-roll/bug-evidence.mjs "<游戏 Data 目录>"`。剧情脚本位置变更时先复核范围。测试会比对字段值与定义路径。

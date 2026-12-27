@@ -11,6 +11,14 @@ const resolve = (name) =>
     index,
   );
 
+test("water barrel displays its LSF growth interval without Float32 noise", () => {
+  const barrel = index["253b6d64-91f4-46a2-b05a-a606b0d7b342"][0].tree;
+  const destroy = barrel.children.find((n) => n.name === "OnDestroyActions");
+  const water = destroy.children.flatMap((n) => n.children)
+    .find((n) => n.fields.SurfaceType === "SurfaceWater");
+  assert.equal(water.fields.GrowTimer, "0.02");
+});
+
 test("candle inherits its use action three levels up, preserving overrides", () => {
   const candle = resolve("LTS_DUN_Candles_C");
   assert.deepEqual(

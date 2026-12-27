@@ -3,6 +3,22 @@ import struct
 import uuid as guid
 
 
+def float32_text(raw):
+    """Use the fewest significant digits that round-trip to the LSF bytes."""
+    value = struct.unpack("<f", raw)[0]
+    if value.is_integer() and abs(value) < 1e9:
+        return format(value, ".0f")
+    for digits in range(1, 10):
+        text = format(value, f".{digits}g")
+        try:
+            if struct.pack("<f", float(text)) == raw:
+                return text
+        except OverflowError:
+            # A rounded candidate can exceed the largest finite Float32.
+            continue
+    return str(value)  # NaNs with a custom payload
+
+
 def _text(value):
     return value.rstrip(b"\0").decode("utf8", "replace")
 
@@ -111,7 +127,7 @@ def parse(content, resources=False, tag=False):
                 elif dtype in (1, 2, 3, 4, 5):
                     text = str(int.from_bytes(value, "little", signed=dtype in (3, 4)))
                 elif dtype == 6 and length == 4:
-                    text = str(struct.unpack("<f", value)[0])
+                    text = float32_text(value)
                 else:
                     text = "0x" + value.hex()
                 details.setdefault(owner, {}).setdefault(index, {})[field] = text

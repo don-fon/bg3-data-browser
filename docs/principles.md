@@ -157,6 +157,7 @@
   - 模块顺序：`Shared`、`SharedDev`、`Gustav`、`GustavDev`、`GustavX`，荣誉模式再加载 `Honour`、`HonourX`；
   - 字段以最近显式定义为准，空字符串覆盖父值；同名 `using` 回到上一层定义，其他 `using` 查当前模式父条目。
 - functor 字段解析范围要覆盖：`SpellSuccess`、`SpellProperties`、`WeaponFunctors`、`ThrowableSpellSuccess/Properties`、`Boosts`、`DefaultBoosts`、`StatsFunctors`、`OnApplySuccess/Fail`、`OnTickSuccess/Fail`、`ToggleOn/OffFunctors`、`OriginSpell*`、`Success/Fail` 等，与现有继承边共用 grant/check 逻辑。
+- LSF 模板的 Float32 字段按能还原原始四字节的最少有效数字显示。例如水桶的 `GrowTimer` 显示为 `0.02`。文本字段和 Stats 原文保持不变。
 - 物品模板：按 `RootTemplate` UUID 与模板 `MapKey` 配对；解析 `StatusList`、`Attributes.SkillID`、`OnUseActions` / `OnUsePeaceActions` 的 `Attributes.StatsId`；文本缺失时沿 `ParentTemplateId` 继承并记录实际提供文本的模板。
 - 来源检索只用授予关系反查物品，不把“检查某个状态的装备”当作提供该状态的物品。
 - 改动流程：改源码 → `npm test`（会先构建）→ 覆盖生成上级目录 `bg3-damage-riders.html`；测试不访问外部 Wiki、不运行游戏验证。
