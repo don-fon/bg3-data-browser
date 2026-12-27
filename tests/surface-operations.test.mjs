@@ -58,6 +58,8 @@ test("surface operation pages show effective calls, previews and both directions
         assert.ok(gaps.every(gap => gap <= 16));
       }
       await checkTabAlignment();
+      const bug = p.locator('[data-bug="BG3-008"]');
+      assert.equal(await bug.count(), 0);
       const hint = panel.locator(".operation-hint");
       assert.equal(await hint.innerText(), "沿相连地表扩散（含斜角）");
       assert.doesNotMatch(await panel.textContent(), /空层/);
@@ -163,14 +165,24 @@ test("surface operation pages show effective calls, previews and both directions
       await checkSpreadHints();
       assert.equal(await pair(electric, steam).locator(".spread").count(), 0);
       assert.match(await pair(electric, steam).innerText(), /不触发/);
+      assert.equal(await bug.count(), 1);
+      assert.ok(await bug.evaluate(el => el.parentElement.previousElementSibling.matches(".reactions")));
+      const explanation = await bug.locator(".entry-note-body > span").innerText();
+      assert.match(explanation, /不触发邻接带电.*重叠格/);
+      assert.doesNotMatch(explanation, /未实测|待验证|模拟/);
+      await bug.locator("summary").click();
+      assert.ok(await bug.locator("pre").first().isVisible());
+      await panel.getByText("地表重叠").click();
+      assert.equal(await bug.count(), 0);
+      await panel.getByText("地表邻接").click();
       await pair(electric, steam).locator('[title="' + electric + '"]').click();
-      const bug = p.locator('[data-bug="BG3-008"] .entry-note-body > span');
-      assert.match(await bug.innerText(), /重叠格/);
-      assert.doesNotMatch(await bug.innerText(), /未实测|待验证|模拟/);
+      await panel.getByText("转化操作", { exact: true }).waitFor();
+      assert.equal(await bug.count(), 0);
       await open("SurfaceChange_Ignite");
       await panel.getByText("地表邻接").click();
       await panel.locator(".equation").first().waitFor();
       await checkSpreadHints();
+      assert.equal(await bug.count(), 0);
       assert.equal(await unchanged.count(), 10);
       await checkPairOrder();
       assert.equal(await panel.locator(".spread").count(), 100);
@@ -242,8 +254,8 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.locator(".operation[title=Electrify]").click();
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
       await open("SurfaceWaterCloud");
-      assert.match(await bug.innerText(), /不触发邻接带电/);
       await panel.getByText(/可与所有地面共存/).waitFor();
+      assert.equal(await bug.count(), 0);
       assert.match(await panel.locator(".layer-rules").innerText(), /未列出的同层云雾/);
       assert.equal(await panel.locator('.equation .side:first-child [title="SurfaceWater"]').count(), 0);
       await panel.getByRole("button", { name: "来源", exact: true }).click();

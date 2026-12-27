@@ -397,6 +397,9 @@ const parents = computed(() =>
                 @select="go($event.id)"
               />
             </template>
+            <template #adjacencyNotes>
+              <div v-bug-notes="active.id" role="note" class="entry-notes" aria-label="词条说明" />
+            </template>
           </SurfaceReactions>
           <CodeViewer v-else
             :entry="active"

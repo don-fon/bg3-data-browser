@@ -354,6 +354,7 @@ function duplicate(id: number) {
       </ReactionTable>
     </template>
   </section>
+  <slot v-if="view === 3" name="adjacencyNotes" />
 </template>
 
 <style scoped src="./reaction-tabs.css"></style>

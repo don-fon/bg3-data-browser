@@ -33,10 +33,10 @@ test("Earth Cast2 leaves one extra closing parenthesis in each branch", () => {
   assert.equal(bracketParts(excerpts.tooltip.code).some(p => p.style.includes("unmatched")), false);
 });
 
-test("steam contact bug appears on both steam pages", () => {
+test("steam contact bug belongs to Electrify adjacency only", () => {
   const surfaces = JSON.parse(readFileSync(new URL("../.stats-cache/surfaces.json", import.meta.url)));
-  assert.deepEqual(Object.keys(surfaces).filter(id => bugNotes(id).some(b => b.id === "BG3-008")), ["SurfaceWaterCloud", "SurfaceWaterCloudElectrified"]);
-  assert.deepEqual(bugNotes("SurfaceChange_Electrify"), []);
+  assert.deepEqual(Object.keys(surfaces).filter(id => bugNotes(id).some(b => b.id === "BG3-008")), []);
+  assert.deepEqual(bugNotes("SurfaceChange_Electrify").map(b => b.id), ["BG3-008"]);
   const flags = Buffer.from(excerpts.steamFlags.code.split("\n")[0].split(" ").at(-1), "hex");
   assert.deepEqual([2, 5, 39, 40].map(type => flags[type]), [1, 1, 1, 0]);
   for (const [ref] of proofs["BG3-008"]) {

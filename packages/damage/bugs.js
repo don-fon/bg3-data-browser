@@ -52,12 +52,12 @@ export const bugs = [
   {
     id: "BG3-008",
     stats: [],
-    surfaces: ["SurfaceWaterCloud", "SurfaceWaterCloudElectrified"],
+    adjacency: "SurfaceChange_Electrify",
     graph: [],
     text: "永久和限时两团普通蒸汽云相邻且无法合并时，先铺哪一团都可能触发 Electrify。\n先铺蒸汽云，后铺电蒸汽，可触发邻接带电。顺序相反时，普通蒸汽云识别不到已有的电蒸汽，不触发邻接带电。两种顺序的重叠格都会变成电蒸汽。",
   },
 ];
 
 export function bugNotes(id, source = "stats") {
-  return bugs.filter((bug) => source === "graph" ? bug.graph.includes(id) : bug.stats.includes(id) || bug.surfaces?.includes(id));
+  return bugs.filter((bug) => source === "graph" ? bug.graph.includes(id) : bug.stats.includes(id) || bug.adjacency === id);
 }

@@ -70,6 +70,7 @@ Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加�
 
 ## BG3-008 · 普通蒸汽云相邻时意外带电
 
+- 展示位置　`SurfaceChange_Electrify` 的「地表邻接」表格下方。
 - 范围　普通蒸汽云 `SurfaceWaterCloud`。DX11 在沃金休眠地实测，未分难度复测。
 - 现象　永久云和限时云相邻时，未使用闪电技能也会出现带电蒸汽云。院外先有永久云，二楼先有限时云。两次的专注索引均为 0xFFFF。
 - 依据　[引擎指令](../evidence-roll/surface-propagation.asm)中 0x3029C5C 起的时长比较使两团云跳过合并。普通云的类别 13 在邻接时查找标记 1。DX11 在 0x2CD42D3 按云层类型读取 0x552C3D0，普通蒸汽云（39）与带电的水（2）、带电血液（5）同为 1，电蒸汽（40）却为 0。疑似将带电邻格标记配给了普通云。该标记仅解释邻接判定，普通云在转化前仍为 39。两次追踪均在 0x2FB19E0 捕获来自 0x3028DAC 的操作 3，随后记录到 39 → 40。见[院外记录](../evidence-roll/waukeen-electrify.jsonl)、[二楼记录](../evidence-roll/waukeen-upstairs-electrify.jsonl)和[地表研究](surfaces.md)。
