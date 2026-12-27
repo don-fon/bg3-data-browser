@@ -34,6 +34,7 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
       ]);
       const all = Object.values(calls).flatMap((c) => c.targets);
       return {
+        portraitsMissing: Object.keys(pages).filter(id => !window.bg3Icons[pages[id].icon]),
         count: new Set(all).size,
         missing: all.filter((key) => !targets.has(key)),
         broken: Object.values(pages)
@@ -46,6 +47,7 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
     }, mode);
     assert.deepEqual(data, {
       count: mode === "honour" ? 197 : 193,
+      portraitsMissing: [],
       missing: [],
       broken: [],
       duplicate: false,
@@ -54,6 +56,11 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
     await relation("Elemental_Earth_ConjureElemental").click();
     await relation(attack).waitFor();
     await relation(cast).waitFor();
+    await page.locator(".hero .icon").evaluate(async el => {
+      const image = new Image();
+      image.src = getComputedStyle(el).backgroundImage.slice(5,-2);
+      await image.decode();
+    });
     await page
       .locator(".code-card")
       .getByText("Earth_Elemental", { exact: true })
@@ -81,6 +88,20 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
       .click();
     await relation("Shout_Overheat_Azer").waitFor();
     await relation("Bipedal_Elemental_Azer").waitFor();
+    for (const [id, count] of [
+      ["AttackOfOpportunity", mode === "honour" ? 97 : 96],
+      ["DarknessRules", 102],
+    ]) {
+      await open(id);
+      const toggle = page.locator(".sources .source-toggle");
+      await toggle.waitFor();
+      assert.equal(await toggle.locator("small").innerText(), "等 " + count + " 个");
+      if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+      await relation("Elemental_Earth_ConjureElemental").waitFor();
+      assert.equal(await relation("Earth_Elemental").count(), 0);
+      assert.equal(await relation("ANIM_Test_Sorcerer").count(), 0);
+      if (id === "AttackOfOpportunity") await relation("ENABLE_AOO").waitFor();
+    }
     await open("Target_DancingLights");
     await relation("LTS_DancingLights_01").click();
     const toggle = page.locator(".source-toggle").first();

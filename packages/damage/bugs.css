@@ -43,6 +43,12 @@
 .entry-notes .bug-proof summary:hover { text-decoration: underline; }
 .entry-notes .bug-proof .proof-title { margin: 12px 0 2px; font-weight: 600; }
 .entry-notes .proof-path { font-size: 12px; color: #66583f; }
+.paren { font-weight: 800; }
+.paren.pair-0 { color: #124fc1; }
+.paren.pair-1 { color: #8333ab; }
+.paren.pair-2 { color: #006c58; }
+.paren.pair-3 { color: #995000; }
+.paren.unmatched { color: #b31228; background: #ffdbe1; border-radius: 2px; text-decoration: underline; }
 .entry-notes .bug-proof pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -17,13 +17,13 @@ export const bugs = [
     id: "BG3-003",
     stats: [earth],
     graph: [],
-    text: "面板将第二击标为钝击，但第二击未指定伤害类型，战斗日志也只显示伤害数值。",
+    text: "第二击（Cast2）的两个分支各多了一个右括号。DealDamage 在伤害值后就已闭合，钝击类型 Bludgeoning 落在参数列表外，战斗日志只显示伤害数值。",
   },
   {
     id: "BG3-004",
     stats: [earth],
     graph: [],
-    text: "只检查 PRONE。冰面倒伏未触发伤害骰翻倍，直接施加 PRONE 后首击由 2d4 变为 4d4。力量调整值不翻倍。",
+    text: "两击都只检查具体状态 PRONE，漏掉了同属 SG_Prone 状态组的其他倒伏。锁喉扑击等技能直接检查整个状态组。实测冰面倒伏时首击为 2d4，直接施加 PRONE 后为 4d4。",
   },
   {
     id: "BG3-005",

@@ -1,3 +1,4 @@
+import { bracketParts } from "./brackets.js";
 import { bugNotes } from "./bugs.js";
 import excerpts from "./bug-evidence.json" with { type: "json" };
 
@@ -16,12 +17,14 @@ export const proofs = {
     ["honour", "荣誉 · 整个字段被覆盖，优势时的 7 穿刺属于猩红残暴"],
   ],
   "BG3-003": [
+    ["hits", "SpellSuccess · 同色括号成对，红底标出没有左括号与之匹配的右括号"],
     ["tooltip", "面板 · 两次 Bludgeoning 都在参数内"],
-    ["hits", "执行 · Cast2 中两处 Bludgeoning 都在右括号外"],
   ],
   "BG3-004": [
-    ["hits", "两击都检查具体的 PRONE，只有骰数从 2d4 变为 4d4"],
-    ["prone", "PRONE_ICE 继承的状态组包含 SG_Prone，技能没有检查这个组"],
+    ["hits", "土元素的多重攻击 · 只检查状态名 PRONE"],
+    ["prone", "冰面倒伏 · PRONE_ICE 继承了 SG_Prone 状态组"],
+    ["jugular", "锁喉扑击 · 按 SG_Prone 判断额外伤害"],
+    ["hook", "恐爪怪的多重攻击 · 按 SG_Prone 判断目标是否倒伏"],
   ],
   "BG3-005": [
     ["mockery", "恶毒嘲笑 · 两个 IF 之间是逗号，解析器只执行第一条的条件判断"],
@@ -83,7 +86,19 @@ export function renderBugNotes(host, key, source = "stats") {
       const {path, key: field, code} = excerpts[ref];
       add(details, "div", "proof-title", title);
       add(details, "div", "proof-path", field ? path + " › " + field : path);
-      add(details, "pre", "", field ? code.replaceAll(";", ";\n") : code);
+      const pre = add(details, "pre");
+      const text = field ? code.replaceAll(";", ";\n") : code;
+      if (note.id === "BG3-003") {
+        for (const part of bracketParts(text)) {
+          if (part.style) add(pre, "strong", part.style, part.text);
+          else pre.append(part.text);
+        }
+      } else if (note.id === "BG3-004") {
+        for (const part of text.split(/(\b(?:PRONE|SG_Prone)\b)/)) {
+          if (part === "PRONE" || part === "SG_Prone") add(pre, "strong", "", part);
+          else pre.append(part);
+        }
+      } else pre.textContent = text;
     }
     if (note.id === "BG3-003")
       add(details, "div", "", "DX11 参数解析模拟读到类型 0，修正括号后为 3（钝击）。尚未验证抗性和免疫结算。");

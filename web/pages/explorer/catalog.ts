@@ -289,6 +289,14 @@ export async function catalog(mode: string) {
   }
   addSummons(entries, summons, normalize);
   addSurfacePages(entries, surfaces, refs, normalize);
+  // Character.txt supplies data to templates. Only indexed actors are sources.
+  for (const row of entries.values()) {
+    if (!row.from.length) continue;
+    row.from = row.from.filter(id => {
+      const source = entries.get(id);
+      return source?.t !== "角色" || !!source.actor;
+    });
+  }
   return entries;
 }
 // Sort whole groups inside each definition. Unknown fields stay with gameplay data.

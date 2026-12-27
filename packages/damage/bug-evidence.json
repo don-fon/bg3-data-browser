@@ -134,6 +134,20 @@
     "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_KNOCKED_DOWN.txt › PRONE",
     "code": "SG_Prone;SG_Condition;SG_Unconscious"
   },
+  "jugular": {
+    "id": "Target_JugularStrike_Panther",
+    "key": "SpellSuccess",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_JugularStrike_Panther",
+    "code": "IF(not HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,1d4+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier),Piercing);IF(HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,1d4+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier),Piercing,Magical);IF(HasStatus('SG_Prone',context.Target) and not HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,2d6+UnarmedMeleeAbilityModifier),Piercing);IF(HasStatus('SG_Prone',context.Target) and HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,2d6+UnarmedMeleeAbilityModifier),Piercing,Magical);"
+  },
+  "hook": {
+    "id": "Target_Multiattack_HookHorror",
+    "key": "TargetConditions",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_HookHorror",
+    "code": "not Self() and not Dead() and HasStatus('SG_Prone')"
+  },
   "mockery": {
     "id": "Target_ViciousMockery",
     "key": "SpellFail",

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { bracketParts } from "../../packages/damage/brackets.js";
 import { summonTokens } from "../pages/explorer/summons";
 import { surfaceTokens } from "../pages/explorer/surfaces";
 import TemplateTable from "./TemplateTable.vue";
@@ -237,6 +238,9 @@ watch(
                     ><template v-for="token of surfaceTokens(part.text, index, field.name).flatMap(t => t.id ? [t] : summonTokens(t.text, index))"><button
                       v-if="token.id" class="code-id" :title="token.id"
                       @click="emit('select', token.id)">{{ token.text }}</button><template
+                      v-else-if="entry.id === 'Target_Multiattack_Elemental_Earth' && field.name === 'SpellSuccess'"><template
+                        v-for="piece in bracketParts(token.text)"><strong v-if="piece.style" :class="piece.style">{{ piece.text }}</strong><template
+                        v-else>{{ piece.text }}</template></template></template><template
                       v-else>{{ token.text }}</template></template>{{
                       Number(i) + 1 === field.parts.length ? "" : ";"
                     }}</span

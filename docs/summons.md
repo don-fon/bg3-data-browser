@@ -2,6 +2,12 @@
 
 代码查询页在「派生」和原始 Summon 首参提供入口。「来源」按直接关系返回。物品沿用已有模板页，角色以 template:UUID 为独立页，展示选取的 RootTemplate 字段、技能组、装备组和 Character.txt 的 Stats 继承链。召唤参数中施加给召唤物的状态仍挂在施法词条。目录中的角色以当前可见的直接召唤者为依据，尚未执行第 100 项全量可见性重算。
 
+来源列表只接受已收录的角色 RootTemplate。Character.txt 的角色 Stats 仍供字段继承、技能和被动解析，不单列为来源。以 AttackOfOpportunity 为例，荣誉保留 92 个召唤物模板和 5 个状态，非荣誉保留 91 个模板和 5 个状态。
+
+## 角色头像
+
+按角色模板继承链查找 Icon，按完整文件名匹配 Shared.pak、Gustav_Textures.pak、Game.pak 等包的 GUI/Assets/Portraits/*.DDS。packages/pak/assets.py 将头像合入 Summon-Portraits.webp，沿用目录、详情、关系栏的图标索引。以土元素为例，图标由 BASE_Unique_Elemental 提供。角色模板头像不包含运行时外观变化。
+
 ## 构建与复核
 
 运行 `npm run stats:refresh -- "<游戏 Data 目录>"` 后构建。已有其他缓存时，可先单独运行 `python -X utf8 evidence-roll/summons.py "<游戏 Data 目录>"`，再运行 `npm run build` 和 `node --test tests/summons.test.mjs`。

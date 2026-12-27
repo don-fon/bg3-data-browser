@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { bugs, bugNotes } from "../packages/damage/bugs.js";
+import { bracketParts } from "../packages/damage/brackets.js";
 import { proofs } from "../packages/damage/bug-view.js";
 import excerpts from "../packages/damage/bug-evidence.json" with { type: "json" };
 import { stats } from "../evidence-roll/local-stats.mjs";
@@ -18,6 +19,18 @@ test("code evidence matches the PAK field and source including Honour overrides"
       assert.equal(entry.origin(key).path, path);
     }
   }
+});
+
+test("Earth Cast2 leaves one extra closing parenthesis in each branch", () => {
+  const parts = bracketParts(excerpts.hits.code);
+  assert.equal(parts.map(p => p.text).join(""), excerpts.hits.code);
+  assert.deepEqual(parts.filter(p => p.style.includes("unmatched")).map(p => p.text), [")", ")"]);
+  for (const branch of excerpts.hits.code.split("Cast2[")[1].split(";")) {
+    const tokens = bracketParts(branch);
+    const i = tokens.findIndex(p => p.style.includes("unmatched"));
+    assert.equal(tokens[i-1].text, ",Bludgeoning");
+  }
+  assert.equal(bracketParts(excerpts.tooltip.code).some(p => p.style.includes("unmatched")), false);
 });
 
 test("steam contact bug only appears on the ordinary steam page", () => {

@@ -75,6 +75,8 @@ const fields = {
   tooltip: field(earth,"TooltipDamageList"),
   hits: field(earth,"SpellSuccess"),
   prone: field("PRONE_ICE","StatusGroups"),
+  jugular: field("Target_JugularStrike_Panther","SpellSuccess"),
+  hook: field("Target_Multiattack_HookHorror","TargetConditions"),
   mockery: field("Target_ViciousMockery","SpellFail"),
   toll: field("Target_TollTheDead","SpellFail"),
   flags: field("SAVED_AGAINST_HOSTILE_SPELL","StatusPropertyFlags"),
