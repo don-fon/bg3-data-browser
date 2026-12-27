@@ -1,6 +1,7 @@
 import { openEntryDetails } from "./entry-details.js";
 import { getGraph, statusRiders, visiblePaths, visibleEntry } from "./rules.js";
 import { nodeNames } from "../packages/damage/node-names.js";
+import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
 import sourceCatalog from "./source-categories.json";
@@ -198,7 +199,7 @@ function entryLink(key, name, honour) {
   return link;
 }
 
-function statusRow(honour, contexts) {
+function statusRow(honour, riders, register) {
   const row = document.createElement("p");
   row.id = "other-riders";
   const markers = document.createElement("span");
@@ -206,11 +207,13 @@ function statusRow(honour, contexts) {
   markers.append(badge("any", "any", false));
   const links = document.createElement("span");
   links.className = "links";
-  for (const { key, label } of statusRiders(honour)) {
+  for (const item of riders) {
+    const [key, label, contexts] = item;
     const link = entryLink(key, label, honour);
     link.dataset.contexts = [...contexts].join(" ");
     link.dataset.scope = types.any;
     links.append(link);
+    register(link, [item], markers);
   }
   row.append(markers, links);
   return row;
@@ -266,6 +269,10 @@ async function render(honour) {
   };
   const cards = new Map();
   const graph = getGraph(honour);
+  const riders = statusRiders(honour);
+  const focus = createGraphFocus(graph, riders);
+  const sections = [];
+  const anchors = new Map();
   function card(id, kind, groups) {
     const box = document.createElement("article");
     box.className = kind;
@@ -302,6 +309,13 @@ async function render(honour) {
       }
       group.append(title);
       const rows = new Map();
+      const bindings = new Map();
+      sections.push({ id, formula, group, title, split, bindings });
+      function register(link, items, markers) {
+        if (!bindings.has(markers)) bindings.set(markers, []);
+        bindings.get(markers).push({ link, items });
+        for (const item of items) anchors.set(item, link);
+      }
       const scopedRows = id === "attack" || (id === "full" && !isSwap);
       const entries = [];
       const buckets = new Map();
@@ -361,11 +375,12 @@ async function render(honour) {
           const links = document.createElement("span");
           links.className = "links";
           row.append(markers, links);
-          rows.set(rowKey, { links, row, marker, contexts: new Set() });
+          rows.set(rowKey, { links, row, marker, markers, contexts: new Set() });
           group.append(row);
         }
         const slot = rows.get(rowKey);
         slot.links.append(a);
+        register(a, entryItems, slot.markers);
         if (scopedRows)
           for (const scope of mergedContexts) slot.contexts.add(scope);
         a.title = entryItems
@@ -411,7 +426,7 @@ async function render(honour) {
           row.dataset.channel = selected;
           marker.dataset.channel = selected;
         }
-      if (id === "full" && formula === "DealDamage(n)") group.append(statusRow(honour, graph.nodes.get(id).contexts));
+      if (id === "full" && formula === "DealDamage(n)") group.append(statusRow(honour, focus.statusItems, register));
       if (isSwap) {
         mainSection?.append(group);
       } else {
@@ -495,61 +510,23 @@ async function render(honour) {
   for (const { box } of cards.values()) activeResizeObserver.observe(box);
 
   function highlight(id, selected) {
-    const scope = selected
-      ? new Set(selected.split(" "))
-      : graph.nodes.get(id)?.contexts;
-    const matches = (contexts) =>
-      !scope || [...contexts].some((c) => scope.has(c));
-    const allowed = (edge) =>
-      !scope ||
-      [...scope].some((c) =>
-        graph.edgeScopes.get(edge.from + ":" + edge.to).has(c),
-      );
-    const active = new Set([id]);
-    const pending = [id];
-    while (pending.length) {
-      const parent = pending.pop();
-      for (const edge of edges) {
-        if (allowed(edge) && edge.from === parent && !active.has(edge.to)) {
-          active.add(edge.to);
-          pending.push(edge.to);
+    const active = id ? focus.trace(id, selected) : null;
+    for (const { from, to, path } of edges)
+      path.classList.toggle("fade", !!active && !active.edges.has(from + ":" + to));
+    for (const [key, node] of cards)
+      node.box.classList.toggle("fade", !!active && !active.nodes.has(key));
+    for (const { id, formula, group, title, split, bindings } of sections) {
+      const groups = active?.groups.get(id);
+      const eligible = groups?.get(formula);
+      (split ? group : title).classList.toggle("fade", !!groups && !eligible);
+      for (const [markers, links] of bindings) {
+        let muted = true;
+        for (const { link, items } of links) {
+          const dim = !!groups && (!split || !!eligible) && !items.some(item => eligible?.has(item));
+          link.classList.toggle("fade", dim);
+          if (!dim) muted = false;
         }
-      }
-    }
-    const related = new Set(active);
-    for (const edge of edges) {
-      if (allowed(edge) && edge.to === id) related.add(edge.from);
-      edge.path.classList.toggle(
-        "fade",
-        !allowed(edge) || (!!id && !active.has(edge.from) && edge.to !== id),
-      );
-    }
-
-    for (const [key, node] of cards) {
-      const dim =
-        (!!id && !related.has(key)) || !matches(graph.nodes.get(key).contexts);
-      node.box.classList.toggle("fade", dim);
-      for (const section of node.box.querySelectorAll(":scope > section")) {
-        const links = [...section.querySelectorAll("a")];
-        const eligible = (a) => matches(a.dataset.contexts.split(" "));
-        const any = links.some(eligible);
-        section.classList.toggle(
-          "fade",
-          !dim && !any && !!section.dataset.channel,
-        );
-        section
-          .querySelector("h2")
-          .classList.toggle("fade", !dim && !any && !section.dataset.channel);
-        for (const a of links) {
-          const muted =
-            !dim && !eligible(a) && (any || !section.dataset.channel);
-          a.classList.toggle("fade", muted);
-        }
-        for (const row of section.querySelectorAll("p")) {
-          row
-            .querySelector(".markers")
-            .classList.toggle("fade", !row.querySelector("a:not(.fade)"));
-        }
+        markers.classList.toggle("fade", muted);
       }
     }
   }
@@ -557,25 +534,19 @@ async function render(honour) {
     pin(target.node, target.channel, target.key),
   );
   board.style.visibility = "";
-  const focusKey=query.get('key')
-  const matches = focusKey ? [...document.querySelectorAll('a[data-keys]')].filter(a=>JSON.parse(a.dataset.keys).includes(focusKey)) : [];
-  const link = matches.find(a=>nodeNames[a.closest("article")?.dataset.node] === query.get("destination")) ?? matches[0];
-  if (focusKey?.startsWith("node:")) {
-    const id = focusKey.split(":")[1];
-    const target = id === "status" ? document.querySelector("#other-riders") : cards.get(id)?.box;
-    if (target) {
-      if (id !== "status") pin(id);
-      target.tabIndex = -1;
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:"nearest",inline:"nearest"});
-    }
-  } else if(link){
-    const node=link.closest('[data-node]')?.dataset.node
-    if(node)pin(node,link.closest('p')?.dataset.channel??link.closest('section')?.dataset.channel,focusKey)
-    link.classList.add('target-entry')
-    link.scrollIntoView({block:'nearest',inline:'nearest'})
-    link.addEventListener('blur',()=>link.classList.remove('target-entry'),{once:true})
-    link.focus({preventScroll:true})
+  const focusKey = query.get("key");
+  const target = focus.resolve(focusKey, query.get("destination"));
+  if (target) {
+    const { node, item, channel } = target;
+    pin(node, channel, focusKey);
+    const link = anchors.get(item);
+    const element = link ?? cards.get(node).box;
+    if (link) {
+      link.classList.add("target-entry");
+      link.addEventListener("blur", () => link.classList.remove("target-entry"), { once: true });
+    } else element.tabIndex = -1;
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   document.documentElement.dataset.layoutReady = "true";
 }

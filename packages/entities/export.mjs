@@ -65,6 +65,7 @@ const clean = (x) => x?.trim().replace(/<[^>]+>/g, "") || "";
 const technical =
   /(?:^_|_NPC\b|^NPC_|^AI_|_TECHNICAL|_AI_ONLY|^TUT_|_DEBUG|^TEST_|_HELPER|^DEN_TEST|^DEBUG_|^GLO_TEST)/i;
 const graphData = {};
+const graphChannels = {};
 import { withInheritance } from "./template-inheritance.mjs";
 const templates = read(".stats-cache/templates.json");
 function objectPaths(entry, uuid, rows) {
@@ -373,6 +374,7 @@ for (const honour of [false, true]) {
       }
     }
   }
+  const channels = graphChannels[mode] = {};
   // Preserve curated links. Each remaining effective clause links directly
   // to its classified node, without adding an item or guessing a channel.
   for (const row of Object.values(rows)) {
@@ -397,6 +399,13 @@ for (const honour of [false, true]) {
       });
     }
     if (groups.size) row.nodeLinks = [...groups.values()];
+    // A node-only URL may stand for several clauses. Narrow it only when
+    // every clause refers to the thrown object, including inherited fields.
+    const thrown = groups.get("restricted");
+    if (thrown && thrown[2].every(ref => {
+      const [field, i] = ref.split("#");
+      return /\bcontext\.HitDescription\.ThrownObject\b/.test(scopedParts(entry.raw(field))[i]);
+    })) channels[thrown[0]] = "throw";
   }
   for (const row of Object.values(rows)) {
     if (!row.g) continue;
@@ -557,6 +566,7 @@ if (process.argv.includes("--audit")) {
   );
 }
 save(".stats-cache/graph-icons.json", graphData);
+save(".stats-cache/graph-channels.json", graphChannels);
 writeFileSync(
   output + "/icons.js",
   "window.bg3Icons=" + JSON.stringify(icons) + ";",

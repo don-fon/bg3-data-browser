@@ -1,3 +1,4 @@
+import channels from "../.stats-cache/graph-channels.json" with { type: "json" };
 import mapping from "../.stats-cache/graph-icons.json" with { type: "json" };
 import riders from "./batch-riders.json" with { type: "json" };
 import { getGraph as buildGraph } from "../packages/damage/rules.js";
@@ -9,7 +10,8 @@ export function visibleEntry(key, honour) {
 }
 
 export function getGraph(honour) {
-  return buildGraph(honour, (key) => visibleEntry(key, honour)?.placements);
+  const graph = buildGraph(honour, (key) => visibleEntry(key, honour)?.placements);
+  return { ...graph, channels: channels[honour ? "honour" : "standard"] };
 }
 
 export function statusRiders(honour) {

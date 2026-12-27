@@ -1,0 +1,88 @@
+import { displayNode, nodeNames } from "./node-names.js";
+
+function add(map, key, value) {
+  if (!map.has(key)) map.set(key, new Set());
+  map.get(key).add(value);
+}
+
+// Index the complete rule graph once, before choosing examples for display.
+export function createGraphFocus(graph, riders = []) {
+  const placements = new Map();
+  const entries = new Map();
+  function index(node, formula, item) {
+    const [key, , scopes] = item;
+    if (!placements.has(key)) placements.set(key, []);
+    placements.get(key).push({ node, formula, item, channel: [...scopes].join(" ") });
+  }
+  for (const [id, node] of graph.nodes) {
+    const groups = new Map();
+    entries.set(id, groups);
+    for (const [formula, items] of node.groups) {
+      groups.set(formula, [...items]);
+      for (const item of items) index(id, formula, item);
+    }
+  }
+  const statusItems = [];
+  const other = entries.get("full")?.get("DealDamage(n)");
+  if (other) {
+    const scopes = graph.nodes.get("full").contexts;
+    for (const { key, label } of riders) {
+      const item = [key, label, scopes];
+      statusItems.push(item);
+      other.push(item);
+      index("full", "DealDamage(n)", item);
+    }
+  }
+
+  function resolve(key, destination) {
+    const options = placements.get(key);
+    if (options) return options.find(p => nodeNames[p.node] === destination) ?? options[0];
+    if (!key?.startsWith("node:")) return;
+    const node = displayNode(key.split(":")[1]);
+    if (!graph.nodes.has(node)) return;
+    return { node, channel: graph.channels?.[key] };
+  }
+
+  function trace(origin, selected) {
+    const nodes = new Map();
+    const edges = new Map();
+    const groups = new Map();
+    const channels = graph.nodes.get(origin)?.contexts;
+    const filter = selected && new Set(selected.split(" "));
+    for (const channel of channels ?? []) {
+      if (filter && !filter.has(channel)) continue;
+      add(nodes, origin, channel);
+      // Keep directions independent. A shared child does not connect siblings.
+      for (const direction of [0, 1]) {
+        const seen = new Set([origin]);
+        const pending = [origin];
+        while (pending.length) {
+          const current = pending.pop();
+          for (const pair of graph.links) {
+            if (pair[direction] !== current) continue;
+            const key = pair.join(":");
+            const next = pair[1 - direction];
+            if (!graph.edgeScopes.get(key)?.has(channel) ||
+                !graph.nodes.get(next).contexts.has(channel)) continue;
+            add(edges, key, channel);
+            add(nodes, next, channel);
+            if (seen.has(next)) continue;
+            seen.add(next);
+            pending.push(next);
+          }
+        }
+      }
+    }
+    for (const [id, scopes] of nodes) {
+      const active = new Map();
+      groups.set(id, active);
+      for (const [formula, items] of entries.get(id)) {
+        for (const item of items) {
+          if ([...scopes].some(c => item[2].has(c))) add(active, formula, item);
+        }
+      }
+    }
+    return { nodes, edges, groups };
+  }
+  return { resolve, trace, statusItems };
+}
