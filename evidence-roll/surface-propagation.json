@@ -1,0 +1,2134 @@
+{
+  "sha": "96c77045bd06acf4821a0e3c7a44938b51adba19b41d696289693878177c2791",
+  "counts": {
+    "Ignite": 14,
+    "Douse": 6,
+    "Electrify": 5,
+    "Deelectrify": 6,
+    "Freeze": 6,
+    "Melt": 5,
+    "Vaporize": 12,
+    "Condense": 7,
+    "DestroyWater": 36,
+    "Clear": 74,
+    "Daylight": 4,
+    "TurnHellfire": 4,
+    "UnturnHellfire": 4
+  },
+  "contact": [
+    {
+      "placed": "SurfaceWater",
+      "neighbor": "SurfaceWaterElectrified",
+      "action": "Electrify",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWater",
+      "neighbor": "SurfaceBloodElectrified",
+      "action": "Electrify",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWaterElectrified",
+      "neighbor": "SurfaceWater",
+      "action": "Electrify",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWaterElectrified",
+      "neighbor": "SurfaceBlood",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWaterElectrified",
+      "neighbor": "SurfaceBloodSilver",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          24,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlood",
+      "neighbor": "SurfaceWaterElectrified",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlood",
+      "neighbor": "SurfaceBloodElectrified",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          5,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodElectrified",
+      "neighbor": "SurfaceWater",
+      "action": "Electrify",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodElectrified",
+      "neighbor": "SurfaceBlood",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodElectrified",
+      "neighbor": "SurfaceBloodSilver",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          24,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceOil",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceOil",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceOil",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceOil",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceOil",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceGrease",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceWeb",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceVines",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceBlackPowder",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          71
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceAlienOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceAlcohol",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceCausticBrine",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          43
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceBloodExploding",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceLava",
+      "neighbor": "SurfaceSewer",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          38,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceGrease",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceGrease",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceGrease",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceGrease",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceGrease",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWeb",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWeb",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWeb",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWeb",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWeb",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceVines",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceVines",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceVines",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceVines",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceVines",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceGrease",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceWeb",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceVines",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceBlackPowder",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          71
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceAlienOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceAlcohol",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceCausticBrine",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          43
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceBloodExploding",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceFire",
+      "neighbor": "SurfaceSewer",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          38,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceGrease",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceWeb",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceVines",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceBlackPowder",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          71
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceAlienOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceAlcohol",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceCausticBrine",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          43
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceBloodExploding",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceTrialFire",
+      "neighbor": "SurfaceSewer",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          38,
+          0
+        ],
+        [
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlackPowder",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          71
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlackPowder",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          71
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlackPowder",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          71
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlackPowder",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          71
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBlackPowder",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          71
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlienOil",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlienOil",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlienOil",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlienOil",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlienOil",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlcohol",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlcohol",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlcohol",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlcohol",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceAlcohol",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodSilver",
+      "neighbor": "SurfaceWaterElectrified",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          2,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodSilver",
+      "neighbor": "SurfaceBloodElectrified",
+      "action": "Electrify",
+      "selected": [],
+      "outputs": [
+        [
+          5,
+          0
+        ],
+        [
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceGrease",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceWeb",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceVines",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceBlackPowder",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          71
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceAlienOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceAlcohol",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceCausticBrine",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          43
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceBloodExploding",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHellfire",
+      "neighbor": "SurfaceSewer",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          38,
+          0
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceCausticBrine",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          43
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceCausticBrine",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          43
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceCausticBrine",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          43
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceCausticBrine",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          43
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceCausticBrine",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          43
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodExploding",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodExploding",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodExploding",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodExploding",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceBloodExploding",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          15,
+          42
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceGrease",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceWeb",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceVines",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceBlackPowder",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          71
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceAlienOil",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceAlcohol",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceCausticBrine",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          43
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceBloodExploding",
+      "action": "Ignite",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          15,
+          42
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceHolyFire",
+      "neighbor": "SurfaceSewer",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          38,
+          0
+        ],
+        [
+          31,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceSewer",
+      "neighbor": "SurfaceLava",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          9,
+          0
+        ],
+        [
+          38,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceSewer",
+      "neighbor": "SurfaceFire",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          15,
+          0
+        ],
+        [
+          38,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceSewer",
+      "neighbor": "SurfaceTrialFire",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          17,
+          0
+        ],
+        [
+          38,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceSewer",
+      "neighbor": "SurfaceHellfire",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          26,
+          0
+        ],
+        [
+          38,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceSewer",
+      "neighbor": "SurfaceHolyFire",
+      "action": "Ignite",
+      "selected": [],
+      "outputs": [
+        [
+          31,
+          0
+        ],
+        [
+          38,
+          0
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWaterCloud",
+      "neighbor": "SurfaceWaterCloud",
+      "action": "Electrify",
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "outputs": [
+        [
+          0,
+          40
+        ],
+        [
+          0,
+          40
+        ]
+      ]
+    },
+    {
+      "placed": "SurfaceWaterCloudElectrified",
+      "neighbor": "SurfaceWaterCloud",
+      "action": "Electrify",
+      "selected": [
+        0,
+        1
+      ],
+      "outputs": [
+        [
+          0,
+          40
+        ],
+        [
+          0,
+          40
+        ]
+      ]
+    }
+  ]
+}
