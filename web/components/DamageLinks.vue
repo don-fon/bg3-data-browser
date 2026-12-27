@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { Entry } from "../pages/explorer/catalog";
+import { nodeRank, type Entry } from "../pages/explorer/catalog";
 import type { formatLink } from "../pages/explorer/damage-links";
+import EntityIcon from "./EntityIcon.vue";
 import { graph } from "../shared/display";
 
-type Links = ReturnType<typeof formatLink>;
+const icons = window.bg3Icons || {};
+type Links = Array<ReturnType<typeof formatLink>[number] & { scope?: { names: string; codes: string; callers: Entry[][] } }>;
 const props = defineProps<{
   links: Links;
+  compact: boolean;
   showConditions: boolean;
   mode: string;
   index: Map<string, Entry>;
@@ -19,39 +22,76 @@ const groups = computed(() => {
     if (!byNode.has(link.destination)) byNode.set(link.destination, []);
     byNode.get(link.destination)!.push(link);
   }
-  return [...byNode].map(([name, rows]) => ({
+  return [...byNode].sort(([a], [b]) => nodeRank(a) - nodeRank(b)).map(([name, rows]) => ({
     name, rows: rows.sort((a, b) => a.phase - b.phase),
     conditions: props.showConditions && rows.some(row => row.condition),
   }));
 });
+// Borrow only the presentation of a unique direct equipment source.
+function appearance(entry: Entry) {
+  if (entry.n && entry.n !== entry.id) return entry;
+  const sources = [...new Set(entry.from)];
+  const source = sources.length === 1 ? props.index.get(sources[0]) : undefined;
+  return source?.n && source.n !== source.id && ["武器", "防具"].includes(source.t)
+    ? source : entry;
+}
 function tokens(condition: string, raw: string) {
-  return condition.split(/([A-Za-z_][A-Za-z_0-9]*)/).filter(Boolean).map(text => ({
-    text,
-    link: text !== props.entryId && props.index.get(text)?.t === "状态" &&
-      raw.split(/[^A-Za-z_0-9]+/).includes(text),
-  }));
+  // Tags can share IDs with statuses. Only resolve actual entry arguments.
+  const ids = new Map<string, string>();
+  for (const call of raw.matchAll(/\b(HasStatus|HasAnyStatus|IsImmuneToStatus|StatusDurationLessThan|HasPassive|SpellId)\s*\(([^()]*)/g)) {
+    const type = call[1] === "HasPassive" ? "被动" : call[1] === "SpellId" ? "技能" : "状态";
+    for (const match of call[2].matchAll(/['"]([\w-]+)['"]/g)) ids.set(match[1], type);
+  }
+  return condition.split(/(<[\w-]+>|[a-zA-Z_][\w-]*)/).filter(Boolean).map(text => {
+    const id = text.startsWith("<") ? text.slice(1, -1) : text;
+    const entry = ids.has(id) ? props.index.get(id) : undefined;
+    if (!entry || entry.t !== ids.get(id)) return { text };
+    const item = appearance(entry);
+    return { text: item.n || id, id, item };
+  });
 }
 </script>
 
 <template>
-  <div v-if="links.length" class="actions damage-list" :class="{ compact: links.length === 1 }">
+  <div v-if="links.length" class="actions damage-list" :class="{ compact }">
     <section v-for="{ name, rows, conditions } in groups" :key="name" class="damage-group">
-      <h3 v-if="links.length > 1">{{ name }}</h3>
+      <h3 v-if="!compact">{{ name }}</h3>
       <div v-for="row in rows"
-        :key="JSON.stringify([row.key, row.raw, row.damage, row.timing])"
-        class="damage-row" :class="{ conditional: conditions }">
+        :key="JSON.stringify([row.key, row.raw, row.damage, row.timing, row.scope?.codes])"
+        class="damage-row" :class="{ conditional: conditions, scoped: row.scope }">
         <a :href="graph(mode, row.key, name)" :title="row.name"
-          :aria-label="[name, row.name, row.timing, row.damage, showConditions && row.condition].filter(Boolean).join(' · ')">
-          <span v-if="links.length === 1">{{ name }}</span>
+          :aria-label="[name, row.name, row.timing, row.damage, showConditions && row.condition, row.scope?.names].filter(Boolean).join(' · ')">
+          <span v-if="compact">{{ name }}</span>
           <span class="damage-value">{{ row.damage || row.name }}</span>
           <span v-if="row.timing" class="damage-timing">{{ row.timing }}</span>
         </a>
         <span v-if="showConditions && row.condition" class="damage-condition" :title="row.raw">
-          <template v-for="({text, link}, i) in tokens(row.condition, row.raw)" :key="i">
-            <button v-if="link" type="button" class="status-link" @click="$emit('select', text)">{{ text }}</button>
-            <template v-else>{{ text }}</template>
+          <template v-for="(token, i) in tokens(row.condition, row.raw)" :key="i">
+            <button v-if="token.id && token.item" type="button" class="condition-link"
+              :title="token.id" :disabled="token.id === entryId"
+              @click="$emit('select', token.id)">
+              <EntityIcon v-if="icons[token.item.icon]" :item="token.item" />
+              <span>{{ token.text }}</span>
+            </button>
+            <template v-else>{{ token.text }}</template>
           </template>
         </span>
+        <div v-if="row.scope" class="damage-scope">适用于 <template
+          v-for="pages in row.scope.callers" :key="pages[0].id">
+          <button v-if="pages.length === 1" type="button" class="condition-link"
+            :title="pages[0].code || pages[0].id" @click="$emit('select', pages[0].id)">
+            <EntityIcon v-if="icons[pages[0].icon]" :item="pages[0]" />
+            <span>{{ pages[0].n || pages[0].id }}</span>
+          </button>
+          <details v-else class="scope-options">
+            <summary class="condition-link">
+              <EntityIcon v-if="icons[pages[0].icon]" :item="pages[0]" />
+              <span>{{ pages[0].n }}</span> ×{{ pages.length }}
+            </summary>
+            <button v-for="page in pages" :key="page.id" type="button" class="condition-link"
+              @click="$emit('select', page.id)">{{ page.code || page.id }}</button>
+          </details>
+        </template></div>
       </div>
     </section>
   </div>
@@ -70,6 +110,19 @@ function tokens(condition: string, raw: string) {
   gap: 4px 16px; line-height: 1.6; font-size: 13px;
 }
 .damage-row.conditional { grid-template-columns: minmax(136px, 20%) minmax(0, 1fr); }
+.damage-row.scoped { grid-template-columns: minmax(136px, 20%) minmax(0, 1fr) minmax(130px, 28%); }
+.damage-scope { grid-column: 3; color: #526987; text-align: right; overflow-wrap: anywhere; }
+.compact .damage-scope { text-align: left; }
+.scope-options { display: inline-block; max-width: 100%; vertical-align: middle; }
+.scope-options summary { cursor: pointer; }
+.scope-options summary::after { content: "▾"; }
+.scope-options[open] summary::after { content: "▴"; }
+.scope-options[open] { display: block; }
+.scope-options button { display: block; margin-block: 4px; font-family: monospace; }
+@container (max-width: 660px) {
+  .damage-row.scoped { grid-template-columns: minmax(136px, 25%) minmax(0, 1fr); }
+  .damage-scope { grid-column: 2; text-align: left; }
+}
 .damage-row + .damage-row { border-top: 1px solid #eaf0f7; }
 .damage-row:hover { background: #f9fbff; }
 .damage-list .damage-row a {
@@ -80,17 +133,21 @@ function tokens(condition: string, raw: string) {
 .damage-list .damage-condition {
   font-size: inherit; line-height: 1.65; text-wrap: wrap; word-break: normal; color: #485d7a;
 }
-.status-link {
-  padding: 0; border-radius: 3px; color: #2859a8; text-decoration: underline; text-decoration-color: #bbcce8; text-underline-offset: 3px;
-  font: 1em/1.5 Consolas, monospace;
-  overflow-wrap: anywhere; max-width: 100%; text-align: left; vertical-align: baseline;
+.condition-link {
+  display: inline-flex; align-items: center; vertical-align: middle; gap: 5px;
+  margin: 0 3px; padding: 2px 6px 2px 4px; border-radius: 5px; max-width: calc(100% - 6px);
+  background: #edf3fd; color: #254f94; font: inherit; line-height: 1.5;
+  overflow-wrap: anywhere; text-align: left;
 }
-.status-link:hover { text-decoration-color: currentColor; }
+.condition-link .icon { width: 18px; height: 18px; border-radius: 4px; }
+.condition-link:not(:disabled):hover { color: #153f91; background: #dce9ff; }
+.condition-link:disabled { cursor: default; color: inherit; background: #eef2f7; }
 .damage-timing { background: #edf2f7; color: #536981; font-size: 12px; border-radius: 4px; padding: 0 5px; }
 .compact .damage-group { border: 0; overflow: visible; }
 .compact .damage-row { display: inline-flex; flex-wrap: wrap; background: #edf3ff; border-radius: 6px; padding: 5px 10px; }
 .compact .damage-condition { flex-basis: 100%; }
 @container (max-width: 500px) {
-  .damage-row.conditional { grid-template-columns: minmax(0, 1fr); }
+  .damage-row.conditional, .damage-row.scoped { grid-template-columns: minmax(0, 1fr); }
+  .damage-scope { grid-column: 1; }
 }
 </style>

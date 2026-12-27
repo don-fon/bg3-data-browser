@@ -6,5 +6,9 @@ export const nodeNames = {
   passive: "触发伤害段",
   attackBonus: "限定伤害加值",
   bonus: "泛型伤害加值",
-  status: "移动、回合与状态",
 };
+
+// Presentation only. Keep the original formula for evidence matching.
+export function displayNode(node) {
+  return node === "status" ? "full" : node === "received" ? "passive" : node;
+}

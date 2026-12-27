@@ -13,8 +13,8 @@ import { nodeNames } from "../../../packages/damage/node-names.js";
 const nodeOrder = new Map<string, number>(
   Object.values(nodeNames).map((name, rank) => [name, rank]),
 );
-function linkRank(link: Entry["graph"][number]) {
-  return nodeOrder.get(link[3]) ?? nodeOrder.size;
+export function nodeRank(name: string) {
+  return nodeOrder.get(name) ?? nodeOrder.size;
 }
 
 type Raw = [
@@ -181,7 +181,7 @@ export async function catalog(mode: string) {
       statements: statements || [],
       citedBy: [],
       from: from || [],
-      graph: [...(graph || []), ...(nodeLinks || [])].sort((a, b) => linkRank(a) - linkRank(b)),
+      graph: [...(graph || []), ...(nodeLinks || [])].sort((a, b) => nodeRank(a[3]) - nodeRank(b[3])),
       classes: classes || [],
       uuid,
       desc: desc || [],

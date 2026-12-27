@@ -510,19 +510,15 @@ p {
 .actions {
   margin-top: 15px;
 }
-.forwarded-damage:not(:first-child) {
-  margin-top: 12px;
-  border-top: 1px solid #e6ecf6;
-  padding-top: 12px;
+.damage-heading {
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #263d60;
 }
-.forwarded-damage .actions { margin: 0; }
-.forwarded-damage .damage-condition { word-break: break-all; text-wrap: balance; }
-.damage-scope {
-  margin-top: 7px;
-  color: #526987;
-  font-size: 13px;
-  line-height: 1.6;
-}
+.damage-heading:first-child { margin-top: 0; }
+.forwarded-damage:not(:first-child) { margin-top: 20px; }
+.damage-heading + .actions { margin-top: 0; }
 .code-heading .copy-id {
   font: inherit;
   font-size: min(22px, 4.5vw);

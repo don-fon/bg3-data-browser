@@ -3,7 +3,7 @@ import { stats } from "../../evidence-roll/local-stats.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
-import { nodeNames } from "../damage/node-names.js";
+import { displayNode, nodeNames } from "../damage/node-names.js";
 import { getGraph, getCatalog } from "../damage/rules.js";
 import { isDamageClause } from "../references/index.js";
 import { scopedParts } from "../damage/functor.js";
@@ -351,7 +351,7 @@ for (const honour of [false, true]) {
         );
         const destination =
           formula === "status"
-            ? nodeNames.status
+            ? nodeNames.full
             : destinations.get(key + "#" + formula);
         if (!destination)
           throw Error("Unplaced proof " + key + " " + formula + " " + id);
@@ -362,7 +362,7 @@ for (const honour of [false, true]) {
       if (!proof.length)
         byNode.set(
           destinations.get(key + "#" + graphIcons[key].placements[0].formula) ??
-            nodeNames.status,
+            nodeNames.full,
           [],
         );
       for (const [destination, parts] of byNode) {
@@ -385,8 +385,8 @@ for (const honour of [false, true]) {
         if (covered.has(ref)) return;
         const result = classifyLink(field, part, entry, damageOrigins);
         if (!result?.formula) return;
-        const node = result.node === "received" ? "passive" : result.node;
-        if (node !== "status" && !visibleGraph.nodes.has(node))
+        const node = displayNode(result.node);
+        if (!visibleGraph.nodes.has(node))
           throw Error("Missing graph destination " + node + " " + row.id);
         if (!groups.has(node)) groups.set(node, ["node:" + node + ":" + row.id, row.n, [], nodeNames[node], []]);
         const link = groups.get(node);

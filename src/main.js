@@ -198,27 +198,22 @@ function entryLink(key, name, honour) {
   return link;
 }
 
-function renderOtherRiders(honour) {
-  const panel = document.createElement("div");
-  panel.id = "other-riders";
-  for (const [mechanism, heading] of [["status", nodeNames.status]]) {
-    const section = document.createElement("section");
-    const title = document.createElement("h2");
-    const row = document.createElement("p");
-    const markers = document.createElement("span");
-    const links = document.createElement("span");
-    title.textContent = heading;
-    markers.className = "markers";
-    markers.append(badge("any", "any", false));
-    links.className = "links";
-    for (const { key, label } of statusRiders(honour)) {
-      links.append(entryLink(key, label, honour));
-    }
-    row.append(markers, links);
-    section.append(title, row);
-    panel.append(section);
+function statusRow(honour, contexts) {
+  const row = document.createElement("p");
+  row.id = "other-riders";
+  const markers = document.createElement("span");
+  markers.className = "markers";
+  markers.append(badge("any", "any", false));
+  const links = document.createElement("span");
+  links.className = "links";
+  for (const { key, label } of statusRiders(honour)) {
+    const link = entryLink(key, label, honour);
+    link.dataset.contexts = [...contexts].join(" ");
+    link.dataset.scope = types.any;
+    links.append(link);
   }
-  return panel;
+  row.append(markers, links);
+  return row;
 }
 
 let renderId = 0;
@@ -416,6 +411,7 @@ async function render(honour) {
           row.dataset.channel = selected;
           marker.dataset.channel = selected;
         }
+      if (id === "full" && formula === "DealDamage(n)") group.append(statusRow(honour, graph.nodes.get(id).contexts));
       if (isSwap) {
         mainSection?.append(group);
       } else {
@@ -428,14 +424,6 @@ async function render(honour) {
             highlight(id, group.dataset.channel);
         };
       }
-    }
-    if (id === "full" || id === "spell") {
-      if (
-        groups.some(([, items]) =>
-          items.some(([, , scopes]) => scopes.has("spellAttack")),
-        )
-      )
-        box.append(renderOtherRiders(honour));
     }
     nodes.append(box);
     cards.set(id, { box, kind });

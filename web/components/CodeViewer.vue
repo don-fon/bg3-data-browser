@@ -46,9 +46,12 @@ const effectiveLinks = computed(() => {
 });
 const forwarded = computed(() => callerGroups(props.entry,
   props.entry.citedBy.flatMap(id => props.index.get(id) ?? []),
-));
+).flatMap(({ links, scope }) => links.map(link => ({
+  ...link, scope,
+}))));
+const compact = computed(() => effectiveLinks.value.length + forwarded.value.length === 1);
 const showConditions = computed(() => {
-  const links = [...effectiveLinks.value, ...forwarded.value.flatMap(group => group.links)];
+  const links = [...effectiveLinks.value, ...forwarded.value];
   return new Set(links.flatMap(link => [...link.kinds])).size > 1;
 });
 const emit = defineEmits<{ select: [id: string] }>();
@@ -87,10 +90,13 @@ watch(
     :class="{ description: !!$slots.default }"
   >
     <slot />
-    <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)" :links="effectiveLinks" :show-conditions="showConditions" :mode="mode" />
-    <div v-for="group in forwarded" :key="group.codes" class="forwarded-damage">
-      <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)" :links="group.links" :show-conditions="showConditions" :mode="mode" />
-      <div class="damage-scope" :title="group.codes">适用于 {{ group.names }}</div>
+    <h2 v-if="effectiveLinks.length && forwarded.length" class="damage-heading">自身效果</h2>
+    <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
+      :links="effectiveLinks" :compact="compact" :show-conditions="showConditions" :mode="mode" />
+    <div v-if="forwarded.length" class="forwarded-damage">
+      <h2 class="damage-heading">以此{{ entry.t }}为条件的效果</h2>
+      <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
+        :links="forwarded" :compact="compact" :show-conditions="showConditions" :mode="mode" />
     </div>
   </section>
   <slot name="notes" />

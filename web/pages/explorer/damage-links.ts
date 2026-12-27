@@ -103,9 +103,17 @@ export function callerGroups(row: Entry, callers: Entry[]) {
       });
     }
   }
-  return [...groups.values()].map(({ pages, links }) => ({
-    links,
-    names: [...new Set(pages.map(page => page.n))].join("、"),
-    codes: pages.map(page => page.code || page.id).join("\n"),
-  }));
+  return [...groups.values()].map(({ pages, links }) => {
+    const byName = new Map<string, Entry[]>();
+    for (const page of pages) {
+      const name = page.n || page.id;
+      if (!byName.has(name)) byName.set(name, []);
+      byName.get(name)!.push(page);
+    }
+    return { links, scope: {
+      names: [...byName.keys()].join("、"),
+      codes: pages.map(page => page.code || page.id).join("\n"),
+      callers: [...byName.values()],
+    } };
+  });
 }

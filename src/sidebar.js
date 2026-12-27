@@ -131,7 +131,7 @@ function buildCatalog(honour, graph) {
     }
   }
   for (const rider of statusRiders(honour)) {
-    add(rider.key, rider.label, new Set(), null, "");
+    add(rider.key, rider.label, new Set(), "full", "DealDamage(n)");
   }
   return roots.filter((group) =>
     group.children

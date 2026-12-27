@@ -257,7 +257,7 @@ for (const mode of ["honour", "standard"])
           covered.add(ref);
           const [field, i] = ref.split("#");
           const owner = classifyDamage(field, entry.raw(field).split(";")[i], entry, origins).node;
-          const node = owner === "received" ? "passive" : owner;
+          const node = owner === "status" ? "full" : owner === "received" ? "passive" : owner;
           assert.equal(key, "node:" + node + ":" + row[0]);
           assert.equal(destination, nodeNames[node]);
         }
@@ -290,7 +290,7 @@ for (const mode of ["honour", "standard"])
             k,
           );
           const owner = classifyDamage(name,origin.value.split(";")[i],entry,origins).node;
-          assert.equal(destination,nodeNames[owner==="received"?"passive":owner], id+" "+part);
+          assert.equal(destination,nodeNames[owner==="status"?"full":owner==="received"?"passive":owner], id+" "+part);
           proven.add(k);
         }
       }

@@ -236,10 +236,10 @@ test("sidebar groups damage sources by final game source in collapsible levels",
       await page.locator("#entry-code-section").evaluate((el) => el.hidden),
       true,
     );
-    // Turn-end status damage has no direct weapon node to highlight.
+    // Turn-end damage now links to the full damage node.
     assert.equal(await wyvernRow.getAttribute("data-key"), "batch:ALCH_TOXIN_WYVERN_CONDITION");
     assert.match(await page.locator("#entry-details").innerText(), /1d8/i);
-    assert.equal(await page.locator("#entry-mechanisms .mechanism-highlight").count(), 0);
+    assert.equal(await page.locator("#entry-mechanisms .mechanism-highlight").count(), 1);
     await page.keyboard.press("Escape");
     assert.equal(await wyvernRow.locator(".source-detail").count(), 0);
     await wyvernRow.locator(".source-main").click();
