@@ -3,6 +3,7 @@ import { bracketParts } from "../../packages/damage/brackets.js";
 import { summonTokens } from "../pages/explorer/summons";
 import { surfaceTokens } from "../pages/explorer/surfaces";
 import StatusEvents from "../pages/explorer/StatusEvents.vue";
+import BookText from "./BookText.vue";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
@@ -114,6 +115,7 @@ watch(
         :links="forwarded" :compact="compact" :show-conditions="showConditions" :mode="mode" />
     </div>
   </section>
+  <BookText v-for="(text, i) in result?.templates[0]?.books" :key="entry.id + i" :text="text" />
   <slot name="notes" />
   <slot name="after-description" />
   <CodeViewer v-for="status in appliedStatuses" :key="status.page.id"

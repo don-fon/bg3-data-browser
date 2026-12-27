@@ -55,6 +55,7 @@ export type TemplateNode = {
   children: TemplateNode[];
 };
 type RootTemplate = {
+  books?: string[];
   uuid: string;
   path: string;
   tree: TemplateNode;

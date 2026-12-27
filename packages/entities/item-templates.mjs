@@ -6,6 +6,7 @@ import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import actions from "../../web/pages/explorer/action-types.json" with { type: "json" };
 
 import { scriptBindings } from "./item-scripts.mjs";
+const books = JSON.parse(readFileSync(".stats-cache/books.json"));
 const library = JSON.parse(readFileSync(".stats-cache/item-scripts.json"));
 const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
   readFileSync(".stats-cache/item-roots.json"),
@@ -143,6 +144,13 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       .filter(id => rows[id]?.t === "状态"))];
     const slot = 10000 + Math.floor(items.length / 80);
     if (!chunks.has(slot)) chunks.set(slot, {});
+    const bookTexts = new Set(groups
+      .filter(g => g.name === "OnUsePeaceActions")
+      .flatMap(g => g.children.filter(a => actions[a.fields.ActionType] === "Book"))
+      .flatMap(a => a.children.map(child => child.fields.BookId))
+      .filter(id => id && Object.hasOwn(books, id))
+      .map(id => books[id]));
+    if (bookTexts.size) template.books = [...bookTexts];
     chunks.get(slot)[uuid] = { templates: [template] };
     const desc = clean(texts[fields.Description]);
     const icon = icons[fields.Icon]
