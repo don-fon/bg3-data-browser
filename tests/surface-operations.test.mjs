@@ -54,8 +54,43 @@ test("surface operation pages show effective calls, previews and both directions
       assert.equal(await panel.locator(".line").count(), 7);
       await panel.getByText(/受影响地表/).click();
       await panel.locator('[title="SurfaceWater"]').first().click();
+      await panel.locator("h3").first().waitFor();
+      assert.deepEqual(await panel.locator("h3").allTextContents(), [
+        "不区分顺序",
+        "区分顺序",
+      ]);
+      assert.equal(await panel.locator('input[type="checkbox"]').count(), 0);
+      assert.equal(
+        await panel.locator('.side [title="SurfaceOil"]').count(),
+        0,
+      );
+      assert.match(await panel.innerText(), /未列出的组合保留后铺的地表/);
+      assert.deepEqual(
+        await panel
+          .locator(".equation")
+          .evaluateAll((lines) =>
+            lines.map((line) =>
+              [...line.querySelectorAll("button")].map((x) => x.title),
+            ),
+          ),
+        [
+          [
+            "SurfaceWater",
+            "SurfaceBloodElectrified",
+            "SurfaceBloodElectrified",
+          ],
+          [
+            "SurfaceBloodElectrified",
+            "SurfaceWater",
+            "SurfaceWaterElectrified",
+          ],
+        ],
+      );
       await panel.getByText("转化操作").click();
-      assert.equal(await panel.locator(".operation[title=Electrify]").innerText(), "Electrify");
+      assert.equal(
+        await panel.locator(".operation[title=Electrify]").innerText(),
+        "Electrify",
+      );
       await panel.locator(".operation[title=Electrify]").click();
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
       for (const action of actions.slice(1)) {

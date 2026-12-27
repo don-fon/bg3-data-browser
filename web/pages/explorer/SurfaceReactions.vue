@@ -8,6 +8,7 @@ import {
   actions,
   category,
   reactions,
+  contactGroups,
   operationRows,
 } from "../../../packages/entities/surface-reactions.js";
 
@@ -23,44 +24,46 @@ const cats = computed(() =>
 );
 const info = computed(() => reactions(props.entry.id, cats.value));
 const page = (n: number) => props.index.get(ids[n])!;
-const all = ref(false);
-const groups = computed(() => {
-  const list: { inputs: number[]; result: number[]; order: string }[] = [];
-  for (const { other, forward: a, reverse: b } of info.value?.contact ?? []) {
-    if (!all.value && !a.operations.length && !b.operations.length) continue;
-    const same = String(a.result) === String(b.result);
-    const rows = same
-      ? [{ order: "", out: a }]
-      : [
-          { order: "本页地表先铺", out: a },
-          { order: "本页地表后铺", out: b },
-        ];
-    for (const { order, out } of rows) {
-      const result = out.result.filter(Boolean);
-      const found = list.find(
-        (x) => x.order === order && String(x.result) === String(result),
-      );
-      if (found) found.inputs.push(other);
-      else list.push({ inputs: [other], result, order });
-    }
-  }
-  return list;
-});
-const view = ref(
-  info.value?.contact.some(
-    (x) => x.forward.operations.length || x.reverse.operations.length,
-  )
-    ? 0
-    : 1,
-);
+const groupTitles: Record<string, string> = {
+  covers: "覆盖以下地表",
+  covered: "被以下地表覆盖",
+  both: "与以下地表共存",
+};
+const view = ref(operation.value ? 1 : 0);
 const tabs = ["地表相遇", "转化操作", "转化来源"];
-const rows = computed(() => {
+type Row = {
+  inputs: number[];
+  result: number[];
+  action: number;
+  order: string;
+  heading?: string;
+  ordered?: boolean;
+};
+const rows = computed<Row[]>(() => {
   if (operationInfo.value)
     return view.value === 1
       ? operationInfo.value.changes
       : operationInfo.value.contacts;
   if (!info.value) return [];
-  if (!view.value) return groups.value.map((g) => ({ ...g, action: 0 }));
+  if (!view.value)
+    return contactGroups(current.value, info.value.contact)
+      .filter((g) => g.kind !== "latest")
+      .flatMap((g): Row[] => {
+        const row = {
+          ...g,
+          action: 0,
+          heading: groupTitles[g.kind],
+          ordered: !!g.order,
+        };
+        if (!g.order) return [row];
+        return g.inputs.map((other: number) => ({
+          ...row,
+          inputs:
+            g.order === "first"
+              ? [current.value, other]
+              : [other, current.value],
+        }));
+      });
   return (view.value === 1 ? info.value.changes : info.value.incoming).map(
     (row) => ({
       inputs: view.value === 1 ? [] : [row.source],
@@ -70,6 +73,16 @@ const rows = computed(() => {
     }),
   );
 });
+const sections = computed(() =>
+  view.value
+    ? [{ title: "", items: rows.value }]
+    : [false, true]
+        .map((ordered) => ({
+          title: ordered ? "区分顺序" : "不区分顺序",
+          items: rows.value.filter((row) => row.ordered === ordered),
+        }))
+        .filter((section) => section.items.length),
+);
 </script>
 
 <template>
@@ -83,9 +96,6 @@ const rows = computed(() => {
       >
         {{ label }}
       </button>
-      <label v-if="!view"
-        ><input type="checkbox" v-model="all" />含覆盖与共存</label
-      >
     </header>
     <header v-else>
       <button :aria-pressed="view === 1" @click="view = 1">
@@ -109,53 +119,73 @@ const rows = computed(() => {
       空层表示转化表返回 0，实际清除效果受施法范围和地表限制。
     </div>
     <div v-if="!view" class="hint">
-      与下列任一地表相遇 · 仅在结果不同时区分先后
+      {{
+        rows.length
+          ? "未列出的组合保留后铺的地表。"
+          : "与其他地表相遇时，均保留后铺的地表。"
+      }}
     </div>
-    <div v-if="!rows.length" class="hint">没有对应记录</div>
-    <div v-for="(row, i) in rows" :key="i" class="line">
-      <div class="side">
-        <small v-if="row.order">{{ row.order }}</small>
-        <button
-          v-for="(x, pos) in row.inputs"
-          :data-order="operation && view === 2 ? pos : undefined"
-          :key="x"
-          :title="ids[x]"
-          @click="$emit('select', ids[x])"
-        >
-          <EntityIcon :item="page(x)" /><span
-            >{{ page(x).n
-            }}<code
-              v-if="row.inputs.some((y) => y !== x && page(y).n === page(x).n)"
-              class="dup"
-              >{{ ids[x] }}</code
-            ></span
-          >
-        </button>
-        <button
-          v-if="row.action"
-          class="operation"
-          :title="actions[row.action]"
-          @click="$emit('select', actionId(actions[row.action]))"
-        >
-          {{ actions[row.action] }}
-        </button>
-      </div>
-      <span class="arrow">→</span>
-      <div class="side">
-        <span v-if="!row.result.length" class="empty">空层</span>
-        <template v-for="(x, j) in row.result" :key="x">
-          <span v-if="j">+</span>
+    <div v-else-if="!rows.length" class="hint">没有对应记录</div>
+    <template v-for="section in sections" :key="section.title">
+      <h3 v-if="section.title">{{ section.title }}</h3>
+      <div
+        v-for="(row, i) in section.items"
+        :key="i"
+        class="line"
+        :class="{ grouped: row.heading, equation: row.ordered }"
+      >
+        <div v-if="row.heading" class="group-title">
+          {{ row.heading }} <span>{{ row.inputs.length }}</span>
+        </div>
+        <div class="side">
+          <template v-for="(x, pos) in row.inputs" :key="x">
+            <span v-if="row.ordered && pos">+</span>
+            <button
+              :disabled="x === current"
+              :data-order="operation && view === 2 ? pos : undefined"
+              :title="ids[x]"
+              @click="$emit('select', ids[x])"
+            >
+              <EntityIcon :item="page(x)" /><span
+                >{{ page(x).n
+                }}<code
+                  v-if="
+                    row.inputs.some((y) => y !== x && page(y).n === page(x).n)
+                  "
+                  class="dup"
+                  >{{ ids[x] }}</code
+                ></span
+              >
+            </button>
+          </template>
           <button
-            :disabled="x === current"
-            :title="ids[x]"
-            @click="$emit('select', ids[x])"
+            v-if="row.action"
+            class="operation"
+            :title="actions[row.action]"
+            @click="$emit('select', actionId(actions[row.action]))"
           >
-            <EntityIcon :item="page(x)" />{{ page(x).n
-            }}<span v-if="x > 38" class="cloud">云雾</span>
+            {{ actions[row.action] }}
           </button>
+        </div>
+        <template v-if="!row.heading">
+          <span class="arrow">→</span>
+          <div class="side">
+            <span v-if="!row.result.length" class="empty">空层</span>
+            <template v-for="(x, j) in row.result" :key="x">
+              <span v-if="j">+</span>
+              <button
+                :disabled="x === current"
+                :title="ids[x]"
+                @click="$emit('select', ids[x])"
+              >
+                <EntityIcon :item="page(x)" />{{ page(x).n
+                }}<span v-if="x > 38" class="cloud">云雾</span>
+              </button>
+            </template>
+          </div>
         </template>
       </div>
-    </div>
+    </template>
     <details>
       <summary>判定依据</summary>
       <p v-if="operation">
@@ -208,8 +238,7 @@ const rows = computed(() => {
 }
 header,
 .side,
-button,
-label {
+button {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -238,16 +267,32 @@ header button[aria-pressed="true"] {
   font-weight: 650;
   border-color: currentColor;
 }
-label {
-  margin-left: auto;
+h3 {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #385982;
+  background: #f2f6fc;
+  border-bottom: 1px solid #e0e8f4;
+}
+.line.grouped {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 15px;
+}
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.group-title span {
+  color: #637a9e;
+  font-weight: 400;
   font-size: 13px;
-  cursor: pointer;
-  padding: 8px 0;
 }
 .hint,
 details,
 .empty,
-label,
 code {
   color: #627796;
   font-size: 13px;
@@ -297,9 +342,16 @@ details {
   flex: none;
   border-radius: 5px;
 }
-small {
-  width: 100%;
-  color: #566c89;
+.equation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.equation .side button:disabled {
+  padding-inline: 0;
+}
+.equation .side {
+  gap: 6px;
 }
 summary {
   cursor: pointer;
@@ -320,9 +372,6 @@ p {
   }
   .side button {
     padding: 4px 5px;
-  }
-  label {
-    margin: 0;
   }
 }
 </style>

@@ -6,11 +6,49 @@ import data from "../evidence-roll/surface-transforms.json" with { type: "json" 
 import {
   ids,
   category,
+  contactGroups,
   merge,
   reactions,
 } from "../packages/entities/surface-reactions.js";
 
 const cats = ids.map((id) => (id ? category(surfaces[id]) : 0));
+test("contact groups preserve both orders, including asymmetric transformations", () => {
+  for (let n = 1; n < ids.length; n++) {
+    const { contact } = reactions(ids[n], cats);
+    const groups = contactGroups(n, contact);
+    for (const { other, forward, reverse } of contact) {
+      const found = groups.filter((g) => g.inputs.includes(other));
+      for (const [order, pair] of [
+        ["first", forward],
+        ["last", reverse],
+      ]) {
+        const matches = found.filter((g) => !g.order || g.order === order);
+        assert.equal(matches.length, 1);
+        const g = matches[0];
+        const actual = {
+          covers: [n],
+          covered: [other],
+          both: [n, other],
+          latest: [pair === forward ? other : n],
+          reaction: g.result,
+        }[g.kind];
+        assert.deepEqual(
+          [...actual].sort(),
+          pair.result.filter(Boolean).sort(),
+        );
+      }
+    }
+  }
+  const steam = contactGroups(39, reactions(ids[39], cats).contact);
+  assert.deepEqual(
+    steam.map((g) => [g.kind, g.inputs.length]),
+    [
+      ["covered", 8],
+      ["latest", 65],
+    ],
+  );
+});
+
 test("all ordered surface combinations match the emulated DX11 routine", () => {
   const bytes = [];
   for (let a = 1; a < ids.length; a++)

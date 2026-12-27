@@ -71,6 +71,47 @@ export function operationRows(action, categories) {
   return { changes, contacts };
 }
 
+// Compare both orders before grouping. A second output layer is a real
+// reaction even when one of the original inputs survives.
+export function contactGroups(current, contact) {
+  const groups = new Map();
+  const add = (kind, other, order = "", result = []) => {
+    const key = [kind, order, ...result].join(":");
+    if (!groups.has(key)) groups.set(key, { kind, inputs: [], order, result });
+    groups.get(key).inputs.push(other);
+  };
+  for (const { other, forward, reverse } of contact) {
+    const a = forward.result.filter(Boolean),
+      b = reverse.result.filter(Boolean);
+    if (a.length === 1 && b.length === 1) {
+      if (a[0] === current && b[0] === current) {
+        add("covers", other);
+        continue;
+      }
+      if (a[0] === other && b[0] === other) {
+        add("covered", other);
+        continue;
+      }
+      if (a[0] === other && b[0] === current) {
+        add("latest", other);
+        continue;
+      }
+    }
+    if (String(a) === String(b)) {
+      if (a.length === 2 && a.includes(current) && a.includes(other))
+        add("both", other);
+      else add("reaction", other, "", a);
+    } else {
+      add("reaction", other, "first", a);
+      add("reaction", other, "last", b);
+    }
+  }
+  const order = ["reaction", "covers", "covered", "both", "latest"];
+  return [...groups.values()].sort(
+    (a, b) => order.indexOf(a.kind) - order.indexOf(b.kind),
+  );
+}
+
 export function reactions(id, categories) {
   const current = ids.indexOf(id);
   if (current < 1) return null;
