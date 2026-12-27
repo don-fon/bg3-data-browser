@@ -52,7 +52,7 @@ export function place(old, added, categories) {
 }
 
 // One common predicate for surface pages and the inverse action index.
-function changed(action, source) {
+export function changed(action, source) {
   if (source === 25) return null; // CanTransformSurface skips Chasm
   const result = data.changes[action][source].filter(Boolean);
   return result.length === 1 && result[0] === source ? null : result;

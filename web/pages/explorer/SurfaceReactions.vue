@@ -309,7 +309,7 @@ function duplicate(row: Row, id: number) {
                     class="dup"
                     >{{ ids[x] }}</code
                   ></span
-                ><span v-if="x > 38" class="cloud">云雾</span>
+                >
               </button>
             </template>
           </div>
@@ -333,10 +333,6 @@ function duplicate(row: Row, id: number) {
 .dup {
   display: block;
   font-size: 11px;
-}
-.cloud {
-  font-size: 11px;
-  color: #526989;
 }
 .reactions :deep(.sources) {
   border-bottom: 1px solid #e0e8f4;

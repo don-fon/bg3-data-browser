@@ -1,3 +1,6 @@
+import { ids, actions, category, contactSources, changed } from "./surface-reactions.js";
+import { actionId } from "./surface-calls.js";
+
 // An invisible helper can grant a player action. Only hard exclusions stop traversal.
 export function reachableDefinitions(index, seeds, blocked) {
   const routes = new Map();
@@ -10,7 +13,7 @@ export function reachableDefinitions(index, seeds, blocked) {
   for (const id of seeds) visit(id);
   for (const id of queue) {
     for (const edge of index.outgoing.get(id) || [])
-      if (edge.kind === "grant") visit(edge.to, id, edge);
+      if (edge.kind === "grant" && (!edge.requires || routes.has(edge.requires))) visit(edge.to, id, edge);
     // The PAK stores RootSpellID on the child. Discover variants from the root.
     for (const edge of index.incoming.get(id) || [])
       if (edge.kind === "upcast") visit(edge.from, id, edge);
@@ -56,6 +59,31 @@ export function applyVisibility(rows, index, seeds, unavailable, types, items, s
     for (const group of groups) for (const {fields} of group.children)
       if (fields.Remove !== "true" && rows[fields.StatusId]?.t === "状态")
         connect(id, fields.StatusId, "StatusData");
+  }
+  // Either input can arrive last, including a surface produced by an earlier reaction.
+  function reaction(a, b, to, field) {
+    for (const [from, requires] of [[a,b], [b,a]]) {
+      if (!outgoing.has(from)) outgoing.set(from, []);
+      outgoing.get(from).push({kind:"grant", from, to, field, requires});
+    }
+  }
+  const categories = ids.map(id => id ? category(surfaces[id]) : 0);
+  for (const [target, pairs] of contactSources(categories).entries())
+    for (const {inputs: [a,b]} of pairs)
+      reaction(ids[a], ids[b], ids[target], "SurfaceContact");
+  const callers = new Map();
+  for (const [id, ref] of Object.entries(refs))
+    for (const {target} of ref.operations ?? []) {
+      if (!callers.has(target)) callers.set(target, new Set());
+      callers.get(target).add(id);
+    }
+  for (let action = 1; action < actions.length; action++) {
+    const op = actionId(actions[action]);
+    if (!callers.has(op)) continue;
+    for (let source = 1; source < ids.length; source++)
+      for (const result of changed(action, source) ?? [])
+        for (const caller of callers.get(op))
+          reaction(ids[source], caller, ids[result], op);
   }
   // An equipped Stats definition can be active on a summon even when
   // its item template cannot be looted or equipped by a player.

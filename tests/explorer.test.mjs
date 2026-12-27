@@ -906,8 +906,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         await page.locator(".sources .source-toggle").click();
       await source.waitFor();
       assert.equal(await page.locator('.sources button[title="Projectile_EnsnaringStrike"]').count(), 0);
-      await page.locator('.sources .variant-count').first().click();
-      await page.locator('.source-options button[title="Projectile_EnsnaringStrike"]').waitFor();
+      assert.equal(await page.locator('.sources .variant-count').count(), 0);
       await open("Throw_Throw");
       await selected("Throw_Throw");
       await open("Target_EnsnaringStrike", "ENSNARING_STRIKE");
@@ -1561,8 +1560,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
         await page.locator(".sources .source-toggle").click();
       const sources = page.locator(".sources button[title]");
       assert.equal(await sources.filter({ hasText: "Target_Command_Drop_2" }).count(), 0);
-      await page.locator('.sources [aria-label="查看来源变体 Target_Command_Drop"]').click();
-      await page.locator('.source-options [title="Target_Command_Drop_2"]').waitFor();
+      assert.equal(await page.locator('.sources [aria-label^="查看来源变体"]').count(), 0);
       assert.equal(await page.locator('.sources [title="Target_Command_Container"]').count(), 0);
       await page.locator('.sources button[title="Target_Command_Drop"]').click();
       await page.locator('.hero code:text-is("Target_Command_Drop")').waitFor();

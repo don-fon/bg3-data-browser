@@ -13,6 +13,24 @@ import {
   reactions,
 } from "../packages/entities/surface-reactions.js";
 
+import { applyVisibility } from "../packages/entities/visibility.mjs";
+
+test("surface visibility requires both inputs and follows subsequent operations", () => {
+  function reachable(...seeds) {
+    const rows = { caster: { id: "caster", t: "被动" } };
+    const refs = { caster: { creates: [], operations: [{ target: "SurfaceChange_Electrify" }] } };
+    return applyVisibility(rows, { outgoing: new Map(), incoming: new Map() }, seeds,
+      new Set(), new Set(), [], { pages: {}, calls: {} }, { surfaces: structuredClone(surfaces), refs });
+  }
+  for (const input of ["SurfaceWater", "SurfaceFire"])
+    assert.ok(!reachable(input).has("SurfaceWaterCloud"));
+  const pair = ["SurfaceWater", "SurfaceFire"];
+  assert.ok(reachable(...pair).has("SurfaceWaterCloud"));
+  assert.ok(!reachable("SurfaceWaterCloud").has("SurfaceWaterCloudElectrified"));
+  assert.ok(reachable("caster", ...pair).has("SurfaceWaterCloudElectrified"));
+  assert.ok(reachable("SurfaceWaterCloud", "caster").has("SurfaceWaterCloudElectrified"));
+});
+
 const cats = ids.map((id) => (id ? category(surfaces[id]) : 0));
 test("contact groups preserve both orders, including asymmetric transformations", () => {
   for (let n = 1; n < ids.length; n++) {

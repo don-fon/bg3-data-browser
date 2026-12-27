@@ -54,7 +54,7 @@ test("surface operation pages show effective calls, previews and both directions
         await expand.click();
       assert.equal(
         await p.locator(".sources .citation-pair").evaluateAll(pairs =>
-          pairs.reduce((n,pair) => n + Number(pair.querySelector(".variant-count")?.dataset.count || 1),0)) ,
+          pairs.reduce((n,pair) => n + Number(pair.querySelector("[data-source-count]")?.dataset.sourceCount || 1),0)) ,
         mode === "honour" ? 48 : 46,
       );
       await p
@@ -131,6 +131,10 @@ test("surface operation pages show effective calls, previews and both directions
         .locator(".equation")
         .filter({ has: p.locator('[title="SurfaceFire"]') });
       await formula.waitFor();
+      assert.equal(await p.locator(".hero .unusual").count(), 0);
+      const reverse = panel.locator(".line").filter({ has: p.locator('[title="Deelectrify"]') });
+      await reverse.waitFor();
+      assert.doesNotMatch(await reverse.innerText(), /云雾/);
       assert.deepEqual(
         await formula
           .locator("button")
