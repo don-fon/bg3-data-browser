@@ -189,7 +189,8 @@ thead th {
   font-weight: 600;
   border-top-color: #cedbed;
 }
-td.nested {
+/* Only a child table supplies its own top border. */
+td.nested:has(> table) {
   padding: 0;
   border-top: 0;
 }
@@ -206,10 +207,6 @@ small {
   font:
     11px/17px Consolas,
     monospace;
-}
-.empty-list {
-  display: block;
-  padding: 6px 10px;
 }
 .action-value {
   display: flex;

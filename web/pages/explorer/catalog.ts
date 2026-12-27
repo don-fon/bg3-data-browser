@@ -6,6 +6,7 @@ import {
   isHonour,
 } from "../../../packages/stats/store.js";
 
+import { addSummons, type Actor, type Summons } from "./summons";
 import { addSurfacePages, type Surface, type SurfaceRefs } from "./surfaces";
 import type { Sprite } from "../../shared/display";
 import { nodeNames } from "../../../packages/damage/node-names.js";
@@ -73,6 +74,8 @@ declare global {
   }
 }
 export interface Entry {
+  actor?: Actor;
+  summonEquipment?: boolean;
   surface?: Surface;
   surfaceActions?: Record<string, string[]>;
   operation?: number;
@@ -210,12 +213,14 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
-  const { items, unlocked, surfaces, refs } = window.bg3Catalog[mode + "Items"] as unknown as {
+  const { items, unlocked, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
     items: (Entry & { group: string })[];
     unlocked: string[];
+    summons: Summons;
     surfaces: Record<string, Surface>;
     refs: Record<string, SurfaceRefs>;
   };
+  const equipment = new Set(Object.values(summons.pages).flatMap(actor => actor.grants));
   for (const id of unlocked) entries.get(id)!.v = 1;
   for (const x of entries.values()) {
     if (!["物品", "武器", "防具"].includes(x.t)) continue;
@@ -226,7 +231,8 @@ export async function catalog(mode: string) {
     x.en = x.icon = "";
     x.desc = [];
     x.search = normalize(x.id);
-    x.g = [];
+    if (equipment.has(x.id)) x.summonEquipment = true;
+    else x.g = [];
     x.templateGrants = [];
     x.from = [];
   }
@@ -267,7 +273,7 @@ export async function catalog(mode: string) {
       );
       x.v = Number(x.users.some((id) => entries.get(id)?.v));
     }
-    x.from = x.from.filter((id) => !entries.get(id)?.users);
+    x.from = x.from.filter((id) => !entries.get(id)?.users || entries.get(id)?.summonEquipment);
   }
   for (const item of items) {
     for (const child of item.g) entries.get(child)?.from.push(item.id);
@@ -281,6 +287,7 @@ export async function catalog(mode: string) {
     if (!page.v || page.users) continue;
     for (const id of page.cites) entries.get(id)?.citedBy.push(page.id);
   }
+  addSummons(entries, summons, normalize);
   addSurfacePages(entries, surfaces, refs, normalize);
   return entries;
 }
@@ -418,8 +425,9 @@ export async function definitions(
   honour: boolean,
 ) {
   let roots: RootTemplate[] = [];
-  if (entry.surface) {
-    const [root, ...parents] = entry.surface.layers;
+  const templateData = entry.surface ?? entry.actor;
+  if (templateData) {
+    const [root, ...parents] = templateData.layers;
     roots = [{ ...root, uuid: entry.uuid, count: parents.length, warning: "",
       parents: parents.map(p => ({ ...p, name: p.tree.fields.Name, uuid: p.tree.fields.MapKey })) }];
   } else if (entry.code) {

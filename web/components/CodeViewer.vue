@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { summonTokens } from "../pages/explorer/summons";
 import { surfaceTokens } from "../pages/explorer/surfaces";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
@@ -95,7 +96,7 @@ watch(
 </script>
 <template>
   <section
-    v-if="(!statusPreview && (entry.desc.length || (entry.code && !entry.surface))) || effectiveLinks.length || forwarded.length"
+    v-if="(!statusPreview && (entry.desc.length || (entry.code && !entry.surface && !entry.actor))) || effectiveLinks.length || forwarded.length"
     :class="{ description: !!$slots.default || statusPreview, 'status-preview': statusPreview }"
   >
     <h2 v-if="statusPreview" class="damage-heading">关联状态 · <button class="code-id"
@@ -176,6 +177,14 @@ watch(
         </template>
         <p v-if="template.warning">{{ template.warning }}</p>
       </component>
+      <details v-for="group in entry.actor?.groups" :key="group.name" class="script-info">
+        <summary class="reference-row"><span>{{ group.name }}</span><span>{{ group.path }}</span></summary>
+        <p v-if="!group.code">未找到对应的组定义。</p>
+        <p v-else v-for="line in group.code.split('\n')"><template v-for="part in line.split(/(&quot;[^&quot;]+&quot;)/)">
+          <button v-if="templateLinks.includes(part.slice(1,-1))" class="code-id"
+            @click="emit('select', part.slice(1,-1))">{{ part }}</button><template v-else>{{ part }}</template>
+        </template></p>
+      </details>
       <button
         v-if="entry.statsId"
         class="reference-row"
@@ -225,7 +234,7 @@ watch(
                     v-else
                     v-for="(part, i) of field.parts"
                     :class="{ hit: part.hit }"
-                    ><template v-for="token of surfaceTokens(part.text, index, field.name)"><button
+                    ><template v-for="token of surfaceTokens(part.text, index, field.name).flatMap(t => t.id ? [t] : summonTokens(t.text, index))"><button
                       v-if="token.id" class="code-id" :title="token.id"
                       @click="emit('select', token.id)">{{ token.text }}</button><template
                       v-else>{{ token.text }}</template></template>{{
@@ -364,5 +373,15 @@ details[open] > summary.reference-row > span:first-child::before {
   cursor: default;
   background: #f9fbfe;
   color: #42536b;
+}
+.script-info {
+  overflow-wrap: anywhere;
+  font: 13px/1.6 monospace;
+}
+.script-info p {
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid #e5ebf5;
+  color: #526886;
 }
 </style>

@@ -216,7 +216,7 @@ def parse(content, resources=False, tag=False):
     groups = {}
     for i, (kind, owner) in enumerate(nodes_by_index):
         if owner in gameobjects and kind in (
-            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "StatusData", "Tags", config
+            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "StatusData", "Tags", "SkillList", config
         ):
             groups.setdefault(owner, []).append(kind)
     result = []
@@ -243,7 +243,7 @@ def parse(content, resources=False, tag=False):
                 "parent": _text(node.get("ParentTemplateId", b"")),
                 "fields": {
                     field: node[field]
-                    for field in ("DisplayName", "Description", "Icon", "SurfaceCategory", "CanBePickedUp", "ContainerAutoAddOnPickup", "ContainerContentFilterCondition", "Equipment", "IsLootable", "IsEquipmentLootable")
+                    for field in ("DisplayName", "Description", "Icon", "SurfaceCategory", "CanBePickedUp", "ContainerAutoAddOnPickup", "ContainerContentFilterCondition", "Equipment", "SpellSet", "IsLootable", "IsEquipmentLootable")
                     if field in node
                 },
                 "statuses": statuses.get(index, []),

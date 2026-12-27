@@ -14,7 +14,7 @@ export function sourcePages(index: Map<string, Entry>, row: Entry) {
   );
   return [...new Set(row.from)].flatMap((id) => {
     const page = index.get(id);
-    if (!page || id === row.id || (row.v && !page.v && !helpers.has(id)))
+    if (!page || id === row.id || (row.v && !page.v && !page.summonEquipment && !helpers.has(id)))
       return [];
     return [{ page, summoned: summoned.has(id) }];
   });

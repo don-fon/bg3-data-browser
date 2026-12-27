@@ -23,6 +23,7 @@ import { reviewGeneral } from "./general-review.mjs";
 import { statusReferences } from "./status-references.mjs";
 import { groupStatuses } from "./status-sources.mjs";
 import { groupItemSkills } from "./item-skills.mjs";
+import { summonPages } from "./summons.mjs";
 import { surfacePages } from "./surface-pages.mjs";
 import { exportItems, templateFacts } from "./item-templates.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
@@ -498,7 +499,7 @@ for (const honour of [false, true]) {
   const seedsFromItems = new Set(items.filter(x=>x.v).flatMap(x=>x.g));
   applyVisibility(rows,idx,seedsFromItems,unavailable,technical,true);
   const unlocked = compact.filter(x=>!x[5] && rows[x[0]].v).map(x=>x[0]);
-  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,unlocked,...surfacePages(idx, rows, items)})+";");
+  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,unlocked,summons:summonPages(idx, rows, items),...surfacePages(idx, rows, items)})+";");
   writeFileSync(
     output + "/" + mode + ".js",
     "window.bg3Catalog." + mode + "=" + JSON.stringify(compact) + ";",

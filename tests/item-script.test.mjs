@@ -21,6 +21,13 @@ test("SE copies a single root item for the controlled character", async () => {
         else assert.equal(item.spawnUuid, item.uuid);
       }
       const open = id => p.goto(new URL("../../bg3-explorer.html#mode="+mode+"&id="+id,import.meta.url).href);
+      await open("template:f35fb09a-696a-41f6-ac04-f9447332d56e");
+      const empty = p.locator("tr").filter({has:p.getByRole("rowheader",{name:"OnUsePeaceActions",exact:true})}).locator("td > .empty-list").first();
+      await empty.waitFor();
+      assert.equal(await empty.evaluate(el => getComputedStyle(el.parentElement).borderTopWidth), "1px");
+      const se = p.locator(".hero .copy-id + .copy-se");
+      assert.equal(await se.innerText(), "");
+      assert.equal(await se.getAttribute("aria-label"), "复制 SE 脚本");
       for (const code of ["CONT_Barrel_Water_A","MAG_TheChromatic_Staff","MAG_Infernal_Plate_Armor","S_CRE_BloodOfLathander"]) {
         const item = items.find(x=>x.code===code);
         await open(item.id);

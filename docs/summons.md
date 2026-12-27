@@ -1,6 +1,12 @@
-# Summon 召唤物展示评估
+# Summon 召唤物路径
 
-构建后运行 `python -X utf8 evidence-roll/summons.py "<游戏 Data 目录>"` 和 `node evidence-roll/audit-summons.mjs`。本地 `.stats-cache/summons-{honour,standard}.json` 逐条保留分句、模板链、技能偏移、Stats 路径和基础属性。只统计效果字段中显式的 Summon 调用，排除 AI_ONLY，不统计同名条件 Summon()、SummonInInventory 或剧情生成。
+代码查询页在「派生」和原始 Summon 首参提供入口。「来源」按直接关系返回。物品沿用已有模板页，角色以 template:UUID 为独立页，展示选取的 RootTemplate 字段、技能组、装备组和 Character.txt 的 Stats 继承链。召唤参数中施加给召唤物的状态仍挂在施法词条。目录中的角色以当前可见的直接召唤者为依据，尚未执行第 100 项全量可见性重算。
+
+## 构建与复核
+
+运行 `npm run stats:refresh -- "<游戏 Data 目录>"` 后构建。已有其他缓存时，可先单独运行 `python -X utf8 evidence-roll/summons.py "<游戏 Data 目录>"`，再运行 `npm run build` 和 `node --test tests/summons.test.mjs`。
+
+构建后运行 `node evidence-roll/audit-summons.mjs`。本地 `.stats-cache/summons-{honour,standard}.json` 逐条保留分句、模板链、技能偏移、Stats 路径和基础属性。只统计效果字段中显式的 Summon 调用，排除 AI_ONLY，不统计同名条件 Summon()、SummonInInventory 或剧情生成。
 
 ## 土元素
 
@@ -19,11 +25,12 @@ Target_ConjureElemental_Elemental_Earth 的 SpellProperties 调用 Summon，首�
 | 泥泞猛击 | Target_Slam_Elemental_Earth | 2923087 |
 | 多重攻击 | Target_Multiattack_Elemental_Earth | 2923152 |
 
-## 范围与展示建议
+## 范围与限制
 
 两套规则的常规定义各有 231 个，353 处调用，涉及 144 个不同的 UUID。其中 101 个为角色，都能解析 Stats，95 个能解析中文名称。另 43 个是物品，不能套角色面板。所有常规 UUID 均找到模板。含非常规定义时，荣誉 198 个、非荣誉 194 个 UUID，各有同一个未解析项 Target_LOW_DiabolicalThrall 的 1f01da1b-06a9-4b04-a83e-4d6854ea9e1a。
 
-- 建议在召唤技能描述后提供召唤物入口，按模板区分角色和物品。无中文名回退到模板代码。未找到模板只显示 UUID 和原始调用。
+- 荣誉全部调用共解析 142 个角色、55 个物品，非荣誉 141 个角色、52 个物品。无中文名回退到模板代码。未找到模板只显示 UUID 和原始调用。
 - 76 个常规定义有多处调用。Target_InvokeDuplicity 按种族和性别等条件选模板。相同 UUID 可合并展示并保留所有分句，不能把分支数当作召唤数量。
-- 55 个常规角色模板直接列出技能，共 130 个不同 ID，全部可链接。13 个角色仅父模板列出技能，未验证技能列表的继承与空列表覆盖规则。其余角色需另查被动、装备与脚本。不要把父子模板技能简单相加，也不要把没有直接 Skill 字段解释为无技能。
-- 建议关系保持两步，召唤技能 → 角色模板 → 角色技能。技能页来源指向具体角色模板。此项仅评估，未新增角色页面或更改目录。
+- 55 个常规角色模板直接列出技能，共 130 个不同 ID，全部可链接。13 个角色仅父模板列出技能，静态解析取最近的 SkillList，显式空列表阻断继承。SpellSet 和 Equipment 各自独立取最近声明。未逐项在游戏内验证继承、条件可用性和装备组实际抽取结果。
+- 技能和被动取自 SkillList、SpellSet.txt 的 add spell 和角色 Stats 的直接授予。装备按 Equipment.txt 的 add equipment entry 指向精确的 Stats，保留该装备的直接授予，避免任选同 Stats 的另一个物品外观。例如 Bipedal_Elemental_Azer → EQP_Azer 中的 WPN_Warhammer_Azer → Shout_Overheat_Azer。
+- BASE_Spiritual_Weapon 声明 Equipment 为 EQP_SpiritualWeapon。已扫描本机 pak 的 Stats/Generated 文本，未找到同名组，涉及六种常规灵体武器。页面保留该字段并注明缺少组定义，已知技能仍按模板和 Stats 展示。

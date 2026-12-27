@@ -23,14 +23,14 @@ async function copy() {
 
 <template>
   <button type="button" class="copy-se" :aria-label="label" @click="copy"
-    :title="'在 SE 服务端控制台运行，将 1 件物品放入主机当前操控角色的背包。' +
+    :title="label + '。在 SE 服务端控制台运行，将 1 件物品放入主机当前操控角色的背包。' +
       (instance ? '使用原模板，不含关卡实例覆盖。' : '')">
-    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+    <svg v-if="!message" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
       stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="3" width="16" height="14" rx="3" />
       <path d="m5.5 7 3 3-3 3M11 13h3.5"/>
     </svg>
-    <span role="status">{{ message || label }}</span>
+    <span role="status">{{ message }}</span>
   </button>
 </template>
 
@@ -39,12 +39,14 @@ async function copy() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  color: #27539a;
-  border: 1px solid #ceddf4;
-  background: white;
+  flex: none;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+  color: #62728a;
+  background: transparent;
   white-space: nowrap;
   font-size: 13px;
 }
-.copy-se:hover, .copy-se:focus-visible { background: #e6eefb; }
+.copy-se:hover, .copy-se:focus-visible { color: #244e98; background: #e6eefb; }
 </style>

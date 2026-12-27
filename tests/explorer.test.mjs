@@ -466,7 +466,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Throw_Throw");
       await directory();
       assert.deepEqual(await page.locator(".group-heading span").allTextContents(),
-        ["物品", "武器", "防具", "动作", "被动", "反应", "状态", "地表", "地表转化"]);
+        ["物品", "武器", "防具", "动作", "被动", "反应", "状态", "地表", "角色"]);
       for (const label of ["动作", "非法术", "投掷 Throw"])
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
       const throwEntry = page.locator('.results [title="Throw_Throw"]');
@@ -1128,8 +1128,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("template:68f342f3-8690-494f-8bd8-7086a262ed58");
       await selected("BOOK_LOW_SorcerousSundries_MagicHistory1");
       assert.doesNotMatch(await page.locator(".hero").innerText(), /Magical Histories/);
-      assert.ok(await page.locator(".identity h1 + .copy-id").evaluate(button =>
-        button.getBoundingClientRect().top >= button.previousElementSibling.getBoundingClientRect().bottom &&
+      assert.ok(await page.locator(".identity h1 + .code-actions > .copy-id").evaluate(button =>
+        button.getBoundingClientRect().top >= button.parentElement.previousElementSibling.getBoundingClientRect().bottom &&
         button.scrollWidth <= button.clientWidth));
       await open("template:1e8e2d4d-904d-4367-ad28-30012915f458");
       await selected("MAG_BasicEnchanted_Quarterstaff");

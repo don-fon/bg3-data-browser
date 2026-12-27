@@ -22,6 +22,16 @@ const lines = [
   "按规则、Stats ID、有效字段和分号位置去重。[非常规语法模拟证据](../evidence-roll/functor-syntax/README.md)。固定零伤害单列，不计入分区、条件或待核实统计。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。",
   "",
 ];
+// Only these reviewed arguments are intentional. New overloads need review.
+const retained = new Set([
+  ...["Light", "Medium", "Heavy"].map(weight =>
+    `Is${weight}ThrownObject(context.HitDescription.ThrownObject,false)`),
+  "IsDischargingLightning(context.Source)",
+]);
+function reviewed(node) {
+  return node.kind === "call" &&
+    retained.has(node.name + "(" + node.args.map(arg => arg.raw).join(",") + ")");
+}
 const examples = new Map();
 function add(section, key, mode) {
   if (!counts.has(section)) counts.set(section, new Map());
@@ -53,6 +63,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
   let total = 0,
     guarded = 0,
     partial = 0,
+    unreviewed = 0,
     invalid = 0,
     ids = 0,
     linked = 0,
@@ -122,12 +133,18 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
         continue;
       }
       walk(root, "分句内 ", mode);
-      let kept = false;
+      let kept = false, unknown = false;
       translateCondition(root, (n) => {
         kept = true;
-        add("保留原文的调用", n.raw, mode);
+        const intentional = reviewed(n);
+        if (!intentional) unknown = true;
+        add(intentional ? "专属判定保留原文" : "待复查的未译调用", n.raw, mode);
       });
       if (kept) partial++;
+      if (unknown) {
+        unreviewed++;
+        add("待复查的分句位置", id + " / " + ref, mode);
+      }
       if (!examples.has(raw))
         examples.set(raw, [text, rule + " / " + id + " / " + ref]);
     }
@@ -155,7 +172,8 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
       guarded +
       " 条带 IF，" +
       partial +
-      " 条含未译部分，" +
+      " 条含未译部分（其中仅含已复核专属判定 " +
+      (partial - unreviewed) + " 条，仍需复查 " + unreviewed + " 条），" +
       invalid +
       " 条整句保留。已关联 " +
       linked +

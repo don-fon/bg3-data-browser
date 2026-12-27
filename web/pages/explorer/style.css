@@ -192,9 +192,10 @@ article {
 .hero {
   gap: 18px;
 }
-@media (max-width: 760px) {
-  .hero:has(.copy-se) { flex-wrap: wrap; row-gap: 10px; }
-  .hero .copy-se { flex-basis: 100%; }
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 .hero .icon {
   width: 68px;
@@ -521,14 +522,14 @@ p {
 .damage-heading:first-child { margin-top: 0; }
 .forwarded-damage:not(:first-child) { margin-top: 20px; }
 .damage-heading + .actions { margin-top: 0; }
-.code-heading .copy-id {
+h1.code-actions .copy-id {
   font: inherit;
   font-size: min(22px, 4.5vw);
   color: inherit;
   text-align: left;
   white-space: normal;
 }
-.code-heading .copy-id code { font: inherit; overflow-wrap: anywhere; text-wrap: balance; }
+h1.code-actions .copy-id code { font: inherit; overflow-wrap: anywhere; text-wrap: balance; }
 .tabs > .actions .damage-condition { word-break: break-all; }
 .actions a {
   vertical-align: top;
