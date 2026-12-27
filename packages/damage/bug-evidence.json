@@ -1,4 +1,20 @@
 {
+  "steamMerge": {
+    "path": "bg3_dx11.exe › evidence-roll/surface-propagation.asm",
+    "code": "03029c57 movss xmm0, dword ptr [rdx + 0x38]\n03029c5c comiss xmm0, xmm6\n03029c5f jbe 0x3029c66\n03029c61 comiss xmm7, xmm6\n03029c64 ja 0x3029c70\n03029c66 comiss xmm6, xmm0\n03029c69 jbe 0x3029c78\n03029c6b comiss xmm6, xmm7\n03029c6e jbe 0x3029c78\n03029c70 mov rcx, rdi\n03029c73 call 0x30296e0"
+  },
+  "steamAction": {
+    "path": "bg3_dx11.exe › evidence-roll/surface-propagation.asm",
+    "code": "; category 13 Electrify [(1, 1, 1)]\n03028da5 movzx edx, byte ptr [r15]\n03028da9 mov rcx, rdi\n03028dac call 0x2fb19e0"
+  },
+  "steamOutside": {
+    "path": "evidence-roll/waukeen-electrify.jsonl",
+    "code": "[1798372060.5111501,\"merge-check\",84492,[373,39,12.0,65535,\"0x200000200000397\"],[226,39,-1.0,65535,\"0xffc0000000000000\"],\"0x30283be\"]\n[1798372060.514029,\"adjacent-action\",84492,3,[373,39,12.0,65535,\"0x200000200000397\"],[\"0x3028db1\",\"0x30283f7\"],\"action-A\"]\n[1798372060.5142093,\"result\",84492,39,40,[90,40,3924437103],\"0x2fb15f1\",\"action-A\"]"
+  },
+  "steamInside": {
+    "path": "evidence-roll/waukeen-upstairs-electrify.jsonl",
+    "code": "[1798372963.230117,\"merge-check\",84492,[529,39,-1.0,65535,\"0xffc0000000000000\"],[535,39,4.077946186065674,65535,\"0xffc0000000000000\"],\"0x30283be\"]\n[1798372963.2309492,\"adjacent-action\",84492,3,[529,39,-1.0,65535,\"0xffc0000000000000\"],[\"0x3028db1\",\"0x30283f7\"],\"action-1\"]\n[1798372963.2310832,\"result\",84492,39,40,[29,83,2995699255],\"0x2fb15f1\",\"action-1\"]"
+  },
   "heat3": {
     "id": "Target_HeatMetal_3",
     "key": "SpellProperties",

@@ -40,6 +40,12 @@ export const proofs = {
     ["repeat6tip", "六环叠加 · 提示为 3d8"],
     ["repeat6", "六环叠加 · 执行为 6d8"],
   ],
+  "BG3-008": [
+    ["steamMerge", "合并判定 · 一方时长为正、另一方为负时，跳过合并调用 0x30296E0"],
+    ["steamAction", "邻接检查 · 普通蒸汽云属于类别 13，操作 3 为 Electrify，类型 39 → 40 表示蒸汽云变成电蒸汽"],
+    ["steamOutside", "院外 · 新建的限时云遇到永久云，触发带电"],
+    ["steamInside", "二楼 · 新建的永久云遇到限时云，触发带电"],
+  ],
   marker: [["flags", "隐藏状态提示、战斗日志和头像标记"], ...crime],
 };
 

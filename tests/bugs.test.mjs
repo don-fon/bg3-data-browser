@@ -19,6 +19,17 @@ test("code evidence matches the PAK field and source including Honour overrides"
   }
 });
 
+test("steam contact bug only appears on the ordinary steam page", () => {
+  const surfaces = JSON.parse(readFileSync(new URL("../.stats-cache/surfaces.json", import.meta.url)));
+  assert.deepEqual(Object.keys(surfaces).filter(id => bugNotes(id).some(b => b.id === "BG3-008")), ["SurfaceWaterCloud"]);
+  assert.deepEqual(bugNotes("SurfaceChange_Electrify"), []);
+  for (const [ref] of proofs["BG3-008"]) {
+    const {path, code} = excerpts[ref];
+    const lines = readFileSync(new URL("../" + path.split(" › ").at(-1), import.meta.url), "utf8").split(/\r?\n/);
+    for (const line of code.split("\n")) assert.ok(lines.includes(line), line);
+  }
+});
+
 test("bug entries have stable documentation, graph aliases and valid Stats targets", () => {
   const doc = readFileSync(new URL("../docs/bugs.md", import.meta.url), "utf8");
   const sources = JSON.parse(readFileSync(new URL("../src/sources.json", import.meta.url)));

@@ -1,6 +1,6 @@
 // Rebuild the compact excerpts used by both offline pages from the local PAKs.
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { stats } from "./local-stats.mjs";
 
 const story = JSON.parse(execFileSync("python", ["-B", "-X", "utf8", "-c", `
@@ -30,7 +30,32 @@ function field(id, key, honour = false) {
 }
 const earth = "Target_Multiattack_Elemental_Earth";
 const sword = "MAG_TheCrimson_Shortsword";
+const asmPath = "evidence-roll/surface-propagation.asm";
+const asm = readFileSync(asmPath, "utf8").split(/\r?\n/);
+function excerpt(start, end) {
+  const from = asm.findIndex(line => line.startsWith(start));
+  const to = asm.findIndex(line => line.startsWith(end));
+  if (from < 0 || to < from) throw Error("Recheck steam instruction ranges");
+  return asm.slice(from, to + 1).join("\n");
+}
+function steamTrace(file, permanentFirst) {
+  const path = "evidence-roll/" + file;
+  const lines = readFileSync(path, "utf8").trim().split(/\r?\n/);
+  const rows = lines.map(line => JSON.parse(line));
+  const action = rows.find(r => r[1] === "adjacent-action" && r[3] === 3 && r[4][1] === 39);
+  const merge = rows.find(r => r[1] === "merge-check" && r[0] < action[0] &&
+    r[3][0] === action[4][0] && r[4][1] === 39 && r[3][2] * r[4][2] < 0);
+  const result = rows.find(r => r[1] === "result" && r.at(-1) === action.at(-1) && r[3] === 39 && r[4] === 40);
+  if (!merge || !result || (merge[4][2] < 0) !== permanentFirst) throw Error("Recheck " + path);
+  return {path, code: [merge, action, result].map(row => lines[rows.indexOf(row)]).join("\n")};
+}
 const fields = {
+  steamMerge: {path: "bg3_dx11.exe › " + asmPath, code: excerpt("03029c57 ", "03029c73 ")},
+  steamAction: {path: "bg3_dx11.exe › " + asmPath, code: [
+    excerpt("; category 13 ", "; category 13 "), excerpt("03028da5 ", "03028dac "),
+  ].join("\n")},
+  steamOutside: steamTrace("waukeen-electrify.jsonl", true),
+  steamInside: steamTrace("waukeen-upstairs-electrify.jsonl", false),
   heat3: field("Target_HeatMetal_3", "SpellProperties"),
   heat4tip: field("Target_HeatMetal_4", "TooltipDamageList"),
   heat4: field("Target_HeatMetal_4", "SpellProperties"),

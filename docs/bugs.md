@@ -66,6 +66,13 @@ Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加�
 - 五环实测　[技能面板](../evidence-roll/heat-metal/reapply5-tooltip.png)显示 3d8 火焰（3～24），[战斗日志](../evidence-roll/heat-metal/reapply5-roll.png)显示 5d8 掷出 26，魔法板甲减免 1 后造成 25 点火焰伤害。
 - 六环实测　玩家确认叠加伤害面板显示 3d8，实际掷 6d8 火焰伤害。此项为玩家文字反馈，未附截图。
 
+## BG3-008 · 普通蒸汽云相邻时意外带电
+
+- 范围　普通蒸汽云 `SurfaceWaterCloud`。DX11 在沃金休眠地实测，未分难度复测。
+- 现象　永久云和限时云相邻时，未使用闪电技能也会出现带电蒸汽云。院外先有永久云，二楼先有限时云。两次的专注索引均为 0xFFFF。
+- 依据　[引擎指令](../evidence-roll/surface-propagation.asm)中 0x3029C5C 起的时长比较使两团云跳过合并。邻接标记 1 包含普通云 39。两次追踪均在 0x2FB19E0 捕获来自 0x3028DAC 的操作 3，随后记录到 39 → 40。见[院外记录](../evidence-roll/waukeen-electrify.jsonl)、[二楼记录](../evidence-roll/waukeen-upstairs-electrify.jsonl)和[地表研究](surfaces.md)。
+- 边界　两团限时云在二楼实测正常合并。尚未证实邻接标记的设计意图，也未定位每个创建水或火的上游脚本。
+
 ## 待验证与已排除
 
 - 待验证　`Target_Slam_Slayer`、`Target_Slam_Slayer_10`、`Slayer_Critical` 也检查具体的 PRONE。需要分别验证疾病与必定重击，暂不标 Bug。
@@ -73,7 +80,7 @@ Target_TollTheDead 在两套规则下都以分号分隔无强力戏法时施加�
 
 ## 标注维护
 
-代码查询页和联动图浮窗都将 Bug 标注放在描述与代码之间。两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，点击「代码证据」查看 PAK 路径、有效字段原文或剧情脚本，截图和模拟边界保留在本文。代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
+代码查询页和联动图浮窗都将 Bug 标注放在描述与代码之间。两页共用[标注清单](../packages/damage/bugs.js)和[样式](../packages/damage/bugs.css)。每条使用相同的 Bug 标签和一句简短说明，按编号排序，点击「代码证据」查看 PAK 路径、有效字段原文或剧情脚本，截图和模拟边界保留在本文。地表按模板名匹配，其他代码查询按当前 Stats ID 匹配，模板使用所引用的 Stats ID。联动图按现有图谱入口匹配，不为标注新增节点。跨模式可见的提示须在正文写明适用规则。新增时同步登记编号、影响范围、证据和未验证部分。
 
 [两页共用的证据展示](../packages/damage/bug-view.js)将 Bug 与关联说明分开。亡者丧钟标为对照，SAVED_AGAINST_HOSTILE_SPELL 展示剧情脚本，弱肉强食说明仅关联猩红诡计。恶毒嘲笑变体引用原始定义，实测对象为基础戏法。
 

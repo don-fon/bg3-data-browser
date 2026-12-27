@@ -49,8 +49,15 @@ export const bugs = [
     graph: ["batch:Target_HeatMetal_Reapply"],
     text: "五环、六环的叠加伤害面板均显示 3d8，实测分别掷 5d8、6d8。",
   },
+  {
+    id: "BG3-008",
+    stats: [],
+    surfaces: ["SurfaceWaterCloud"],
+    graph: [],
+    text: "永久蒸汽云与限时蒸汽云相邻时，即使没有闪电伤害，也可能变成电蒸汽。在沃金休眠地实测，两种生成顺序都能触发。",
+  },
 ];
 
 export function bugNotes(id, source = "stats") {
-  return bugs.filter((bug) => (source === "graph" ? bug.graph : bug.stats).includes(id));
+  return bugs.filter((bug) => source === "graph" ? bug.graph.includes(id) : bug.stats.includes(id) || bug.surfaces?.includes(id));
 }
