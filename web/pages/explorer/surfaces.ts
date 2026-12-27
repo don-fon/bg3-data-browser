@@ -1,5 +1,5 @@
 import type { Entry, TemplateNode } from "./catalog";
-import { actions } from "../../../packages/entities/surface-reactions.js";
+import { actions, ids } from "../../../packages/entities/surface-reactions.js";
 import { actionId, surfaceCalls, surfaceResolver } from "../../../packages/entities/surface-calls.js";
 
 export type Surface = {
@@ -13,6 +13,15 @@ export type SurfaceRefs = {
 };
 const resolvers = new WeakMap<Map<string, Entry>, (name: string) => string | undefined>();
 
+function surfaceLayer(surface: Surface) {
+  for (const { tree } of surface.layers) {
+    const type = ids.indexOf(tree.fields.Name);
+    if (type > 0) return type <= 38 ? "地面" : "云雾";
+  }
+  // Directory only. Unnumbered templates do not gain interaction rules.
+  return surface.layers[0].tree.fields.Name.includes("Cloud") ? "云雾" : "地面";
+}
+
 export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<string, Surface>,
   refs: Record<string, SurfaceRefs>, normalize: (s: string) => string) {
   const operations = actions.slice(1).map(actionId);
@@ -21,7 +30,7 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
     if (entries.has(id)) throw Error("Ambiguous operation ID " + id);
     const operation = i + 1, code = actions[operation];
     entries.set(id, {
-      id, operation, code, n: code, en: code, icon: "", uuid: "", t: "地表转化", paths: [["地表转化"]],
+      id, operation, code, n: code, en: code, icon: "", uuid: "", t: "地表转化", paths: [["地表", "转化"]],
       desc: [], search: normalize([code, id, "SurfaceChange(" + code + ")"].join("|")),
       v: 1, b: -1, family: id, directoryKey: id, container: false,
       g: [], from: [], templateGrants: [], cites: [], citedBy: [],
@@ -40,7 +49,7 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
       (fields.Remove === "true" ? removes : g).add(fields.StatusId);
     }
     entries.set(id, {
-      id, code: id, n, en, icon, uuid, surface, t: "地表", paths: [["地表"]],
+      id, code: id, n, en, icon, uuid, surface, t: "地表", paths: [["地表", surfaceLayer(surface)]],
       desc: desc ? [desc] : [], search: normalize([n, en, id, uuid, desc].join("|")),
       v: 0, b: -1, family: id, directoryKey: id, container: false,
       g: [...g], removes: [...removes], from: [], templateGrants: [], cites: [], citedBy: [],

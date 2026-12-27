@@ -30,6 +30,19 @@ test("surface operation pages show effective calls, previews and both directions
           ).href,
         );
       await open("Target_ShockingGrasp");
+      const search = p.getByRole("searchbox");
+      for (const [id, layer] of [
+        ["Electrify", "转化"],
+        ["SurfaceWaterCloud", "云雾"],
+        ["SurfaceDrowPoison", "地面"],
+        ["SurfaceDaggersCloudElectrified", "云雾"],
+        ["SurfaceRockSpikes", "地面"],
+      ]) {
+        await search.fill(id);
+        await p.locator('.results [title="' + id + '"]').first().waitFor();
+        assert.deepEqual((await p.locator(".group-heading span").allTextContents()).slice(0, 2), ["地表", layer]);
+      }
+      await search.fill("");
       await p
         .locator('.code [title="SurfaceChange_Electrify"]')
         .first()
@@ -69,7 +82,7 @@ test("surface operation pages show effective calls, previews and both directions
         await panel.locator('.side [title="SurfaceOil"]').count(),
         0,
       );
-      assert.match(await panel.innerText(), /未列出的组合保留后铺的地表/);
+      assert.match(await panel.locator(".layer-rules > div").first().innerText(), /后铺的覆盖先铺的/);
       assert.deepEqual(
         await panel
           .locator(".equation")
@@ -91,6 +104,8 @@ test("surface operation pages show effective calls, previews and both directions
           ],
         ],
       );
+      assert.match(await panel.innerText(), /可与所有云雾共存/);
+      assert.equal(await panel.locator('.grouped [title="SurfaceWaterCloud"]').count(), 0);
       await panel.getByRole("button", { name: "来源", exact: true }).click();
       await panel.locator('.sources [title="DEC_GEN_WaterPump_A"]').waitFor();
       assert.equal(await panel.locator(".equation").count(), 3);
@@ -107,6 +122,9 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.locator(".operation[title=Electrify]").click();
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
       await open("SurfaceWaterCloud");
+      await panel.getByText(/可与所有地面共存/).waitFor();
+      assert.match(await panel.locator(".layer-rules").innerText(), /未列出的同层云雾/);
+      assert.equal(await panel.locator('.grouped [title="SurfaceWater"]').count(), 0);
       await panel.getByRole("button", { name: "来源", exact: true }).click();
       const formula = panel
         .locator(".equation")

@@ -209,6 +209,11 @@ export function categoryBasis(path) {
   const label = child ?? group;
   if (!label || label.startsWith("其他")) return "";
   switch (type) {
+    case "地表":
+      if (group === "转化") return "Surface Change 中除 None 以外的操作";
+      return group === "地面"
+        ? "自身或父模板的 Surface Type 为 1–38。均无编号时，模板名不含 Cloud。"
+        : "自身或父模板的 Surface Type 为 39–74。均无编号时，模板名含 Cloud。";
     case "Stats":
       return "Stats 文件为 " + ({物品:"Object", 武器:"Weapon", 防具:"Armor"})[group] + ".txt";
     case "物品":

@@ -29,7 +29,6 @@ const page = (n: number) => props.index.get(ids[n])!;
 const groupTitles: Record<string, string> = {
   covers: "覆盖以下地表",
   covered: "被以下地表覆盖",
-  both: "与以下地表共存",
 };
 const view = ref(operation.value ? 1 : info.value ? 0 : 2);
 const evidenceId = useId();
@@ -81,7 +80,7 @@ const rows = computed<Row[]>(() => {
   if (!info.value) return [];
   if (!view.value)
     return contactGroups(current.value, info.value.contact)
-      .filter((g) => g.kind !== "latest")
+      .filter((g) => g.kind !== "latest" && g.kind !== "both")
       .flatMap((g): Row[] => {
         const row = {
           ...g,
@@ -218,6 +217,7 @@ function duplicate(row: Row, id: number) {
         0x552BDD0，再按操作和地表编号查
         0x5EEF020。结果可同时包含地面和云雾。空层表示表值为 0。
       </p>
+      <p v-if="!view">0x302AD62–0x302AD81 只在当前铺设层清除空结果，另一层的原有地表保留。</p>
       <p>按单层、未锁定格模拟。未计入技能范围、连续操作、扩散及后续伤害。</p>
     </div>
     <div v-if="operationInfo && !entry.from.length" class="hint">
@@ -233,12 +233,9 @@ function duplicate(row: Row, id: number) {
     >
       空层表示转化表返回 0，实际清除效果受施法范围和地表限制。
     </div>
-    <div v-if="!view" class="hint">
-      {{
-        rows.length
-          ? "未列出的组合保留后铺的地表。"
-          : "与其他地表相遇时，均保留后铺的地表。"
-      }}
+    <div v-if="!view" class="hint layer-rules">
+      <div>未列出的同层{{ current <= 38 ? "地面" : "云雾" }}相遇时，后铺的覆盖先铺的。</div>
+      <div>{{ current <= 38 ? "地面层" : "云雾层" }} · 可与所有{{ current <= 38 ? "云雾" : "地面" }}共存，铺设顺序不限。</div>
     </div>
     <div v-else-if="!sections.length && !sources.length" class="hint">
       没有对应记录
@@ -264,7 +261,8 @@ function duplicate(row: Row, id: number) {
         }"
       >
         <div v-if="row.heading" class="group-title">
-          {{ row.heading }} <span>{{ row.inputs.length }}</span>
+          {{ row.heading }}
+          <span>{{ row.inputs.length }}</span>
         </div>
         <div class="side">
           <template v-for="(x, pos) in row.inputs" :key="x">
@@ -418,6 +416,14 @@ code {
 .evidence {
   padding: 10px 16px;
   background: #f8faff;
+}
+.layer-rules {
+  line-height: 1.65;
+  border-bottom: 1px solid #e0e8f4;
+}
+.layer-rules > :first-child {
+  color: #263e62;
+  font-size: 14px;
 }
 .line {
   display: grid;

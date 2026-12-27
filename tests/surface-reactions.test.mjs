@@ -9,6 +9,7 @@ import {
   contactGroups,
   contactSources,
   merge,
+  place,
   reactions,
 } from "../packages/entities/surface-reactions.js";
 
@@ -45,9 +46,19 @@ test("contact groups preserve both orders, including asymmetric transformations"
     steam.map((g) => [g.kind, g.inputs.length]),
     [
       ["covered", 8],
-      ["latest", 65],
+      ["both", 38],
+      ["latest", 27],
     ],
   );
+});
+
+test("writeback preserves both layers in either order for every ground/cloud pair", () => {
+  for (let ground = 1; ground <= 38; ground++)
+    for (let cloud = 39; cloud < ids.length; cloud++) {
+      assert.deepEqual(place(ground, cloud, cats).result, [ground, cloud]);
+      assert.deepEqual(place(cloud, ground, cats).result, [ground, cloud]);
+    }
+  assert.deepEqual(place(1, 15, cats).result, [0, 39]);
 });
 
 test("new layers trace back to their input pair, retaining direction and co-products", () => {

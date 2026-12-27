@@ -42,6 +42,15 @@ export function merge(old, added, categories, recursive = true) {
   return { result, operations };
 }
 
+// Apply the caller's writeback after FC6490. At 302AD62–302AD81 a
+// zero clears only the layer being placed. The opposite layer survives.
+export function place(old, added, categories) {
+  const pair = merge(old, added, categories);
+  const opposite = added <= 38 ? 1 : 0;
+  if (!pair.result[opposite]) pair.result[opposite] = layers(old)[opposite];
+  return pair;
+}
+
 // One common predicate for surface pages and the inverse action index.
 function changed(action, source) {
   if (source === 25) return null; // CanTransformSurface skips Chasm
@@ -55,8 +64,8 @@ export function contactSources(categories) {
   const sources = ids.map(() => []);
   for (let a = 1; a < ids.length; a++) {
     for (let b = a + 1; b < ids.length; b++) {
-      const forward = merge(a, b, categories).result;
-      const reverse = merge(b, a, categories).result;
+      const forward = place(a, b, categories).result;
+      const reverse = place(b, a, categories).result;
       const ordered = String(forward) !== String(reverse);
       const record = (inputs, output) => {
         const result = output.filter(Boolean);
@@ -80,7 +89,7 @@ export function operationRows(action, categories) {
     if (result)
       changes.push({ inputs: [source], result, order: "", action: 0 });
     for (let next = 1; next < ids.length; next++) {
-      const pair = merge(source, next, categories);
+      const pair = place(source, next, categories);
       if (pair.operations.includes(action))
         contacts.push({
           inputs: [source, next],
@@ -151,8 +160,8 @@ export function reactions(id, categories) {
     }
   }
   for (let other = 1; other < ids.length; other++) {
-    const forward = merge(current, other, categories);
-    const reverse = merge(other, current, categories);
+    const forward = place(current, other, categories);
+    const reverse = place(other, current, categories);
     if (other === current) continue;
     contact.push({ other, forward, reverse });
   }
