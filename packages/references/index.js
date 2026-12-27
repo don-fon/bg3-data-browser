@@ -173,7 +173,14 @@ export function referenceIndex(store, honour) {
   }
   // Edges are deduplicated per field, but previews and damage proofs need each occurrence.
   const statements = new Map();
+  const grantClauses = new Map();
   for (const id of store.ids) {
+    function recordGrant(to, field, clause, summoned = false) {
+      link(id, to, field, "grant", undefined, summoned);
+      if (!to || !get(to) || to === id) return;
+      if (!grantClauses.has(id)) grantClauses.set(id, []);
+      grantClauses.get(id).push([to, field, clause]);
+    }
     function cite(to, field, kind, index, clause) {
       link(id, to, field, kind);
       if (id === to || !get(to)) return;
@@ -208,7 +215,7 @@ export function referenceIndex(store, honour) {
       const value = entry.raw(field);
       if (field === "RootSpellID") link(id,value.trim(),field,"upcast");
       if (listFields.test(field)) {
-        for (const to of value.split(";")) link(id, to.trim(), field, "grant");
+        for (const to of value.split(";")) recordGrant(to.trim(), field, to);
       }
       if (functorFields.test(field)) {
         if (isDamageClause(field, value)) hits.push(field);
@@ -226,14 +233,14 @@ export function referenceIndex(store, honour) {
                 boost => boost.match(/^\s*UnlockSpell\s*\(\s*['"]?([\w-]+)['"]?\s*\)\s*$/)?.[1] === to
               );
               if (alreadyUnlocked) cite(to, field, "call", index, clause);
-              else link(id, to, field, "grant");
+              else recordGrant(to, field, clause);
             }
             // Summon(template, duration, helper, ..., group, status, ...).
             for (const [, args] of clause.matchAll(/\bSummon\(([^()]*)\)/g)) {
               actorSkills(args.split(",")[0].trim(), field);
               for (const arg of args.split(",").slice(5)) {
                 const to = arg.trim();
-                if (to && get(to)?.StatusType) link(id,to,field,"grant",undefined,true);
+                if (to && get(to)?.StatusType) recordGrant(to,field,clause,true);
               }
             }
             for (const [, surface] of clause.matchAll(/\bCreateSurface\([^,()]*,[^,()]*,\s*(\w+)\s*[,)]/g))
@@ -414,7 +421,7 @@ export function referenceIndex(store, honour) {
     damage,
     incoming,
     outgoing,
-    statements,
+    grantClauses, statements,
     locate,
     codeAt,
     referencesOf,

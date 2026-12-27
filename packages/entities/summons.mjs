@@ -72,17 +72,21 @@ export function summonPages(idx, rows, items) {
   for (const id of Object.keys(rows)) {
     const entry = idx.get(id);
     const targets = new Set();
+    const clauses = [];
     for (const field of entry
       .fieldNames()
       .filter((f) => functorFields.test(f))) {
       for (const clause of entry.raw(field).split(";")) {
         if (clause.includes("AI_ONLY:")) continue;
         for (const [, uuid] of clause.matchAll(
-          /\bSummon\s*\(\s*([\da-f-]{36})\s*,/gi,
+          /\bSummon(?:InInventory)?\s*\(\s*([\da-f-]{36})\s*,/gi,
         )) {
           const key = "template:" + uuid;
           if (actors[uuid]) pages[key] ??= character(uuid, rows);
-          if (pages[key] || objects.has(key)) targets.add(key);
+          if (pages[key] || objects.has(key)) {
+            targets.add(key);
+            clauses.push([key, field, clause]);
+          }
         }
       }
     }
@@ -101,7 +105,7 @@ export function summonPages(idx, rows, items) {
           [...targets].some((key) => pages[key]?.grants.includes(e.to)),
       )
       .map((e) => e.to);
-    calls[id] = { targets: [...targets], shortcuts };
+    calls[id] = { clauses, targets: [...targets], shortcuts };
   }
   return { pages, calls };
 }

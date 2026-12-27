@@ -2,6 +2,7 @@
 import { computed, ref, useId, watch } from "vue";
 import { actionId } from "../../../packages/entities/surface-calls.js";
 import type { Entry } from "./catalog";
+import { groupSources } from "./source-pages";
 import RelationRow from "./RelationRow.vue";
 import EntityIcon from "../../components/EntityIcon.vue";
 import {
@@ -58,9 +59,9 @@ const sources = computed(() => {
   }
   return [...groups].map(([caption, pages]) => ({
     caption,
-    entries: [...pages]
+    entries: groupSources(props.index, [...pages]
       .sort((a, b) => b.v - a.v || a.n.localeCompare(b.n, "zh-CN"))
-      .map((page) => ({ page })),
+      .map((page) => ({ page }))),
   }));
 });
 type Row = {

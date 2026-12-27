@@ -57,10 +57,10 @@ for (const mode of ["honour", "standard"]) {
     }
     const byCode = new Map(items.map(x=>[x.code,x]));
     const weapons = items.filter(x=>x.t==="武器" && x.v && x.id===x.group);
-    assert.equal(weapons.length,333);
+    assert.equal(weapons.length,346);
     assert.ok(weapons.every(x => x.paths.length === 1 && !x.paths[0].includes("其他")));
     assert.equal(new Set(weapons.map(x => x.paths[0][2])).size, 33);
-    for (const [slot, count] of [["近战",292],["远程",41]])
+    for (const [slot, count] of [["近战",305],["远程",41]])
       assert.equal(weapons.filter(x => x.paths[0][1] === slot).length, count);
     assert.deepEqual(byCode.get("MAG_TheCrimson_Shortsword").paths,[["武器","近战","短剑"]]);
     assert.deepEqual(byCode.get("MAG_Justiciar_Scimitar").paths,[["武器","近战","弯刀"]]);
@@ -96,7 +96,7 @@ for (const mode of ["honour", "standard"]) {
     for (const i of [1,2,3,4])
       assert.deepEqual(byCode.get("S_CRE_Brewery_KoboldBarrel0" + i).explosionEffects, []);
     const visibleItems = items.filter(x=>x.v && x.group===x.id && x.t==="物品");
-    for (const [group, count] of [["钥匙",237],["染料",43],["营地补给",216]])
+    for (const [group, count] of [["钥匙",237],["染料",43],["营地补给",217]])
       assert.equal(visibleItems.filter(x=>x.paths[0][1]===group).length,count,group);
     for (const [slot, counts] of [
       ["身体", [23, 36, 26, 28]],
@@ -127,7 +127,7 @@ for (const mode of ["honour", "standard"]) {
       ["MAG_Infernal_Metal_Boots", "靴子", "无甲"],
     ]) assert.deepEqual(byCode.get(id).paths, [["防具",slot,label]]);
     const supplies = visibleItems.filter(x=>x.paths[0][1]==="营地补给");
-    for (const [label,count] of [["食物",141],["饮品",64],["其他",11]])
+    for (const [label,count] of [["食物",142],["饮品",64],["其他",11]])
       assert.equal(supplies.filter(x=>x.paths[0][2]===label).length,count,label);
     assert.deepEqual(byCode.get("BASE_LOOT_Dye").paths, [["物品","染料"]]);
     const materials = items.filter(x=>x.v && x.group===x.id && x.paths[0][1]==="炼金材料");
@@ -138,7 +138,7 @@ for (const mode of ["honour", "standard"]) {
       assert.deepEqual(byCode.get(code).paths, [["物品","炼金材料","原材料"]]);
     assert.deepEqual(byCode.get("LOOT_Alchemy_Crystal_PurpleFluoriteShard").paths, [["物品","其他"]]);
     const explosives = items.filter(x=>x.v && x.group===x.id && x.paths[0][1]==="爆炸物");
-    assert.equal(explosives.length, 56);
+    assert.equal(explosives.length, 57);
     const slime = byCode.get("ALCH_Ingredient_Part_OchreJellySlime");
     assert.deepEqual(slime.paths, [["物品","炼金材料","原材料"]]);
     assert.ok(slime.throwEffects.includes("Projectile_HAG_HagGrenade_Fire"));

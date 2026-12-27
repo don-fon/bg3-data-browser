@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { grantPreviews } from "./grant-previews.mjs";
 import { stats } from "../../evidence-roll/local-stats.mjs";
 import { unavailable } from "../../evidence-roll/unavailable.mjs";
 import { entryId, effectiveTemplates } from "../stats/store.js";
@@ -494,8 +495,9 @@ for (const honour of [false, true]) {
     ],
   );
 
+  const previews = grantPreviews(idx, rows, items, summons, terrain);
   const excluded = [...unavailable].filter(id => rows[id]);
-  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,unlocked:[],excluded,summons,...terrain})+";");
+  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,previews,unlocked:[],excluded,summons,...terrain})+";");
   writeFileSync(
     output + "/" + mode + ".js",
     "window.bg3Catalog." + mode + "=" + JSON.stringify(compact) + ";",

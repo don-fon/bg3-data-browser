@@ -82,7 +82,7 @@ export function addSummons(
 export function summonTokens(text: string, index: Map<string, Entry>) {
   const tokens: { id?: string; text: string }[] = [];
   let pos = 0;
-  for (const m of text.matchAll(/\bSummon\s*\(\s*([\da-f-]{36})(?=\s*,)/gi)) {
+  for (const m of text.matchAll(/\bSummon(?:InInventory)?\s*\(\s*([\da-f-]{36})(?=\s*,)/gi)) {
     const id = "template:" + m[1];
     if (!index.has(id)) continue;
     const end = m.index + m[0].length;

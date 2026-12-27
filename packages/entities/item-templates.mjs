@@ -75,7 +75,7 @@ export function templateFacts(template, rows) {
   const effects = grants(groups, rows, fields.ConstellationConfigName, scripts);
   const explosive = fields.ConstellationConfigName === "Grenade" ||
     effects.throwEffects.length > 0 || effects.explosionEffects.length > 0;
-  return { fields, groups, use, explosive, tags, effects };
+  return { fields, groups, use, scripts, explosive, tags, effects };
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
@@ -99,7 +99,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     if (!root) continue;
     const templateNames = new Set();
     const template = withInheritance(root, templates, templateNames);
-    const { fields, groups, use, explosive, tags, effects } = templateFacts(template, rows);
+    const { fields, groups, use, scripts, explosive, tags, effects } = templateFacts(template, rows);
     const code = fields.Name || uuid;
     const row = rows[fields.Stats];
     const stats = row && ["防具", "武器", "物品"].includes(row.t) ? row : null;
@@ -165,7 +165,16 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       visible,
     ]);
     const surfaceActions = {};
+    const proofs = [];
+    for (const {parameters} of scripts) for (const {key, value} of parameters)
+      if (direct.includes(value) && ["ProjectileSpell","ExplosionProjectile","ItemProjectileSpell"].includes(key))
+        proofs.push([value, "Script", key + " = " + value]);
+    if (projectileDefault) proofs.push([projectileDefault.id, projectileDefault.source, projectileDefault.id]);
     function collect(node, group) {
+      for (const [key,value] of Object.entries(node.fields))
+        if ((key === "SurfaceType" && value) ||
+            (direct.includes(value) && ["SkillID","StatsId","SpellId","String"].includes(key)))
+          proofs.push([value, group, node.name + " → " + key + " = " + value]);
       const name = node.fields.SurfaceType;
       if (name) {
         const list = surfaceActions[name] ??= [];
@@ -175,6 +184,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     }
     for (const group of groups) collect(group, group.name);
     items.push({
+      proofs,
       surfaces: Object.keys(surfaceActions),
       surfaceActions: Object.keys(surfaceActions).length ? surfaceActions : undefined,
       id: "template:" + uuid,

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from "vue";
 import { normalize, type Entry } from "./catalog";
+import type { Source } from "./source-pages";
 import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
@@ -8,7 +9,7 @@ const props = defineProps<{
   current?: Entry;
   caption?: string;
   origin?: Entry["origin"];
-  entries: { page: Entry; summoned?: boolean }[];
+  entries: Source[];
 }>();
 const emit = defineEmits<{ select: [entry: Entry] }>();
 const open = defineModel<boolean>("open", { default: false });
@@ -29,16 +30,17 @@ const collapsible = computed(() =>
   props.label !== "派生" && props.entries.length > (citation.value ? 4 : 3),
 );
 const filterable = computed(() => collapsible.value && props.entries.length > 12);
+const expanded = ref("");
 const visible = computed(() => {
   const term = normalize(query.value);
   return term && filterable.value
-    ? props.entries.filter(({ page }) => page.search.includes(term))
+    ? props.entries.filter(s => (s.variants ?? [s]).some(v => v.page.search.includes(term)))
     : props.entries;
 });
 const preview = ref("");
 const previewId = useId();
 const panel = ref<HTMLElement>();
-watch(query, () => { preview.value = ""; });
+watch(query, () => { preview.value = ""; expanded.value = ""; });
 function closePreview() {
   panel.value?.querySelector<HTMLButtonElement>('.peek[aria-expanded="true"]')?.focus({ preventScroll: true });
   preview.value = "";
@@ -52,24 +54,30 @@ async function togglePreview(id: string) {
   active.scrollIntoView({ block: "nearest" });
   trigger?.scrollIntoView({ block: "nearest" });
 }
-const selected = computed(() => visible.value.find(({ page }) => page.id === preview.value)?.page);
+watch(() => props.current, () => { preview.value = ""; expanded.value = ""; });
+const selected = computed(() => visible.value.flatMap(s => s.variants ?? [s]).find(({ page }) => page.id === preview.value)?.page);
 const forward = computed(() => props.label === "引用" || props.label === "派生");
 const caller = computed(() => forward.value ? props.current : selected.value);
 const target = computed(() => forward.value ? selected.value?.id : props.current?.id);
 const highlight = computed(() => {
   const page = forward.value ? selected.value : props.current;
-  return page?.operation ? page.code : target.value;
+  return page?.operation ? page.code : page?.uuid && page.id.startsWith('template:') ? page.uuid : target.value;
 });
 function canPreview(page: Entry) {
   if (citation.value || (forward.value ? page.operation : props.current?.operation)) return true;
-  if (props.label === "派生") return props.current?.objectStatuses?.includes(page.id);
+  if (props.label === "派生") return props.current?.objectStatuses?.includes(page.id) || props.current?.grants?.some(([id]) => id === page.id);
   return props.label === "来源" && page.objectStatuses?.includes(props.current?.id ?? "");
 }
 const snippets = computed(() => {
   const id = target.value;
   if (!id || !caller.value) return [];
   const operation = forward.value ? selected.value?.operation : props.current?.operation;
-  return caller.value.statements.filter(row => row.targets.includes(id) && (operation || citation.value !== row.ref.startsWith("StatusList#"))).map(row => ({
+  const proofs = props.label === "派生"
+    ? (caller.value.grants ?? []).filter(([to]) => to === id).map(([,field,text], i) =>
+        ({ref: field + "#" + i, text, targets:[id], checks:[]}))
+    : [];
+  const statements = caller.value.statements.filter(row => row.targets.includes(id) && (operation || citation.value !== row.ref.startsWith("StatusList#")));
+  return [...proofs, ...statements].map(row => ({
     ...row, tokens: row.text.split(/([\w-]+)/),
   }));
 });
@@ -144,8 +152,8 @@ const compactPreview = computed(() => !forward.value && selected.value &&
           <small>{{ visible.length }} / {{ entries.length }}</small>
         </div>
         </div>
-        <template v-for="{ page: x, summoned } of visible" :key="x.id">
-        <div :class="[canPreview(x) ? 'citation-pair' : 'plain', { previewing: preview === x.id }]">
+        <template v-for="{ page: x, summoned, variants } of visible" :key="x.id">
+        <div :class="[canPreview(x) || variants ? 'citation-pair' : 'plain', { previewing: preview === x.id }]">
           <button
             :title="x.code || x.id"
             @click="emit('select', x)"
@@ -155,7 +163,11 @@ const compactPreview = computed(() => !forward.value && selected.value &&
             <small v-if="summoned">施加给召唤物</small>
             <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
           </button>
-          <button v-if="canPreview(x)" class="peek" title="速览引用语句"
+          <button v-if="variants" class="peek variant-count" :data-count="variants.length" :aria-expanded="expanded === x.id"
+            :aria-label="'查看来源变体 ' + x.id" @click="expanded = expanded === x.id ? '' : x.id; preview = ''">
+            另 {{ variants.length - 1 }} 个变体 <span aria-hidden="true">{{ expanded === x.id ? "⌃" : "⌄" }}</span>
+          </button>
+          <button v-if="canPreview(x)" class="peek" :title="label === '派生' ? '速览派生语句' : '速览引用语句'"
             :aria-label="'速览 ' + (x.code || x.id)" :aria-expanded="preview === x.id"
             :aria-controls="preview === x.id ? previewId : undefined"
             @click="togglePreview(x.id)">
@@ -164,8 +176,13 @@ const compactPreview = computed(() => !forward.value && selected.value &&
             </svg>
           </button>
         </div>
+        <div v-if="variants && expanded === x.id" class="source-options">
+          <button v-for="{page} of variants.filter(v => v.page !== x)" :key="page.id" :title="page.id" @click="emit('select',page)">
+            <span>{{ page.variant?.slice(2).filter(Boolean).join(" · ") || page.n }}<em>{{ page.id }}</em></span>
+          </button>
+        </div>
         <section v-if="preview === x.id && caller && snippets.length" :id="previewId"
-          class="citation-preview" :class="{ compact: compactPreview }" aria-label="引用语句速览">
+          class="citation-preview" :class="{ compact: compactPreview }" :aria-label="label === '派生' ? '派生语句速览' : '引用语句速览'">
           <header>
             <span v-if="!compactPreview">{{ caller.code || caller.id }}</span>
             <button aria-label="关闭速览" @click="closePreview">
@@ -194,6 +211,9 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 </template>
 <style scoped>
 .plain { display: contents; }
+.source-options { grid-column:1/-1; display:flex; flex: 1 0 100%; flex-wrap:wrap; gap:6px; min-width:0; }
+.source-options em { display:block; font:12px monospace; color:#526788; overflow-wrap:anywhere; }
+.citation-pair .peek.variant-count { width:auto; white-space:nowrap; font-size:12px; padding:0 9px; }
 .tabs .source-toggle {
   width: 100%;
   padding-inline: 9px 12px;

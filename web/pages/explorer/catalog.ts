@@ -95,6 +95,7 @@ export interface Entry {
   objectStatuses?: string[];
   cites: string[];
   citedBy: string[];
+  grants?: [string, string, string][];
   statements: { ref: string; text: string; targets: string[]; checks: string[] }[];
   useEffects?: string[];
   throwEffects?: string[];
@@ -214,8 +215,9 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
-  const { items, excluded, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
+  const { items, previews, excluded, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
     items: (Entry & { group: string })[];
+    previews: Record<string, NonNullable<Entry['grants']>>;
     excluded: string[];
     summons: Summons;
     surfaces: Record<string, Surface>;
@@ -293,6 +295,9 @@ export async function catalog(mode: string) {
   addSurfacePages(entries, surfaces, refs, normalize);
   // Character.txt supplies data to templates. Only indexed actors are sources.
   for (const row of entries.values()) {
+    row.grants = previews[row.id];
+    if (row.statsId && previews[row.statsId])
+      row.grants = [...(row.grants ?? []), ...previews[row.statsId]];
     if (!row.from.length) continue;
     row.from = row.from.filter(id => {
       const source = entries.get(id);

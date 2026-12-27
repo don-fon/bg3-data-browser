@@ -857,7 +857,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         .locator('.trail button[data-id="ELEMENTAL_WEAPON_ACID"]')
         .click();
       await selected("ELEMENTAL_WEAPON_ACID");
-      await summary.click();
+      if (await summary.count()) await summary.click();
       await choose("2");
       for (const [label, element] of [
         ["寒冷", "COLD"],
@@ -885,6 +885,8 @@ test("each definition exposes only its own variants and direct grants", async ()
         await page.locator(".variants .tabs:not(:has(button))").count(),
         0,
       );
+      await page.locator('.derived .peek[aria-label="速览 ENSNARING_STRIKE"]').click();
+      assert.match(await page.locator('.derived .citation-preview').innerText(), /ApplyStatus\(ENSNARING_STRIKE/);
       await page.locator('.tabs [title="ENSNARING_STRIKE"]').click();
       await selected("ENSNARING_STRIKE");
       assert.equal(await page.locator(".hero h1").textContent(), "捕获");
@@ -897,19 +899,24 @@ test("each definition exposes only its own variants and direct grants", async ()
       if (await page.locator(".sources .source-toggle[aria-expanded=false]").count())
         await page.locator(".sources .source-toggle").click();
       await source.waitFor();
-      await page.locator('.sources button[title="Projectile_EnsnaringStrike"]').waitFor();
+      assert.equal(await page.locator('.sources button[title="Projectile_EnsnaringStrike"]').count(), 0);
+      await page.locator('.sources .variant-count').first().click();
+      await page.locator('.source-options button[title="Projectile_EnsnaringStrike"]').waitFor();
       await open("Throw_Throw");
       await selected("Throw_Throw");
       await open("Target_EnsnaringStrike", "ENSNARING_STRIKE");
       await selected("ENSNARING_STRIKE");
       await source.click();
       await selected("Target_EnsnaringStrike");
+      await page.locator('.derived .peek[aria-label="速览 ENSNARING_STRIKE"]').click();
+      assert.match(await page.locator('.derived .citation-preview').innerText(), /ApplyStatus\(ENSNARING_STRIKE/);
       await page.locator('.tabs [title="ENSNARING_STRIKE"]').click();
       await selected("ENSNARING_STRIKE");
       assert.equal(await page.locator(".choices").count(), 0);
       assert.equal(await page.locator(".variants button").count(), 6);
       await choose("3环");
       await selected("ENSNARING_STRIKE_3");
+      assert.equal(await page.locator('.sources .variant-count').count(), 0);
       await page.locator('.sources button[title="Projectile_EnsnaringStrike_3"]').waitFor();
       await choose("2环");
       await selected("ENSNARING_STRIKE_2");
@@ -947,7 +954,8 @@ test("each definition exposes only its own variants and direct grants", async ()
         assert.doesNotMatch(await page.locator(".hero").innerText(), /来自/);
         if (await page.locator(".sources .source-toggle[aria-expanded=false]").count())
           await page.locator(".sources .source-toggle").click();
-        await page.locator('.sources button[title="' + id + '"]').waitFor();
+
+        await page.locator('.sources button[title="' + id + '"]').first().waitFor();
       }
       for (const [owner, effect, ...steps] of [
         ["MAG_TheChromatic_Staff", "Projectile_MAG_Legendary_Chromatic_MelfAcidArrow",
@@ -1546,7 +1554,9 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       if (await page.locator(".sources .source-toggle[aria-expanded=false]").count())
         await page.locator(".sources .source-toggle").click();
       const sources = page.locator(".sources button[title]");
-      assert.equal(await sources.filter({ hasText: "Target_Command_Drop_2" }).count(), 1);
+      assert.equal(await sources.filter({ hasText: "Target_Command_Drop_2" }).count(), 0);
+      await page.locator('.sources [aria-label="查看来源变体 Target_Command_Drop"]').click();
+      await page.locator('.source-options [title="Target_Command_Drop_2"]').waitFor();
       assert.equal(await page.locator('.sources [title="Target_Command_Container"]').count(), 0);
       await page.locator('.sources button[title="Target_Command_Drop"]').click();
       await page.locator('.hero code:text-is("Target_Command_Drop")').waitFor();

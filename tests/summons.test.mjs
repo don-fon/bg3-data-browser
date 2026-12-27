@@ -20,6 +20,10 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
           import.meta.url,
         ).href,
       );
+    await open("Target_Goodberry");
+    await relation("UNI_CONS_Goodberry").waitFor();
+    await page.locator('.derived [aria-label="速览 UNI_CONS_Goodberry"]').click();
+    assert.match(await page.locator(".derived .citation-preview").innerText(),/SummonInInventory/);
     await open(cast);
     await page.locator('.code-id[title="' + earth + '"]').waitFor();
     const data = await page.evaluate((mode) => {
@@ -46,7 +50,7 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
       };
     }, mode);
     assert.deepEqual(data, {
-      count: mode === "honour" ? 197 : 193,
+      count: mode === "honour" ? 220 : 216,
       portraitsMissing: [],
       missing: [],
       broken: [],

@@ -191,7 +191,7 @@ const citations = computed(() => {
     // Deduplicate navigation only. Damage evidence still needs the full citation index.
     const shown = direction === "cites"
       ? related.value.filter(page => page.t === "状态")
-      : row.t === "状态" ? parents.value.map(({ page }) => page) : [];
+      : row.t === "状态" ? parents.value.flatMap(s => (s.variants ?? [s]).map(v => v.page)) : [];
     const ids = new Set(shown.map(page => page.id));
     const entries = lookup(row[direction]).filter(page => !ids.has(page.id)).map(page => ({ page }));
     const label = direction === "cites" ? "引用" : "被引用";

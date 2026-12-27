@@ -45,7 +45,10 @@ export function applyVisibility(rows, index, seeds, unavailable, types, items, s
   for (const [id, actor] of Object.entries(actors))
     for (const child of actor.grants) connect(id, child, "CharacterTemplate");
   for (const [id, call] of Object.entries(summons.calls))
-    for (const child of call.targets) connect(id, child, "Summon");
+    for (const child of call.targets) {
+      const clause = call.clauses.find(([to]) => to === child)?.[2];
+      connect(id, child, clause?.includes("SummonInInventory(") ? "SummonInInventory" : "Summon");
+    }
   for (const [id, ref] of Object.entries(refs))
     for (const child of ref.creates) connect(id, child, "CreateSurface");
   for (const [id, surface] of Object.entries(surfaces)) {
@@ -80,7 +83,7 @@ export function applyVisibility(rows, index, seeds, unavailable, types, items, s
   for (const id of routes.keys()) {
     const row = rows[id] ?? templates.get(id) ?? actors[id] ?? surfaces[id];
     if (!rows[id] || !types.has(row.t) || !unavailable.has(id)) row.v = 1;
-    if (templates.has(id) && !row.proof) row.proof = "Summon › " + routes.get(id).previous;
+    if (templates.has(id) && !row.proof) row.proof = routes.get(id).edge.field + " › " + routes.get(id).previous;
   }
   return routes;
 }

@@ -2,7 +2,7 @@
 
 代码查询页在「派生」和原始 Summon 首参提供入口。「来源」按直接关系返回。物品沿用已有模板页，角色以 template:UUID 为独立页，展示选取的 RootTemplate 字段、技能组、装备组和 Character.txt 的 Stats 继承链。召唤参数中施加给召唤物的状态仍挂在施法词条。目录中的角色沿常规施法者的直接召唤路径判定，详见[常规来源审计](visibility-audit.md)。
 
-来源列表只接受已收录的角色 RootTemplate。Character.txt 的角色 Stats 仍供字段继承、技能和被动解析，不单列为来源。以 AttackOfOpportunity 为例，荣誉保留 92 个召唤物模板和 5 个状态，非荣誉保留 91 个模板和 5 个状态。
+来源列表只接受已收录的角色 RootTemplate。Character.txt 的角色 Stats 仍供字段继承、技能和被动解析，不单列为来源。以 AttackOfOpportunity 为例，两套规则均保留 70 个常规召唤物模板。
 
 ## 角色头像
 
@@ -33,10 +33,12 @@ Target_ConjureElemental_Elemental_Earth 的 SpellProperties 调用 Summon，首�
 
 ## 范围与限制
 
-两套规则的常规定义各有 231 个，353 处调用，涉及 144 个不同的 UUID。其中 101 个为角色，都能解析 Stats，95 个能解析中文名称。另 43 个是物品，不能套角色面板。所有常规 UUID 均找到模板。含非常规定义时，荣誉 198 个、非荣誉 194 个 UUID，各有同一个未解析项 Target_LOW_DiabolicalThrall 的 1f01da1b-06a9-4b04-a83e-4d6854ea9e1a。
+页面还解析 `SummonInInventory`，两套规则均因此新增 23 个常规物品模板，包括神莓、火焰刀、契约武器与变化师之石。以下统计只计算 `Summon`。
+
+两套规则的常规定义各有 244 个，367 处调用，涉及 154 个不同的 UUID。其中 110 个为角色，都能解析 Stats，104 个能解析中文名称。另 44 个是物品，不能套角色面板。所有常规 UUID 均找到模板。含非常规定义时，荣誉 198 个、非荣誉 194 个 UUID，各有同一个未解析项 Target_LOW_DiabolicalThrall 的 1f01da1b-06a9-4b04-a83e-4d6854ea9e1a。
 
 - 荣誉全部调用共解析 142 个角色、55 个物品，非荣誉 141 个角色、52 个物品。无中文名回退到模板代码。未找到模板只显示 UUID 和原始调用。
-- 76 个常规定义有多处调用。Target_InvokeDuplicity 按种族和性别等条件选模板。相同 UUID 可合并展示并保留所有分句，不能把分支数当作召唤数量。
-- 55 个常规角色模板直接列出技能，共 130 个不同 ID，全部可链接。13 个角色仅父模板列出技能，静态解析取最近的 SkillList，显式空列表阻断继承。SpellSet 和 Equipment 各自独立取最近声明。未逐项在游戏内验证继承、条件可用性和装备组实际抽取结果。
+- 77 个常规定义有多处调用。Target_InvokeDuplicity 按种族和性别等条件选模板。相同 UUID 可合并展示并保留所有分句，不能把分支数当作召唤数量。
+- 61 个常规角色模板直接列出技能，共 136 个不同 ID，全部可链接。17 个角色仅父模板列出技能，静态解析取最近的 SkillList，显式空列表阻断继承。SpellSet 和 Equipment 各自独立取最近声明。未逐项在游戏内验证继承、条件可用性和装备组实际抽取结果。
 - 技能和被动取自 SkillList、SpellSet.txt 的 add spell 和角色 Stats 的直接授予。装备按 Equipment.txt 的 add equipment entry 指向精确的 Stats，保留该装备的直接授予，避免任选同 Stats 的另一个物品外观。例如 Bipedal_Elemental_Azer → EQP_Azer 中的 WPN_Warhammer_Azer → Shout_Overheat_Azer。
 - BASE_Spiritual_Weapon 声明 Equipment 为 EQP_SpiritualWeapon。已扫描本机 pak 的 Stats/Generated 文本，未找到同名组，涉及六种常规灵体武器。页面保留该字段并注明缺少组定义，已知技能仍按模板和 Stats 展示。

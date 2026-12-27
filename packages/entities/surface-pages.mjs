@@ -34,7 +34,8 @@ export function surfacePages(idx, rows, items) {
           const keyName = resolve(call.id);
           if (!keyName) continue;
           add(id, keyName, call.creates);
-          if (!call.creates)
+          if (call.creates) (refs[id].generated ??= []).push([keyName, key, part]);
+          else
             refs[id].evidence.push({ ref: key + "#" + i, text: part, target: keyName, check: !call.cover });
         }
       });

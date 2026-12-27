@@ -53,7 +53,8 @@ test("surface operation pages show effective calls, previews and both directions
       if ((await expand.getAttribute("aria-expanded")) === "false")
         await expand.click();
       assert.equal(
-        await p.locator(".sources .peek").count(),
+        await p.locator(".sources .citation-pair").evaluateAll(pairs =>
+          pairs.reduce((n,pair) => n + Number(pair.querySelector(".variant-count")?.dataset.count || 1),0)) ,
         mode === "honour" ? 48 : 46,
       );
       await p
