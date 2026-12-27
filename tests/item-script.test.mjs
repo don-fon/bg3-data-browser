@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { chromium } from "playwright-core";
+
+test("SE copies a single root item for the controlled character", async () => {
+  const {roots, overrides} = JSON.parse(readFileSync(".stats-cache/item-roots.json"));
+  const browser = await chromium.launch({channel: "chrome", headless: true});
+  try {
+    const p = await browser.newPage();
+    p.setDefaultTimeout(5000);
+    await p.addInitScript(() => Object.defineProperty(navigator, "clipboard", {
+      value: {writeText: async text => {window.copied = text;}},
+    }));
+    for (const mode of ["honour", "standard"]) {
+      const raw = readFileSync("../bg3-assets/" + mode + "-items.js", "utf8");
+      const {items} = JSON.parse(raw.slice(raw.indexOf("=")+1,-1));
+      for (const item of items) {
+        assert.ok(Object.hasOwn(roots, item.spawnUuid), item.code);
+        if (item.instance) assert.ok(Object.hasOwn(overrides,item.uuid));
+        else assert.equal(item.spawnUuid, item.uuid);
+      }
+      const open = id => p.goto(new URL("../../bg3-explorer.html#mode="+mode+"&id="+id,import.meta.url).href);
+      for (const code of ["CONT_Barrel_Water_A","MAG_TheChromatic_Staff","MAG_Infernal_Plate_Armor","S_CRE_BloodOfLathander"]) {
+        const item = items.find(x=>x.code===code);
+        await open(item.id);
+        await p.locator(".hero .copy-se").click();
+        const uuid = item.instance ? "7b961f08-46c1-46b1-99bc-c59283831a0b" : item.uuid;
+        assert.equal(await p.evaluate(()=>window.copied),
+          `Osi.TemplateAddTo("${uuid}", Osi.GetCurrentCharacter(Osi.GetReservedUserID(Osi.GetHostCharacter())), 1, 1)`);
+        assert.equal(await p.locator(".copy-se").innerText(),"已复制");
+      }
+      await open("SurfaceWater");
+      await p.locator(".hero").waitFor();
+      assert.equal(await p.locator(".copy-se").count(),0);
+    }
+  } finally { await browser.close(); }
+});

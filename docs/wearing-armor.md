@@ -21,6 +21,10 @@ bg3_dx11.exe SHA256 96c77045bd06acf4821a0e3c7a44938b51adba19b41d696289693878177c
 
 身体防具按有效 ArmorType 归档。精灵锁甲为 ChainShirt（中甲），黯狱护甲为 Plate（重甲）。常规目录仅这两件改变，另有非常规 TWN_TollCollector_ArmorPart_Torso 的熟练组是 HeavyArmor，按 ChainShirt 归中甲。头、手、脚继续使用熟练组。
 
+### 博德安之盔
+
+玩家确认游戏内装备面板显示「中甲」。关卡实例 `S_WYR_HelmetOfBalduran` 引用的 Stats `MAG_WYRM_OfBalduran_Helmet` 有效字段为 `ArmorType = Plate`、`Proficiency Group = MediumArmor`。目录按熟练组归入「防具 → 头部 → 中甲」，与面板一致。本次仅核对面板显示。
+
 ## 狂暴受阻只检查身体槽
 
 Shared.pak › Public/Shared/Stats/Generated/Data/Passive.txt 中，Rage_Armour_Message 在 `HasHeavyArmor(context.Source)` 时施加 RAGE_ARMOUR_MESSAGE，Rage_Rage_Boosts 的 BoostConditions 使用反向判断。Shared.pak › Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn:1133 的 HasHeavyArmor 调用 GetActiveArmor(entity)，只比较返回装备的 ArmorType 是否为 RingMail、ChainMail、Splint、Plate。

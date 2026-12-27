@@ -10,6 +10,7 @@ import EntityIcon from "../../components/EntityIcon.vue";
 import SurfaceReactions from "./SurfaceReactions.vue";
 import RelationRow from "./RelationRow.vue";
 import CopyId from "./CopyId.vue";
+import CopyItemScript from "./CopyItemScript.vue";
 import ItemSkills from "./ItemSkills.vue";
 import Variants from "./Variants.vue";
 import CategoryList from "./CategoryList.vue";
@@ -333,6 +334,8 @@ const parents = computed(() =>
               <h1 v-else>{{ active.n }}</h1>
               <CopyId v-if="active.n !== (active.code || active.id)" :key="active.id" :id="active.code || active.id" />
             </div>
+            <CopyItemScript v-if="active.spawnUuid" :key="active.id"
+              :uuid="active.spawnUuid" :instance="active.instance" />
           </header>
           <section
             v-if="members.length > 1 || (active.container && members.length)"

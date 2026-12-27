@@ -192,6 +192,10 @@ article {
 .hero {
   gap: 18px;
 }
+@media (max-width: 760px) {
+  .hero:has(.copy-se) { flex-wrap: wrap; row-gap: 10px; }
+  .hero .copy-se { flex-basis: 100%; }
+}
 .hero .icon {
   width: 68px;
   height: 68px;

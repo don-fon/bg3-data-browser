@@ -178,6 +178,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       b: slot,
       statsId: stats?.id,
       instance: placed,
+      spawnUuid: placed ? root.tree.fields.TemplateName : uuid,
       paths,
       desc: desc ? [desc] : [],
       g: granted,

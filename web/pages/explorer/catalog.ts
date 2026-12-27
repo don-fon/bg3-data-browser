@@ -107,6 +107,7 @@ export interface Entry {
   code?: string;
   statsId?: string;
   instance?: boolean;
+  spawnUuid?: string;
   users?: string[];
   directoryKey: string;
   owners: string[][];

@@ -24,6 +24,8 @@
 
 威能树、职业、种族、剧情奖励等只有文件证据的来源，与可跳转词条共用「来源」行。点击文档图标所在的来源按钮，就地展开文件路径与代码，再次点击收起。描述区不重复显示来源。
 
+物品、武器、防具模板页的「复制 SE 脚本」只写入剪贴板。在主机 SE 服务端控制台执行时，GetReservedUserID(GetHostCharacter()) 取得主机用户，GetCurrentCharacter 取该用户正在操控的角色，TemplateAddTo 将 1 件物品加入背包并显示通知。关卡实例标注「原模板」，使用 TemplateName，不携带实例覆盖或移动原物品。独立 Stats 页不猜测对应模板。
+
 搜索物品 Stats ID 或打开旧 Stats 链接进入独立的 Stats 代码页。「引用模板」列出所有引用它的模板与实例，包含非常规项。Stats 内的 RootTemplate 只链接原始目标，不能据此推断名称或技能。模板页先展示 LSF 表，底部 Stats 行默认展开，点击代码表头的 ID 打开独立定义。TemplateName 和 ParentTemplateId 默认收起。引用关系不计入来源与派生。装备授予使用 Stats 的直接字段，模板授予使用当前有效动作和脚本。StatusList 是物体自身的状态，不据此给持有者添加技能。
 
 刷新时由 extract-details.py 生成 item-roots.json 和 templates.json。目录依据关卡内可拾取的实例、剧情脚本向玩家直接授予的 TemplateAddTo 和 ToInventory，或双向绑定的 Stats 在宝藏表中的 I_ 引用和关卡内允许搜刮的持有者装备组。排除已知不可用项和技术模板。没有此类证据的仅在搜索和代码跳转中可见，标为「非常规」。静态证据不能保证剧情可达，间接脚本和动态掉落可能漏收。关卡实例覆盖名称、说明、图标、Stats 或动作时保留独立记录。例如 Act1b_CRE_Lance.txt 将 S_CRE_BloodOfLathander 放入玩家背包，实例显示「洛山达之血」，父模板名称单独保留。
