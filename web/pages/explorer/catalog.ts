@@ -259,6 +259,134 @@ export async function catalog(mode: string) {
   }
   return entries;
 }
+// Sort whole groups inside each definition. Unknown fields stay with gameplay data.
+function fieldSection(name: string) {
+  if (/^(DisplayName|Icon|FormatColor|HideOverheadUI|HighlightConditions|PreviewCursor|PreviewStrikeHits|AddToBottomBar)$/.test(name)
+    || name.startsWith("Tooltip") || /Description(Params)?$/.test(name)) return 1;
+  if (/Animation|FX$|Effect|^Material|^Splatter|^ColorPresetResource$|^ItemColor$|^Sheathing$|CastTextEvent/.test(name)) return 2;
+  if (/Sound/.test(name) && name !== "SoundSize" && name !== "SpellSoundMagnitude") return 3;
+  return 0;
+}
+
+// Keep related fields at their first occurrence within the same section.
+const fieldGroups = [
+  ["TickType", "TickFunctors", "OnTickRoll", "OnTickSuccess", "OnTickFail"],
+  ["OnApplyConditions", "OnApplyFunctors", "OnApplyRoll", "OnApplySuccess", "OnApplyFail"],
+  ["RemoveEvents", "RemoveConditions", "OnRemoveFunctors"],
+  ["StackId", "StackType", "StackPriority"],
+  ["BoostContext", "BoostConditions", "Boosts"],
+  ["StatsFunctorContext", "Conditions", "StatsFunctors"],
+  ["InterruptContext", "InterruptContextScope"],
+  ["EnableContext", "EnableCondition"],
+  ["EnabledContext", "EnabledConditions"],
+  ["Roll", "Success", "Failure"],
+  ["SpellRoll", "SpellSuccess", "SpellFail"],
+  ["OriginSpellRoll", "OriginSpellSuccess", "OriginSpellFail"],
+  ["ThrowableSpellRoll", "ThrowableSpellSuccess"],
+  ["DisplayName", "Icon", "FormatColor"],
+  ["Description", "DescriptionParams"],
+  ["ExtraDescription", "ExtraDescriptionParams"],
+  ["ShortDescription", "ShortDescriptionParams"],
+  ["TooltipUpcastDescription", "TooltipUpcastDescriptionParams"],
+];
+const fieldOrder = new Map(fieldGroups.flatMap(group =>
+  group.map((name, rank) => [name, { first: group[0], rank }] as const),
+));
+
+// Use group keys so partial definitions (e.g. TickFunctors alone) keep their phase.
+const statusPhases = [
+  ["StackId", "StatusGroups", "StatusPropertyFlags", "Rules", "IsUnique"],
+  ["OnApplyConditions"],
+  ["BoostContext", "Passives", "AuraFlags", "AuraRadius", "AuraStatuses"],
+  ["TickType"],
+  ["RemoveEvents"],
+];
+const statusOrder = new Map(statusPhases.flatMap((keys, phase) =>
+  keys.map(key => [key, phase] as const),
+));
+
+// These lists refer to the first key of each group, even when only a later
+// member is present. They describe reading order, not engine execution order.
+const economy = [
+  "ValueUUID", "ValueLevel", "ValueOverride", "ValueScale", "ValueRounding",
+  "MinLevel", "MinAmount", "MaxAmount", "Priority",
+];
+const itemInfo = ["Rarity", "Unique", "Weight", "GameSize", "SupplyValue"];
+const equipment = [
+  "RootTemplate", "Slot", "ArmorType", "Weapon Group", "Proficiency Group",
+  "Weapon Properties", "WeaponRange", "Shield", "InstrumentType", "Level",
+  "ObjectCategory", "ItemGroup", "ComboCategory", "InventoryTab", "Flags",
+  "Requirements", "UseConditions", "UseCosts",
+  "Damage", "Damage Range", "Damage Type", "VersatileDamage", "Projectile",
+  "ArmorClass", "Armor Class Ability", "Ability Modifier Cap", "Charges", "MaxCharges",
+  "DefaultBoosts", "BoostContext", "BoostsOnEquipMainHand", "BoostsOnEquipOffHand",
+  "PersonalStatusImmunities", "PassivesOnEquip", "PassivesMainHand", "PassivesOffHand",
+  "StatusOnEquip", "WeaponFunctors", ...itemInfo, ...economy,
+];
+const readingOrder: Record<string, string[]> = {
+  SpellData: [
+    "Level", "PowerLevel", "SpellSchool", "SpellFlags", "SpellCategory",
+    "SpellActionType", "SpellStyleGroup", "SpellJumpType", "VerbalIntent", "Base",
+    "RootSpellID", "SpellContainerID", "ContainerSpells", "ConcentrationSpellID",
+    "FollowUpOriginalSpell", "InterruptPrototype",
+    "Requirements", "RequirementEvents", "RequirementConditions", "WeaponTypes", "Autocast",
+    "UseCosts", "DualWieldingUseCosts", "HitCosts", "RitualCosts", "MemoryCost",
+    "Cooldown", "RechargeValues",
+    "TargetConditions", "CycleConditions", "AoEConditions", "ExtraProjectileTargetConditions",
+    "TargetRadius", "AreaRadius", "ExplodeRadius", "HitRadius", "HitExtension",
+    "TargetFloor", "TargetCeiling", "Range", "MaxDistance", "AddRangeFromAbility",
+    "MinJumpDistance", "Shape", "Angle", "Height", "FrontOffset", "LineOfSightFlags",
+    "AmountOfTargets", "MaximumTargets", "MaximumTotalTargetHP", "OnlyHit1Target",
+    "ForceTarget", "TargetProjectiles", "ProjectileCount", "ProjectileType", "StrikeCount",
+    "ForkingConditions", "ForkChance", "ForkLevels", "MaxForkCount",
+    "SpellProperties", "Damage", "Damage Range", "DamageType", "DeathType", "SpellRoll",
+    "OriginTargetConditions", "OriginSpellProperties", "OriginSpellRoll",
+    "ThrowableTargetConditions", "ThrowableSpellProperties", "ThrowableSpellRoll",
+  ],
+  PassiveData: [
+    "Properties", "PriorityOrder", "EnabledContext", "BoostContext", "StatsFunctorContext",
+    "ToggleGroup", "ToggleOnFunctors", "ToggleOffContext", "ToggleOffFunctors",
+  ],
+  InterruptData: [
+    "Container", "InterruptDefaultValue", "InterruptFlags", "Stack", "EnableContext",
+    "InterruptContext", "StatsFunctorContext", "Cost", "Cooldown", "Properties", "Roll",
+  ],
+  Weapon: equipment,
+  Armor: equipment,
+  Object: [
+    "RootTemplate", "ObjectCategory", "ItemUseType", "InventoryTab", "ComboCategory", "Level",
+    "Flags", "UseConditions", "UseCosts", "DefaultBoosts", "PassivesOnEquip",
+    "StatusInInventory", "PersonalStatusImmunities", "SupplyValue", "Vitality", "Armor",
+    "Resistances", "Sight", "DarkvisionRange", "FOV", "MinimumDetectionRange",
+    "GameSize", "Weight", "Rarity", "Unique", ...economy,
+  ],
+};
+const orders = new Map(Object.entries(readingOrder).map(([type, fields]) =>
+  [type, new Map(fields.map((field, i) => [field, i]))] as const,
+));
+
+function groupFields<T extends { name: string }>(fields: T[], type: string) {
+  const order = orders.get(type);
+  function rank(key: string) {
+    if (type === "StatusData") return statusOrder.get(key) ?? 2;
+    if (!order) return 0;
+    if (type === "Object" && key.endsWith("Resistance")) key = "Resistances";
+    return order.get(key) ?? order.size;
+  }
+  const groups = new Map<string, T[]>();
+  for (const field of fields) {
+    const key = fieldOrder.get(field.name)?.first ?? field.name;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(field);
+  }
+  return [...groups.entries()]
+    .sort(([a], [b]) => fieldSection(a) - fieldSection(b) ||
+      rank(a) - rank(b))
+    .flatMap(([, group]) => group.sort((a, b) =>
+      (fieldOrder.get(a.name)?.rank ?? 0) - (fieldOrder.get(b.name)?.rank ?? 0),
+    ));
+}
+
 export async function definitions(
   entry: Entry,
   index: Map<string, Entry>,
@@ -384,7 +512,7 @@ export async function definitions(
       inherited,
       parent: !inherited && using >= 0 ? parent : undefined,
       top,
-      fields,
+      fields: groupFields(fields, records[path].code.match(/^type "([^"]+)"/m)?.[1] ?? ""),
       title: !inherited && isHonour(path) ? "荣誉覆盖" : "",
       count: seen.size,
     };

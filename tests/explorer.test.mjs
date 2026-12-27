@@ -163,9 +163,51 @@ test("each definition exposes only its own variants and direct grants", async ()
         const toggle = currentCard.locator(".using-row [aria-expanded]");
         await toggle.click();
         await currentCard.locator(".inherited").first().waitFor();
+        if (id === "MAG_INFERNAL_BURNING") {
+          const fields = await currentCard.locator(".inherited th").allTextContents();
+          const tick = fields.indexOf("TickType");
+          assert.deepEqual(fields.slice(tick, tick + 2), ["TickType", "TickFunctors"]);
+          assert.ok(fields.includes("Boosts") && fields.includes("TooltipDamage"));
+          assert.ok(fields.indexOf("OnApplyFunctors") < fields.indexOf("Boosts"));
+          assert.ok(fields.indexOf("Boosts") < tick);
+          assert.ok(fields.indexOf("OnApplyFunctors") < fields.indexOf("DisplayName"));
+          assert.ok(fields.indexOf("TooltipDamage") < fields.indexOf("HitAnimationType"));
+        }
         assert.deepEqual(await snapshot(), before, id);
         await toggle.click();
         assert.deepEqual(await snapshot(), before, id);
+      }
+      for (const [id, ...expected] of [
+        ["Projectile_IceKnife", "UseCosts", "TargetConditions", "SpellProperties", "SpellRoll", "SpellSuccess", "SpellFail"],
+        ["Throw_Throw", "TargetConditions", "SpellSuccess", "ThrowableTargetConditions", "ThrowableSpellRoll", "ThrowableSpellSuccess"],
+        ["UncannyDodge", "Properties", "EnabledContext", "EnabledConditions", "Boosts", "StatsFunctorContext", "Conditions", "StatsFunctors"],
+        ["Interrupt_ShieldMaster", "EnableContext", "EnableCondition", "InterruptContext", "Conditions", "Cost", "Properties"],
+        ["MAG_TheChromatic_Staff", "Boosts", "PassivesOnEquip", "StatusOnEquip", "Rarity", "ValueUUID"],
+        ["MAG_Projectile_Shoes", "DefaultBoosts", "Boosts", "PassivesOnEquip", "Rarity", "ValueUUID"],
+        ["OBJ_Potion_Healing", "ObjectCategory", "UseConditions", "ValueLevel", "MinAmount", "MaxAmount"],
+      ]) {
+        await open(id);
+        await currentCard.locator(".code th").first().waitFor();
+        const names = await currentCard.locator(".code th").allTextContents();
+        assert.deepEqual(names.filter(name => expected.includes(name)), expected, id);
+      }
+      await open("ACID_ARROW");
+      await selected("ACID_ARROW");
+      await currentCard.waitFor();
+      const acidFields = await currentCard.locator("th").allTextContents();
+      const tick = acidFields.indexOf("TickType");
+      assert.deepEqual(acidFields.slice(tick - 1, tick + 2), ["StatusPropertyFlags", "TickType", "TickFunctors"]);
+      assert.deepEqual(acidFields.slice(acidFields.indexOf("DisplayName")), [
+        "DisplayName", "Icon", "Description", "DescriptionParams", "TooltipDamage", "StatusEffectOnTurn",
+      ]);
+      for (const id of ["BURNING", "RAGE"]) {
+        await open(id);
+        await selected(id);
+        await currentCard.waitFor();
+        const phases = ["OnApplyFunctors", "Boosts", "TickType"];
+        if (id === "RAGE") phases.push("OnRemoveFunctors");
+        const names = await currentCard.locator("th").allTextContents();
+        assert.deepEqual(names.filter(name => phases.includes(name)), phases, id);
       }
       await open("Target_MainHandAttack");
       await selected("Target_MainHandAttack");
