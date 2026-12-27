@@ -102,7 +102,9 @@ export function operationRows(action, categories) {
     }
   }
   changes.sort((a, b) => Number(!a.result.length) - Number(!b.result.length));
-  return { changes, contacts };
+  // DX11 0x2FB1A2B selects the coordinate-only iterator for operations 9–11.
+  const spreads = ![9, 10, 11].includes(action);
+  return { changes, contacts, spreads };
 }
 
 // Compare both orders before grouping. A second output layer is a real

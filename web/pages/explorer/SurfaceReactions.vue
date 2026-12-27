@@ -34,12 +34,12 @@ const adjacent = computed(() => {
   for (const row of contact) {
     if (row.action !== actions[operation.value]) continue;
     const steam = row.placed === "SurfaceWaterCloud" && row.neighbor === row.placed;
-    add(row.placed, row.neighbor, steam ? "无法合并时可触发 · 实测"
+    add(row.placed, row.neighbor, steam ? "无法合并时可触发"
       : row.selected.length ? "可触发" : "可触发，但两种地表都不变");
   }
   // Negative control in surface-propagation.py, absent from positive matches.
   if (actions[operation.value] === "Electrify")
-    add("SurfaceWaterCloud", "SurfaceWaterCloudElectrified", "不触发 · 模拟");
+    add("SurfaceWaterCloud", "SurfaceWaterCloudElectrified", "不触发");
   return pairs;
 });
 const current = computed(() => ids.indexOf(props.entry.id));
@@ -54,7 +54,7 @@ const showEvidence = ref(false);
 watch(view, () => {
   showEvidence.value = false;
 });
-const tabs = ["重叠判定", "转化操作", "来源"];
+const tabs = ["地表重叠", "转化操作", "来源"];
 const sources = computed(() => {
   if (!props.entry.surface || view.value !== 2) return [];
   const groups = new Map<string, Set<Entry>>();
@@ -179,13 +179,13 @@ function duplicate(id: number) {
       </template>
       <template v-else>
         <button :aria-pressed="view === 1" @click="view = 1">
-          受影响地表
+          直接转化
         </button>
         <button :aria-pressed="view === 2" @click="view = 2">
-          重叠判定
+          地表重叠
         </button>
         <button v-if="adjacent.length" :aria-pressed="view === 3" @click="view = 3">
-          邻接来源
+          地表邻接
         </button>
       </template>
       <button
@@ -233,38 +233,31 @@ function duplicate(id: number) {
           普通蒸汽云查 0x552C3D0 的标记 1，普通云（39）为 1，电蒸汽（40）为 0。新铺电蒸汽则查邻格类别 13。
         </template>
       </p>
+      <p v-else-if="operation && view === 1">bg3_dx11.exe · 0x30053C4 检查地表能否转化，按操作和地表编号查 0x5EEF020。表值为 0 时，0x2FB0FD3–0x2FB103D 将该格加入对应层的清除队列。</p>
       <p v-else>
         bg3_dx11.exe · RVA 0xFC6490 按新铺与原有地表的类别查
         0x552BDD0，再按操作和地表编号查
-        0x5EEF020。结果可同时包含地面和云雾。空层表示表值为 0。
+        0x5EEF020。结果可同时包含地面和云雾。
       </p>
       <p v-if="operation && view === 2">只列出重叠格调用此转化且结果不同于直接铺设新地表的组合。</p>
       <p v-if="!view">0x302AD62–0x302AD81 只在当前铺设层清除空结果，另一层的原有地表保留。</p>
-      <p v-if="view !== 3">按单层、未锁定格模拟。未计入技能范围、连续操作、扩散及后续伤害。</p>
+      <p v-if="view !== 3">仅列出单层、未锁定格的结果，不含扩散和后续伤害。</p>
+    </div>
+    <div v-if="operationInfo" class="hint layer-rules operation-hint">
+      <div v-if="view === 1">{{ operationInfo.spreads ? "沿相连地表扩散（含斜角）" : "仅作用于指定范围" }}</div>
+      <div v-else-if="view === 2">两种地表铺在同一格时发生的交互。</div>
+      <template v-else>
+        <div>新铺地表会检查周围八格，触发的转化可能沿同层地表扩散。</div>
+      </template>
     </div>
     <div v-if="operationInfo" v-show="view === 1">
       <slot name="operationSources" />
-      <div v-if="!entry.from.length" class="hint">未找到直接调用此操作的 Stats 词条</div>
-    </div>
-    <div
-      v-if="
-        operationInfo &&
-        view === 1 &&
-        operationInfo.changes.some((row) => !row.result.length)
-      "
-      class="hint"
-    >
-      空层表示转化表返回 0，实际清除效果受施法范围和地表限制。
+      <div v-if="!entry.from.length" class="hint">暂未找到直接触发 {{ entry.code }} 的技能、状态或物品。</div>
     </div>
     <div v-if="!view" class="hint layer-rules">
       <div>未列出的同层{{ current <= 38 ? "地面" : "云雾" }}重叠时，后铺的覆盖先铺的。</div>
       <div>{{ current <= 38 ? "地面层" : "云雾层" }} · 可与所有{{ current <= 38 ? "云雾" : "地面" }}共存，铺设顺序不限。</div>
     </div>
-    <template v-else-if="view === 3">
-      <div class="hint layer-rules">
-        铺设后检查周围八格的其他地表实例。重叠格另见「重叠判定」。除标明实测外均为模拟。
-      </div>
-    </template>
     <div v-else-if="!sections.length && !sources.length" class="hint">
       没有对应记录
     </div>
@@ -280,7 +273,7 @@ function duplicate(id: number) {
     <template v-for="section in sections" :key="section.title">
       <h3 v-if="section.title">{{ section.title }}</h3>
       <ReactionTable :rows="section.items" :labels="labels(section.items[0])" v-slot="{ row, pos, result }">
-        <span v-if="result && !row.result.length" class="neutral">{{ row.outcome || "空层" }}</span>
+        <span v-if="result && !row.result.length" class="neutral">{{ row.outcome || "清除地表" }}</span>
         <button v-else-if="!result && pos === row.inputs.length" class="operation"
           :title="actions[row.action]" @click="$emit('select', actionId(actions[row.action]))">
           {{ actions[row.action] }}

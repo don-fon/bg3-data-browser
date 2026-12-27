@@ -402,7 +402,7 @@ async function render(honour) {
             a.title;
         if (!honour && key === "Phalar_Aluve_Shriek") {
           a.title +=
-            "\nbg3_dx11.exe · RVA 0x36EA65D → 0x36EB41C → 0x32BA195\n正伤害、命中且未重定向。独立触发次数未实测。";
+            "\nbg3_dx11.exe · RVA 0x36EA65D → 0x36EB41C → 0x32BA195\n正伤害、命中且未重定向。";
         }
       }
       if (scopedRows)

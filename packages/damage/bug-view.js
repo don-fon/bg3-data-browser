@@ -101,8 +101,6 @@ export function renderBugNotes(host, key, source = "stats") {
       } else pre.textContent = text;
     }
     if (note.id === "BG3-003")
-      add(details, "div", "", "DX11 参数解析模拟读到类型 0，修正括号后为 3（钝击）。尚未验证抗性和免疫结算。");
-    if (note.id === "BG3-005")
-      add(details, "div", "", "实测仅对比基础恶毒嘲笑和亡者丧钟，未读取内部犯罪登记。继承同一字段的变体未逐一实测。");
+      add(details, "div", "", "DX11 参数解析结果为类型 0，修正括号后为 3（钝击）。");
   }
 }

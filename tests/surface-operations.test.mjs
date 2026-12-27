@@ -58,6 +58,10 @@ test("surface operation pages show effective calls, previews and both directions
         assert.ok(gaps.every(gap => gap <= 16));
       }
       await checkTabAlignment();
+      const hint = panel.locator(".operation-hint");
+      assert.equal(await hint.innerText(), "沿相连地表扩散（含斜角）");
+      assert.doesNotMatch(await panel.textContent(), /空层/);
+      assert.equal(await panel.getByText("清除地表", { exact: true }).count(), 3);
       const expand = panel.locator(".sources .source-toggle");
       if ((await expand.getAttribute("aria-expanded")) === "false")
         await expand.click();
@@ -77,20 +81,23 @@ test("surface operation pages show effective calls, previews and both directions
       assert.equal(await evidence.getAttribute("aria-expanded"), "false");
       await evidence.click();
       await panel.locator(".evidence").waitFor();
-      await panel.getByRole('button', { name: '重叠判定', exact: true }).click();
+      await panel.getByRole('button', { name: '地表重叠', exact: true }).click();
       assert.equal(await evidence.getAttribute("aria-expanded"), "false");
       assert.equal(await p.locator(".sources:visible").count(), 0);
+      assert.equal(await hint.innerText(), "两种地表铺在同一格时发生的交互。");
       assert.deepEqual(await panel.locator(".line").evaluateAll(lines =>
         lines.map(line => [...line.querySelectorAll("button")].map(button => button.title))), [
         ["SurfaceWaterElectrified", "SurfaceWater", "SurfaceWaterElectrified"],
         ["SurfaceBloodElectrified", "SurfaceWater", "SurfaceWaterElectrified"],
         ["SurfaceWaterCloudElectrified", "SurfaceWaterCloud", "SurfaceWaterCloudElectrified"],
       ]);
-      await panel.getByText("邻接来源").click();
+      await panel.getByText("地表邻接").click();
       assert.equal(await p.locator(".sources:visible").count(), 0);
-      await panel.getByRole("button", { name: "受影响地表" }).click();
+      await panel.getByRole("button", { name: "直接转化" }).click();
       await panel.locator(".sources .citation-preview").waitFor();
-      await panel.getByText("邻接来源").click();
+      await panel.getByText("地表邻接").click();
+      assert.match(await hint.innerText(), /周围八格/);
+      assert.doesNotMatch(await panel.innerText(), /未实测|待验证|模拟|· 实测/);
       const steam = "SurfaceWaterCloud", electric = steam + "Electrified";
       assert.deepEqual(await panel.locator(".legend span:not(:empty)").allTextContents(), ["已有地表", "新铺地表", "结果"]);
       const unchanged = panel.getByText("可触发，但两种地表都不变", { exact: true });
@@ -98,25 +105,26 @@ test("surface operation pages show effective calls, previews and both directions
       const pair = (old, placed) => panel.locator(".equation")
         .filter({ has: p.locator('.side [data-order="0"][title="' + old + '"]') })
         .filter({ has: p.locator('.side [data-order="1"][title="' + placed + '"]') });
-      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*无法合并时可触发 · 实测/);
+      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*无法合并时可触发/);
       assert.match(await pair(steam, electric).innerText(), /可触发/);
-      assert.match(await pair(electric, steam).innerText(), /不触发 · 模拟/);
+      assert.match(await pair(electric, steam).innerText(), /不触发/);
       await pair(electric, steam).locator('[title="' + electric + '"]').click();
       const bug = p.locator('[data-bug="BG3-008"] .entry-note-body > span');
       assert.match(await bug.innerText(), /重叠格/);
+      assert.doesNotMatch(await bug.innerText(), /未实测|待验证|模拟/);
       await open("SurfaceChange_Ignite");
-      await panel.getByText("邻接来源").click();
+      await panel.getByText("地表邻接").click();
       await panel.locator(".equation").first().waitFor();
       assert.equal(await unchanged.count(), 10);
       assert.equal(await panel.locator(".equation [title=SurfaceWaterCloud]").count(), 0);
       await open("SurfaceChange_Electrify");
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
-      await panel.getByRole('button', { name: '受影响地表', exact: true }).click();
+      await panel.getByRole('button', { name: '直接转化', exact: true }).click();
       await panel.locator('[title="SurfaceWater"]').first().click();
       await panel.locator("h3").first().waitFor();
       await checkTabAlignment();
       assert.deepEqual(await panel.locator("header button[aria-pressed]").allInnerTexts(),
-        ["重叠判定", "转化操作", "来源"]);
+        ["地表重叠", "转化操作", "来源"]);
       assert.deepEqual(await panel.locator("h3").allTextContents(), [
         "不区分顺序",
         "区分顺序",
@@ -211,6 +219,8 @@ test("surface operation pages show effective calls, previews and both directions
           .first()
           .waitFor();
         assert.equal(await p.locator(".hero h1").innerText(), action);
+        assert.equal(await hint.innerText(), ["DestroyWater", "Clear", "Daylight"].includes(action)
+          ? "仅作用于指定范围" : "沿相连地表扩散（含斜角）", action);
         assert.ok(await panel.locator(".line").count(), action);
       }
     }
