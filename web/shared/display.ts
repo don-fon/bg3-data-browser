@@ -13,7 +13,7 @@ export function spriteStyle(sprite?: Sprite) {
   };
 }
 export function explorer(mode: string, id = "") {
-  return "./bg3-explorer.html#" + new URLSearchParams({ mode, id });
+  return id ? "./bg3-explorer.html#" + new URLSearchParams({ mode, id }) : "./index.html#" + new URLSearchParams({ mode });
 }
 export function graph(mode: string, key = "", destination = "") {
   return "./bg3-damage-riders.html?" + new URLSearchParams(destination ? { mode, destination, key } : { mode, key });

@@ -7,7 +7,7 @@ import "./packages/entities/export.mjs";
 await compileExplorer();
 async function compile() {
   const [template, css, bugCss, bundle] = await Promise.all([
-    readFile("index.html", "utf8"),
+    readFile("src/graph.html", "utf8"),
     readFile("src/graph.css", "utf8"),
     readFile("packages/damage/bugs.css", "utf8"),
     build({
@@ -27,9 +27,15 @@ async function compile() {
 }
 if (process.argv.includes("--serve")) {
   createServer(async (request, response) => {
-    const url = new URL(request.url, "http://localhost").pathname;
+    const { pathname, search, searchParams } = new URL(request.url, "http://localhost");
+    const home = pathname === "/" || pathname === "/index.html";
+    if (home && (searchParams.has("key") || searchParams.has("destination"))) {
+      response.writeHead(302, { Location: "/bg3-damage-riders.html" + search }).end();
+      return;
+    }
+    const url = home ? "/index.html" : pathname;
     if (
-      /^\/(bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|icons|standard|honour|standard-items|honour-items)\.js|app\.css))$/.test(
+      /^\/(index\.html|bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|icons|standard|honour|standard-items|honour-items)\.js|app\.css))$/.test(
         url,
       )
     ) {
@@ -50,7 +56,7 @@ if (process.argv.includes("--serve")) {
       }
       return;
     }
-    if (!["/", "/index.html", "/bg3-damage-riders.html"].includes(url)) {
+    if (url !== "/bg3-damage-riders.html") {
       response.writeHead(404).end();
       return;
     }

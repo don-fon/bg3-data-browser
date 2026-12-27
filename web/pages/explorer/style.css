@@ -68,16 +68,16 @@ label,
 .topbar strong {
   font-size: 18px;
   letter-spacing: 0.04em;
-  border-right: 1px solid #dfe5ee;
-  padding-right: 26px;
+  white-space: nowrap;
 }
-.topbar b {
-  color: #2556b2;
-  line-height: 64px;
-  border-bottom: 3px solid;
+.graph-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #425f89;
 }
 .modes {
-  margin-left: auto;
   background: #f1f4f8;
   padding: 3px;
   border-radius: 10px;
@@ -603,10 +603,11 @@ td span {
     gap: 13px;
     font-size: 13px;
   }
-  .topbar b {
-    line-height: 52px;
+  .topbar strong {
+    font-size: inherit;
   }
-  .topbar strong,
+  .graph-link svg,
+  .topbar strong span,
   .topbar .desktop-label,
   main.show-directory .reader,
   main:not(.show-directory) aside {

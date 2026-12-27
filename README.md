@@ -1,11 +1,11 @@
-# BG3 代码查询与附伤触发图
+# 博德之门 3 · 代码查询
 
 [游戏 Bug 记录](docs/bugs.md) · [双页面使用与维护](docs/explorer.md) · 首次构建前请先从本机 PAK 刷新。
 
 建议使用 Node.js 24。首次安装运行 `npm ci`。浏览器测试使用本机安装的 Google Chrome。
 
-- `npm run dev` 启动 http://127.0.0.1:5173/ 。图谱源码刷新即构建，查询页或索引变更后需重启服务。
-- `npm run build` 在上级目录生成 bg3-explorer.html、bg3-assets/ 及 `bg3-damage-riders.html`，可直接双击打开。请在源码中修改，构建会覆盖该文件。
+- `npm run dev` 启动[代码查询首页](http://127.0.0.1:5173/)，可从顶部打开[伤害联动图](http://127.0.0.1:5173/bg3-damage-riders.html)。图谱源码刷新即构建，查询页或索引变更后需重启服务。
+- `npm run build` 后双击上级目录的 `index.html` 进入代码查询。`bg3-explorer.html` 保留旧查询链接，`bg3-damage-riders.html` 可单独打开伤害联动图。离线使用时将这三个页面和 `bg3-assets/` 放在同一目录。源码中的 `index.html` 和 `src/graph.html` 分别是查询页和联动图的模板。
 - `npm test` 先构建，再验证荣誉和非荣誉两张合并图的节点、连线、来源字段和浏览器交互。测试不会访问外部 Wiki，也不会运行游戏验证伤害结算。
 
 [代码查询](docs/explorer.md) 按物品、武器、防具、动作、被动、反应和状态浏览。目录按当前规则下的 Stats 字段细分，同系列变体可切换。搜索名称、代码名或描述直接进入具体定义。职业和物品归属保留为来源信息。联动图侧栏仍按效果来源分组。旧版缓存升级时先运行下方 class-grants.py 命令以生成专长索引。

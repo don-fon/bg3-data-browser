@@ -1,6 +1,6 @@
 import { build } from "vite";
 import vue from "@vitejs/plugin-vue";
-import { writeFile } from "node:fs/promises";
+import { copyFile, writeFile } from "node:fs/promises";
 export async function compileExplorer() {
   const result = await build({
     configFile: false,
@@ -26,14 +26,8 @@ export async function compileExplorer() {
     "../bg3-assets/app.css",
     files.find((f) => f.fileName.endsWith(".css")).source,
   );
-  await writeFile(
-    "../bg3-explorer.html",
-    `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>博德之门 3 · 代码查询</title><link rel="stylesheet" href="./bg3-assets/app.css"></head>
-<body><div id="app">正在加载代码索引…</div>
-<script>window.bg3Catalog={};window.bg3Records={}</script>
-<script src="./bg3-assets/icons.js"></script>
-<script src="./bg3-assets/app.js"></script></body></html>`,
-  );
+  // Keep bookmarked lookup URLs working alongside the default entry point.
+  await Promise.all(["index.html", "bg3-explorer.html"].map(name =>
+    copyFile("index.html", "../" + name),
+  ));
 }

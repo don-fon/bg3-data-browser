@@ -24,6 +24,7 @@ const vBugNotes = {
 import "../../../packages/damage/bugs.css";
 import CodeViewer from "../../components/CodeViewer.vue";
 const route = () => new URLSearchParams(location.hash.slice(1));
+const requestedMode = ref("honour");
 const mode = ref(""),
   selected = ref(""),
   query = ref(""),
@@ -70,6 +71,8 @@ async function sync(action: Navigation = "restore") {
   const token = ++generation,
     p = route(),
     rule = p.get("mode") === "standard" ? "standard" : "honour";
+  // Overview navigation follows the route even while the new catalog is loading.
+  requestedMode.value = rule;
   try {
     error.value = "";
     if (mode.value !== rule) {
@@ -204,9 +207,8 @@ const parents = computed(() =>
 );
 </script>
 <template>
-  <nav class="topbar">
-    <strong>博德之门 3</strong>
-    <b :class="{ 'desktop-label': !directory || canReturn }">代码查询</b>
+  <nav class="topbar" aria-label="主导航">
+    <strong :class="{ 'desktop-label': !directory || canReturn }"><span>博德之门 3 · </span>代码查询</strong>
     <button v-if="!directory" class="directory-toggle" aria-controls="directory" @click="openDirectory">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11" />
@@ -217,7 +219,12 @@ const parents = computed(() =>
         <path d="m14 6-6 6 6 6" />
       </svg>返回
     </button>
-    <a :href="graph(mode)">伤害联动图 ↗</a>
+    <a class="graph-link" :href="graph(requestedMode)">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M6 9 13 5M6 11l7 4" />
+        <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
+      </svg>伤害联动图
+    </a>
     <div class="modes">
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
