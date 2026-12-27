@@ -2,8 +2,8 @@
 
 在代码查询目录的「地表」中浏览，或搜索中文名、英文名、模板名和 UUID。每个地表以 LSF 的 Name 作为独立路由，例如 `#mode=honour&id=SurfaceDrowPoisonCloud`。物品模板中的 SurfaceType 和 Stats 中的类型参数都可以点击，面包屑保留访问记录。
 
-- 来源列出当前规则的直接创建者。生成链接来自物品有效模板的 SurfaceType，或有效 Stats 中 CreateSurface 的第三个参数。荆棘丛生保留旧归因证据，导航按技能、地表、状态逐步跳转。
-- 施加、移除按 StatusData 中 Remove 分开。关联状态只预览施加项，沿用状态页的自身伤害与条件触发伤害，保留触发时机。预览列出状态定义，不保证地表能触发其中每个分支。SurfaceFire 与 SurfaceHellfire 另标出 DontTickWhileOnSurface。
+- 来源列出当前规则的直接创建者。物品和技能直接创建的地表与其他效果合并列在「派生」，按词条去重。地表链接来自物品有效模板的 SurfaceType，或有效 Stats 中 CreateSurface 的第三个参数。荆棘丛生保留旧归因证据，导航按技能、地表、状态逐步跳转。
+- 地表直接施加的状态列在「派生」，StatusData 中 Remove 为 true 的状态单列在「移除」。关联状态只预览施加项，沿用状态页的自身伤害与条件触发伤害，保留触发时机。预览列出状态定义，不保证地表能触发其中每个分支。SurfaceFire 与 SurfaceHellfire 另标出 DontTickWhileOnSurface。
 - 引用与被引用支持 Surface、InSurface、IgnoreSurfaceCover 的显式参数，可查看引用语句。忽略遮蔽只作为引用，不能由此推断伤害触发。
 - 点击 ParentTemplateId 展开原始父层定义，可由模板名跳至独立页面。简体中文、英文和图标沿模板链读取。
 
@@ -15,6 +15,18 @@
 - StatusData 的 StatusId 为 `POISON_DROW_CONDITION`，AffectedByRoll、ApplyToCharacters 为 true，ApplyToItems 为 false。
 - 父模板 SurfacePoisonCloud 的条件含 SourceSpellDC(11)。页面按层显示原始定义，不把父模板的 POISONED 追加进子模板的状态列表。
 - 另一个模板 SurfaceDrowPoison 指向 POISON_DROW。仅凭相似名称会把毒云和地面液体混淆。
+
+## 地表相遇与转化
+
+页面把碰撞合并、主动操作、主动操作的反向索引分开。「地表相遇」仅列任一方向调用转化操作的 58 对，其中 5 对交换输入会改变结果。勾选「含覆盖与共存」可查其余组合。按结果分组，左侧为任选其一，右侧加号表示同时输出。示例为 SurfaceOil 遇 SurfaceFire，返回 SurfaceFire 和 SurfaceExplosionCloud。「转化来源」只反查操作表，不把它当作技能直接创建的来源。
+
+### 代码与证据
+
+- Shared.pak › Public/Shared/Stats/Generated/Structure/Base/ValueLists.txt 的 Surface Type 与 Surface Change 给出编号。地表模板的 SurfaceCategory 沿 ParentTemplateId 继承。DX11 RVA 0x1722F4 注册属性名，0xF75CB2 至 0xF75CF6 读写模板偏移 +0x112。构造函数 0xF74E20 在 0xF74F34 将 +0x110 起四字节清零。无显式或继承值按 0 处理。
+- 0x302ACB3 将原格与新铺类型传入 0xFC6490。地面、云雾分别比较，若不同，取 0x552BDD0 + 6 × (新类别 × 16 + 原类别)。前后三字节分别描述地面和云雾，依次为来源选择（0 新、1 原、2 固定）、固定编号、转化操作。0xFC63A0 处理锁定和同层冲突。模拟输入只含单层，锁定位 62 和 63 清零。
+- 0xFC6708、0x2FB0CD4 和 0x3005471 读取 0x5EEF020 + 8 × (操作编号 × 75 + 地表编号)。64 位值的位 24–31 表示地面，32–39 非零时加 38 得云雾编号。7 条点燃规则同时输出两层。CanTransformSurface 的单格循环 0x30053C4 跳过空层和 Chasm。13 × 74 组中 182 组通过，其中 147 组表值为零。页面以「空层」标记零值，不推断相应技能能清除任意目标。
+- 先按下文更新地表缓存，再执行 `python -X utf8 evidence-roll/surface-transforms.py`。脚本依赖 Capstone、Unicorn 与本机游戏，校验程序 SHA256 和操作名后写出[表数据](../evidence-roll/surface-transforms.json)及[反汇编](../evidence-roll/surface-transforms.asm)。例行构建使用版本库中的表。模拟逐格验证操作，按原有编号、新铺编号升序拼接 5,476 个结果的地面与云雾编号字节，测试核对前端输出的 SHA256。
+- 87 个模板中 74 个有对应编号。另 13 个不显示转化区，不按近似名称套用。此处验证的是合并函数和转化判定，不覆盖周围格扩散、技能顺序、实际放置限制和游戏战斗日志。
 
 ## 覆盖与限制
 

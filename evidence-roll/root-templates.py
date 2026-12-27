@@ -227,7 +227,7 @@ def parse(content, resources=False, tag=False):
                 "parent": _text(node.get("ParentTemplateId", b"")),
                 "fields": {
                     field: node[field]
-                    for field in ("DisplayName", "Description", "Icon", "CanBePickedUp", "ContainerAutoAddOnPickup", "ContainerContentFilterCondition", "Equipment", "IsLootable", "IsEquipmentLootable")
+                    for field in ("DisplayName", "Description", "Icon", "SurfaceCategory", "CanBePickedUp", "ContainerAutoAddOnPickup", "ContainerContentFilterCondition", "Equipment", "IsLootable", "IsEquipmentLootable")
                     if field in node
                 },
                 "statuses": statuses.get(index, []),

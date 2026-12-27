@@ -1,0 +1,296 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import type { Entry } from "./catalog";
+import EntityIcon from "../../components/EntityIcon.vue";
+import {
+  ids,
+  actions,
+  category,
+  reactions,
+} from "../../../packages/entities/surface-reactions.js";
+
+const props = defineProps<{ entry: Entry; index: Map<string, Entry> }>();
+defineEmits<{ select: [id: string] }>();
+const names = [
+  "",
+  "点燃",
+  "浇灭",
+  "通电",
+  "解除通电",
+  "冻结",
+  "融化",
+  "汽化",
+  "凝结",
+  "摧毁水源",
+  "清除",
+  "日光",
+  "转为地狱火",
+  "解除地狱火",
+];
+const current = computed(() => ids.indexOf(props.entry.id));
+const cats = computed(() =>
+  ids.map((id) => (id ? category(props.index.get(id)?.surface) : 0)),
+);
+const info = computed(() => reactions(props.entry.id, cats.value));
+const page = (n: number) => props.index.get(ids[n])!;
+const all = ref(false);
+const groups = computed(() => {
+  const list: { inputs: number[]; result: number[]; order: string }[] = [];
+  for (const { other, forward: a, reverse: b } of info.value?.contact ?? []) {
+    if (!all.value && !a.operations.length && !b.operations.length) continue;
+    const same = String(a.result) === String(b.result);
+    const rows = same
+      ? [{ order: "", out: a }]
+      : [
+          { order: "本页地表先铺", out: a },
+          { order: "本页地表后铺", out: b },
+        ];
+    for (const { order, out } of rows) {
+      const result = out.result.filter(Boolean);
+      const found = list.find(
+        (x) => x.order === order && String(x.result) === String(result),
+      );
+      if (found) found.inputs.push(other);
+      else list.push({ inputs: [other], result, order });
+    }
+  }
+  return list;
+});
+const view = ref(
+  info.value?.contact.some(
+    (x) => x.forward.operations.length || x.reverse.operations.length,
+  )
+    ? 0
+    : 1,
+);
+const tabs = ["地表相遇", "转化操作", "转化来源"];
+const rows = computed(() => {
+  if (!info.value) return [];
+  if (!view.value) return groups.value.map((g) => ({ ...g, action: 0 }));
+  return (view.value === 1 ? info.value.changes : info.value.incoming).map(
+    (row) => ({
+      inputs: view.value === 1 ? [] : [row.source],
+      result: row.result,
+      order: "",
+      action: row.action,
+    }),
+  );
+});
+</script>
+
+<template>
+  <section v-if="info" class="reactions" aria-label="地表转化">
+    <header>
+      <button
+        v-for="(label, i) in tabs"
+        :key="label"
+        :aria-pressed="view === i"
+        @click="view = i"
+      >
+        {{ label }}
+      </button>
+      <label v-if="!view"
+        ><input type="checkbox" v-model="all" />含覆盖与共存</label
+      >
+    </header>
+    <div v-if="!view" class="hint">
+      与下列任一地表相遇 · 仅在结果不同时区分先后
+    </div>
+    <div v-if="!rows.length" class="hint">没有对应记录</div>
+    <div v-for="(row, i) in rows" :key="i" class="line">
+      <div class="side">
+        <small v-if="row.order">{{ row.order }}</small>
+        <button
+          v-for="x in row.inputs"
+          :key="x"
+          :title="ids[x]"
+          @click="$emit('select', ids[x])"
+        >
+          <EntityIcon :item="page(x)" /><span
+            >{{ page(x).n
+            }}<code
+              v-if="row.inputs.some((y) => y !== x && page(y).n === page(x).n)"
+              class="dup"
+              >{{ ids[x] }}</code
+            ></span
+          >
+        </button>
+        <span v-if="row.action" class="operation"
+          >{{ names[row.action] }} <code>{{ actions[row.action] }}</code></span
+        >
+      </div>
+      <span class="arrow">→</span>
+      <div class="side">
+        <span v-if="!row.result.length" class="empty">空层</span>
+        <template v-for="(x, j) in row.result" :key="x">
+          <span v-if="j">+</span>
+          <button
+            :disabled="x === current"
+            :title="ids[x]"
+            @click="$emit('select', ids[x])"
+          >
+            <EntityIcon :item="page(x)" />{{ page(x).n
+            }}<span v-if="x > 38" class="cloud">云雾</span>
+          </button>
+        </template>
+      </div>
+    </div>
+    <details>
+      <summary>判定依据</summary>
+      <p>
+        Surface Type = {{ current }} · SurfaceCategory = {{ cats[current] }}
+      </p>
+      <p>
+        bg3_dx11.exe · RVA 0xFC6490 按新铺与原有地表的类别查
+        0x552BDD0，再按操作和地表编号查
+        0x5EEF020。结果可同时包含地面和云雾。空层表示表值为 0。
+      </p>
+      <p>按单层、未锁定格模拟。未计入技能范围、连续操作、扩散及后续伤害。</p>
+    </details>
+  </section>
+</template>
+
+<style scoped>
+.dup {
+  display: block;
+  font-size: 11px;
+}
+.cloud {
+  font-size: 11px;
+  color: #526989;
+}
+.reactions header button {
+  border-radius: 0;
+  background: transparent;
+}
+.reactions header button:hover {
+  color: #2457ba;
+}
+.reactions {
+  background: white;
+  border: 1px solid #dae4f4;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #263e62;
+  font-size: 14px;
+}
+header,
+.side,
+button,
+label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 0 16px;
+  border-bottom: 1px solid #e0e8f4;
+  gap: 16px;
+}
+button {
+  color: #27539a;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+header button {
+  padding: 14px 0 12px;
+  border-bottom: 2px solid transparent;
+  color: #536987;
+}
+header button[aria-pressed="true"] {
+  color: #2457ba;
+  font-weight: 650;
+  border-color: currentColor;
+}
+label {
+  margin-left: auto;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.hint,
+details,
+.empty,
+label,
+code {
+  color: #627796;
+  font-size: 13px;
+}
+.hint,
+details {
+  padding: 10px 16px;
+  background: #f8faff;
+}
+.line {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid #edf1f8;
+}
+.arrow {
+  color: #7191bf;
+  font-size: 19px;
+  text-align: center;
+}
+.side {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.side button {
+  background: #f1f5fc;
+  border-radius: 7px;
+  padding: 5px 9px;
+  text-align: left;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+.side button:hover:enabled {
+  background: #e1ebff;
+}
+.side button:disabled {
+  cursor: default;
+  color: #31415d;
+  background: transparent;
+}
+.side :deep(.icon) {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 5px;
+}
+small {
+  width: 100%;
+  color: #566c89;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
+p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  header {
+    gap: 10px;
+    padding: 0 10px;
+  }
+  .line {
+    padding: 9px;
+    gap: 3px;
+  }
+  .side button {
+    padding: 4px 5px;
+  }
+  label {
+    margin: 0;
+  }
+}
+</style>

@@ -1,0 +1,44 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import surfaces from "../.stats-cache/surfaces.json" with { type: "json" };
+import data from "../evidence-roll/surface-transforms.json" with { type: "json" };
+import {
+  ids,
+  category,
+  merge,
+  reactions,
+} from "../packages/entities/surface-reactions.js";
+
+const cats = ids.map((id) => (id ? category(surfaces[id]) : 0));
+test("all ordered surface combinations match the emulated DX11 routine", () => {
+  const bytes = [];
+  for (let a = 1; a < ids.length; a++)
+    for (let b = 1; b < ids.length; b++)
+      bytes.push(...merge(a, b, cats).result);
+  assert.equal(
+    createHash("sha256").update(Buffer.from(bytes)).digest("hex"),
+    data.pairHash,
+  );
+  assert.deepEqual(merge(1, 5, cats).result, [5, 0]);
+  assert.deepEqual(merge(5, 1, cats).result, [2, 0]);
+  assert.deepEqual(merge(8, 15, cats).result, [15, 42]);
+  assert.deepEqual(merge(15, 8, cats).result, [15, 42]);
+  assert.deepEqual(merge(1, 15, cats).result, [0, 39]);
+  assert.deepEqual(merge(39, 40, cats).result, [0, 40]);
+});
+test("both outputs are navigable, unchanged actions and Chasm excluded", () => {
+  const pages = ids.slice(1).map((id) => reactions(id, cats));
+  assert.equal(pages.flatMap((p) => p.changes).length, 182);
+  assert.deepEqual(pages[24].changes, []);
+  for (const { changes } of pages)
+    for (const row of changes)
+      for (const n of row.result)
+        assert.ok(
+          pages[n - 1].incoming.some(
+            (r) => r.source === row.source && r.action === row.action,
+          ),
+        );
+  assert.deepEqual(pages[7].changes[0].result, [15, 42]);
+  assert.equal(reactions("SurfaceGreaseFrozen", cats), null);
+});

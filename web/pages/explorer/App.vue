@@ -7,6 +7,7 @@ import { sourcePages } from "./source-pages";
 import { searchEntries } from "./search";
 import { graph } from "../../shared/display";
 import EntityIcon from "../../components/EntityIcon.vue";
+import SurfaceReactions from "./SurfaceReactions.vue";
 import RelationRow from "./RelationRow.vue";
 import CopyId from "./CopyId.vue";
 import ItemSkills from "./ItemSkills.vue";
@@ -165,9 +166,9 @@ const members = computed(() => {
 const direct = computed(() => {
   const row = active.value;
   if (!row) return [];
-  if (row.surface) return [];
+  if (row.surface) return lookup(row.g);
   const grants = directRelations(index.value, row, !row.v);
-  return [...new Set([...grants, ...lookup(row.objectStatuses ?? [])])];
+  return [...new Set([...grants, ...lookup(row.objectStatuses ?? []), ...lookup(row.surfaceRefs?.creates ?? [])])];
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
@@ -181,17 +182,7 @@ const related = computed(() =>
 function openEntry(x: Entry, variant = false) {
   go(x.id, "", mode.value, variant ? "variant" : "open");
 }
-const surfaceRows = computed(() => {
-  const row = active.value;
-  if (!row) return [];
-  const groups = row.surface
-    ? [["施加", row.g], ["移除", row.removes]] as const
-    : [["生成", row.surfaceRefs?.creates]] as const;
-  return groups.flatMap(([label, ids]) => {
-    const entries = lookup(ids ?? []).map(page => ({ page }));
-    return entries.length ? [{ label, entries }] : [];
-  });
-});
+const removals = computed(() => lookup(active.value?.removes ?? []).map(page => ({ page })));
 const citations = computed(() => {
   const row = active.value;
   if (!row) return [];
@@ -358,7 +349,7 @@ const parents = computed(() =>
           <section v-if="active.users?.length" class="relations" aria-label="引用模板">
             <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
           </section>
-          <section v-if="active.origin || parents.length || related.length || citations.length || surfaceRows.length" class="relations" aria-label="来源与派生">
+          <section v-if="active.origin || parents.length || related.length || citations.length || removals.length" class="relations" aria-label="来源与派生">
             <RelationRow
               v-if="active.origin || parents.length"
               :key="mode + active.id"
@@ -370,17 +361,16 @@ const parents = computed(() =>
               @select="go($event.id)"
             />
             <RelationRow
-              v-for="{ label, entries } in surfaceRows"
-              :key="active.id + label"
-              :label="label"
-              :entries="entries"
-              @select="openEntry($event)"
-            />
-            <RelationRow
               v-if="related.length"
               label="派生"
               :current="active"
               :entries="related.map(page => ({ page }))"
+              @select="openEntry($event)"
+            />
+            <RelationRow
+              v-if="removals.length"
+              label="移除"
+              :entries="removals"
               @select="openEntry($event)"
             />
             <RelationRow
@@ -392,6 +382,7 @@ const parents = computed(() =>
               @select="openEntry($event)"
             />
           </section>
+          <SurfaceReactions v-if="active.surface" :key="active.id" :entry="active" :index="index" @select="go($event)" />
           <CodeViewer
             :entry="active"
             :index="index"

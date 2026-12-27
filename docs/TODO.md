@@ -16,6 +16,7 @@
 - [x] 96. 两套规则各核对 419 个常规子技能、429 条同系列容器关系，均已有直接来源。删除重复的技能组代码块。浏览器测试从土元素跳到 Target_ConjureElemental_Container。
 - [x] 97. [召唤物展示评估](summons.md)完成。以土元素 SpellProperties 的 Summon 首参 `2ad47124-e41a-460e-b97a-f8e9efd32ed8` 为入口，核实角色 RootTemplate、继承、Stats 和技能授予链。评估名称、属性、技能及可跳转来源，覆盖多召唤物和无法解析的模板。
 
+- [x] 102. [地表相遇与转化操作](surfaces.md)已解析。DX11 单层合并函数离线模拟 5,476 组，转化检查 962 组。未模拟技能连续操作及扩散。
 - [x] 98. [地表和云雾独立页面](surfaces.md)已实现。87 个模板、68 个不同状态，支持物品和 Stats 跳转、来源、施加、移除、被引用和关联状态的伤害预览。两套规则各 47 个有常规直接创建来源。
 
 - [ ] 99. [两套规则静态核查完成，7 个定义待实测](shield-master.md)。核查盾牌大师对荆雹术及其变体的减伤是否生效。追踪 `SHIELD_MASTER_TOGGLE` 和 `SHIELD_MASTER` 在正常游戏中的施加路径，对照 `Interrupt_ShieldMaster` 的 `CanAreaDamageEvade` 要求，验证敏捷豁免成功和失败两种情况。暂记疑点，尚未确认 Bug。

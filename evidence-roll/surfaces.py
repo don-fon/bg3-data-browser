@@ -62,6 +62,8 @@ def surface_index(data, templates):
             obj = candidates[0]
             seen.add(obj["uuid"])
             fields = dict(obj["tree"]["fields"])
+            if "SurfaceCategory" in obj["fields"]:
+                fields["SurfaceCategory"] = str(int.from_bytes(obj["fields"]["SurfaceCategory"], "little"))
             for key in ("DisplayName", "Description", "Icon"):
                 if key in obj["fields"]:
                     value = obj["fields"][key]

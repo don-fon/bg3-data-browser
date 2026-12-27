@@ -584,11 +584,14 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Toy_TeddyBear_Clean");
       await open("template:f528a334-bdb3-4cf1-b74c-0e08942daeb1");
       await selected("CONS_Poison_Drow");
+      await page.locator('.derived [title="SurfaceDrowPoisonCloud"]').waitFor();
+      assert.match(await page.locator(".derived").first().innerText(), /派生/);
       await page.locator(".root-template button.code-id").filter({hasText: "SurfaceDrowPoisonCloud"}).click();
       await selected("SurfaceDrowPoisonCloud");
       assert.equal(await page.locator(".hero h1").innerText(), "卓尔毒药云");
       await page.locator('.sources [title="CONS_Poison_Drow"]').waitFor();
       await page.locator('.derived [title="POISON_DROW_CONDITION"]').waitFor();
+      assert.match(await page.locator(".derived").first().innerText(), /派生/);
       assert.match(await page.locator(".root-template > table").innerText(), /SavingThrow\(Ability.Constitution, 13,/);
       await page.locator(".root-template > .parent-row").click();
       assert.match(await page.locator(".parent-template").innerText(), /SourceSpellDC\(11\)/);
@@ -1039,7 +1042,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator(".description > .item-skills + p").waitFor();
       assert.equal(await preview.locator("code, .code-card").count(), 0);
       assert.match(await preview.innerText(), /使用效果[\s\S]*1d10[\s\S]*投掷效果/);
-      assert.deepEqual(await directIds(), []);
+      assert.deepEqual(await directIds(), ["SurfacePurpleWormPoison"]);
       assert.doesNotMatch(await preview.innerText(), /涂抹/);
       assert.equal(await preview.locator(".tabs").count(), 0);
       await preview.locator(".open-skill").click();

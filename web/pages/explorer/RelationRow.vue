@@ -4,7 +4,7 @@ import { normalize, type Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
-  label: "来源" | "派生" | "引用模板" | "引用" | "被引用" | "生成" | "施加" | "移除";
+  label: "来源" | "派生" | "引用模板" | "引用" | "被引用" | "移除";
   current?: Entry;
   origin?: Entry["origin"];
   entries: { page: Entry; summoned?: boolean }[];
