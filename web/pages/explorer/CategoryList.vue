@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from "vue";
 import { bodyOrder, categoryBasis, itemOrder } from "../../../packages/entities/definition-paths.mjs";
+import { matchLabels } from "./search";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
   directory: boolean;
-  results: Entry[];
+  results: { row: Entry; tier: number }[];
   index: Map<string, Entry>;
   current?: Entry;
   term: string;
@@ -59,6 +60,7 @@ const order = new Map(
   ].map((name, i) => [name, i]),
 );
 type Group = {
+  tier: number;
   basis: string;
   label: string;
   key: string;
@@ -67,20 +69,22 @@ type Group = {
   children: Group[];
 };
 const sort = (a: Group, b: Group) =>
+  a.tier - b.tier ||
   (order.get(a.label) ?? 999) - (order.get(b.label) ?? 999) ||
   a.label.localeCompare(b.label, "zh-CN");
 const groups = computed(() => {
   const roots: Group[] = [],
     byPath = new Map<string, Group>();
-  for (const row of props.results) {
+  for (const { row, tier } of props.results) {
     for (const path of row.paths) {
       let siblings = roots,
-        key = "";
+        key = String(tier);
       for (const [level, label] of path.entries()) {
         key += "/" + label;
         let g = byPath.get(key);
         if (!g) {
           g = {
+            tier,
             basis: categoryBasis(path.slice(0, level + 1)),
             label,
             key,
@@ -172,12 +176,14 @@ const displayed = computed(() => {
 </script>
 <template>
   <div
-    v-for="{ group, depth } of displayed"
+    v-for="({ group, depth }, i) of displayed"
     :key="group.key"
     class="category"
     :class="{ nested: depth }"
     :style="{ marginLeft: depth * 12 + 'px' }"
   >
+    <div v-if="!depth && groups[0].tier !== groups[groups.length - 1].tier &&
+      displayed[i - 1]?.group.tier !== group.tier" class="match-heading">{{ matchLabels[group.tier] }}</div>
     <button
       class="group-heading"
       :aria-expanded="open(group.key)"
@@ -237,6 +243,7 @@ const displayed = computed(() => {
   </Teleport>
 </template>
 <style scoped>
+.match-heading { padding: 12px 10px 6px; color: #526987; font-size: 13px; font-weight: 600; }
 #category-basis {
   position: fixed;
   z-index: 10;

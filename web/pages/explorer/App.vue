@@ -229,7 +229,7 @@ const parents = computed(() =>
         <input
           type="search"
           v-model="query"
-          placeholder="搜索名称、代码名或描述"
+          placeholder="名称、代码名或描述，空格分词"
           aria-label="搜索名称、代码名或描述"
           :autofocus="!compact.matches"
         />
@@ -243,7 +243,7 @@ const parents = computed(() =>
           :results="results"
           :index="index"
           :current="active"
-          :term="normalize(query)"
+          :term="normalize(query) ? query : ''"
           @select="choose"
         />
         <p v-if="!results.length && mode">没有匹配的条目</p>

@@ -3,8 +3,11 @@ import { normalize, type Entry } from "./catalog";
 const pinyin = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true });
 const displayName = (x: Entry) => x.variant?.[1] || x.n;
 
+export const matchLabels = ["完全匹配", "名称匹配", "代码名匹配", "描述及组合匹配"];
+
 export function searchEntries(index: Map<string, Entry>, query: string) {
   const term = normalize(query);
+  const words = [...new Set(query.split(/\s+/u).map(normalize).filter(Boolean))];
   const rank = new Map<Entry, number>();
   for (const x of index.values()) {
     if (!term) {
@@ -12,20 +15,16 @@ export function searchEntries(index: Map<string, Entry>, query: string) {
       rank.set(x, 0);
       continue;
     }
-    if (term.includes("|") || !x.search.includes(term)) continue;
-    const fields = x.search.split("|", 3);
-    rank.set(
-      x,
-      normalize(x.id) === term
-        ? -1
-        : fields.includes(term)
-          ? 0
-          : fields.some((s) => s.startsWith(term))
-            ? 1
-            : fields.some((s) => s.includes(term))
-              ? 2
-              : 3,
-    );
+    if (term.includes("|") || !words.every(word => x.search.includes(word))) continue;
+    const [zh, en] = x.search.split("|", 2);
+    const names = x.users ? [] : [zh, en, normalize(displayName(x))].filter(Boolean);
+    const codes = [normalize(x.id), normalize(x.code || "")];
+    const containsAll = (field: string) => words.every(word => field.includes(word));
+    if (codes.includes(term) || names.includes(term)) rank.set(x, 0);
+    else if (names.some(name => name.startsWith(term))) rank.set(x, 1);
+    else if (names.some(containsAll)) rank.set(x, 2);
+    else if (codes.some(containsAll)) rank.set(x, 3);
+    else rank.set(x, 4);
   }
   const priority = (a: Entry, b: Entry) =>
     rank.get(a)! - rank.get(b)! || Number(!!b.v) - Number(!!a.v);
@@ -44,5 +43,8 @@ export function searchEntries(index: Map<string, Entry>, query: string) {
     pinyin.compare(displayName(a), displayName(b)) ||
     pinyin.compare(a.code || a.id, b.code || b.id) ||
     pinyin.compare(a.id, b.id),
-  );
+  ).map(row => {
+    const score = rank.get(row)!;
+    return { row, tier: score > 1 ? score - 1 : score };
+  });
 }

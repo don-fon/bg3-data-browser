@@ -1290,6 +1290,13 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.getByRole("switch").count(), 0);
     await search.fill("内衣");
     assert.equal(await page.locator('.results [title="TWN_TollCollector_ArmorPart_Arm_L"]').count(), 0);
+    await search.fill("投掷");
+    await page.locator('.results [title="Throw_Throw"]').first().waitFor();
+    assert.equal(await page.locator(".results button[title]").first().getAttribute("title"), "Throw_Throw");
+    await search.fill("月光骑士  纸");
+    assert.equal(await page.locator('.results [title="MAG_BasicEnchanted_Quarterstaff"]').count(), 0);
+    await search.fill("组织　月光骑士");
+    await page.locator('.results [title="MAG_BasicEnchanted_Quarterstaff"]').waitFor();
     await search.fill("月光骑士的组织");
     await page.locator('.results [title="MAG_BasicEnchanted_Quarterstaff"]').waitFor();
     await search.fill("1e8e2d4d-904d-4367-ad28-30012915f458");
