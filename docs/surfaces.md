@@ -18,13 +18,22 @@
 
 ## 地表转化操作页
 
-目录「地表转化」列出全部 13 种非 None 操作，按原始枚举名展示，可搜索 Electrify 或 SurfaceChange(Electrify)。路由使用合成 ID `SurfaceChange_Electrify`。由技能派生、代码参数、地表的转化操作和转化来源跳转。操作页沿用来源列表及语句速览，保留有效定义中的升环、重施、非常规词条，按当前规则的直接调用者去重。物品引用有效 Stats 时显示物品页。调用可能有前置条件，数量不代表独立法术数。
+目录「地表转化」列出全部 13 种非 None 操作，按原始枚举名展示，可搜索 Electrify 或 SurfaceChange(Electrify)。路由使用合成 ID `SurfaceChange_Electrify`。由技能派生、代码参数、地表的「转化操作」和「来源」跳转。操作页沿用来源列表及语句速览，保留有效定义中的升环、重施、非常规词条，按当前规则的直接调用者去重。物品引用有效 Stats 时显示物品页。调用可能有前置条件，数量不代表独立法术数。
 
-「受影响地表」复用单格判定，省略不变项，空层排在末尾。「地表相遇」仅列合并时实际调用该操作的有序组合。Electrify 的 7 组接触与 5 个单格变化分别统计。水和蒸汽云变为带电形态，三种毒素表值为零。非荣誉 42 个直接来源，荣誉另有 Projectile_ChainStaticBolt 和 Projectile_ChainStaticBolt_Explosion。未追踪引擎或剧情脚本直接发起的操作。
+「受影响地表」复用单格判定，省略不变项，空层排在末尾。「地表相遇」仅列合并时实际调用该操作的有序组合。Electrify 的 7 组接触与 5 个单格变化分别统计。水和蒸汽云变为带电形态，三种毒素表值为零。加上状态字段后非荣誉 46 个直接来源，荣誉另有 Projectile_ChainStaticBolt 和 Projectile_ChainStaticBolt_Explosion。未追踪引擎或剧情脚本直接发起的操作。
+
+### 水中火花的两条路径
+
+除 SurfaceChange(...) 调用外，读取有效 SurfaceChange 字段。两套规则各补入 29 个状态（含继承），其中 25 个 Ignite，4 个 Electrify。只在直接的派生边上提供跳转，不跳过技术状态。
+
+- MAG_ChargedLightning_ElectricSurface_Boots 的 StatusOnEquip 指向 MAG_CHARGED_LIGHTNING_ELECTRIC_SURFACE_STARTER。Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt 中 OnApplyFunctors 检查 Combat()，TickType 为 StartRound，TickFunctors 检查 not Dead() and Combat()。两者均施加 MAG_CHARGED_LIGHTNING_ELECTRIFY_SURFACE_TECHNICAL，其 SurfaceChange 字段为 Electrify，移除条件为 not Combat()。该字段未指定具体接触检查时刻。
+- 另一个装备状态 MAG_CHARGED_LIGHTNING_ELECTRIC_SURFACE_BOOTS 在 StartTurn 检查 not Dead() and IsInElectrifiedSurface() and Combat()。Shared.pak › Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn 中 IsInElectrifiedSurface(entity) 默认取 context.Target，依次对 SurfaceBloodElectrified、SurfaceDaggersCloudElectrified、SurfaceWaterCloudElectrified、SurfaceWaterElectrified 调用 InSurface，取逻辑或。此函数按已核对的四项展开，未通用解释任意 KHN 函数。
 
 ## 地表相遇与转化
 
-详情页由 `.content` 统一控制区块间距，卡片不单独设置外边距。地表描述下方显示交互，再显示关联状态预览和代码。没有描述时直接显示交互。页面把碰撞合并、主动操作、主动操作的反向索引分开。「地表相遇」仅展示默认规则的例外。74 种类型的 2,701 对不同地表中，有 2,180 对仅保留后铺的地表，省略这些组合的名单。4 种无例外地表只显示默认规则。根据交换先后是否改变最终结果分成「不区分顺序」与「区分顺序」，空分区隐藏。按始终覆盖对方、始终被对方覆盖、共存合并展示。其他转化按结果分组，仅在先后顺序影响结果时分行。不区分顺序时左侧任选其一。区分顺序时按「先铺 + 后铺 → 结果」逐行显示，右侧加号表示同时输出。示例为 SurfaceOil 遇 SurfaceFire，返回 SurfaceFire 和 SurfaceExplosionCloud。「转化来源」只反查操作表，不把它当作技能直接创建的来源。
+详情页由 `.content` 统一控制区块间距，卡片不单独设置外边距。地表与转化操作页的判定依据通过标签栏右侧的信息按钮展开，切换标签时收起。地表描述下方显示交互，再显示关联状态预览和代码。没有描述时直接显示交互。页面把碰撞合并、主动操作、主动操作的反向索引分开。「地表相遇」仅展示默认规则的例外。74 种类型的 2,701 对不同地表中，有 2,180 对仅保留后铺的地表，省略这些组合的名单。4 种无例外地表只显示默认规则。根据交换先后是否改变最终结果分成「不区分顺序」与「区分顺序」，空分区隐藏。按始终覆盖对方、始终被对方覆盖、共存合并展示。其他转化按结果分组，仅在先后顺序影响结果时分行。不区分顺序时左侧任选其一。区分顺序时按「先铺 + 后铺 → 结果」逐行显示，右侧加号表示同时输出。示例为 SurfaceOil 遇 SurfaceFire，返回 SurfaceFire 和 SurfaceExplosionCloud。「来源」标签页集中展示直接创建、转化和相遇生成当前地表的组合。交换输入后结果相同的组合只列一次。保留的原有地表不算新生成，双层输出保留完整结果。
+
+直接创建按技能、被动、状态等词条类别分组。物品按继承解析后的 SurfaceType 所在动作区分，OnDestroyActions 归入「打碎物品」，OnUsePeaceActions 归入「使用物品」。每组按物品页面去重。原始模板的 136 处字段包含销毁 134 处和水泵使用 2 处。计入继承后两套规则各得到 265 条销毁关系与 1 条使用关系。保留非常规来源并标注，常规来源排在前面。没有转化编号的地表仍可查直接来源。
 
 `Surface Change` 枚举没有独立的本地化句柄。「枯水术」是技能 `Target_DestroyWater` 的简中名称，操作仅显示 `DestroyWater`。转化表仅展示 `SurfaceChange(DestroyWater)`，技能另行执行 `RemoveStatus(WET)`。
 

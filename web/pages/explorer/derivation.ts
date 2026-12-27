@@ -10,7 +10,7 @@ export function directRelations(
   const result: Entry[] = [];
   for (const id of new Set(row.g)) {
     const child = index.get(id);
-    if (child && child.family !== row.family && (hidden || child.v))
+    if (child && child.family !== row.family && (hidden || child.v || child.surfacePath))
       result.push(child);
   }
   if (result.length < 2) return result;

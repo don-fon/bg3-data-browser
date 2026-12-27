@@ -7,6 +7,7 @@ import {
   ids,
   category,
   contactGroups,
+  contactSources,
   merge,
   reactions,
 } from "../packages/entities/surface-reactions.js";
@@ -49,6 +50,27 @@ test("contact groups preserve both orders, including asymmetric transformations"
   );
 });
 
+test("new layers trace back to their input pair, retaining direction and co-products", () => {
+  const index = contactSources(cats);
+  assert.deepEqual(
+    index[39].map((r) => r.inputs),
+    [
+      [1, 15],
+      [1, 17],
+      [1, 31],
+    ],
+  );
+  assert.deepEqual(index[2], [{ inputs: [5, 1], result: [2], ordered: true }]);
+  assert.deepEqual(index[42][0].result, [15, 42]);
+  for (const [id, rows] of index.entries())
+    for (const r of rows) {
+      assert.ok(!r.inputs.includes(id) && r.result.includes(id));
+      assert.deepEqual(
+        merge(...r.inputs, cats).result.filter(Boolean),
+        r.result,
+      );
+    }
+});
 test("all ordered surface combinations match the emulated DX11 routine", () => {
   const bytes = [];
   for (let a = 1; a < ids.length; a++)

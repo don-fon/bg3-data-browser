@@ -11,7 +11,11 @@ export function surfaceResolver(names) {
 
 export const actionId = name => "SurfaceChange_" + name;
 
-export function surfaceCalls(text) {
+export function surfaceCalls(text, field = "") {
+  if (field === "SurfaceChange" && /^\w+$/.test(text.trim())) {
+    const value = text.trim();
+    return [{id: actionId(value), value, start: text.indexOf(value), change: true, cover: false, creates: false}];
+  }
   const result = [];
   const calls = /\b(CreateSurface\s*\(\s*[^,();]*,[^,();]*,\s*|(?:SurfaceChange|InSurface|Surface|IgnoreSurfaceCover)\s*\(\s*)['"]?(\w+)['"]?(?=\s*[,)])/g;
   for (const m of text.matchAll(calls)) {

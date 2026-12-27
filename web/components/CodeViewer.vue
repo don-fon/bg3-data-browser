@@ -225,7 +225,7 @@ watch(
                     v-else
                     v-for="(part, i) of field.parts"
                     :class="{ hit: part.hit }"
-                    ><template v-for="token of surfaceTokens(part.text, index)"><button
+                    ><template v-for="token of surfaceTokens(part.text, index, field.name)"><button
                       v-if="token.id" class="code-id" :title="token.id"
                       @click="emit('select', token.id)">{{ token.text }}</button><template
                       v-else>{{ token.text }}</template></template>{{

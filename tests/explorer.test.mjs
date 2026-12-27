@@ -589,7 +589,9 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator(".root-template button.code-id").filter({hasText: "SurfaceDrowPoisonCloud"}).click();
       await selected("SurfaceDrowPoisonCloud");
       assert.equal(await page.locator(".hero h1").innerText(), "卓尔毒药云");
-      await page.locator('.sources [title="CONS_Poison_Drow"]').waitFor();
+      await page.locator('.reactions header').getByRole('button', {name:'来源',exact:true}).click();
+      await page.locator('.reactions .sources [title="CONS_Poison_Drow"]').waitFor();
+      assert.equal(await page.locator('.reactions .sources .axis').innerText(), '打碎物品');
       await page.locator(".content > .code-card .root-template").first().waitFor();
       const gaps = await page.locator(".content > :visible").evaluateAll(nodes =>
         nodes.slice(1).map((node, i) => node.getBoundingClientRect().top - nodes[i].getBoundingClientRect().bottom));

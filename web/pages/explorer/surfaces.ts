@@ -80,7 +80,20 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
     }
     for (const key of edge.checks) {
       const surface = entries.get(key)!;
-      if (page.v) surface.citedBy.push(id);
+      if (page.v || edge.evidence.some(e => e.target === key && e.text.includes("IsInElectrifiedSurface("))) surface.citedBy.push(id);
+    }
+  }
+  // Keep the actual intermediate statuses navigable without flattening the chain.
+  const pending = [...entries.values()].filter(page => page.t === "状态" && page.surfaceRefs);
+  const visited = new Set(pending);
+  for (const page of pending) {
+    page.surfacePath = true;
+    for (const id of page.from) {
+      const parent = entries.get(id);
+      if (parent?.t === "状态" && !visited.has(parent) && parent.g.includes(page.id)) {
+        pending.push(parent);
+        visited.add(parent);
+      }
     }
   }
   for (const key of Object.keys(surfaces)) {
@@ -89,10 +102,10 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
   }
 }
 
-export function surfaceTokens(text: string, index: Map<string, Entry>) {
+export function surfaceTokens(text: string, index: Map<string, Entry>, field: string) {
   const parts: { id?: string; text: string }[] = [];
   let pos = 0;
-  if (text.includes("Surface")) for (const { start, id: raw, value } of surfaceCalls(text)) {
+  if (field === "SurfaceChange" || text.includes("Surface")) for (const { start, id: raw, value } of surfaceCalls(text, field)) {
     const id = resolvers.get(index)?.(raw);
     if (!id) continue;
     parts.push({ text: text.slice(pos, start) }, { id, text: value });

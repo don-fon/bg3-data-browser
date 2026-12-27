@@ -49,6 +49,29 @@ function changed(action, source) {
   return result.length === 1 && result[0] === source ? null : result;
 }
 
+// Index only newly produced layers. Preserving either input is not creation.
+export function contactSources(categories) {
+  /** @type {{inputs: number[], result: number[], ordered: boolean}[][]} */
+  const sources = ids.map(() => []);
+  for (let a = 1; a < ids.length; a++) {
+    for (let b = a + 1; b < ids.length; b++) {
+      const forward = merge(a, b, categories).result;
+      const reverse = merge(b, a, categories).result;
+      const ordered = String(forward) !== String(reverse);
+      const record = (inputs, output) => {
+        const result = output.filter(Boolean);
+        for (const id of result) {
+          if (!inputs.includes(id))
+            sources[id].push({ inputs, result, ordered });
+        }
+      };
+      record([a, b], forward);
+      if (ordered) record([b, a], reverse);
+    }
+  }
+  return sources;
+}
+
 export function operationRows(action, categories) {
   const changes = [],
     contacts = [];

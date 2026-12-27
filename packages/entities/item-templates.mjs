@@ -154,14 +154,19 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       groups.filter(g => g.name !== "Tags"),
       visible,
     ]);
-    const surfaces = new Set();
-    function collect(node) {
-      if (node.fields.SurfaceType) surfaces.add(node.fields.SurfaceType);
-      node.children.forEach(collect);
+    const surfaceActions = {};
+    function collect(node, group) {
+      const name = node.fields.SurfaceType;
+      if (name) {
+        const list = surfaceActions[name] ??= [];
+        if (!list.includes(group)) list.push(group);
+      }
+      for (const child of node.children) collect(child, group);
     }
-    groups.forEach(collect);
+    for (const group of groups) collect(group, group.name);
     items.push({
-      surfaces: [...surfaces],
+      surfaces: Object.keys(surfaceActions),
+      surfaceActions: Object.keys(surfaceActions).length ? surfaceActions : undefined,
       id: "template:" + uuid,
       code,
       n: name || code,

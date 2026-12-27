@@ -198,7 +198,7 @@ const citations = computed(() => {
   });
 });
 const parents = computed(() =>
-  active.value ? sourcePages(index.value, active.value) : [],
+  active.value && !active.value.surface ? sourcePages(index.value, active.value) : [],
 );
 </script>
 <template>

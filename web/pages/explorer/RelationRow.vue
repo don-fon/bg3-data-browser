@@ -6,6 +6,7 @@ import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
   label: "来源" | "派生" | "引用模板" | "引用" | "被引用" | "移除";
   current?: Entry;
+  caption?: string;
   origin?: Entry["origin"];
   entries: { page: Entry; summoned?: boolean }[];
 }>();
@@ -99,7 +100,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 </script>
 <template>
   <div class="relation-row" :aria-label="citation ? label : undefined" :class="label === '来源' ? 'sources' : citation ? 'citation' : 'derived'">
-    <span class="axis">{{ label }}</span>
+    <span class="axis">{{ caption || label }}</span>
     <div class="tabs" :class="{ choices: label === '派生' }">
       <button
         v-if="origin"

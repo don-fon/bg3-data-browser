@@ -41,7 +41,7 @@ test("surface operation pages show effective calls, previews and both directions
         await expand.click();
       assert.equal(
         await p.locator(".sources .peek").count(),
-        mode === "honour" ? 44 : 42,
+        mode === "honour" ? 48 : 46,
       );
       await p
         .locator('.sources [aria-label="速览 Target_ShockingGrasp"]')
@@ -50,7 +50,12 @@ test("surface operation pages show effective calls, previews and both directions
         await p.locator(".citation-preview code strong").first().innerText(),
         "Electrify",
       );
+      const evidence = panel.getByRole("button", { name: "判定依据" });
+      assert.equal(await evidence.getAttribute("aria-expanded"), "false");
+      await evidence.click();
+      await panel.locator(".evidence").waitFor();
       await panel.getByText(/地表相遇/).click();
+      assert.equal(await evidence.getAttribute("aria-expanded"), "false");
       assert.equal(await panel.locator(".line").count(), 7);
       await panel.getByText(/受影响地表/).click();
       await panel.locator('[title="SurfaceWater"]').first().click();
@@ -86,12 +91,44 @@ test("surface operation pages show effective calls, previews and both directions
           ],
         ],
       );
+      await panel.getByRole("button", { name: "来源", exact: true }).click();
+      await panel.locator('.sources [title="DEC_GEN_WaterPump_A"]').waitFor();
+      assert.equal(await panel.locator(".equation").count(), 3);
+      assert.ok(
+        (await panel.locator(".sources .axis").allTextContents()).includes(
+          "使用技能",
+        ),
+      );
       await panel.getByText("转化操作").click();
       assert.equal(
         await panel.locator(".operation[title=Electrify]").innerText(),
         "Electrify",
       );
       await panel.locator(".operation[title=Electrify]").click();
+      await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
+      await open("SurfaceWaterCloud");
+      await panel.getByRole("button", { name: "来源", exact: true }).click();
+      const formula = panel
+        .locator(".equation")
+        .filter({ has: p.locator('[title="SurfaceFire"]') });
+      await formula.waitFor();
+      assert.deepEqual(
+        await formula
+          .locator("button")
+          .evaluateAll((buttons) => buttons.map((x) => x.title)),
+        ["SurfaceWater", "SurfaceFire", "SurfaceWaterCloud"],
+      );
+      await formula.locator('[title="SurfaceWater"]').click();
+      await p
+        .locator(".hero code")
+        .filter({ hasText: /^SurfaceWater$/ })
+        .waitFor();
+      await open("template:fc9104ab-b61c-4481-8402-cecb13baf30f");
+      const derived = (id) => p.locator('.derived [title="'+id+'"]').first();
+      await derived("MAG_CHARGED_LIGHTNING_ELECTRIC_SURFACE_BOOTS").waitFor();
+      await derived("MAG_CHARGED_LIGHTNING_ELECTRIC_SURFACE_STARTER").click();
+      await derived("MAG_CHARGED_LIGHTNING_ELECTRIFY_SURFACE_TECHNICAL").click();
+      await p.locator('.code [title="SurfaceChange_Electrify"]').click();
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
       for (const action of actions.slice(1)) {
         await open("SurfaceChange_" + action);
