@@ -22,7 +22,7 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
 .equations { font-size: 14px; overflow-wrap: anywhere; }
 .unary > div { grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); }
 .term :deep(button:disabled) { font-weight: 700; color: #263e62; cursor: default; }
-.term :deep(button:has(.icon)) { display: inline-flex; align-items: center; gap: inherit; min-width: 0; }
+.term :deep(button:has(.icon)) { display: inline-flex; align-items: center; gap: var(--term-gap); min-width: 0; }
 .equation:last-child {
   border-bottom: 0;
 }
@@ -30,7 +30,7 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
   display: grid;
   grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 32px minmax(
       0,
-      1.25fr
+      var(--result-width, 1.25fr)
     );
   align-items: center;
   gap: 8px;
@@ -54,7 +54,8 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
 .term {
   display: flex;
   align-items: center;
-  gap: 7px;
+  --term-gap: 7px;
+  gap: var(--term-gap);
   flex-wrap: wrap;
   min-width: 0;
 }
@@ -88,14 +89,14 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
   .legend, .equation {
     grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr) 18px minmax(
         0,
-        1.25fr
+        var(--result-width, 1.25fr)
       );
     padding: 9px 10px;
     gap: 4px;
     font-size: 13px;
   }
   .term {
-    gap: 4px;
+    --term-gap: 4px;
   }
   .term :deep(.icon) {
     width: 18px;

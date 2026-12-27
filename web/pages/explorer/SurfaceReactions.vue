@@ -31,15 +31,15 @@ const adjacent = computed(() => {
     if (row.action !== actions[operation.value]) continue;
     const steam = row.placed === "SurfaceWaterCloud" && row.neighbor === row.placed;
     // Probe layout: two original cells followed by two newly placed cells.
-    const sides = new Set(row.selected.map(cell => cell < 2 ? 0 : 1));
-    const result = [...new Set([...sides].flatMap(side => row.outputs[side]).filter(Boolean))];
+    const sides = new Set<number>(row.selected.map(cell => cell < 2 ? 0 : 1));
+    const inputs = [ids.indexOf(row.neighbor), ids.indexOf(row.placed)];
+    // Keep the two locations distinct even if both end up with the same surface.
+    const pair = inputs.map((id, side) => sides.has(side) ? row.outputs[side].filter(Boolean) : [id]);
     pairs.push({
-      inputs: [ids.indexOf(row.neighbor), ids.indexOf(row.placed)], result,
-      action: 0, order: "", ordered: true, spreads: true,
-      condition: steam ? "无法合并时" : undefined,
-      changedSide: sides.size === 2 ? "both" : sides.has(0) ? 0 : sides.has(1) ? 1 : undefined,
-      outcome: sides.size ? undefined : "双方不变",
-      example: row.example,
+      inputs, pair, result: pair.flat(),
+      action: 0, order: "", ordered: true,
+      note: steam ? "无法合并时 [如永久 + 非永久]"
+        : pair.every((group, i) => group.length === 1 && group[0] === inputs[i]) ? "不变" : undefined,
     });
   }
   // Negative control in surface-propagation.py, absent from positive matches.
@@ -95,19 +95,11 @@ type Row = {
   action: number;
   order: string;
   outcome?: string;
-  changedSide?: 0 | 1 | "both";
-  spreads?: boolean;
-  example?: { source: number; result: number[] };
-  condition?: string;
+  pair?: number[][];
+  note?: string;
   ordered?: boolean;
 };
-function spreadHint(row: Row) {
-  const start = "从已有的" + page(row.inputs[0]).n + "所在格开始，先检查起点周围八格。扩散无法穿过不发生转化的格子。";
-  if (!row.example) return start;
-  const { source, result } = row.example;
-  const effect = result.length ? "变为" + result.map(id => page(id).n).join("和") : "被清除";
-  return start + "例如，紧邻起点的" + page(source).n + "可能" + effect + "。";
-}
+const spreadHint = "扩散从紧邻新地表的已有格开始。即使起点不变，也会检查周围八格。只有能转化的同层格子才会继续向外扩散。";
 const rows = computed<Row[]>(() => {
   if (view.value === 3) return adjacent.value;
   if (operationInfo.value)
@@ -265,9 +257,7 @@ function duplicate(id: number) {
     <div v-if="operationInfo" class="hint layer-rules operation-hint">
       <div v-if="view === 1">{{ operationInfo.spreads ? "沿相连地表扩散（含斜角）" : "仅作用于指定范围" }}</div>
       <div v-else-if="view === 2">两种地表铺在同一格时发生的交互。</div>
-      <template v-else>
-        <div>从紧邻新地表的已有格开始，先检查周围八格。只有能转化的同层格子才会继续传递扩散。</div>
-      </template>
+      <div v-else>{{ spreadHint }}</div>
     </div>
     <div v-if="operationInfo" v-show="view === 1">
       <slot name="operationSources" />
@@ -291,33 +281,36 @@ function duplicate(id: number) {
     />
     <template v-for="section in sections" :key="section.title">
       <h3 v-if="section.title">{{ section.title }}</h3>
-      <ReactionTable :rows="section.items" :labels="labels(section.items[0])" v-slot="{ row, pos, result }">
-        <span v-if="result && row.condition" class="neutral">{{ row.condition }}</span>
-        <span v-if="result && row.changedSide !== undefined" class="neutral">{{ row.changedSide === "both"
-          ? "双方均变为"
-          : (row.changedSide === 0 ? "已有的" : "新铺的") + page(row.inputs[row.changedSide]).n + "变为" }}</span>
+      <ReactionTable :class="{ adjacency: view === 3 }" :rows="section.items" :labels="labels(section.items[0])" v-slot="{ row, pos, result }">
         <span v-if="result && !row.result.length" class="neutral">{{ row.outcome || "清除地表" }}</span>
         <button v-else-if="!result && pos === row.inputs.length" class="operation"
           :title="actions[row.action]" @click="$emit('select', actionId(actions[row.action]))">
           {{ actions[row.action] }}
         </button>
-        <template v-else v-for="(x, j) in result ? row.result : [row.inputs[pos]]" :key="x">
-          <span v-if="j">+</span>
-          <button :disabled="x === current"
-            :data-order="!result && (row.ordered || operation && view === 2) ? pos : undefined"
-            :title="ids[x]" @click="$emit('select', ids[x])">
-            <EntityIcon :item="page(x)" />
-            <span>{{ page(x).n }}<code v-if="duplicate(x)" class="dup">{{ ids[x] }}</code></span>
-          </button>
+        <template v-else v-for="(group, side) in result ? row.pair ?? [row.result] : [[row.inputs[pos]]]" :key="side">
+          <span v-if="side">+</span>
+          <span :class="result && row.pair ? 'cell-result' : 'terms'">
+            <span v-if="!group.length" class="neutral">清除地表</span>
+            <template v-for="(x, j) in group" :key="x">
+              <span v-if="j">{{ row.pair ? "、" : "+" }}</span>
+              <button :disabled="x === current"
+                :data-order="!result && (row.ordered || operation && view === 2) ? pos : undefined"
+                :title="ids[x]" @click="$emit('select', ids[x])">
+                <EntityIcon :item="page(x)" />
+                <span>{{ page(x).n }}<code v-if="duplicate(x)" class="dup">{{ ids[x] }}</code></span>
+              </button>
+            </template>
+            <small v-if="result && row.pair && side === 0" class="spread"
+              :title="spreadHint">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 6 2 2m0 3V2h3m5 4 4-4m-3 0h3v3m-4 5 4 4m0-3v3h-3m-5-4-4 4m3 0H2v-3"/>
+              </svg>
+              扩散
+            </small>
+          </span>
         </template>
-        <small v-if="result && row.spreads" class="spread"
-          :title="spreadHint(row)">
-          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"
-            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 6 2 2m0 3V2h3m5 4 4-4m-3 0h3v3m-4 5 4 4m0-3v3h-3m-5-4-4 4m3 0H2v-3"/>
-          </svg>
-          扩散
-        </small>
+        <span v-if="result && row.note" class="neutral result-note">{{ row.note }}</span>
       </ReactionTable>
     </template>
   </section>
@@ -325,6 +318,21 @@ function duplicate(id: number) {
 
 <style scoped src="./reaction-tabs.css"></style>
 <style scoped>
+.adjacency { --result-width: 1.9fr; }
+.result-note {
+  font-size: 13px;
+  text-wrap: balance;
+  border-inline-start: 1px solid #d8e2f1;
+  padding-inline-start: var(--term-gap);
+}
+.terms { display: contents; }
+.cell-result {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--term-gap);
+  flex-wrap: wrap;
+}
 .spread {
   display: inline-flex;
   align-items: center;
