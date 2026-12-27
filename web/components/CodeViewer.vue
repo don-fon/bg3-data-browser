@@ -2,6 +2,7 @@
 import { bracketParts } from "../../packages/damage/brackets.js";
 import { summonTokens } from "../pages/explorer/summons";
 import { surfaceTokens } from "../pages/explorer/surfaces";
+import StatusEvents from "../pages/explorer/StatusEvents.vue";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
@@ -275,6 +276,7 @@ watch(
         </section>
       </template>
     </div>
+    <StatusEvents v-if="entry.t === '状态'" :key="entry.id" :entry="entry" :index="index" @select="emit('select', $event)" />
   </template>
 </template>
 <style scoped>

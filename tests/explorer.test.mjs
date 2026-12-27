@@ -41,7 +41,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         await selected(id);
       }
       for (const [id, expected] of [
-        ["Target_Multiattack_Elemental_Earth", ["BG3-003", "BG3-004"]],
+        ["Target_Multiattack_Elemental_Earth", ["BG3-003"]],
         ["Target_DirtyTrick_Vicious", ["BG3-005"]],
         ["Target_Slam_Slayer", []],
         ["Target_HeatMetal_3", []],
@@ -121,7 +121,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       const allLinks = page.locator(".description .damage-list a");
       const conditions = page.locator(".description .damage-list .damage-condition");
       const links = page.locator('.description .actions a:not([href*="key=node%3A"])');
-      const currentCard = page.locator(".content > .code-card");
+      const currentCard = page.locator(".content > .code-card:not(.status-script)");
       for (const id of [
         "UND_SwordInStone",
         "Projectile_Fireball",

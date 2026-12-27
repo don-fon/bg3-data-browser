@@ -20,7 +20,9 @@
 - 现象　[面板](../evidence-roll/functor-syntax/earth-tooltip.png)两击均为钝击，[日志](../evidence-roll/functor-syntax/earth-log.png)只给第一击标了钝击，第二击有伤害但未显示属性。
 - 依据　`Target_Multiattack_Elemental_Earth.SpellSuccess` 的两个 Cast2 分支各多一个右括号，DealDamage 都在伤害表达式后提前闭合，`,Bludgeoning)` 留在调用外。[模拟](../evidence-roll/functor-syntax/README.md)读到类型 0，修正括号后为 3。尚未验证钝击抗性和免疫如何结算。
 
-## BG3-004 · 土元素多重攻击未识别冰面倒伏
+## BG3-004 · 土元素多重攻击的倒伏判定差异
+
+仅保留实测和代码记录。两项对照技能在两套规则中均未确认玩家可用来源，无法据此认定土元素也应检查整个状态组，详情页不标为 Bug。
 
 - 范围　荣誉、非荣誉。证据为原始定义与玩家对照实测。
 - 现象　[冰面倒伏](../evidence-roll/functor-syntax/earth-ice.png)首击仍为 [2d4+5](../evidence-roll/functor-syntax/earth-ice-roll.png)，[直接施加 PRONE](../evidence-roll/functor-syntax/earth-prone.png)后为 4d4+5。翻倍的是伤害骰数，力量调整值只加一次。

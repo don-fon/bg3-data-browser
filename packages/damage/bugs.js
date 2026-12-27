@@ -21,7 +21,7 @@ export const bugs = [
   },
   {
     id: "BG3-004",
-    stats: [earth],
+    stats: [], // 仅保留对照实测记录，不在词条页标注。
     graph: [],
     text: "两击都只检查具体状态 PRONE，漏掉了同属 SG_Prone 状态组的其他倒伏。锁喉扑击等技能直接检查整个状态组。实测冰面倒伏时首击为 2d4，直接施加 PRONE 后为 4d4。",
   },
