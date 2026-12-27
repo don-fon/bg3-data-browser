@@ -14,12 +14,15 @@ export function formatLink(
   if (!refs) return [];
   type Group = { value: string; types: Set<string> };
   const cases = new Map<string, { condition: string; byField: Map<string, Map<string, Group>> }>();
+  // Count individual hits before formatting joins repeated dice or alternative elements.
+  const kinds = new Set<string>();
   const occurrences = new Map<string, number>();
   proof.forEach((ref, i) => {
     if (!linkable(ref)) return;
     const part = refs.get(ref);
     if (!part) return;
     const [value, type] = labels[i];
+    kinds.add(JSON.stringify([destination, value, type]));
     // Equal amounts or translated captions do not imply equal guards.
     const guard = damageCondition(part);
     const condition = guard.text;
@@ -53,7 +56,7 @@ export function formatLink(
   return [...cases].flatMap(([raw, { condition, byField }]) => {
     const amounts = new Set(Array.from(byField.values(), amount));
     return Array.from(amounts, damage => ({
-      key, name, destination, damage, condition, raw,
+      key, name, destination, damage, condition, raw, kinds,
     }));
   });
 }

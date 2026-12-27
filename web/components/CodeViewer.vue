@@ -29,23 +29,28 @@ const visibleBlocks = computed(() =>
         (block) => !block.inherited || expanded.value,
       ) ?? []),
 );
-const visibleLinks = computed(() => {
-  const shown = new Map<string, Map<string, string>>();
-  for (const block of visibleBlocks.value)
+// Only the code table follows disclosure state. Definitions already resolve overrides.
+const effectiveLinks = computed(() => {
+  const matchedRefs = new Map<string, Map<string, string>>();
+  for (const block of result.value?.blocks ?? [])
     for (const field of block.fields) {
       const scoped = scopedParts(field.parts.map(p => p.text).join(";"));
       field.parts.forEach((part, i) => {
         for (const key of part.keys) {
-          if (!shown.has(key)) shown.set(key, new Map());
-          shown.get(key)!.set(field.name + "#" + i, scoped[i]);
+          if (!matchedRefs.has(key)) matchedRefs.set(key, new Map());
+          matchedRefs.get(key)!.set(field.name + "#" + i, scoped[i]);
         }
       });
     }
-  return props.entry.graph.flatMap(link => formatLink(link, shown.get(link[0])));
+  return props.entry.graph.flatMap(link => formatLink(link, matchedRefs.get(link[0])));
 });
 const forwarded = computed(() => callerGroups(props.entry,
   props.entry.citedBy.flatMap(id => props.index.get(id) ?? []),
 ));
+const showConditions = computed(() => {
+  const links = [...effectiveLinks.value, ...forwarded.value.flatMap(group => group.links)];
+  return new Set(links.flatMap(link => [...link.kinds])).size > 1;
+});
 const emit = defineEmits<{ select: [id: string] }>();
 function follow(event: MouseEvent, id: string, position: number) {
   if (id !== (props.entry.statsId || props.entry.id)) return emit("select", id);
@@ -78,13 +83,13 @@ watch(
 </script>
 <template>
   <section
-    v-if="entry.desc.length || entry.code || visibleLinks.length || forwarded.length"
+    v-if="entry.desc.length || entry.code || effectiveLinks.length || forwarded.length"
     :class="{ description: !!$slots.default }"
   >
     <slot />
-    <DamageLinks :links="visibleLinks" :mode="mode" />
+    <DamageLinks :links="effectiveLinks" :show-conditions="showConditions" :mode="mode" />
     <div v-for="group in forwarded" :key="group.codes" class="forwarded-damage">
-      <DamageLinks :links="group.links" :mode="mode" />
+      <DamageLinks :links="group.links" :show-conditions="showConditions" :mode="mode" />
       <div class="damage-scope" :title="group.codes">适用于 {{ group.names }}</div>
     </div>
   </section>

@@ -136,7 +136,7 @@ test("each definition exposes only its own variants and direct grants", async ()
           ["Projectile_Fireball", "ACID_ARROW"].includes(id),
           id,
         );
-        assert.equal((await allLinks.count()) > 0, ["Projectile_Fireball", "ACID_ARROW"].includes(id), id);
+        assert.equal((await allLinks.count()) > 0, id !== "UND_SwordInStone", id);
         if (id === "ACID_ARROW")
           assert.equal(
             new URL(
@@ -146,11 +146,27 @@ test("each definition exposes only its own variants and direct grants", async ()
             "batch:ACID_ARROW",
           );
       }
-      await currentCard.locator(".using-row [aria-expanded]").click();
-      await currentCard.locator(".inherited .hit").first().waitFor();
-      assert.ok(await allLinks.count());
-      await currentCard.locator(".using-row [aria-expanded]").click();
-      assert.equal(await links.count(), 0);
+      const snapshot = () => allLinks.evaluateAll(nodes =>
+        nodes.map(a => [a.href, a.textContent, a.getAttribute("aria-label")]));
+      for (const id of ["Zone_MAG_BloodOfLathander_Sunbeam", "MAG_INFERNAL_BURNING", "Projectile_IceKnife_2"]) {
+        await open(id);
+        await selected(id);
+        await currentCard.waitFor();
+        const before = await snapshot();
+        assert.ok(before.length, id);
+        if (id === "MAG_INFERNAL_BURNING") {
+          assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["1d4 火焰", "1d4 火焰"]);
+          assert.equal(await currentCard.locator(".hit").count(), 0);
+        }
+        if (id === "Projectile_IceKnife_2")
+          assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["1d10 穿刺", "3d6 寒冷"]);
+        const toggle = currentCard.locator(".using-row [aria-expanded]");
+        await toggle.click();
+        await currentCard.locator(".inherited").first().waitFor();
+        assert.deepEqual(await snapshot(), before, id);
+        await toggle.click();
+        assert.deepEqual(await snapshot(), before, id);
+      }
       await open("Target_MainHandAttack");
       await selected("Target_MainHandAttack");
       await allLinks.first().waitFor();
@@ -170,8 +186,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await allLinks.count(), 0);
       await open("Target_HeatMetal");
       await selected("Target_HeatMetal");
-      const heat = allLinks.filter({hasText:"是角色"}).first();
+      const heat = allLinks.first();
       await heat.waitFor();
+      assert.equal(await allLinks.locator(".damage-condition").count(), 0);
+      assert.doesNotMatch(await heat.getAttribute("aria-label"), /是角色/);
       const target = await browser.newPage();
       await target.goto(new URL(await heat.getAttribute("href"), page.url()).href);
       await target.locator('article[data-node="full"].pinned').waitFor({timeout:5000});
@@ -184,7 +202,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         await selected(id);
         await currentCard.waitFor();
         if (id === "Projectile_ArrowOfDragonSlaying") {
-          assert.equal(await links.count(), 0);
+          assert.equal(await links.locator(".damage-value").innerText(), expected, id);
           await currentCard.locator(".using-row [aria-expanded]").click();
         }
         assert.equal(await links.locator(".damage-value").innerText(), expected, id);
@@ -207,6 +225,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Target_PommelStrike");
       await currentCard.waitFor();
       assert.deepEqual(await links.locator(".damage-value").allTextContents(), ["临时武器 钝击", "临时武器 钝击"]);
+      assert.equal(await links.locator(".damage-condition").count(), 0);
       await open("Projectile_IceKnife");
       await selected("Projectile_IceKnife");
       await currentCard.waitFor();
@@ -254,6 +273,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.doesNotMatch(await citedBy.innerText(), /飞索鞋/);
       assert.equal(await citedBy.locator(".actions").count(), 0);
       assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["2d4 心灵"]);
+      assert.equal(await allLinks.locator(".damage-condition").count(), 0);
       assert.equal(await page.locator(".damage-scope").innerText(), "适用于 临时近战武器、心灵遥控、伟力推动、投掷");
       const toggle = citedBy.locator(".source-toggle");
       const caption = await toggle.innerText();
