@@ -987,6 +987,41 @@
       "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1"
     ]
   },
+  "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": {
+    "wiki": "https://bg3.wiki/wiki/Charge-Bound_Warhammer",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Bonded_Shocking_Warhammer"
+    ]
+  },
+  "batch:MAG_MONK_SWIFT_AS_THE_WIND": {
+    "wiki": "https://bg3.wiki/wiki/Garb_of_the_Land_and_Sky",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Armor_1"
+    ]
+  },
+  "batch:MAG_GITHBORN_FLYING_STRIKE": {
+    "wiki": "https://bg3.wiki/wiki/Boots_of_Psionic_Movement",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Githborn_PsionicMovement_Boots"
+    ]
+  },
+  "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": {
+    "wiki": "https://bg3.wiki/wiki/Mutilated_Carapace",
+    "paths": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_SHAPESHIFTER_GAMBIT",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_CLOTH_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Orin_Cloth"
+    ]
+  },
   "batch:FightingStyle_Dueling": {
     "wiki": "https://bg3.wiki/wiki/Duelling",
     "paths": [

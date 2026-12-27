@@ -99,6 +99,8 @@ IsProficientWithEquippedWeapon: "具有武器熟练项",
     IsSpell: "是法术",
     IsCantrip: "是戏法",
     IsCritical: "是重击",
+    IsSavingThrow: "含豁免判定或标记",
+    IsInSunlight: "处于日光下",
     IsMiss: "具有（<Miss> 或 <Dodge>）标记",
     IsCriticalMiss: "满足<IsCriticalMiss>判定",
     IsCharismaModifierPositive: "来源的魅力调整值 > 0",
@@ -183,6 +185,8 @@ const negativeNoArgs = new Map(Object.entries({
   IsProficientWithEquippedWeapon: "不具有武器熟练项",
   HadTurnInCombat: "目标尚未有过回合",
   IsCritical: "不是重击",
+  IsSavingThrow: "不含豁免判定或标记",
+  IsInSunlight: "不在日光下",
   IsSpell: "不是法术",
   IsCantrip: "不是戏法",
   Character: "不是角色",
@@ -206,6 +210,14 @@ function predicate(n, negative = false) {
   const entity = (raw) => known.get(raw?.replace(/\s/g, ""));
   const id = a?.match(/^['"]([\w-]+)['"]$/)?.[1];
   const number = /^\d+(\.\d+)?$/.test(a);
+  if (name === "IsInSunlight" && count === 1 && a === "context.Target")
+    return choose("目标处于日光下", "目标不在日光下");
+  if (name === "context.HasContextFlag" && count === 1 &&
+      /^StatsFunctorContext\.(OnAttacked|OnDamaged)$/.test(a))
+    return has + "<" + a.slice(a.indexOf(".") + 1) + ">事件标记";
+  if (name === "IsLastConditionRollSuccess" && count === 1 &&
+      a === "ConditionRollType.ConditionSavingThrow")
+    return choose("上次条件豁免成功", "上次条件豁免未成功");
   if (!count && noArgs.has(name)) return choose(noArgs.get(name), negativeNoArgs.get(name));
   if (!count) {
     const type = types.get(name.match(/^IsDamageType(\w+)$/)?.[1]);

@@ -162,7 +162,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       const damageText = (await allLinks.allTextContents()).join(" ");
       assert.doesNotMatch(damageText, /SpellSuccess|SpellFail|SpellProperties/);
       assert.match(damageText, /2d6 火焰/);
-      assert.match(damageText, /\(2d6\) ÷ 2 火焰/);
+      assert.doesNotMatch(damageText, /÷ 2 火焰/);
       await open("Target_Dip");
       await selected("Target_Dip");
       await currentCard.waitFor();
@@ -189,13 +189,19 @@ test("each definition exposes only its own variants and direct grants", async ()
         }
         assert.equal(await links.locator(".damage-value").innerText(), expected, id);
       }
+      await open("Zone_WintersBreath_Elemental_Water");
+      await selected("Zone_WintersBreath_Elemental_Water");
+      await currentCard.waitFor();
+      assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["4d6 寒冷"]);
+      assert.match(await currentCard.innerText(), /SpellFail/);
       await open("Projectile_HailOfThorns");
       await selected("Projectile_HailOfThorns");
       await currentCard.waitFor();
       const resource = links.filter({ hasText: "目标无法支付 1 点反应资源" });
-      assert.equal(await resource.count(), 2);
+      assert.equal(await resource.count(), 1);
       assert.deepEqual(await resource.locator(".damage-value").allTextContents(),
-        ["1d10 穿刺", "1d10 ÷ 2 穿刺"]);
+        ["1d10 穿刺"]);
+      assert.ok((await links.locator(".damage-value").allTextContents()).includes("1d10 ÷ 2 穿刺"));
       assert.doesNotMatch((await resource.allTextContents()).join(" "), /SpellSuccess|SpellFail/);
       await open("Target_PommelStrike");
       await selected("Target_PommelStrike");

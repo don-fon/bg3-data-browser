@@ -131,6 +131,61 @@
     ]
   },
   {
+    "key": "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON",
+    "label": "闪电誓缚战锤",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "WeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_MONK_SWIFT_AS_THE_WIND",
+    "label": "天地装束",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "attackBonus",
+    "contexts": [
+      "weapon"
+    ],
+    "boost": [
+      "CharacterWeaponDamage"
+    ]
+  },
+  {
+    "key": "batch:MAG_GITHBORN_FLYING_STRIKE",
+    "label": "灵能移动之靴",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "weapon",
+      "weaponSpell"
+    ]
+  },
+  {
+    "key": "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT",
+    "label": "残缺背甲",
+    "modes": [
+      "standard",
+      "honour"
+    ],
+    "node": "bonus",
+    "contexts": [
+      "all"
+    ]
+  },
+  {
     "key": "batch:FightingStyle_Dueling",
     "label": "对决",
     "modes": [

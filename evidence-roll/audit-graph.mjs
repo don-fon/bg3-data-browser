@@ -262,6 +262,15 @@ report.push(
   "- 18 条待查。自然秩序有 SWAP 与普通结算，鞭刑女士之灾和莎尔的保护含 SELF，影贼分武器与徒手两条，传染打击需区分独立被动和器械条件。以上六条须核实目标或渠道。",
   "- 另十二条需确认实际授予或激活路径。包括致命拳脚两档、汹涌地狱火、地狱灼烧、动电电流高阶版、飞行攻击、燃烧、风驰电掣、无形杀戮、跨位面杀手、侍女的毒药与至上黑夜。准确 ID 见下表。",
   "",
+  "### 92b 直接来源复查",
+  "",
+  "- 前轮 18 条中新增 4 条。闪电誓缚战锤由 MAG_ShockingBound_Passive_Technical_Passive 检查三种绑定后施加 1d6 闪电。天地装束的 MAG_Monk_Armor_WindStance_Passive 检查疾风步疾走或撤离，赋予 1d8 力场。两者分别使用 WeaponDamage 与 CharacterWeaponDamage。",
+  "- 灵能移动之靴的 MAG_Githborn_PsionicMovement_Boots_Passive 检查吉斯洋基标签和飞行技能，MAG_GITHBORN_FLYING_STRIKE 要求近战武器攻击。残缺背甲的 MAG_Orin_ShapeshifterGambit_Passive 检查两种变形组，MAG_ORIN_SHAPESHIFTER_GAMBIT 提供 DamageBonus(1)。",
+  "- 6 条不据此收录。TWN_Hospital_Nurse_WeaponBoosts.BoostConditions 限 ACT2_TWN_HOSPITAL_NURSE。致命拳脚两档只查到隐藏防具。MAG_PLANE_SHIFTER_SLAYER_BLESS、MAG_POISON_POISON_WEAPON、TRUE_SOUL_SPEAR_WEAPON_BOOST 在有效字段及可见物品模板未找到直接授予，不据此认定绝对不可用。",
+  "- 8 条仍需区分上下文。自然秩序非 SWAP 分支、鞭刑女士之灾及莎尔的保护的 SELF 分支不能统一当反击。影贼两条分别走 CharacterWeaponDamage 与徒手 DamageBonus。BURNING_HELLFIRE、HAV_MAG_INFERNAL_FIRE、MAG_INFERNAL_BURNING 的 WeaponDamage 要求武器或物品上下文，技能能点燃角色并不能证明该分句激活。",
+  "",
+  "按来源行、分句位置、公式、掷骰及推断渠道为以下三类分批。仅合并复查工作量，不将同批视作同机制。逐批 ID 和原文见 .stats-cache/graph-review-{honour,standard}.tsv。",
+  "",
   "## 收录候选",
   "",
   "先排除与图中同一字段同一行的继承语句、主动排除的剑舞和纯主手，再区分已上图的其他分句、同族变体与独立状态。剩余定义只作候选，仍需核对是否同机制、普通攻击、重复变体或只对召唤物生效。正向检查每个在图键的常规入口和各分区的有效证据，缺失时脚本报错。",
@@ -293,6 +302,21 @@ for (const [mode, { rows }] of [
   ["honour", h],
   ["standard", s],
 ]) {
+  const batches = new Map();
+  for (const row of rows) {
+    if (!["伤害段候选", "同族待查", "独立状态待查"].includes(row.category)) continue;
+    const key = JSON.stringify([row.category, row.signature, row.roll, row.expected, row.part]);
+    if (!batches.has(key)) batches.set(key, []);
+    batches.get(key).push(row);
+  }
+  const review = [["分类","分区","公式","渠道推断","掷骰","分句","来源","原文","涉及定义"]];
+  for (const batch of batches.values()) {
+    const r = batch[0];
+    review.push([r.category,r.node,r.formula,r.expected,r.roll,r.ref,r.origin,r.part,
+      batch.map(x=>x.id).join(",")]);
+  }
+  writeFileSync(path(".stats-cache/graph-review-"+mode+".tsv"),
+    review.map(row=>row.map(x=>String(x ?? "").replace(/[\t\r\n]/g," ")).join("\t")).join("\n")+"\n");
   const columns = [
     "category",
     "id",

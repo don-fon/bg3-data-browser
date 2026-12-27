@@ -1,6 +1,12 @@
 import type { Entry } from "./catalog";
 import { damageCondition } from "../../../packages/damage/conditions.js";
 
+// Keep failure evidence for code highlighting and audits, but not for links.
+// A negated saving throw inside a success field remains a valid condition.
+function linkable(ref: string) {
+  return !/^(?:SpellFail|OriginSpellFail|OnApplyFail|OnTickFail|Failure)#/.test(ref);
+}
+
 export function formatLink(
   [key, name, proof, destination, labels]: Entry["graph"][number],
   refs?: Map<string, string>,
@@ -10,6 +16,7 @@ export function formatLink(
   const cases = new Map<string, { condition: string; byField: Map<string, Map<string, Group>> }>();
   const occurrences = new Map<string, number>();
   proof.forEach((ref, i) => {
+    if (!linkable(ref)) return;
     const part = refs.get(ref);
     if (!part) return;
     const [value, type] = labels[i];
@@ -43,8 +50,6 @@ export function formatLink(
       return [value, [...types].filter(Boolean).join("／")].filter(Boolean).join(" ");
     }).join(" · ");
   }
-  // An identical IF can deal different damage on success and failure.
-  // SpellSuccess does not imply a hit: SpellRoll can itself be a negated save.
   return [...cases].flatMap(([raw, { condition, byField }]) => {
     const amounts = new Set(Array.from(byField.values(), amount));
     return Array.from(amounts, damage => ({
@@ -59,7 +64,7 @@ export function callerGroups(row: Entry, callers: Entry[]) {
   const groups = new Map<string, Group>();
   for (const caller of callers) {
     const matched = new Map(caller.statements
-      .filter(statement => statement.checks.includes(row.id))
+      .filter(statement => linkable(statement.ref) && statement.checks.includes(row.id))
       .map(statement => [statement.ref, statement.text]));
     const evidence = caller.graph.flatMap(link => {
       const refs = link[2].filter(ref => matched.has(ref));

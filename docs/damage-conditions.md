@@ -4,8 +4,8 @@
 
 按规则、Stats ID、有效字段和分号位置去重。[非常规语法模拟证据](../evidence-roll/functor-syntax/README.md)。固定零伤害单列，不计入分区、条件或待核实统计。遍历全部 Stats（含隐藏、未上图及继承），每条可执行伤害分句至多归入一个分区。状态与待核实分句也参与条件检查。先统计分句内的 IF，再单列同一定义的条件与掷骰字段。后者有各自的生效阶段，不追加到伤害链接。次数包含嵌套调用。
 
-- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，91 条含未译部分，0 条整句保留。已关联 4122 条，纯 GROUND 不链接 750 条。待核实 0 条。另排除固定零伤害 4 条。
-- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，91 条含未译部分，0 条整句保留。已关联 4035 条，纯 GROUND 不链接 744 条。待核实 0 条。另排除固定零伤害 4 条。
+- honour 共 2282 个定义、4872 条伤害分句，其中 1255 条带 IF，87 条含未译部分，0 条整句保留。已关联 4122 条，纯 GROUND 不链接 750 条。待核实 0 条。另排除固定零伤害 4 条。
+- standard 共 2227 个定义、4779 条伤害分句，其中 1222 条带 IF，87 条含未译部分，0 条整句保留。已关联 4035 条，纯 GROUND 不链接 744 条。待核实 0 条。另排除固定零伤害 4 条。
 
 ## 暂时排除的固定零伤害
 
@@ -452,23 +452,17 @@
 | `false` | 133 | 133 |
 | `nil` | 1 | 1 |
 
-## 保留原文的调用（13）
+## 保留原文的调用（7）
 
 | 名称或调用 | 荣誉 | 非荣誉 |
 |---|---:|---:|
 | `IsDischargingLightning(context.Source)` | 1 | 1 |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | 21 | 21 |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject,false)` | 8 | 8 |
-| `IsInSunlight()` | 0 | 1 |
-| `IsInSunlight(context.Target)` | 2 | 1 |
-| `IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow)` | 1 | 1 |
 | `IsLightThrownObject(context.HitDescription.ThrownObject, false)` | 21 | 21 |
 | `IsLightThrownObject(context.HitDescription.ThrownObject,false)` | 8 | 8 |
 | `IsMediumThrownObject(context.HitDescription.ThrownObject, false)` | 20 | 20 |
 | `IsMediumThrownObject(context.HitDescription.ThrownObject,false)` | 8 | 8 |
-| `IsSavingThrow()` | 1 | 1 |
-| `context.HasContextFlag(StatsFunctorContext.OnAttacked)` | 1 | 1 |
-| `context.HasContextFlag(StatsFunctorContext.OnDamaged)` | 1 | 1 |
 
 ## 分句条件对照（264）
 
@@ -587,7 +581,7 @@
 | `IsDischargingLightning(context.Source)` | `IsDischargingLightning(context.Source)` | `honour / MAG_ChargedLightning_LightningDischargeSpell_Passive / StatsFunctors#0` |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | `IsHeavyThrownObject(context.HitDescription.ThrownObject, false)` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellSuccess#1` |
 | `IsHeavyThrownObject(context.HitDescription.ThrownObject,false)` | `IsHeavyThrownObject(context.HitDescription.ThrownObject,false)` | `honour / Throw_END_Emperor_Telekinesis / SpellSuccess#2` |
-| `IsInSunlight(context.Target) or HasStatus('SUNLIGHT_FROM_SPELL_TECHNICAL',context.Target)` | `IsInSunlight(context.Target) 或 目标具有<SUNLIGHT_FROM_SPELL_TECHNICAL>状态` | `honour / SUNLIGHT_HYPERSENSITIVITY / TickFunctors#0` |
+| `IsInSunlight(context.Target) or HasStatus('SUNLIGHT_FROM_SPELL_TECHNICAL',context.Target)` | `目标处于日光下 或 目标具有<SUNLIGHT_FROM_SPELL_TECHNICAL>状态` | `honour / SUNLIGHT_HYPERSENSITIVITY / TickFunctors#0` |
 | `IsLightThrownObject(context.HitDescription.ThrownObject, false)` | `IsLightThrownObject(context.HitDescription.ThrownObject, false)` | `honour / Throw_CRE_BreweryKobolds_Throw_KoboldInventor / SpellSuccess#0` |
 | `IsLightThrownObject(context.HitDescription.ThrownObject,false)` | `IsLightThrownObject(context.HitDescription.ThrownObject,false)` | `honour / Throw_END_Emperor_Telekinesis / SpellSuccess#0` |
 | `IsMediumThrownObject(context.HitDescription.ThrownObject, false)` | `IsMediumThrownObject(context.HitDescription.ThrownObject, false)` | `honour / Throw_FrenziedThrow / SpellSuccess#1` |
@@ -662,8 +656,8 @@
 | `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,2, false, false, context.Source) and not HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `是<不死生物>或<邪魔> 且 来源能支付1个2环法术位 且 来源无法支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#8` |
 | `UndeadOrFiend(Target) and HasActionResource('SpellSlot', 1,3, false, false, context.Source)` | `是<不死生物>或<邪魔> 且 来源能支付1个3环法术位` | `honour / Smite_Divine_Toggle / StatsFunctors#6` |
 | `UndeadOrFiend(context.Target)` | `目标是（<不死生物> 或 <邪魔>）` | `honour / Interrupt_Smite_Divine / Properties#1` |
-| `context.HasContextFlag(StatsFunctorContext.OnAttacked) and HasStatus('MAGE_ARMOR') and IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) and not Self() and IsSavingThrow()` | `context.HasContextFlag(StatsFunctorContext.OnAttacked) 且 具有<MAGE_ARMOR>状态 且 IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) 且 （来源无效 或 与目标不同） 且 IsSavingThrow()` | `honour / MAG_Selunite_LunarProtection_Passive / StatsFunctors#0` |
-| `context.HasContextFlag(StatsFunctorContext.OnDamaged) and HasStatus('SHIELD_OF_FAITH') and not Self()` | `context.HasContextFlag(StatsFunctorContext.OnDamaged) 且 具有<SHIELD_OF_FAITH>状态 且 （来源无效 或 与目标不同）` | `honour / MAG_DarkJusticiar_Armor_Protection_Passive / StatsFunctors#0` |
+| `context.HasContextFlag(StatsFunctorContext.OnAttacked) and HasStatus('MAGE_ARMOR') and IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) and not Self() and IsSavingThrow()` | `具有<OnAttacked>事件标记 且 具有<MAGE_ARMOR>状态 且 上次条件豁免成功 且 （来源无效 或 与目标不同） 且 含豁免判定或标记` | `honour / MAG_Selunite_LunarProtection_Passive / StatsFunctors#0` |
+| `context.HasContextFlag(StatsFunctorContext.OnDamaged) and HasStatus('SHIELD_OF_FAITH') and not Self()` | `具有<OnDamaged>事件标记 且 具有<SHIELD_OF_FAITH>状态 且 （来源无效 或 与目标不同）` | `honour / MAG_DarkJusticiar_Armor_Protection_Passive / StatsFunctors#0` |
 | `not ((HasAdvantage() or HasAllyWithinRange('SG_Incapacitated',1.5)) and not HasDisadvantage())` | `非（（具有优势 或 目标周围1.5米内存在来源的盟友（无<SG_Incapacitated>状态）） 且 不具有劣势）` | `honour / Target_LOW_Guildhall_SneakyRiposte / SpellSuccess#1` |
 | `not (Item() and (HasStatus('DEBRIS_THRESHOLD_GREATER') or HasStatus('DEBRIS_THRESHOLD') or HasStatus('DEBRIS_THRESHOLD_LESSER')))` | `非（目标是物品 且 （具有<DEBRIS_THRESHOLD_GREATER>状态 或 具有<DEBRIS_THRESHOLD>状态 或 具有<DEBRIS_THRESHOLD_LESSER>状态））` | `honour / Projectile_Bag_Smokepowder / SpellSuccess#0` |
 | `not Ally()` | `不是盟友` | `honour / Target_SteelWatcher_Biped_RetrievingShot / SpellSuccess#1` |
@@ -708,8 +702,8 @@
 | `not HasStatus('WALLOFTHORN_DAMAGE_RECEIVED') or StatusDurationLessThan(context.Source, 'WALLOFTHORN_DAMAGE_RECEIVED', 0.1)` | `不具有<WALLOFTHORN_DAMAGE_RECEIVED>状态 或 来源的<WALLOFTHORN_DAMAGE_RECEIVED>状态持续值 < 0.1` | `honour / WALLOFTHORN_AURA / OnTickSuccess#0` |
 | `not HasStatus('WALLOFTHORN_DAMAGE_RECEIVED')` | `不具有<WALLOFTHORN_DAMAGE_RECEIVED>状态` | `honour / WALLOFTHORN_AURA / OnApplySuccess#0` |
 | `not IntelligenceGreaterThan(3)` | `目标智力 ≤ 3` | `honour / Target_DevourIntellect / SpellSuccess#0` |
-| `not IsInSunlight()` | `非（IsInSunlight()）` | `standard / DEN_Apprentice_DaggerOfShar_Passive / StatsFunctors#0` |
-| `not IsInSunlight(context.Target)` | `非（IsInSunlight(context.Target)）` | `honour / DEN_Apprentice_DaggerOfShar / DefaultBoosts#1` |
+| `not IsInSunlight()` | `不在日光下` | `standard / DEN_Apprentice_DaggerOfShar_Passive / StatsFunctors#0` |
+| `not IsInSunlight(context.Target)` | `目标不在日光下` | `honour / DEN_Apprentice_DaggerOfShar / DefaultBoosts#1` |
 | `not SavingThrow(Ability.Constitution, 11)` | `<体质>豁免失败（DC = 11）` | `honour / Target_LOW_PlagueShip_Sting_Imp / SpellSuccess#0` |
 | `not SavingThrow(Ability.Constitution, 17)` | `<体质>豁免失败（DC = 17）` | `honour / Potion_OfGreatArcher_Passive / StatsFunctors#0` |
 | `not SavingThrow(Ability.Constitution, SourceSpellDC())` | `<体质>豁免失败（DC = 来源法术 DC）` | `honour / Target_Bite_Gnoll_Fang / SpellSuccess#0` |

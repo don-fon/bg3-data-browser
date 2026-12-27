@@ -38,7 +38,7 @@ HasAnyStatus 参数见客户端 055F9690 和服务器 05775500。服务器四参
 - [CommonConditions.khn](helpers.txt) 第 7–18、45–47 行核对来源法术 DC、战技 DC 与 CalculateSpellDC 的参数顺序。第 478–480 行的 HasEvasion 同时覆盖 Evasion 被动和 SHIELD_MASTER 状态加可支付反应资源两条路径。第 517、552、642 行核对生命值和智力的比较边界。第 928–964 行按目标位置、来源阵营和排除状态检查盟友。第 1175–1179 行比较 GetStatusDuration 的原值，不推断单位或缺失状态的返回值。
 - [DX11 绑定](bindings.asm) 中 Item 和 HasPassive 在 03003E0E、0115F41F 使用当前记录 +0x10 的目标。Attack 的参数表见 0553DA20，单参调用 010ED118 → 0116B4A0 → 0106FBF0，0116B712 读取结果，参见[掷骰路径](../../evidence-ice/README.md)。译为检定成功，不与 IsAttackType 混用，也不推断必然新掷一次。法术位只译支付能力，限定已核实的六参签名。
 - 两项采用概括译文，省略无法确认的主体或槽位，悬停保留原始条件。Smite_Divine_Toggle 使用 UndeadOrFiend(Target)，第 1555 行可证省略参数时的回退，但未证实裸 Target 在此环境中的绑定。FullSwing_Passive 的 IsProficientWithEquippedWeapon() 未核实具体武器槽。
-- 低频或专属项暂缓。IsLightThrownObject、IsMediumThrownObject、IsHeavyThrownObject、IsDischargingLightning、IsInSunlight、IsLastConditionRollSuccess、context.HasContextFlag 和 IsSavingThrow。第 1371 行的 IsSavingThrow 包含字符串检查，不直接等同于豁免成功。
+- 投掷重量和 IsDischargingLightning 专属判定保留原文。helpers.txt 第 1371–1373 行 IsSavingThrow 检查 SpellRoll、Functor 条件中是否含 SavingThrow 或伤害标记，译为「含豁免判定或标记」。只有 IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow) 才表达上次条件豁免成功。HasContextFlag 保留事件枚举。IsInSunlight 无参形式省略主体，有明确 context.Target 时写目标。
 
 ## 覆盖范围
 

@@ -26854,6 +26854,279 @@
           ],
           "templates": []
         }
+      ],
+      "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 9983
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 10670,
+              "target": "MAG_ShockingBound_Passive_Technical_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 3592,
+              "handle": "h90c1eafcg5c59g49d5ga69eg45846b1032bd"
+            },
+            {
+              "field": "Description",
+              "line": 3593,
+              "handle": "h53cd214cgad99g4f66g881eg047566046cbf"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 3594
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3601,
+              "target": "MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON"
+            },
+            {
+              "field": "using",
+              "target": "MAG_ShockingBound_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_ShockingBound_Passive_Technical_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Bonded_Shocking_Warhammer",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1228,
+              "target": "MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "50940e05-ba59-4569-a71f-79af34b605a8",
+              "status": "MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+              "offset": 2731246,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_MONK_SWIFT_AS_THE_WIND": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 11294
+            },
+            {
+              "field": "DisplayName",
+              "line": 11289,
+              "handle": "h9a7a20f9g1d2ag4c27ga713g209ce3e50e66"
+            },
+            {
+              "field": "Description",
+              "line": 11290,
+              "handle": "h9331a8abgc809g4991gafc7gdfd28f0a6aaa"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 11291
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 3971,
+              "handle": "h36797947gb3dbg4ab1gb332gf0e8ebca97ba"
+            },
+            {
+              "field": "Description",
+              "line": 3972,
+              "handle": "h7f19dc10gc8a6g4398g8dcbg4e7497c7f351"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 3973
+            },
+            {
+              "field": "StatsFunctors",
+              "line": 3976,
+              "target": "MAG_MONK_SWIFT_AS_THE_WIND"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Armor_1",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 2906,
+              "target": "MAG_Monk_Armor_WindStance_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:MAG_GITHBORN_FLYING_STRIKE": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 9117
+            },
+            {
+              "field": "DisplayName",
+              "line": 9111,
+              "handle": "hb6874d86gdf77g46b9g836fg9c25a41e1f14"
+            },
+            {
+              "field": "Description",
+              "line": 9112,
+              "handle": "h7f2aa96agb67cg43e4gb13ag0e1004f52b25"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 9113
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 2656,
+              "handle": "ha21d14a0g455cg41c5gb4dfg6ddc0c6bec13"
+            },
+            {
+              "field": "Description",
+              "line": 2657,
+              "handle": "ha787fc9fg3417g4c7agb340gb69c68defff6"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 2658
+            },
+            {
+              "field": "StatsFunctors",
+              "line": 2661,
+              "target": "MAG_GITHBORN_FLYING_STRIKE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Githborn_PsionicMovement_Boots",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 1841,
+              "target": "MAG_Githborn_PsionicMovement_Boots_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_SHAPESHIFTER_GAMBIT",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 12997
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 4749,
+              "target": "MAG_ORIN_SHAPESHIFTER_GAMBIT"
+            },
+            {
+              "field": "DisplayName",
+              "line": 4746,
+              "handle": "h159ca3a0g3860g4b1cgb6e3gf2cd477765be"
+            },
+            {
+              "field": "Description",
+              "line": 4747,
+              "handle": "h71e760a4gd030g4016ga747gbfeb973d5b6c"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 4748
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Orin_Cloth",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 244,
+              "target": "MAG_Orin_ShapeshifterGambit_Passive"
+            }
+          ],
+          "templates": []
+        }
       ]
     },
     "honour": {
@@ -55057,6 +55330,279 @@
           ],
           "templates": []
         }
+      ],
+      "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 9983
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+          "stage": "link",
+          "fields": [
+            {
+              "field": "Passives",
+              "line": 10670,
+              "target": "MAG_ShockingBound_Passive_Technical_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 3592,
+              "handle": "h90c1eafcg5c59g49d5ga69eg45846b1032bd"
+            },
+            {
+              "field": "Description",
+              "line": 3593,
+              "handle": "h53cd214cgad99g4f66g881eg047566046cbf"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 3594
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 3601,
+              "target": "MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON"
+            },
+            {
+              "field": "using",
+              "target": "MAG_ShockingBound_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "using",
+              "target": "MAG_ShockingBound_Passive_Technical_Passive"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Bonded_Shocking_Warhammer",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "RootTemplate",
+              "line": 1228,
+              "target": "MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL"
+            }
+          ],
+          "templates": [
+            {
+              "uuid": "50940e05-ba59-4569-a71f-79af34b605a8",
+              "status": "MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+              "offset": 2731246,
+              "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+            }
+          ]
+        }
+      ],
+      "batch:MAG_MONK_SWIFT_AS_THE_WIND": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 11294
+            },
+            {
+              "field": "DisplayName",
+              "line": 11289,
+              "handle": "h9a7a20f9g1d2ag4c27ga713g209ce3e50e66"
+            },
+            {
+              "field": "Description",
+              "line": 11290,
+              "handle": "h9331a8abgc809g4991gafc7gdfd28f0a6aaa"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 11291
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 3971,
+              "handle": "h36797947gb3dbg4ab1gb332gf0e8ebca97ba"
+            },
+            {
+              "field": "Description",
+              "line": 3972,
+              "handle": "h7f19dc10gc8a6g4398g8dcbg4e7497c7f351"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 3973
+            },
+            {
+              "field": "StatsFunctors",
+              "line": 3976,
+              "target": "MAG_MONK_SWIFT_AS_THE_WIND"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Armor_1",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 2906,
+              "target": "MAG_Monk_Armor_WindStance_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:MAG_GITHBORN_FLYING_STRIKE": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 9117
+            },
+            {
+              "field": "DisplayName",
+              "line": 9111,
+              "handle": "hb6874d86gdf77g46b9g836fg9c25a41e1f14"
+            },
+            {
+              "field": "Description",
+              "line": 9112,
+              "handle": "h7f2aa96agb67cg43e4gb13ag0e1004f52b25"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 9113
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "DisplayName",
+              "line": 2656,
+              "handle": "ha21d14a0g455cg41c5gb4dfg6ddc0c6bec13"
+            },
+            {
+              "field": "Description",
+              "line": 2657,
+              "handle": "ha787fc9fg3417g4c7agb340gb69c68defff6"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 2658
+            },
+            {
+              "field": "StatsFunctors",
+              "line": 2661,
+              "target": "MAG_GITHBORN_FLYING_STRIKE"
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Githborn_PsionicMovement_Boots",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 1841,
+              "target": "MAG_Githborn_PsionicMovement_Boots_Passive"
+            }
+          ],
+          "templates": []
+        }
+      ],
+      "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": [
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_SHAPESHIFTER_GAMBIT",
+          "stage": "damage",
+          "fields": [
+            {
+              "field": "Boosts",
+              "line": 12997
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive",
+          "stage": "description",
+          "fields": [
+            {
+              "field": "StatsFunctors",
+              "line": 4749,
+              "target": "MAG_ORIN_SHAPESHIFTER_GAMBIT"
+            },
+            {
+              "field": "DisplayName",
+              "line": 4746,
+              "handle": "h159ca3a0g3860g4b1cgb6e3gf2cd477765be"
+            },
+            {
+              "field": "Description",
+              "line": 4747,
+              "handle": "h71e760a4gd030g4016ga747gbfeb973d5b6c"
+            },
+            {
+              "field": "DescriptionParams",
+              "line": 4748
+            }
+          ],
+          "templates": []
+        },
+        {
+          "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Orin_Cloth",
+          "stage": "item",
+          "fields": [
+            {
+              "field": "PassivesOnEquip",
+              "line": 244,
+              "target": "MAG_Orin_ShapeshifterGambit_Passive"
+            }
+          ],
+          "templates": []
+        }
       ]
     }
   },
@@ -56731,6 +57277,50 @@
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Flail_1",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Flail",
       "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+      "Gustav.pak › Public/Gustav/Stats/Generated/Data/Status_BOOST.txt › WPN_HALBERD_AUTOMATON_LIGHTNING_DAMAGE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Bonded_Shocking_Warhammer",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Warhammer_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › WPN_Warhammer",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Weapon.txt › _BaseWeapon"
+    ],
+    "batch:MAG_MONK_SWIFT_AS_THE_WIND": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Armor_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Cloth_Body_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Robe_Body_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Robe_Body",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Body"
+    ],
+    "batch:MAG_GITHBORN_FLYING_STRIKE": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Githborn_PsionicMovement_Boots",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Foot_Magic_Metal",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Boots_Metal",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Foot",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Body"
+    ],
+    "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_SHAPESHIFTER_GAMBIT",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHAPESHIFTERS_BOON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShapeshiftersBurgeon_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_CLOTH_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Orin_Cloth",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Gortash_Cloth",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Cloth_Body_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Robe_Body_1",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Robe_Body",
+      "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › _Body"
     ]
   },
   "primary": {
@@ -57880,6 +58470,29 @@
     ],
     "batch:WPN_SkullFlail_1": [
       "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_Bonded_Shocking_Warhammer"
+    ],
+    "batch:MAG_MONK_SWIFT_AS_THE_WIND": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Armor_1"
+    ],
+    "batch:MAG_GITHBORN_FLYING_STRIKE": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Githborn_PsionicMovement_Boots"
+    ],
+    "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_SHAPESHIFTER_GAMBIT",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_CLOTH_TECHNICAL",
+      "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Orin_Cloth"
     ]
   },
   "localization": {
@@ -58824,6 +59437,21 @@
     ],
     "batch:WPN_SkullFlail_1": [
       "Shared.pak › Public/SharedDev/Stats/Generated/Data/Weapon.txt › WPN_SkullFlail_1"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive",
+      "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive"
+    ],
+    "batch:MAG_MONK_SWIFT_AS_THE_WIND": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive"
+    ],
+    "batch:MAG_GITHBORN_FLYING_STRIKE": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE",
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive"
+    ],
+    "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": [
+      "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive"
     ]
   },
   "records": {
@@ -82047,6 +82675,354 @@
       "code": "new entry \"_Drink\"\r\ntype \"Object\"\r\nusing \"_Consumable\"\r\ndata \"GameSize\" \"Tiny\"\r\ndata \"ComboCategory\" \"Drink\"\r\ndata \"NecroticResistance\" \"\"\r\ndata \"RadiantResistance\" \"\"",
       "line": 3159,
       "texts": []
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": {
+      "code": "new entry \"MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6, Lightning)\"\r\ndata \"Boosts\" \"WeaponDamage(1d6, Lightning)\"",
+      "line": 9978,
+      "texts": []
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive": {
+      "code": "new entry \"MAG_ShockingBound_Passive_Technical_Passive\"\r\ntype \"PassiveData\"\r\nusing \"MAG_ShockingBound_Passive\"\r\ndata \"StatsFunctorContext\" \"OnStatusApplied\"\r\ndata \"Conditions\" \"StatusId('WEAPON_BOND') or StatusId('PACT_BLADE')\"\r\ndata \"StatsFunctors\" \"ApplyStatus(MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON, 100, -1)\"",
+      "line": 3596,
+      "texts": []
+    },
+    "GustavX.pak › Public/GustavX/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive_Technical_Passive": {
+      "code": "new entry \"MAG_ShockingBound_Passive_Technical_Passive\"\r\ntype \"PassiveData\"\r\nusing \"MAG_ShockingBound_Passive_Technical_Passive\"\r\ndata \"StatsFunctorContext\" \"OnStatusApplied\"\r\ndata \"Conditions\" \"StatusId('WEAPON_BOND') or StatusId('PACT_BLADE') or StatusId('HEXBLADE_BIND');\"",
+      "line": 329,
+      "texts": []
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShockingBound_Passive": {
+      "code": "new entry \"MAG_ShockingBound_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h90c1eafcg5c59g49d5ga69eg45846b1032bd;2\"\r\ndata \"Description\" \"h53cd214cgad99g4f66g881eg047566046cbf;1\"\r\ndata \"DescriptionParams\" \"DealDamage(1d6, Lightning)\"",
+      "line": 3590,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h90c1eafcg5c59g49d5ga69eg45846b1032bd",
+          "text": "动电电流"
+        },
+        {
+          "field": "Description",
+          "handle": "h53cd214cgad99g4f66g881eg047566046cbf",
+          "text": "武器造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL": {
+      "code": "new entry \"MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h61c9c887g7485g48efgb570g2eef4d9d2e2e;1\"\r\ndata \"StackId\" \"MAG_BONDED_LIGHTNING_DAMAGE\"\r\ndata \"Passives\" \"MAG_ShockingBound_Passive_Technical_Passive\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;IgnoreResting\"",
+      "line": 10665,
+      "texts": []
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_MONK_SWIFT_AS_THE_WIND": {
+      "code": "new entry \"MAG_MONK_SWIFT_AS_THE_WIND\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h9a7a20f9g1d2ag4c27ga713g209ce3e50e66;1\"\r\ndata \"Description\" \"h9331a8abgc809g4991gafc7gdfd28f0a6aaa;1\"\r\ndata \"DescriptionParams\" \"DealDamage(1d8, Force)\"\r\ndata \"Icon\" \"GenericIcon_DamageType_Force\"\r\ndata \"StackId\" \"MAG_MONK_SWIFT_AS_THE_WIND\"\r\ndata \"Boosts\" \"Advantage(AttackRoll);CharacterWeaponDamage(1d8, Force)\"\r\ndata \"RemoveConditions\" \"IsWeaponAttack() and (not IsMiss() or IsCritical())\"\r\ndata \"RemoveEvents\" \"OnAttack\"",
+      "line": 11286,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h9a7a20f9g1d2ag4c27ga713g209ce3e50e66",
+          "text": "风驰电掣"
+        },
+        {
+          "field": "Description",
+          "handle": "h9331a8abgc809g4991gafc7gdfd28f0a6aaa",
+          "text": "你的武器攻击会获得<LSTag Tooltip=\"Advantage\">优势</LSTag>。攻击造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Monk_Armor_WindStance_Passive": {
+      "code": "new entry \"MAG_Monk_Armor_WindStance_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h36797947gb3dbg4ab1gb332gf0e8ebca97ba;1\"\r\ndata \"Description\" \"h7f19dc10gc8a6g4398g8dcbg4e7497c7f351;3\"\r\ndata \"DescriptionParams\" \"DealDamage(1d8, Force)\"\r\ndata \"StatsFunctorContext\" \"OnCast\"\r\ndata \"Conditions\" \"SpellId('Shout_Dash_StepOfTheWind') or SpellId('Shout_Disengage_StepOfTheWind')\"\r\ndata \"StatsFunctors\" \"ApplyStatus(SELF, MAG_MONK_SWIFT_AS_THE_WIND, 100, 1)\"",
+      "line": 3969,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h36797947gb3dbg4ab1gb332gf0e8ebca97ba",
+          "text": "疾如清风"
+        },
+        {
+          "field": "Description",
+          "handle": "h7f19dc10gc8a6g4398g8dcbg4e7497c7f351",
+          "text": "使用<LSTag Type=\"Status\" Tooltip=\"STEP_OF_THE_WIND\">飞檐走壁</LSTag>时，下一次<LSTag Tooltip=\"AttackRoll\">攻击掷骰</LSTag>将会处于<LSTag Tooltip=\"Advantage\">优势</LSTag>，同时造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Monk_Magic_Armor_1": {
+      "code": "new entry \"MAG_Monk_Magic_Armor_1\"\r\ntype \"Armor\"\r\nusing \"ARM_Cloth_Body_1\"\r\ndata \"RootTemplate\" \"dbe75b4c-d23a-4a19-b630-34de519750c6\"\r\ndata \"ValueUUID\" \"240eb257-ef20-4877-89bd-6956b4b7c41a\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_Monk_Armor_MountainStance_Passive;MAG_Monk_Armor_WindStance_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 2900,
+      "templates": [
+        {
+          "uuid": "dbe75b4c-d23a-4a19-b630-34de519750c6",
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "dbe75b4c-d23a-4a19-b630-34de519750c6",
+              "Name": "MAG_Monk_Magic_Armor_1",
+              "Stats": "MAG_Monk_Magic_Armor_1",
+              "ParentTemplateId": "ab7f13b8-3b3f-49be-8708-4d52b9690e45"
+            },
+            "children": []
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha5bc5342g8f5cg44fdgb456g8d3d1efed482",
+          "text": "天地装束",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "hb4c7cfcegc1b3g4530ga23ag49f05fa98630",
+          "text": "很久很久以前，库席戈曾是个战士。他会身披一套巨大的板甲，其中的肩铠被塑造成了巨大鹿角的形状。他出现在战场就意味着敌人的厄运。<br><br>然而这套护甲 —— 如此的轻巧又精致 —— 跟那个传说几乎没有任何关系。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/Shared/Stats/Generated/Data/Armor.txt › ARM_Cloth_Body_1": {
+      "code": "new entry \"ARM_Cloth_Body_1\"\r\ntype \"Armor\"\r\nusing \"ARM_Robe_Body_1\"\r\ndata \"RootTemplate\" \"427d12a3-dff2-4b59-978e-8e55daaed4ce\"\r\ndata \"PassivesOnEquip\" \"ARM_MartialArtsLethality_1_Passive\"",
+      "line": 243,
+      "templates": [
+        {
+          "uuid": "427d12a3-dff2-4b59-978e-8e55daaed4ce",
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "427d12a3-dff2-4b59-978e-8e55daaed4ce",
+              "Name": "ARM_Cloth_A_1",
+              "Stats": "ARM_Cloth_Body_1",
+              "ParentTemplateId": "686a3c43-b494-4fcd-bda7-acb399cdee5a"
+            },
+            "children": []
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h4fb6885fga4ebg4d01ga5f4gbbe22b3824bd",
+          "text": "布衣",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_GITHBORN_FLYING_STRIKE": {
+      "code": "new entry \"MAG_GITHBORN_FLYING_STRIKE\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hb6874d86gdf77g46b9g836fg9c25a41e1f14;2\"\r\ndata \"Description\" \"h7f2aa96agb67cg43e4gb13ag0e1004f52b25;2\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Psychic)\"\r\ndata \"Icon\" \"GenericIcon_DamageType_Psychic\"\r\ndata \"StackId\" \"MAG_GITHBORN_FLYING_STRIKE\"\r\ndata \"TickType\" \"EndTurn\"\r\ndata \"Boosts\" \"IF(IsMeleeWeaponAttack()):DamageBonus(1d4, Psychic, false)\"\r\ndata \"RemoveConditions\" \"IsMeleeWeaponAttack()\"\r\ndata \"RemoveEvents\" \"OnAttack\"",
+      "line": 9108,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hb6874d86gdf77g46b9g836fg9c25a41e1f14",
+          "text": "飞行攻击"
+        },
+        {
+          "field": "Description",
+          "handle": "h7f2aa96agb67cg43e4gb13ag0e1004f52b25",
+          "text": "受影响个体会在本回合飞到空中，下一次近战武器攻击额外造成 [1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Githborn_PsionicMovement_Boots_Passive": {
+      "code": "new entry \"MAG_Githborn_PsionicMovement_Boots_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"ha21d14a0g455cg41c5gb4dfg6ddc0c6bec13;2\"\r\ndata \"Description\" \"ha787fc9fg3417g4c7agb340gb69c68defff6;8\"\r\ndata \"DescriptionParams\" \"DealDamage(1d4, Psychic)\"\r\ndata \"StatsFunctorContext\" \"OnCast\"\r\ndata \"Conditions\" \"Tagged('GITHYANKI', context.Source) and (SpellId('Projectile_Fly') or SpellId('Projectile_Fly_Spell'))\"\r\ndata \"StatsFunctors\" \"ApplyStatus(SELF, MAG_GITHBORN_FLYING_STRIKE, 100, 1)\"",
+      "line": 2654,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "ha21d14a0g455cg41c5gb4dfg6ddc0c6bec13",
+          "text": "飞行打击"
+        },
+        {
+          "field": "Description",
+          "handle": "ha787fc9fg3417g4c7agb340gb69c68defff6",
+          "text": "当一个吉斯洋基人施展<LSTag Type=\"Spell\" Tooltip=\"Projectile_Fly_Spell\">飞行术</LSTag>时，他们的下一次近战武器攻击造成一个额外的[1]。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Armor.txt › MAG_Githborn_PsionicMovement_Boots": {
+      "code": "new entry \"MAG_Githborn_PsionicMovement_Boots\"\r\ntype \"Armor\"\r\nusing \"_Foot_Magic_Metal\"\r\ndata \"RootTemplate\" \"18919a04-67a0-4321-82ff-ce2b64a27589\"\r\ndata \"ValueUUID\" \"c5ad02e9-b4d4-4df1-a9cd-02b80d017eaa\"\r\ndata \"Rarity\" \"VeryRare\"\r\ndata \"Boosts\" \"RollBonus(SavingThrow, 1, Dexterity);UnlockSpell(Shout_MAG_Shout_Fly)\"\r\ndata \"PassivesOnEquip\" \"MAG_Githborn_PsionicMovement_Boots_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 1834,
+      "templates": [
+        {
+          "uuid": "18919a04-67a0-4321-82ff-ce2b64a27589",
+          "path": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "18919a04-67a0-4321-82ff-ce2b64a27589",
+              "Name": "MAG_Githborn_PsionicMovement_Boots",
+              "Stats": "MAG_Githborn_PsionicMovement_Boots",
+              "ParentTemplateId": "684f6bc4-a4bb-4896-9596-a76854df1a94"
+            },
+            "children": [
+              {
+                "name": "Tags",
+                "fields": {},
+                "children": [
+                  {
+                    "name": "Tag",
+                    "fields": {
+                      "Object": "983087c8-c9d3-4a87-bc69-65f9329666c8"
+                    },
+                    "children": [],
+                    "tagName": "ACT3_LOW_TRESSYMTRADE_MAGICITEM"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "hc1a7cb27g8e7eg4e7eg93e6gcba20e2e68aa",
+          "text": "灵能移动之靴",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h032784feg6514g4686gbaf3g940b5b59b0ae",
+          "text": "没有骑在红龙顶上的时候，吉斯人并不是非常适合飞行。这样可能才是最好的结果。强制向下的重力会让大多数人产生情绪。",
+          "template": "Gustav.pak › Public/GustavDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_SHAPESHIFTER_GAMBIT": {
+      "code": "new entry \"MAG_ORIN_SHAPESHIFTER_GAMBIT\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\nusing \"MAG_SHAPESHIFTERS_BOON\"\r\ndata \"DisplayName\" \"h45115e34gb43bg4755g9be6ga42284246ad3;2\"\r\ndata \"Description\" \"h569ef2cdg7e58g4642gbd1bg5aa74e364b9a;4\"\r\ndata \"DescriptionParams\" \"1\"\r\ndata \"StackId\" \"MAG_ORIN_SHAPESHIFTER_GAMBIT\"\r\ndata \"Boosts\" \"RollBonus(Attack,1);DamageBonus(1)\"",
+      "line": 12989,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h45115e34gb43bg4755g9be6ga42284246ad3",
+          "text": "无形杀戮"
+        },
+        {
+          "field": "Description",
+          "handle": "h569ef2cdg7e58g4642gbd1bg5aa74e364b9a",
+          "text": "处于伪装或变形状态时，此生物的攻击以及伤害掷骰获得+[1]加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_SHAPESHIFTERS_BOON": {
+      "code": "new entry \"MAG_SHAPESHIFTERS_BOON\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"h0cc6e23dg0c64g46dfga211g750ca5c672aa;2\"\r\ndata \"Description\" \"h2c2082cfg231ag44f9g8aeeg29cb0c75c7f7;2\"\r\ndata \"DescriptionParams\" \"1d4\"\r\ndata \"Icon\" \"GenericIcon_Intent_Buff\"\r\ndata \"StackId\" \"MAG_SHAPESHIFTERS_BOON\"\r\ndata \"Boosts\" \"RollBonus(SkillCheck,1d4);RollBonus(RawAbility,1d4)\"\r\ndata \"RemoveConditions\" \"StatusHasStatusGroup(context.StatusId, 'SG_Polymorph') or StatusHasStatusGroup(context.StatusId, 'SG_Polymorph_BeastShape')\"\r\ndata \"RemoveEvents\" \"OnStatusRemoved\"\r\ndata \"StatusPropertyFlags\" \"DisableCombatlog;DisableOverhead\"",
+      "line": 10497,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h0cc6e23dg0c64g46dfga211g750ca5c672aa",
+          "text": "变形者的印记"
+        },
+        {
+          "field": "Description",
+          "handle": "h2c2082cfg231ag44f9g8aeeg29cb0c75c7f7",
+          "text": "变形或伪装自己时，受影响个体的所有<LSTag Tooltip=\"AbilityCheck\">检定</LSTag>获得+[1]加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_Orin_ShapeshifterGambit_Passive": {
+      "code": "new entry \"MAG_Orin_ShapeshifterGambit_Passive\"\r\ntype \"PassiveData\"\r\nusing \"MAG_ShapeshiftersBurgeon_Passive\"\r\ndata \"DisplayName\" \"h159ca3a0g3860g4b1cgb6e3gf2cd477765be;3\"\r\ndata \"Description\" \"h71e760a4gd030g4016ga747gbfeb973d5b6c;2\"\r\ndata \"DescriptionParams\" \"1\"\r\ndata \"StatsFunctors\" \"IF(StatusHasStatusGroup(context.StatusId, 'SG_Polymorph') or StatusHasStatusGroup(context.StatusId, 'SG_Polymorph_BeastShape')):ApplyStatus(MAG_ORIN_SHAPESHIFTER_GAMBIT, 100, -1)\"",
+      "line": 4743,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h159ca3a0g3860g4b1cgb6e3gf2cd477765be",
+          "text": "无形杀戮"
+        },
+        {
+          "field": "Description",
+          "handle": "h71e760a4gd030g4016ga747gbfeb973d5b6c",
+          "text": "处于变形或伪装状态时，攻击以及伤害掷骰获得+[1]加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › MAG_ShapeshiftersBurgeon_Passive": {
+      "code": "new entry \"MAG_ShapeshiftersBurgeon_Passive\"\r\ntype \"PassiveData\"\r\ndata \"DisplayName\" \"h59031c8bg2e00g4987g840cg3d573c397472;3\"\r\ndata \"Description\" \"h70faacb7g04d4g4e78g93a5g0ab17c91d651;3\"\r\ndata \"DescriptionParams\" \"1d4\"\r\ndata \"StatsFunctorContext\" \"OnStatusApplied\"\r\ndata \"StatsFunctors\" \"IF(StatusHasStatusGroup(context.StatusId, 'SG_Polymorph') or StatusHasStatusGroup(context.StatusId, 'SG_Polymorph_BeastShape')):ApplyStatus(MAG_SHAPESHIFTERS_BOON, 100, -1)\"",
+      "line": 3274,
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h59031c8bg2e00g4987g840cg3d573c397472",
+          "text": "变形者的恩赐"
+        },
+        {
+          "field": "Description",
+          "handle": "h70faacb7g04d4g4e78g93a5g0ab17c91d651",
+          "text": "变形或伪装自己时，所有<LSTag Tooltip=\"AbilityCheck\">检定</LSTag>获得+[1]的加值。"
+        }
+      ]
+    },
+    "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Status_BOOST.txt › MAG_ORIN_CLOTH_TECHNICAL": {
+      "code": "new entry \"MAG_ORIN_CLOTH_TECHNICAL\"\r\ntype \"StatusData\"\r\ndata \"StatusType\" \"BOOST\"\r\ndata \"DisplayName\" \"hf24c13d5g28e2g4df9ga4f9ga0c02fe732fc;1\"\r\ndata \"StackId\" \"MAG_ORIN_CLOTH_TECHNICAL\"\r\ndata \"StatusPropertyFlags\" \"DisableOverhead;DisableCombatlog;DisablePortraitIndicator;ApplyToDead;IgnoreResting\"\r\ndata \"OnApplyFunctors\" \"IF(HasStatus('SG_Polymorph') or HasStatus('SG_Polymorph_BeastShape')):ApplyStatus(MAG_ORIN_SHAPESHIFTER_GAMBIT, 100, -1)\"\r\ndata \"OnRemoveFunctors\" \"IF(HasStatus('SG_Polymorph') and not HasStatus('SG_Polymorph_BeastShape')):RemoveStatus(MAG_ORIN_SHAPESHIFTER_GAMBIT)\"",
+      "line": 12999,
+      "texts": []
+    },
+    "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Orin_Cloth": {
+      "code": "new entry \"MAG_Orin_Cloth\"\r\ntype \"Armor\"\r\nusing \"MAG_Gortash_Cloth\"\r\ndata \"RootTemplate\" \"0629b687-0f66-4555-9612-0a787e14545c\"\r\ndata \"PassivesOnEquip\" \"MAG_Orin_ShapeshifterGambit_Passive;MAG_Orin_ShapeshifterProwess_Passive\"\r\ndata \"StatusOnEquip\" \"MAG_ORIN_CLOTH_TECHNICAL\"",
+      "line": 240,
+      "templates": [
+        {
+          "uuid": "0629b687-0f66-4555-9612-0a787e14545c",
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "0629b687-0f66-4555-9612-0a787e14545c",
+              "Name": "MAG_Orin_Cloth",
+              "Stats": "MAG_Orin_Cloth",
+              "ParentTemplateId": "686a3c43-b494-4fcd-bda7-acb399cdee5a"
+            },
+            "children": []
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h510c5070g7249g4c71g94c6g4a50075ea308",
+          "text": "残缺背甲",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h367b2fb0gdabeg472bgb0c9g8fe5257a75a6",
+          "text": "这些硬质肉皮是从无数受害者身上剥离下来的，巴尔的腐臭选民把它们制成了一件护甲。",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
+    },
+    "Shared.pak › Public/SharedDev/Stats/Generated/Data/Armor.txt › MAG_Gortash_Cloth": {
+      "code": "new entry \"MAG_Gortash_Cloth\"\r\ntype \"Armor\"\r\nusing \"ARM_Cloth_Body_1\"\r\ndata \"RootTemplate\" \"8b868b78-320b-43d0-b5a8-5e52669fc11e\"\r\ndata \"ValueUUID\" \"240eb257-ef20-4877-89bd-6956b4b7c41a\"\r\ndata \"Rarity\" \"Rare\"\r\ndata \"PassivesOnEquip\" \"MAG_LC_Cyric_FearImmunity_Amulet_Passive;MAG_ArmorOfAuthority_Passive\"\r\ndata \"Unique\" \"1\"",
+      "line": 179,
+      "templates": [
+        {
+          "uuid": "8b868b78-320b-43d0-b5a8-5e52669fc11e",
+          "path": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf",
+          "tree": {
+            "name": "GameObjects",
+            "fields": {
+              "MapKey": "8b868b78-320b-43d0-b5a8-5e52669fc11e",
+              "Name": "MAG_Gortash_Cloth",
+              "Stats": "MAG_Gortash_Cloth",
+              "ParentTemplateId": "4ec2c054-daad-4ab5-94a8-c2103b7387df"
+            },
+            "children": []
+          }
+        }
+      ],
+      "texts": [
+        {
+          "field": "DisplayName",
+          "handle": "h44199045ga1d3g466cg842eg9de5788e3622",
+          "text": "权威服饰",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        },
+        {
+          "field": "Description",
+          "handle": "h21c2d29cgdad9g4ea4gb914g4d9106de72a8",
+          "text": "要是不打扮地像个勋爵，一个人就很难被称作是勋爵。粗略地看一眼戈塔什华丽的服饰，你就会发现这是一套相当复杂的衣服 —— 近看就会暴露出主人对于金银丝工艺最微小的细节保持着令人恼火的关注度。 ",
+          "template": "Shared.pak › Public/SharedDev/RootTemplates/_merged.lsf"
+        }
+      ]
     }
   }
 }

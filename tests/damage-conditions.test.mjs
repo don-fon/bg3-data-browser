@@ -11,6 +11,15 @@ import {
 
 const render = (text) => translateCondition(parseCondition(text));
 
+test("save context is distinct from a successful conditional save", () => {
+  assert.equal(render("IsSavingThrow()"), "含豁免判定或标记");
+  assert.equal(render("IsLastConditionRollSuccess(ConditionRollType.ConditionSavingThrow)"), "上次条件豁免成功");
+  assert.equal(render("context.HasContextFlag(StatsFunctorContext.OnDamaged)"), "具有<OnDamaged>事件标记");
+  assert.equal(render("not IsInSunlight(context.Target)"), "目标不在日光下");
+  assert.equal(render("not IsInSunlight()"), "不在日光下");
+  assert.equal(render("IsInSunlight(context.Unknown)"), "IsInSunlight(context.Unknown)");
+});
+
 test("nested boolean conditions keep negation, precedence and exact argument lists", () => {
   assert.equal(
     render("not (IsWeaponAttack() or IsUnarmedAttack()) and IsAttack()"),

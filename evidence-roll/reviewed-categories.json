@@ -1,5 +1,9 @@
 {
   "categories": {
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": "melee",
+    "batch:MAG_MONK_SWIFT_AS_THE_WIND": "body",
+    "batch:MAG_GITHBORN_FLYING_STRIKE": "boots",
+    "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": "body",
     "batch:Karlach_Infernal_Fury": "status",
     "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON": "melee",
     "batch:MAG_LIGHTNING_THROW": "melee",

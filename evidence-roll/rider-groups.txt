@@ -8,6 +8,10 @@ attackBonus | weapon | Blightbringer | 瘟疫使者 | MAG_SMALL_CREATURE_SLAYER_
 bonus | all | Ring_of_Absolute_Force | 至上真神力量之戒 | UND_AbsoluteRing_Passive UND_KC_RingOfAbsolute
 attackBonus | weapon | Blade_of_Oppressed_Souls | 哭泣 | UND_NERE_SWORD_PSYCHIC_DAMAGE MAG_Illithid_MindOverload_Weapon_Longsword MAG_Ketheric_Warhammer
 attackBonus | weapon | Myrkulite_Scourge | 米尔寇的残忍链枷 | WPN_SkullFlail_1
+attackBonus | weapon | Charge-Bound_Warhammer | 闪电誓缚战锤 | MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON MAG_ShockingBound_Passive_Technical_Passive MAG_BONDED_LIGHTNING_DAMAGE_TECHNICAL MAG_Bonded_Shocking_Warhammer
+attackBonus | weapon | Garb_of_the_Land_and_Sky | 天地装束 | MAG_MONK_SWIFT_AS_THE_WIND MAG_Monk_Armor_WindStance_Passive MAG_Monk_Magic_Armor_1
+bonus | weapon weaponSpell | Boots_of_Psionic_Movement | 灵能移动之靴 | MAG_GITHBORN_FLYING_STRIKE MAG_Githborn_PsionicMovement_Boots_Passive MAG_Githborn_PsionicMovement_Boots
+bonus | all | Mutilated_Carapace | 残缺背甲 | MAG_ORIN_SHAPESHIFTER_GAMBIT MAG_Orin_ShapeshifterGambit_Passive MAG_ORIN_CLOTH_TECHNICAL MAG_Orin_Cloth
 attackBonus | weapon | Duelling | | FightingStyle_Dueling
 attackBonus | weapon | Great_Weapon_Master:_All_In | | GreatWeaponMaster_BonusDamage
 attackBonus | weapon | Sharpshooter:_All_In | | Sharpshooter_AllIn

@@ -132,7 +132,7 @@ packages/entities/item-scripts.mjs 区分关卡实例的空 Parameters、缺失 
 
 [枚举集合规则](../packages/damage/condition-enums.js)仅改写展示树。相同实体、相同字段在同一逻辑层按 and 取交集、or 取并集。体型、命中记录攻击类型、法术学派可取补集。空集显示无满足条件的值，全集显示不限。能对应常用攻击类别时优先显示类别名。原始分句、链接分组和条件悬浮原文保持不变。[枚举依据及适用边界](../evidence-roll/condition-evidence/README.md#枚举集合)记录了不宜取补集的情况。
 
-核对依据为 Shared.pak 内 Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn。第 31–38 行体型比较排除 Size.None，故否定“大型及以上”包括 None。第 174–238 行区分攻击类型，第 492–535 行涉及伤害与生命值，第 565–578 行涉及戏法和法术。第 826–860 行按已造成的伤害量判断属性，区别于 SpellDamageTypeIs。第 1268 行检查回响持续值，第 1555 行合并不死生物与邪魔，第 1665 行 SpellAttackCheck 检查 SpellRoll 字串和标记。单独的 Tagged 只译对应标签。[九种条件的脚本与程序证据](../evidence-roll/condition-evidence/README.md)列出参数表、RVA 和复核步骤。未核实的新参数组合保留原调用。若同一条件在不同字段中产生不同伤害，则按字段拆分并保留字段名，例如荆雹术的 SpellSuccess 与 SpellFail。
+核对依据为 Shared.pak 内 Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn。第 31–38 行体型比较排除 Size.None，故否定“大型及以上”包括 None。第 174–238 行区分攻击类型，第 492–535 行涉及伤害与生命值，第 565–578 行涉及戏法和法术。第 826–860 行按已造成的伤害量判断属性，区别于 SpellDamageTypeIs。第 1268 行检查回响持续值，第 1555 行合并不死生物与邪魔，第 1665 行 SpellAttackCheck 检查 SpellRoll 字串和标记。单独的 Tagged 只译对应标签。[九种条件的脚本与程序证据](../evidence-roll/condition-evidence/README.md)列出参数表、RVA 和复核步骤。未核实的新参数组合保留原调用。详情页及被引用转发的伤害链接忽略 SpellFail、OriginSpellFail、Failure、OnApplyFail 和 OnTickFail 字段。代码高亮和审计保留全部证据。只按字段过滤，保留成功分支内的豁免失败条件和半伤，例如荆雹术的盾牌大师分支。
 
 代码查询详情的每个联动链接都展示对应伤害值和属性。`packages/damage/label.js` 解析有效字段中与该链接匹配的伤害分句。本页自身链接的显示范围与代码加粗同步，展开继承字段才加入继承分句。分句条件由下述解析器处理。同一字段中重复执行的相同 DealDamage 逐次列出，包括 Cast2 等后续攻击。必杀箭的两段和疾风连击的两击各写两次。不同 IF 条件分开显示，命中与未命中分支中同一条件的同一伤害只保留一份。同一条件下相同数值的多种属性并列，同一链接的不同数值用间隔号分开，不表示伤害合计。等级变化取 LevelMap 的数值，动态武器类型显示「随武器」或具体武器来源。伤害参数没有指定属性时显示「类型未指定」。明确以 HasPassive 为条件且该被动有自身链接的分句只归入对应来源，例如[追猎手套与反应偷袭](../evidence-sneak/README.md)。
 

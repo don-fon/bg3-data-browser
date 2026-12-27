@@ -403,7 +403,11 @@
     "batch:MAG_VIOLENCE": "status",
     "batch:UND_AbsoluteRing_Passive": "ring",
     "batch:UND_NERE_SWORD_PSYCHIC_DAMAGE": "melee",
-    "batch:WPN_SkullFlail_1": "melee"
+    "batch:WPN_SkullFlail_1": "melee",
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": "melee",
+    "batch:MAG_GITHBORN_FLYING_STRIKE": "boots",
+    "batch:MAG_MONK_SWIFT_AS_THE_WIND": "body",
+    "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": "body"
   },
   "names": {
     "Arrow_of_Dragon_Slaying": [
@@ -1163,6 +1167,18 @@
     ],
     "batch:WPN_SkullFlail_1": [
       "米尔寇的残忍链枷"
+    ],
+    "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_GREATER_WEAPON": [
+      "闪电誓缚战锤"
+    ],
+    "batch:MAG_GITHBORN_FLYING_STRIKE": [
+      "灵能移动之靴"
+    ],
+    "batch:MAG_MONK_SWIFT_AS_THE_WIND": [
+      "天地装束"
+    ],
+    "batch:MAG_ORIN_SHAPESHIFTER_GAMBIT": [
+      "残缺背甲"
     ]
   }
 }
