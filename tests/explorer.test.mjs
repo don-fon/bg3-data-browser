@@ -466,7 +466,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Throw_Throw");
       await directory();
       assert.deepEqual(await page.locator(".group-heading span").allTextContents(),
-        ["物品", "武器", "防具", "动作", "被动", "反应", "状态"]);
+        ["物品", "武器", "防具", "动作", "被动", "反应", "状态", "地表"]);
       for (const label of ["动作", "非法术", "投掷 Throw"])
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
       const throwEntry = page.locator('.results [title="Throw_Throw"]');
@@ -582,6 +582,25 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator(".root-template button.parent-row").click();
       await page.locator(".code > header .code-id").filter({hasText: "Toy_TeddyBear_Clean"}).click();
       await selected("Toy_TeddyBear_Clean");
+      await open("template:f528a334-bdb3-4cf1-b74c-0e08942daeb1");
+      await selected("CONS_Poison_Drow");
+      await page.locator(".root-template button.code-id").filter({hasText: "SurfaceDrowPoisonCloud"}).click();
+      await selected("SurfaceDrowPoisonCloud");
+      assert.equal(await page.locator(".hero h1").innerText(), "卓尔毒药云");
+      await page.locator('.sources [title="CONS_Poison_Drow"]').waitFor();
+      await page.locator('.derived [title="POISON_DROW_CONDITION"]').waitFor();
+      assert.match(await page.locator(".root-template > table").innerText(), /SavingThrow\(Ability.Constitution, 13,/);
+      await page.locator(".root-template > .parent-row").click();
+      assert.match(await page.locator(".parent-template").innerText(), /SourceSpellDC\(11\)/);
+      await page.locator(".root-template > table").getByRole("button", { name: "POISON_DROW_CONDITION", exact: true }).click();
+      await selected("POISON_DROW_CONDITION");
+      await open("Projectile_ArrowOfFire");
+      await selected("Projectile_ArrowOfFire");
+      await page.locator('.code td [title="SurfaceFire"]').first().click();
+      await selected("SurfaceFire");
+      await page.locator('.status-preview .damage-scope').filter({hasText: "焚寂凝视"}).waitFor();
+      await page.locator('.citation [title="Target_Dip"]').click();
+      await selected("Target_Dip");
       await directory();
       await search.fill("");
       await open("template:56e531e9-78e4-430b-bc98-611c1b1ccd08");
@@ -714,6 +733,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         /Projectile_Toxin_Destroy_PurpleWorm/,
       );
       assert.deepEqual(await template.locator(".code-id").allTextContents(), [
+        "SurfacePurpleWormPoison",
         "TOXIN_PURPLEWORM",
         "Projectile_Toxin_Destroy_PurpleWorm",
       ]);

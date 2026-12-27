@@ -6,6 +6,7 @@ import {
   isHonour,
 } from "../../../packages/stats/store.js";
 
+import { addSurfacePages, type Surface, type SurfaceRefs } from "./surfaces";
 import type { Sprite } from "../../shared/display";
 import { nodeNames } from "../../../packages/damage/node-names.js";
 
@@ -72,6 +73,9 @@ declare global {
   }
 }
 export interface Entry {
+  surface?: Surface;
+  surfaceRefs?: SurfaceRefs;
+  removes?: string[];
   id: string;
   n: string;
   en: string;
@@ -202,9 +206,11 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
-  const { items, unlocked } = window.bg3Catalog[mode + "Items"] as unknown as {
+  const { items, unlocked, surfaces, refs } = window.bg3Catalog[mode + "Items"] as unknown as {
     items: (Entry & { group: string })[];
     unlocked: string[];
+    surfaces: Record<string, Surface>;
+    refs: Record<string, SurfaceRefs>;
   };
   for (const id of unlocked) entries.get(id)!.v = 1;
   for (const x of entries.values()) {
@@ -271,6 +277,7 @@ export async function catalog(mode: string) {
     if (!page.v || page.users) continue;
     for (const id of page.cites) entries.get(id)?.citedBy.push(page.id);
   }
+  addSurfacePages(entries, surfaces, refs, normalize);
   return entries;
 }
 // Sort whole groups inside each definition. Unknown fields stay with gameplay data.
@@ -407,7 +414,11 @@ export async function definitions(
   honour: boolean,
 ) {
   let roots: RootTemplate[] = [];
-  if (entry.code) {
+  if (entry.surface) {
+    const [root, ...parents] = entry.surface.layers;
+    roots = [{ ...root, uuid: entry.uuid, count: parents.length, warning: "",
+      parents: parents.map(p => ({ ...p, name: p.tree.fields.Name, uuid: p.tree.fields.MapKey })) }];
+  } else if (entry.code) {
     await load("data/" + entry.b);
     roots = window.bg3Records[entry.b][entry.uuid].templates || [];
   }

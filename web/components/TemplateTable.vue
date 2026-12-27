@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { TemplateNode } from "../pages/explorer/catalog";
+import type { Entry, TemplateNode } from "../pages/explorer/catalog";
 import actionTypes from "../pages/explorer/action-types.json";
 
 const actions: Record<string, string> = actionTypes;
 const props = defineProps<{
   node: TemplateNode;
   links: string[];
+  index: Map<string, Entry>;
   number?: number | null;
 }>();
 defineEmits<{ select: [id: string] }>();
@@ -23,6 +24,8 @@ const order = [
   "Description",
   "Icon",
   "CanBePickedUp",
+  "RollConditions",
+  "StatusId",
 ];
 const rank = (name: string) => {
   const index = order.indexOf(name);
@@ -50,6 +53,7 @@ function isItem(name: string) {
     "Script",
     "Parameter",
     "Status",
+    "StatusData",
     "ConstellationConfigParameter",
   ].includes(name);
 }
@@ -64,7 +68,7 @@ function ordinal(child: TemplateNode) {
       <col class="key-column" />
       <col />
     </colgroup>
-    <thead v-if="isItem(node.name)">
+    <thead v-if="isItem(node.name) && !(node.name === 'StatusData' && node.children.length)">
       <tr>
         <th colspan="2" scope="colgroup">
           {{ node.name }}<small v-if="number">{{ number }}</small>
@@ -92,7 +96,7 @@ function ordinal(child: TemplateNode) {
               <span class="action-info" title="标签名">{{ node.tagName }}</span>
             </span>
             <button
-              v-else-if="links.includes(row.value)"
+              v-else-if="(row.name === 'SurfaceType' && index.get(row.value)?.surface) || links.includes(row.value) || (row.name === 'StatusId' && index.get(row.value)?.t === '状态')"
               class="code-id"
               @click="$emit('select', row.value)"
             >
@@ -125,6 +129,7 @@ function ordinal(child: TemplateNode) {
               :number="ordinal(row.child)"
               :node="row.child"
               :links="links"
+              :index="index"
               @select="$emit('select', $event)"
             />
           </td>

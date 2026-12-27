@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { surfaceTokens } from "../pages/explorer/surfaces";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
@@ -7,6 +8,7 @@ import { callerGroups, formatLink } from "../pages/explorer/damage-links";
 import DamageLinks from "./DamageLinks.vue";
 const props = defineProps<{
   entry: Entry;
+  statusPreview?: { noTick: boolean };
   index: Map<string, Entry>;
   mode: string;
 }>();
@@ -22,6 +24,13 @@ const openTemplates = ref(new Set<string>());
 function toggleTemplate(path: string) {
   if (!openTemplates.value.delete(path)) openTemplates.value.add(path);
 }
+const appliedStatuses = computed(() => props.entry.surface
+  ? props.entry.g.flatMap(id => {
+      const page = props.index.get(id);
+      const noTick = props.entry.surface!.layers[0].tree.children.some(group =>
+        group.children.some(({ fields }) => fields.StatusId === id && fields.DontTickWhileOnSurface === "true"));
+      return page ? [{ page, noTick }] : [];
+    }) : []);
 const visibleBlocks = computed(() =>
   !statsOpen.value
     ? []
@@ -86,9 +95,12 @@ watch(
 </script>
 <template>
   <section
-    v-if="entry.desc.length || entry.code || effectiveLinks.length || forwarded.length"
-    :class="{ description: !!$slots.default }"
+    v-if="(!statusPreview && (entry.desc.length || (entry.code && !entry.surface))) || effectiveLinks.length || forwarded.length"
+    :class="{ description: !!$slots.default || statusPreview, 'status-preview': statusPreview }"
   >
+    <h2 v-if="statusPreview" class="damage-heading">关联状态 · <button class="code-id"
+      :title="entry.id" @click="emit('select', entry.id)">{{ entry.n }}</button></h2>
+    <p v-if="statusPreview?.noTick" class="surface-note" title="DontTickWhileOnSurface = true">此地表设置了停留期间暂停该状态的周期结算。下方列出状态本身的伤害规则。</p>
     <slot />
     <h2 v-if="effectiveLinks.length && forwarded.length" class="damage-heading">自身效果</h2>
     <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
@@ -99,9 +111,11 @@ watch(
         :links="forwarded" :compact="compact" :show-conditions="showConditions" :mode="mode" />
     </div>
   </section>
+  <CodeViewer v-for="status in appliedStatuses" :key="status.page.id"
+    :entry="status.page" :index="index" :mode="mode" :status-preview="status" @select="emit('select', $event)" />
   <slot name="notes" />
   <p v-if="error" role="alert">{{ error }}</p>
-  <template v-else-if="result">
+  <template v-else-if="result && !statusPreview">
     <p v-if="result.missing">缺少继承定义 {{ result.missing }}</p>
     <div class="code-card">
       <component
@@ -120,7 +134,7 @@ watch(
         </header>
         <TemplateTable
           :node="template.tree"
-          :links="templateLinks"
+          :index="index" :links="templateLinks"
           @select="emit('select', $event)"
         />
         <button
@@ -148,11 +162,13 @@ watch(
             class="parent-template"
           >
             <header>
-              <strong>{{ parent.name || parent.uuid }}</strong>{{ parent.path }}
+              <button v-if="entry.surface && index.get(parent.name)?.surface"
+                class="code-id" @click="emit('select', parent.name)">{{ parent.name }}</button>
+              <strong v-else>{{ parent.name || parent.uuid }}</strong>{{ parent.path }}
             </header>
             <TemplateTable
               :node="parent.tree"
-              :links="templateLinks"
+              :index="index" :links="templateLinks"
               @select="emit('select', $event)"
             />
           </section>
@@ -208,8 +224,10 @@ watch(
                     v-else
                     v-for="(part, i) of field.parts"
                     :class="{ hit: part.hit }"
-                    >{{ part.text
-                    }}{{
+                    ><template v-for="token of surfaceTokens(part.text, index)"><button
+                      v-if="token.id" class="code-id" :title="token.id"
+                      @click="emit('select', token.id)">{{ token.text }}</button><template
+                      v-else>{{ token.text }}</template></template>{{
                       Number(i) + 1 === field.parts.length ? "" : ";"
                     }}</span
                   >
@@ -246,6 +264,7 @@ watch(
   </template>
 </template>
 <style scoped>
+.surface-note { font-size: 13px; color: #526987; }
 .root-template {
   margin: 0;
   overflow-x: auto;

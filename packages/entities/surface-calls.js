@@ -1,0 +1,25 @@
+// Use only the explicit type argument. SurfaceChange names an operation, not a surface.
+export function surfaceResolver(names) {
+  const folded = new Map();
+  const exact = new Set(names);
+  for (const name of exact) {
+    const key = name.toLowerCase();
+    folded.set(key, folded.has(key) ? null : name);
+  }
+  return name => exact.has(name) ? name : folded.get(name.toLowerCase());
+}
+
+export function surfaceCalls(text) {
+  const result = [];
+  const calls = /\b(CreateSurface\s*\(\s*[^,();]*,[^,();]*,\s*|(?:InSurface|Surface|IgnoreSurfaceCover)\s*\(\s*)['"]?(\w+)['"]?(?=\s*[,)])/g;
+  for (const m of text.matchAll(calls)) {
+    const value = m[2];
+    result.push({
+      id: value.startsWith("Surface") ? value : "Surface" + value,
+      cover: m[1].startsWith("IgnoreSurfaceCover"),
+      creates: m[1].startsWith("CreateSurface"),
+      start: m.index + m[0].lastIndexOf(value), value,
+    });
+  }
+  return result;
+}

@@ -92,14 +92,14 @@ def parse(content, resources=False, tag=False):
         value = content[offset:offset + length]
         offset += length
         kind = nodes_by_index[index][0]
-        if index in config_nodes or kind in ("Action", "Attributes", "Status", "Parameter", "Script", "Tag"):
+        if index in config_nodes or kind in ("Action", "Attributes", "Status", "StatusData", "Parameter", "Script", "Tag"):
             owner = index
             chain = []
             while owner >= 0 and owner not in gameobjects:
                 name, owner = nodes_by_index[owner]
                 chain.append(name)
             if owner in gameobjects and chain[-1] in (
-                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "Tags", config
+                "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "StatusData", "Tags", config
             ):
                 dtype = packed & 63
                 if dtype in (20, 21, 22, 23):
@@ -200,7 +200,7 @@ def parse(content, resources=False, tag=False):
     groups = {}
     for i, (kind, owner) in enumerate(nodes_by_index):
         if owner in gameobjects and kind in (
-            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "Tags", config
+            "OnUseActions", "OnUsePeaceActions", "OnDestroyActions", "Scripts", "StatusList", "StatusData", "Tags", config
         ):
             groups.setdefault(owner, []).append(kind)
     result = []
@@ -217,7 +217,7 @@ def parse(content, resources=False, tag=False):
                 "kind": _text(node.get("Type", b"")),
                 "groups": groups.get(index, []),
                 "tree": template_tree(index, {
-                    k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId", "TemplateName", "ConstellationConfigName") if k in node
+                    k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId", "TemplateName", "ConstellationConfigName", "RollConditions") if k in node
                 }),
                 "name": _text(node.get("Name",b"")),
                 "actorSkills": actor_skills.get(index, []),

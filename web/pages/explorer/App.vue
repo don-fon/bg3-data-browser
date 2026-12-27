@@ -165,6 +165,7 @@ const members = computed(() => {
 const direct = computed(() => {
   const row = active.value;
   if (!row) return [];
+  if (row.surface) return [];
   const grants = directRelations(index.value, row, !row.v);
   return [...new Set([...grants, ...lookup(row.objectStatuses ?? [])])];
 });
@@ -180,6 +181,17 @@ const related = computed(() =>
 function openEntry(x: Entry, variant = false) {
   go(x.id, "", mode.value, variant ? "variant" : "open");
 }
+const surfaceRows = computed(() => {
+  const row = active.value;
+  if (!row) return [];
+  const groups = row.surface
+    ? [["施加", row.g], ["移除", row.removes]] as const
+    : [["生成", row.surfaceRefs?.creates]] as const;
+  return groups.flatMap(([label, ids]) => {
+    const entries = lookup(ids ?? []).map(page => ({ page }));
+    return entries.length ? [{ label, entries }] : [];
+  });
+});
 const citations = computed(() => {
   const row = active.value;
   if (!row) return [];
@@ -346,7 +358,7 @@ const parents = computed(() =>
           <section v-if="active.users?.length" class="relations" aria-label="引用模板">
             <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
           </section>
-          <section v-if="active.origin || parents.length || related.length || citations.length" class="relations" aria-label="来源与派生">
+          <section v-if="active.origin || parents.length || related.length || citations.length || surfaceRows.length" class="relations" aria-label="来源与派生">
             <RelationRow
               v-if="active.origin || parents.length"
               :key="mode + active.id"
@@ -356,6 +368,13 @@ const parents = computed(() =>
               :current="active"
               :origin="active.origin"
               @select="go($event.id)"
+            />
+            <RelationRow
+              v-for="{ label, entries } in surfaceRows"
+              :key="active.id + label"
+              :label="label"
+              :entries="entries"
+              @select="openEntry($event)"
             />
             <RelationRow
               v-if="related.length"

@@ -154,7 +154,14 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       groups.filter(g => g.name !== "Tags"),
       visible,
     ]);
+    const surfaces = new Set();
+    function collect(node) {
+      if (node.fields.SurfaceType) surfaces.add(node.fields.SurfaceType);
+      node.children.forEach(collect);
+    }
+    groups.forEach(collect);
     items.push({
+      surfaces: [...surfaces],
       id: "template:" + uuid,
       code,
       n: name || code,
