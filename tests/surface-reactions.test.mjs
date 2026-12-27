@@ -8,6 +8,7 @@ import {
   category,
   contactGroups,
   contactSources,
+  operationRows,
   merge,
   place,
   reactions,
@@ -116,6 +117,18 @@ test("all ordered surface combinations match the emulated DX11 routine", () => {
   assert.deepEqual(merge(1, 15, cats).result, [0, 39]);
   assert.deepEqual(merge(39, 40, cats).result, [0, 40]);
 });
+test("operation overlaps omit only direct replacement and retain extra layers", () => {
+  const expected = data.actions.map(() => []);
+  for (let a = 1; a < ids.length; a++) for (let b = 1; b < ids.length; b++) {
+    const { result, operations } = place(a, b, cats);
+    const output = result.filter(Boolean);
+    if (output.length === 1 && output[0] === b) continue;
+    for (const action of new Set(operations)) expected[action].push([a, b, output]);
+  }
+  for (let action = 1; action < data.actions.length; action++)
+    assert.deepEqual(operationRows(action, cats).contacts.map(r => [...r.inputs, r.result]), expected[action]);
+});
+
 test("both outputs are navigable, unchanged actions and Chasm excluded", () => {
   const pages = ids.slice(1).map((id) => reactions(id, cats));
   assert.equal(pages.flatMap((p) => p.changes).length, 182);

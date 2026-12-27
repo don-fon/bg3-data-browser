@@ -68,12 +68,37 @@ test("surface operation pages show effective calls, previews and both directions
       assert.equal(await evidence.getAttribute("aria-expanded"), "false");
       await evidence.click();
       await panel.locator(".evidence").waitFor();
-      await panel.getByText(/地表相遇/).click();
+      await panel.getByRole('button', { name: '重叠判定', exact: true }).click();
       assert.equal(await evidence.getAttribute("aria-expanded"), "false");
-      assert.equal(await panel.locator(".line").count(), 7);
-      await panel.getByText(/受影响地表/).click();
+      assert.deepEqual(await panel.locator(".line").evaluateAll(lines =>
+        lines.map(line => [...line.querySelectorAll("button")].map(button => button.title))), [
+        ["SurfaceWaterElectrified", "SurfaceWater", "SurfaceWaterElectrified"],
+        ["SurfaceBloodElectrified", "SurfaceWater", "SurfaceWaterElectrified"],
+        ["SurfaceWaterCloudElectrified", "SurfaceWaterCloud", "SurfaceWaterCloudElectrified"],
+      ]);
+      await panel.getByText("邻接来源").click();
+      const steam = "SurfaceWaterCloud", electric = steam + "Electrified";
+      assert.deepEqual(await panel.locator(".legend span:not(:empty)").allTextContents(), ["已有地表", "新铺地表", "结果"]);
+      const pair = (old, placed) => panel.locator(".equation")
+        .filter({ has: p.locator('.side [data-order="0"][title="' + old + '"]') })
+        .filter({ has: p.locator('.side [data-order="1"][title="' + placed + '"]') });
+      assert.match(await pair(steam, steam).innerText(), /\+[\s\S]*→[\s\S]*无法合并时可触发 · 实测/);
+      assert.match(await pair(steam, electric).innerText(), /可触发/);
+      assert.match(await pair(electric, steam).innerText(), /不触发 · 模拟/);
+      await pair(electric, steam).locator('[title="' + electric + '"]').click();
+      const bug = p.locator('[data-bug="BG3-008"] .entry-note-body > span');
+      assert.match(await bug.innerText(), /重叠格/);
+      await open("SurfaceChange_Ignite");
+      await panel.getByText("邻接来源").click();
+      await panel.locator(".equation").first().waitFor();
+      assert.equal(await panel.locator(".equation [title=SurfaceWaterCloud]").count(), 0);
+      await open("SurfaceChange_Electrify");
+      await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
+      await panel.getByRole('button', { name: '受影响地表', exact: true }).click();
       await panel.locator('[title="SurfaceWater"]').first().click();
       await panel.locator("h3").first().waitFor();
+      assert.deepEqual(await panel.locator("header button[aria-pressed]").allInnerTexts(),
+        ["重叠判定", "转化操作", "来源"]);
       assert.deepEqual(await panel.locator("h3").allTextContents(), [
         "不区分顺序",
         "区分顺序",
@@ -86,7 +111,7 @@ test("surface operation pages show effective calls, previews and both directions
       assert.match(await panel.locator(".layer-rules > div").first().innerText(), /后铺的覆盖先铺的/);
       assert.deepEqual(
         await panel
-          .locator(".equation")
+          .locator(".equation:has([data-order])")
           .evaluateAll((lines) =>
             lines.map((line) =>
               [...line.querySelectorAll("button")].map((x) => x.title),
@@ -105,17 +130,23 @@ test("surface operation pages show effective calls, previews and both directions
           ],
         ],
       );
+      const equations = panel.locator(".equation");
+      assert.equal(await equations.count(), 15);
+      for (const line of await equations.allInnerTexts()) assert.match(line, /\+[\s\S]*→/);
+      assert.deepEqual(await equations.filter({ has: p.locator('[title="SurfaceFire"]') })
+        .locator("button").evaluateAll(nodes => nodes.map(x => x.title)),
+        ["SurfaceWater", "SurfaceFire", "SurfaceWaterCloud"]);
       assert.match(await panel.innerText(), /可与所有云雾共存/);
-      assert.equal(await panel.locator('.grouped [title="SurfaceWaterCloud"]').count(), 0);
+      assert.equal(await panel.locator('.equation .side:first-child [title="SurfaceWaterCloud"]').count(), 0);
       await panel.getByRole("button", { name: "来源", exact: true }).click();
       await panel.locator('.sources [title="DEC_GEN_WaterPump_A"]').waitFor();
-      assert.equal(await panel.locator(".equation").count(), 3);
+      assert.equal(await panel.locator(".equation:not(:has(.operation))").count(), 3);
       assert.ok(
         (await panel.locator(".sources .axis").allTextContents()).includes(
           "使用技能",
         ),
       );
-      await panel.getByText("转化操作").click();
+      await panel.getByRole("button", { name: "转化操作", exact: true }).click();
       assert.equal(
         await panel.locator(".operation[title=Electrify]").innerText(),
         "Electrify",
@@ -123,9 +154,10 @@ test("surface operation pages show effective calls, previews and both directions
       await panel.locator(".operation[title=Electrify]").click();
       await panel.locator('[title="SurfaceWaterElectrified"]').waitFor();
       await open("SurfaceWaterCloud");
+      assert.match(await bug.innerText(), /不触发邻接带电/);
       await panel.getByText(/可与所有地面共存/).waitFor();
       assert.match(await panel.locator(".layer-rules").innerText(), /未列出的同层云雾/);
-      assert.equal(await panel.locator('.grouped [title="SurfaceWater"]').count(), 0);
+      assert.equal(await panel.locator('.equation .side:first-child [title="SurfaceWater"]').count(), 0);
       await panel.getByRole("button", { name: "来源", exact: true }).click();
       const formula = panel
         .locator(".equation")

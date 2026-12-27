@@ -31,6 +31,7 @@
   padding-top: 8px;
 }
 .entry-note-body { min-width: 0; flex: 1; }
+.entry-note-body > span { white-space: pre-line; }
 .entry-notes .bug-proof { margin: 4px 0 0; color: #493820; }
 .entry-notes .bug-proof summary {
   background: transparent;

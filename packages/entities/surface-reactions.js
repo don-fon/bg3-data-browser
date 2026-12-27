@@ -90,7 +90,9 @@ export function operationRows(action, categories) {
       changes.push({ inputs: [source], result, order: "", action: 0 });
     for (let next = 1; next < ids.length; next++) {
       const pair = place(source, next, categories);
-      if (pair.operations.includes(action))
+      // Compare both layers so a secondary cloud or ground result survives.
+      const placed = layers(next);
+      if (pair.operations.includes(action) && pair.result.some((id, i) => id !== placed[i]))
         contacts.push({
           inputs: [source, next],
           result: pair.result.filter(Boolean),

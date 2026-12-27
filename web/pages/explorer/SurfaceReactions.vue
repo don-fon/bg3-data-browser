@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from "vue";
+import { contact } from "../../../evidence-roll/surface-propagation.json";
 import { actionId } from "../../../packages/entities/surface-calls.js";
 import type { Entry } from "./catalog";
 import { groupSources } from "./source-pages";
+import ReactionTable from "./ReactionTable.vue";
 import RelationRow from "./RelationRow.vue";
 import EntityIcon from "../../components/EntityIcon.vue";
 import {
@@ -21,23 +23,38 @@ const operation = computed(() => props.entry.operation);
 const operationInfo = computed(() =>
   operation.value ? operationRows(operation.value, cats.value) : null,
 );
+// Native neighbour checks run after the single-cell placement table.
+const adjacent = computed(() => {
+  if (!operation.value) return [];
+  const pairs: Row[] = [];
+  function add(placed: string, neighbor: string, outcome: string) {
+    pairs.push({ inputs: [ids.indexOf(neighbor), ids.indexOf(placed)], result: [],
+      action: 0, order: "", ordered: true, outcome });
+  }
+  for (const row of contact) {
+    if (row.action !== actions[operation.value]) continue;
+    const steam = row.placed === "SurfaceWaterCloud" && row.neighbor === row.placed;
+    add(row.placed, row.neighbor, steam ? "无法合并时可触发 · 实测"
+      : row.selected.length ? "可触发" : "通过筛选，未选中转化格");
+  }
+  // Negative control in surface-propagation.py, absent from positive matches.
+  if (actions[operation.value] === "Electrify")
+    add("SurfaceWaterCloud", "SurfaceWaterCloudElectrified", "不触发 · 模拟");
+  return pairs;
+});
 const current = computed(() => ids.indexOf(props.entry.id));
 const cats = computed(() =>
   ids.map((id) => (id ? category(props.index.get(id)?.surface) : 0)),
 );
 const info = computed(() => reactions(props.entry.id, cats.value));
 const page = (n: number) => props.index.get(ids[n])!;
-const groupTitles: Record<string, string> = {
-  covers: "覆盖以下地表",
-  covered: "被以下地表覆盖",
-};
 const view = ref(operation.value ? 1 : info.value ? 0 : 2);
 const evidenceId = useId();
 const showEvidence = ref(false);
 watch(view, () => {
   showEvidence.value = false;
 });
-const tabs = ["地表相遇", "转化操作", "来源"];
+const tabs = ["重叠判定", "转化操作", "来源"];
 const sources = computed(() => {
   if (!props.entry.surface || view.value !== 2) return [];
   const groups = new Map<string, Set<Entry>>();
@@ -69,11 +86,11 @@ type Row = {
   result: number[];
   action: number;
   order: string;
-  heading?: string;
+  outcome?: string;
   ordered?: boolean;
-  sourcePair?: boolean;
 };
 const rows = computed<Row[]>(() => {
+  if (view.value === 3) return adjacent.value;
   if (operationInfo.value)
     return view.value === 1
       ? operationInfo.value.changes
@@ -82,22 +99,13 @@ const rows = computed<Row[]>(() => {
   if (!view.value)
     return contactGroups(current.value, info.value.contact)
       .filter((g) => g.kind !== "latest" && g.kind !== "both")
-      .flatMap((g): Row[] => {
-        const row = {
-          ...g,
-          action: 0,
-          heading: groupTitles[g.kind],
-          ordered: !!g.order,
-        };
-        if (!g.order) return [row];
-        return g.inputs.map((other: number) => ({
-          ...row,
-          inputs:
-            g.order === "first"
-              ? [current.value, other]
-              : [other, current.value],
-        }));
-      });
+      .flatMap((g): Row[] => g.inputs.map((other: number) => ({
+        action: 0,
+        order: g.order,
+        ordered: !!g.order,
+        inputs: g.order === "last" ? [other, current.value] : [current.value, other],
+        result: g.kind === "covers" ? [current.value] : g.kind === "covered" ? [other] : g.result,
+      })));
   return (view.value === 1 ? info.value.changes : info.value.incoming).map(
     (row) => ({
       inputs: view.value === 1 ? [] : [row.source],
@@ -113,7 +121,6 @@ const produced = computed<Row[]>(() => {
     ...pair,
     action: 0,
     order: "",
-    sourcePair: true,
   }));
 });
 const sections = computed(() => {
@@ -131,20 +138,24 @@ const sections = computed(() => {
   if (info.value && view.value === 2) {
     for (const ordered of [false, true]) {
       groups.push({
-        title: ordered ? "相遇生成 · 区分顺序" : "相遇生成 · 不区分顺序",
+        title: ordered ? "重叠生成 · 区分顺序" : "重叠生成 · 不区分顺序",
         items: produced.value.filter((row) => row.ordered === ordered),
       });
     }
   }
   return groups.filter((group) => group.items.length);
 });
-const sourceIds = computed(() => [
-  ...new Set(produced.value.flatMap((row) => [...row.inputs, ...row.result])),
+function labels(row: Row) {
+  if (row.inputs.length === 2)
+    return row.ordered || operation.value ? ["已有地表", "新铺地表", "结果"] : ["地表 A", "地表 B", "结果"];
+  if (row.action && row.inputs.length) return ["已有地表", "转化操作", "结果"];
+  return [row.action ? "转化操作" : "已有地表", "结果"];
+}
+const displayedIds = computed(() => [
+  ...new Set(sections.value.flatMap(section => section.items.flatMap(row => [...row.inputs, ...row.result]))),
 ]);
-function duplicate(row: Row, id: number) {
-  return (row.sourcePair ? sourceIds.value : row.inputs).some(
-    (x) => x !== id && page(x).n === page(id).n,
-  );
+function duplicate(id: number) {
+  return displayedIds.value.some(x => x !== id && page(x).n === page(id).n);
 }
 </script>
 
@@ -155,6 +166,7 @@ function duplicate(row: Row, id: number) {
     aria-label="地表转化"
   >
     <header>
+      <strong>{{ operation ? "地表转化" : "地表交互" }}</strong>
       <template v-if="!operationInfo">
         <button
           v-for="(label, i) in tabs"
@@ -168,10 +180,13 @@ function duplicate(row: Row, id: number) {
       </template>
       <template v-else>
         <button :aria-pressed="view === 1" @click="view = 1">
-          受影响地表 · {{ operationInfo.changes.length }}
+          受影响地表
         </button>
         <button :aria-pressed="view === 2" @click="view = 2">
-          地表相遇 · {{ operationInfo.contacts.length }}
+          重叠判定
+        </button>
+        <button v-if="adjacent.length" :aria-pressed="view === 3" @click="view = 3">
+          邻接来源
         </button>
       </template>
       <button
@@ -213,13 +228,20 @@ function duplicate(row: Row, id: number) {
       <p v-else>
         Surface Type = {{ current }} · SurfaceCategory = {{ cats[current] }}
       </p>
-      <p>
+      <p v-if="view === 3">
+        bg3_dx11.exe · 0x30288D0 检查八邻格，0x2CD41A0 按类别或标记筛选，0x3028DAC 发起操作。
+        <template v-if="entry.code === 'Electrify'">
+          普通蒸汽云查 0x552C3D0 的标记 1，普通云（39）为 1，电蒸汽（40）为 0。新铺电蒸汽则查邻格类别 13。
+        </template>
+      </p>
+      <p v-else>
         bg3_dx11.exe · RVA 0xFC6490 按新铺与原有地表的类别查
         0x552BDD0，再按操作和地表编号查
         0x5EEF020。结果可同时包含地面和云雾。空层表示表值为 0。
       </p>
+      <p v-if="operation && view === 2">只列出重叠格调用此转化且结果不同于直接铺设新地表的组合。</p>
       <p v-if="!view">0x302AD62–0x302AD81 只在当前铺设层清除空结果，另一层的原有地表保留。</p>
-      <p>按单层、未锁定格模拟。未计入技能范围、连续操作、扩散及后续伤害。</p>
+      <p v-if="view !== 3">按单层、未锁定格模拟。未计入技能范围、连续操作、扩散及后续伤害。</p>
     </div>
     <div v-if="operationInfo && !entry.from.length" class="hint">
       未找到直接调用此操作的 Stats 词条
@@ -235,9 +257,14 @@ function duplicate(row: Row, id: number) {
       空层表示转化表返回 0，实际清除效果受施法范围和地表限制。
     </div>
     <div v-if="!view" class="hint layer-rules">
-      <div>未列出的同层{{ current <= 38 ? "地面" : "云雾" }}相遇时，后铺的覆盖先铺的。</div>
+      <div>未列出的同层{{ current <= 38 ? "地面" : "云雾" }}重叠时，后铺的覆盖先铺的。</div>
       <div>{{ current <= 38 ? "地面层" : "云雾层" }} · 可与所有{{ current <= 38 ? "云雾" : "地面" }}共存，铺设顺序不限。</div>
     </div>
+    <template v-else-if="view === 3">
+      <div class="hint layer-rules">
+        铺设后检查周围八格的其他地表实例。重叠格另见「重叠判定」。除标明实测外均为模拟。
+      </div>
+    </template>
     <div v-else-if="!sections.length && !sources.length" class="hint">
       没有对应记录
     </div>
@@ -252,84 +279,28 @@ function duplicate(row: Row, id: number) {
     />
     <template v-for="section in sections" :key="section.title">
       <h3 v-if="section.title">{{ section.title }}</h3>
-      <div
-        v-for="(row, i) in section.items"
-        :key="i"
-        class="line"
-        :class="{
-          grouped: row.heading,
-          equation: row.ordered || row.sourcePair,
-        }"
-      >
-        <div v-if="row.heading" class="group-title">
-          {{ row.heading }}
-          <span>{{ row.inputs.length }}</span>
-        </div>
-        <div class="side">
-          <template v-for="(x, pos) in row.inputs" :key="x">
-            <span v-if="(row.ordered || row.sourcePair) && pos">+</span>
-            <button
-              :disabled="x === current"
-              :data-order="operation && view === 2 ? pos : undefined"
-              :title="ids[x]"
-              @click="$emit('select', ids[x])"
-            >
-              <EntityIcon :item="page(x)" /><span
-                >{{ page(x).n
-                }}<code v-if="duplicate(row, x)" class="dup">{{
-                  ids[x]
-                }}</code></span
-              >
-            </button>
-          </template>
-          <button
-            v-if="row.action"
-            class="operation"
-            :title="actions[row.action]"
-            @click="$emit('select', actionId(actions[row.action]))"
-          >
-            {{ actions[row.action] }}
+      <ReactionTable :rows="section.items" :labels="labels(section.items[0])" v-slot="{ row, pos, result }">
+        <span v-if="result && !row.result.length" class="neutral">{{ row.outcome || "空层" }}</span>
+        <button v-else-if="!result && pos === row.inputs.length" class="operation"
+          :title="actions[row.action]" @click="$emit('select', actionId(actions[row.action]))">
+          {{ actions[row.action] }}
+        </button>
+        <template v-else v-for="(x, j) in result ? row.result : [row.inputs[pos]]" :key="x">
+          <span v-if="j">+</span>
+          <button :disabled="x === current"
+            :data-order="!result && (row.ordered || operation && view === 2) ? pos : undefined"
+            :title="ids[x]" @click="$emit('select', ids[x])">
+            <EntityIcon :item="page(x)" />
+            <span>{{ page(x).n }}<code v-if="duplicate(x)" class="dup">{{ ids[x] }}</code></span>
           </button>
-        </div>
-        <template v-if="!row.heading">
-          <span class="arrow">→</span>
-          <div class="side">
-            <span v-if="!row.result.length" class="empty">空层</span>
-            <template v-for="(x, j) in row.result" :key="x">
-              <span v-if="j">+</span>
-              <button
-                :disabled="x === current"
-                :title="ids[x]"
-                @click="$emit('select', ids[x])"
-              >
-                <EntityIcon :item="page(x)" /><span
-                  >{{ page(x).n
-                  }}<code
-                    v-if="row.sourcePair && duplicate(row, x)"
-                    class="dup"
-                    >{{ ids[x] }}</code
-                  ></span
-                >
-              </button>
-            </template>
-          </div>
         </template>
-      </div>
+      </ReactionTable>
     </template>
   </section>
 </template>
 
+<style scoped src="./reaction-tabs.css"></style>
 <style scoped>
-[data-order="0"]::before {
-  content: "原有";
-}
-[data-order="1"]::before {
-  content: "新铺";
-}
-[data-order]::before {
-  font-size: 12px;
-  color: #546c91;
-}
 .dup {
   display: block;
   font-size: 11px;
@@ -337,47 +308,9 @@ function duplicate(row: Row, id: number) {
 .reactions :deep(.sources) {
   border-bottom: 1px solid #e0e8f4;
 }
-.reactions header button {
-  border-radius: 0;
-  background: transparent;
-}
-.reactions header button:hover {
-  color: #2457ba;
-}
 .reactions {
   color: #263e62;
   font-size: 14px;
-}
-header,
-.side,
-button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-header {
-  padding: 0 16px;
-  border-bottom: 1px solid #e0e8f4;
-  gap: 16px;
-}
-button {
-  color: #27539a;
-  background: transparent;
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-  padding: 0;
-}
-header button {
-  padding: 14px 0 12px;
-  border-bottom: 2px solid transparent;
-  color: #536987;
-}
-header button[aria-pressed="true"] {
-  color: #2457ba;
-  font-weight: 650;
-  border-color: currentColor;
 }
 h3 {
   margin: 0;
@@ -387,24 +320,8 @@ h3 {
   background: #f2f6fc;
   border-bottom: 1px solid #e0e8f4;
 }
-.line.grouped {
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 15px;
-}
-.group-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-}
-.group-title span {
-  color: #637a9e;
-  font-weight: 400;
-  font-size: 13px;
-}
 .hint,
 .evidence,
-.empty,
 code {
   color: #627796;
   font-size: 13px;
@@ -422,59 +339,7 @@ code {
   color: #263e62;
   font-size: 14px;
 }
-.line {
-  display: grid;
-  grid-template-columns: 1fr 24px 1fr;
-  gap: 10px;
-  align-items: center;
-  padding: 10px 16px;
-  border-bottom: 1px solid #edf1f8;
-}
-.arrow {
-  color: #7191bf;
-  font-size: 19px;
-  text-align: center;
-}
-.side {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.side button {
-  background: #f1f5fc;
-  border-radius: 7px;
-  padding: 5px 9px;
-  text-align: left;
-  display: inline-flex;
-  flex-wrap: nowrap;
-  max-width: 100%;
-}
-.side button:hover:enabled {
-  background: #e1ebff;
-}
-.side button:disabled {
-  cursor: default;
-  color: #31415d;
-  background: transparent;
-}
-.side :deep(.icon) {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  border-radius: 5px;
-}
-.equation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.equation .side button:disabled {
-  padding-inline: 0;
-}
-.equation .side {
-  gap: 6px;
-}
 .reactions header .evidence-toggle {
-  margin-left: auto;
   height: 32px;
   width: 32px;
   padding: 0;
@@ -500,16 +365,7 @@ p {
   line-height: 1.6;
 }
 @media (max-width: 600px) {
-  header {
-    gap: 10px;
-    padding: 0 10px;
-  }
-  .line {
-    padding: 9px;
-    gap: 3px;
-  }
-  .side button {
-    padding: 4px 5px;
-  }
+  header { padding: 9px 10px; gap: 3px; }
+  header strong { flex-basis: 100%; }
 }
 </style>

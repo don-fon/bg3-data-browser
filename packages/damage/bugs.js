@@ -52,9 +52,9 @@ export const bugs = [
   {
     id: "BG3-008",
     stats: [],
-    surfaces: ["SurfaceWaterCloud"],
+    surfaces: ["SurfaceWaterCloud", "SurfaceWaterCloudElectrified"],
     graph: [],
-    text: "引擎在邻接判定时把普通蒸汽云当作带电邻格。永久云与限时云相邻且无法合并时，即使没有闪电伤害，也可能产生电蒸汽。实测两种铺设顺序均可触发。",
+    text: "实测：永久和限时两团普通蒸汽云相邻且无法合并时，先铺哪一团都可能触发 Electrify。\n模拟：先铺蒸汽云，后铺电蒸汽，可触发邻接带电。顺序相反时，普通蒸汽云识别不到已有的电蒸汽，不触发邻接带电。两种顺序的重叠格都会变成电蒸汽。",
   },
 ];
 

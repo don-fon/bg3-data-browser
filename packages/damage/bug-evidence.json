@@ -12,7 +12,7 @@
   "steamAction": {
     "path": "bg3_dx11.exe › RVA 0x3028DA5–0x3028DAC",
     "sourceFile": "evidence-roll/surface-propagation.asm",
-    "code": "; category 13 Electrify [(1, 1, 1)]\n03028da5 movzx edx, byte ptr [r15]\n03028da9 mov rcx, rdi\n03028dac call 0x2fb19e0"
+    "code": "; category 13 Electrify [(1, 1, 1)]\n; category 14 Electrify [(13, 2, 2)]\n03028da5 movzx edx, byte ptr [r15]\n03028da9 mov rcx, rdi\n03028dac call 0x2fb19e0"
   },
   "steamOutside": {
     "path": "bg3_dx11.exe › 实测追踪",

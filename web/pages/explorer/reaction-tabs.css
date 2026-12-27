@@ -1,0 +1,31 @@
+header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid #e1e9f5;
+}
+header strong {
+  margin-right: auto;
+  font-size: 15px;
+}
+header button {
+  padding: 5px 9px;
+  border: 0;
+  background: transparent;
+  color: #455f86;
+  cursor: pointer;
+  border-radius: 6px;
+  font: inherit;
+}
+header button:hover,
+header button[aria-pressed="true"] {
+  background: #eaf1ff;
+  color: #2054b7;
+}
+header button[aria-pressed="true"] {
+  font-weight: 600;
+}
+header { flex-wrap: wrap; }
+header button { display: inline-flex; align-items: center; }
