@@ -82,7 +82,7 @@ for (const [mode, rule] of ["honour", "standard"].entries()) {
         const result = classifyDamage(field, part, entry, origins);
         const ref = field + "#" + index;
         if (!result) throw Error("Skipped damage clause: " + id + "/" + ref);
-        if (!result.formula) {
+        if (result.excluded || !result.formula) {
           const origin = entry.origin(field);
           (result.excluded ? excluded : unresolved).push([
             rule,

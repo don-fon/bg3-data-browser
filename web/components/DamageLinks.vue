@@ -59,7 +59,7 @@ function tokens(condition: string, raw: string) {
       <div v-for="row in rows"
         :key="JSON.stringify([row.key, row.ref, row.scope?.codes])"
         class="damage-row" :class="{ conditional: conditions, scoped: row.scope }">
-        <a :href="graph(mode, row.key, name)" :title="row.name"
+        <a :href="graph(mode, row.key, name, row.target)" :title="row.name"
           :aria-label="[name, row.name, row.timing, row.damage, showConditions && row.condition, row.scope?.names].filter(Boolean).join(' · ')">
           <span v-if="compact">{{ name }}</span>
           <span class="damage-value">{{ row.damage || row.name }}</span>

@@ -415,7 +415,12 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["目标体型为<无>、<微型>、<小型>或<中型>", "目标体型为<大型>、<巨型>或<超巨型>"]
           .map(size => "来源具有<矮人>标签 且 投掷物具有矮人投手状态 且 " + size));
       assert.deepEqual(await forwarded.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
-      assert.equal(await forwarded.first().getAttribute("href"), await forwarded.last().getAttribute("href"));
+      const positions = await forwarded.evaluateAll(nodes => nodes.map(a => {
+        const q = new URL(a.href).searchParams;
+        return ["source", "ref", "node", "formula", "channel"].map(k => q.get(k));
+      }));
+      assert.deepEqual(positions, [7, 8].map(i =>
+        ["Throw_Throw", "SpellSuccess#" + i, "restricted", "DealDamage(ExcludeDamageBonus)", "throw"]));
       const peekWeapon = sources.getByRole("button", { name: "速览 " + weaponCode, exact: true });
       await peekWeapon.click();
       assert.match(await sources.locator(".citation-preview").innerText(), /StatusList.*MAG_DWARVEN_THROWER_TECHNICAL/s);

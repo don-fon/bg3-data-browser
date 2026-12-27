@@ -99,7 +99,7 @@ export function classifyDamage(field, part, entry, origins) {
   const target = /^(SELF|SWAP|OBSERVER_SOURCE)$/.test(args[0])
     ? args.shift()
     : "";
-  if (args[0] === "0") return { formula: null, node: null, excluded: "固定零伤害，暂不研究触发行为" };
+  if (args[0] === "0") return { ...route("full", "DealDamage(n)"), excluded: "固定零伤害，归二等但不显示链接" };
   if (
     !args[0] ||
     (/\)\s*,\s*\w+\)\]?\s*$/.test(part.slice(hit.index)) &&
@@ -124,6 +124,13 @@ export function classifyDamage(field, part, entry, origins) {
     (args[10] && implicit.length && implicit[0] !== args[10])
   )
     return pending("武器来源冲突或未识别");
+  // Classify the outgoing damage before considering how it was triggered.
+  if (source)
+    return route("attack", "DealDamage(" + weaponSources.get(source) + ")");
+  if (excluded)
+    return disabled
+      ? route("terminal", "DealDamage(ExcludeDamageBonus, DisableOnDamage)")
+      : route("restricted", "DealDamage(ExcludeDamageBonus)");
   let event = field === "StatsFunctors" ? entry?.StatsFunctorContext : "";
   if (field === "OnApplyFunctors") {
     const via = origins?.get(entry?.id);
@@ -150,7 +157,6 @@ export function classifyDamage(field, part, entry, origins) {
   if (
     event?.startsWith("OnStatus") ||
     event === "OnLongRest" ||
-    (event === "OnDamaged" && /^IsFallDamage\(\)/.test(entry?.Conditions)) ||
     (event === "OnAttacked" &&
       !target &&
       /\bIsLastConditionRollSuccess\(ConditionRollType\.ConditionSavingThrow\)/.test(
@@ -158,21 +164,10 @@ export function classifyDamage(field, part, entry, origins) {
       ))
   )
     return status();
-  if (source && (excluded || event || target))
-    return pending("武器来源叠加限制、事件或重定向");
-  if (excluded)
-    return disabled
-      ? route("terminal", "DealDamage(ExcludeDamageBonus, DisableOnDamage)")
-      : route("restricted", "DealDamage(ExcludeDamageBonus)");
-  if (source === "SourceWeapon") return pending("来源武器手位不明");
-  if (source)
-    return route("attack", "DealDamage(" + weaponSources.get(source) + ")");
+  if (event === "OnDamage" || event === "OnDamaged")
+    return route(event === "OnDamage" ? "passive" : "received", event);
   if (target === "SWAP" || target === "OBSERVER_SOURCE")
     return route("full", "DealDamage(SWAP)");
-  if (event === "OnDamage" || event === "OnDamaged")
-    return route(event === "OnDamage" ? "passive" : "received", "OnDamage");
-  if (field === "StatsFunctors" && !["OnAttack", "OnCast"].includes(event))
-    return pending("无法确认触发上下文");
   return route("full", "DealDamage(n)");
 }
 
@@ -191,7 +186,8 @@ export function isGroundOnlyDamage(part) {
 
 export function classifyLink(field, part, entry, origins) {
   if (isGroundOnlyDamage(part)) return null;
-  return classifyDamage(field, part, entry, origins);
+  const result = classifyDamage(field, part, entry, origins);
+  return result?.excluded ? null : result;
 }
 
 export function matchesFormula(formula, field, part, entry, origins) {

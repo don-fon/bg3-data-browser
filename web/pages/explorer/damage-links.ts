@@ -1,11 +1,7 @@
 import type { Entry } from "./catalog";
 import { damageCondition } from "../../../packages/damage/conditions.js";
 
-// Keep failure evidence for code highlighting and audits, but not for links.
-// A negated saving throw inside a success field remains a valid condition.
-function linkable(ref: string) {
-  return !/^(?:SpellFail|OriginSpellFail|OnApplyFail|OnTickFail|Failure)#/.test(ref);
-}
+import { linkable } from "../../../packages/damage/graph-target.js";
 
 const tickLabels: Record<string, string> = {
   StartTurn: "回合开始", EndTurn: "回合结束", StartRound: "轮次开始", EndRound: "轮次结束",
@@ -18,7 +14,7 @@ function timingOf(field: string, tickType?: string | null) {
 }
 
 export function formatLink(
-  [key, name, proof, destination, labels]: Entry["graph"][number],
+  [key, name, proof, destination, labels, targets]: Entry["graph"][number],
   refs?: Map<string, string>,
   tickType?: string | null,
 ) {
@@ -39,7 +35,7 @@ export function formatLink(
     const timing = timingOf(field, tickType);
     const phase = timing === "施加时" ? 0 : timing === "移除时" ? 2 : 1;
     const damage = [value, type].filter(Boolean).join(" ");
-    return [{ key, name, destination, damage, condition, raw, kinds, timing, phase, ref }];
+    return [{ key, name, destination, target: targets[i], damage, condition, raw, kinds, timing, phase, ref }];
   });
 }
 
@@ -57,7 +53,10 @@ export function callerGroups(row: Entry, callers: Entry[]) {
     });
     if (!evidence.length) continue;
     const id = JSON.stringify(evidence.map(({ link, refs }) => [
-      caller.tickType, link[3], refs.map(ref => [ref.split("#")[0], matched.get(ref)]),
+      caller.tickType, link[3], refs.map(ref => {
+        const { formula, channel } = link[5][link[2].indexOf(ref)];
+        return [ref.split("#")[0], matched.get(ref), formula, channel];
+      }),
     ]));
     const links = evidence.flatMap(({ link }) => formatLink(link, matched, caller.tickType));
     const group = groups.get(id);

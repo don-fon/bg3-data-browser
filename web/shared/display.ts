@@ -15,6 +15,8 @@ export function spriteStyle(sprite?: Sprite) {
 export function explorer(mode: string, id = "") {
   return id ? "./bg3-explorer.html#" + new URLSearchParams({ mode, id }) : "./index.html#" + new URLSearchParams({ mode });
 }
-export function graph(mode: string, key = "", destination = "") {
-  return "./bg3-damage-riders.html?" + new URLSearchParams(destination ? { mode, destination, key } : { mode, key });
+export type GraphTarget = { source: string; ref: string; node: string; formula: string; channel: string };
+export function graph(mode: string, key = "", destination = "", target?: GraphTarget) {
+  const params = destination ? { mode, destination, ...target, key } : { mode, key };
+  return "./bg3-damage-riders.html?" + new URLSearchParams(params);
 }

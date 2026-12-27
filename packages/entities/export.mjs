@@ -7,6 +7,7 @@ import { referenceIndex } from "../references/index.js";
 import { displayNode, nodeNames } from "../damage/node-names.js";
 import { getGraph, getCatalog } from "../damage/rules.js";
 import { isDamageClause } from "../references/index.js";
+import { linkable, targetFor } from "../damage/graph-target.js";
 import { scopedParts } from "../damage/functor.js";
 import { damageLabel } from "../damage/label.js";
 import { classifyLink,damageContext,damageProof,selectEffect } from "../damage/match.js";
@@ -399,14 +400,51 @@ for (const honour of [false, true]) {
       });
     }
     if (groups.size) row.nodeLinks = [...groups.values()];
-    // A node-only URL may stand for several clauses. Narrow it only when
-    // every clause refers to the thrown object, including inherited fields.
-    const thrown = groups.get("restricted");
-    if (thrown && thrown[2].every(ref => {
-      const [field, i] = ref.split("#");
-      return /\bcontext\.HitDescription\.ThrownObject\b/.test(scopedParts(entry.raw(field))[i]);
-    })) channels[thrown[0]] = "throw";
+    for (const link of [...(row.graph ?? []), ...(row.nodeLinks ?? [])]) {
+      const [key, , refs] = link;
+      link[5] = refs.map(ref => {
+        const [field, i] = ref.split("#");
+        const part = scopedParts(entry.raw(field))[i];
+        const result = classifyLink(field, part, entry, damageOrigins);
+        const target = targetFor(visibleGraph, entry, key, ref, result, part);
+        if (nodeNames[target.node] !== link[3]) throw Error("Inconsistent damage target " + key);
+        return target;
+      });
+      // Preserve channel selection for legacy links without a proof position.
+      if (key.startsWith("node:restricted:") && link[5].every(t => t.channel === "throw"))
+        channels[key] = "throw";
+    }
   }
+  // Upcasts retain reviewed placement only for the same slot and roll.
+  for (const row of Object.values(rows)) {
+    if (!row.nodeLinks) continue;
+    const entry = idx.get(row.id);
+    const root = rows[entry.RootSpellID];
+    if (!root?.graph?.length) continue;
+    const base = idx.get(root.id);
+    if (entry.SpellType !== base.SpellType || entry.SpellRoll !== base.SpellRoll ||
+        entry.SpellFlags !== base.SpellFlags) continue;
+    for (const link of row.nodeLinks) for (const target of link[5]) {
+      const matches = root.graph.flatMap(l => l[5]).filter(t =>
+        t.ref === target.ref && t.node === target.node && t.formula === target.formula && t.channel);
+      if (matches.length !== 1) continue;
+      const before = clause(root.id, target.ref).split("DealDamage(")[0];
+      const after = clause(row.id, target.ref).split("DealDamage(")[0];
+      if (before === after) target.channel = matches[0].channel;
+    }
+  }
+  const unresolvedTargets = [];
+  for (const row of Object.values(rows)) {
+    for (const link of [...(row.graph ?? []), ...(row.nodeLinks ?? [])]) {
+      for (const target of link[5]) {
+        if (!linkable(target.ref)) continue;
+        const scopes = visibleGraph.nodes.get(target.node).contexts;
+        if (!target.channel || !target.channel.split(" ").some(c => scopes.has(c)))
+          unresolvedTargets.push(target);
+      }
+    }
+  }
+  save(".stats-cache/graph-targets-pending-" + mode + ".json", unresolvedTargets);
   for (const row of Object.values(rows)) {
     if (!row.g) continue;
     for (const id of row.g) if (rows[id]) (rows[id].from ??= []).push(row.id);

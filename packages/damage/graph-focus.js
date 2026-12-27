@@ -34,8 +34,16 @@ export function createGraphFocus(graph, riders = []) {
     }
   }
 
-  function resolve(key, destination) {
+  function resolve(key, destination, target) {
     const options = placements.get(key);
+    if (target?.source && target.ref && graph.nodes.has(target.node) &&
+        nodeNames[target.node] === destination && target.formula) {
+      const { node, formula, channel } = target;
+      const match = options?.find(p => p.node === node && p.formula === formula &&
+        (!channel || channel.split(" ").every(c => p.item[2].has(c))));
+      if (match || key === "node:" + node + ":" + target.source)
+        return { ...target, item: match?.item };
+    }
     if (options) return options.find(p => nodeNames[p.node] === destination) ?? options[0];
     if (!key?.startsWith("node:")) return;
     const node = displayNode(key.split(":")[1]);
@@ -43,12 +51,14 @@ export function createGraphFocus(graph, riders = []) {
     return { node, channel: graph.channels?.[key] };
   }
 
-  function trace(origin, selected) {
+  function trace(origin, selected, formulaFilter, originItem) {
     const nodes = new Map();
     const edges = new Map();
     const groups = new Map();
     const channels = graph.nodes.get(origin)?.contexts;
-    const filter = selected && new Set(selected.split(" "));
+    // Empty channel on a proof is not a request for the whole node.
+    const filter = selected || (formulaFilter && selected === "")
+      ? new Set(selected.split(" ").filter(Boolean)) : null;
     for (const channel of channels ?? []) {
       if (filter && !filter.has(channel)) continue;
       add(nodes, origin, channel);
@@ -73,12 +83,18 @@ export function createGraphFocus(graph, riders = []) {
         }
       }
     }
+    // An automatic damage clause can have no representative in its channel.
+    if (channels && !nodes.has(origin)) nodes.set(origin, new Set());
     for (const [id, scopes] of nodes) {
       const active = new Map();
       groups.set(id, active);
       for (const [formula, items] of entries.get(id)) {
+        if (id === origin && formulaFilter && formula !== formulaFilter) continue;
+        if (id === origin && formula === formulaFilter) active.set(formula, new Set());
         for (const item of items) {
-          if ([...scopes].some(c => item[2].has(c))) add(active, formula, item);
+          if (item === originItem || (!filter && id === origin && !item[2].size) ||
+              [...scopes].some(c => item[2].has(c)))
+            add(active, formula, item);
         }
       }
     }

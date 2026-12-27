@@ -13,16 +13,16 @@
 
 | 规则 | Stats ID | 分句 | 原因 | 原始位置 | 代码 |
 |---|---|---|---|---|---|
-| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
-| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
-| `honour` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，暂不研究触发行为` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
-| `honour` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
-| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
-| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
-| `standard` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，暂不研究触发行为` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
-| `standard` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，暂不研究触发行为` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
+| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
+| `honour` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
+| `honour` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，归二等但不显示链接` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
+| `honour` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
+| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellProperties#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L123` | `DealDamage(0)` |
+| `standard` | `Projectile_TWN_RegretfulHunter_SoulRelease` | `SpellSuccess#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/GustavDev/Stats/Generated/Data/Spell_Projectile.txt › Projectile_TWN_RegretfulHunter_SoulRelease L126` | `DealDamage(0)` |
+| `standard` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，归二等但不显示链接` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
+| `standard` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
 
-## 分区匹配式（17）
+## 分区匹配式（18）
 
 | 名称或调用 | 荣誉 | 非荣誉 |
 |---|---:|---:|
@@ -31,18 +31,19 @@
 | `DamageBonus()` | 100 | 88 |
 | `DamageTakenBonus()` | 3 | 0 |
 | `DealDamage(ExcludeDamageBonus)` | 496 | 369 |
-| `DealDamage(ExcludeDamageBonus, DisableOnDamage)` | 44 | 0 |
+| `DealDamage(ExcludeDamageBonus, DisableOnDamage)` | 49 | 0 |
 | `DealDamage(ImprovisedWeapon)` | 12 | 12 |
 | `DealDamage(MainWeapon)` | 805 | 801 |
 | `DealDamage(OffhandWeapon)` | 387 | 385 |
-| `DealDamage(SWAP)` | 25 | 25 |
+| `DealDamage(SWAP)` | 19 | 19 |
 | `DealDamage(ThrownWeapon)` | 36 | 36 |
 | `DealDamage(UnarmedDamage)` | 50 | 50 |
 | `DealDamage(n)` | 2268 | 2379 |
 | `EntityThrowDamage()` | 19 | 19 |
-| `OnDamage` | 26 | 42 |
+| `OnDamage` | 21 | 37 |
+| `OnDamaged` | 11 | 12 |
 | `WeaponDamage()` | 107 | 96 |
-| `status` | 346 | 330 |
+| `status` | 341 | 329 |
 
 ## 分句所在字段（15）
 

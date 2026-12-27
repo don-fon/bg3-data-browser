@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { infer } from "../packages/damage/graph-target.js";
 import { stats } from "./local-stats.mjs";
 import { getGraph, statusRiders, visibleEntry } from "../src/rules.js";
 import { WEAPON_SKILL_EXCLUSIONS } from "./weapon-skill-filter.mjs";
@@ -18,39 +19,6 @@ function load(name) {
       .trim()
       .replace(/;$/, ""),
   );
-}
-const boostChannels = new Map([
-  ["WeaponDamage()", "weapon"],
-  ["CharacterWeaponDamage()", "weapon"],
-  ["CharacterUnarmedDamage()", "unarmed"],
-  ["EntityThrowDamage()", "throw"],
-]);
-function infer(e, formula, part) {
-  if (boostChannels.has(formula)) return boostChannels.get(formula);
-  if (!e.SpellType) return "";
-  if (e.SpellType === "Throw") return "throw";
-  const spell = (e.SpellFlags || "").split(";").includes("IsSpell");
-  const roll = e.SpellRoll || "";
-  const types = new Set(
-    [...roll.matchAll(/\bAttack\(AttackType\.(\w+)\)/g)].map(([, t]) =>
-      t.replace(/^(Melee|Ranged)(OffHand)?/, "").replace(/Attack$/, ""),
-    ),
-  );
-  if (types.size > 1 || /\bAttack\(/.test(part) || /\bAOE:/.test(part))
-    return "";
-  if (types.has("Weapon")) return spell ? "weaponSpell" : "weapon";
-  if (types.has("Unarmed") && !spell) return "unarmed";
-  if (types.has("Spell") && spell) return "spellAttack";
-  if (
-    !types.size &&
-    spell &&
-    /SavingThrow\(/.test(roll) &&
-    !["SpellSuccess", "SpellFail", "SpellProperties"].some((f) =>
-      e.raw(f)?.includes("Attack("),
-    )
-  )
-    return "save";
-  return "";
 }
 function scan(mode) {
   const honour = mode === "honour",
@@ -202,7 +170,23 @@ for (const category of categories) {
     "| " + category + "（分句） | " + count(h) + " | " + count(s) + " |",
   );
 }
+const pending = ["honour", "standard"].map(mode =>
+  JSON.parse(readFileSync(path(".stats-cache/graph-targets-pending-" + mode + ".json"), "utf8")));
+const counts = predicate => pending.map(items => items.filter(predicate).length).join(" | ");
 report.push(
+  "",
+  "## 词条链接定位",
+  "",
+  "每条链接携带有效 Stats ID、字段分句、节点、分区和攻击渠道。继承使用子词条的有效字段，被引用伤害使用调用方。冰刃术的穿刺与寒冷共用同一图谱键，分别定位到 spellAttack 与 save。矮人投手的两条投掷伤害保留不同的 SpellSuccess 分句。",
+  "",
+  "以下统计覆盖全部导出定义，包括非常规内容。排除失败字段，按界面合并前的分句计数。缺少渠道依据时只定位分区，不推断上下游。构建时写入 `.stats-cache/graph-targets-pending-{honour,standard}.json`。",
+  "",
+  "| 待核实 | 荣誉 | 非荣誉 |",
+  "|---|---:|---:|",
+  "| 未确定攻击渠道 | " + counts(t => !t.channel) + " |",
+  "| 节点无对应渠道 | " + counts(t => t.channel) + " |",
+  "",
+  "例如未标记 IsSpell 的豁免动作不能直接套用法术豁免渠道。投掷的重量伤害走二等投掷，Target_TWN_Slam_Zombie_Brewer 的 SpellSuccess#1 走三等徒手。这些渠道独立于图上展示的示例。",
   "",
   "## 自动判定边界",
   "",

@@ -1,3 +1,4 @@
+import { displayNode } from "./node-names.js";
 import batchRiders from "../../src/batch-riders.json" with { type: "json" };
 
 // The catalogue supplies channel and display order. Actual owners come from
@@ -27,7 +28,7 @@ function project(nodes, context, lookup) {
               : "weapon";
         if (context !== channel) continue;
       }
-      const owner = node === "full" && nodes.has("spell") ? "spell" : node;
+      const owner = node === "full" && nodes.has("spell") ? "spell" : displayNode(node);
       if (!projected.has(owner))
         projected.set(owner, { kind: kinds[owner], groups: [] });
       const groups = projected.get(owner).groups;
@@ -45,7 +46,7 @@ function project(nodes, context, lookup) {
   // A reactivated spell in the old status catalogue still executes SpellProperties.
   if (context === "save")
     for (const { key, node, label } of batchRiders)
-      if (node === "status") insert(key, label);
+      if (node === "status" && lookup(key)?.some(p => p.node === "full")) insert(key, label);
   return projected;
 }
 
@@ -444,7 +445,40 @@ export function getCatalog(honour) {
 
 export function getGraph(honour, lookup) {
   if (!lookup) throw Error("Graph requires classified damage evidence");
-  return assemble(honour, key => !!lookup(key), lookup);
+  const graph = assemble(honour, key => !!lookup(key), lookup);
+  // A channel can occur only in automatic links. Keep its existing outgoing
+  // rules even when the catalogue has no representative in that channel.
+  for (const [id, channel] of [
+    ["full", "throw"],          // Throw_Throw, weight-based damage
+    ["restricted", "unarmed"], // Target_TWN_Slam_Zombie_Brewer
+  ]) {
+    const node = graph.nodes.get(id);
+    if (!node) continue;
+    node.contexts.add(channel);
+    for (const [from, to] of graph.links) {
+      if (from === id && graph.nodes.get(to).contexts.has(channel))
+        graph.edgeScopes.get(from + ":" + to).add(channel);
+    }
+  }
+  // Moving or falling can deal limited or event damage without an attack roll.
+  // Attach such entries after channel assembly, never as a saving-throw spell.
+  for (const { key, label, node } of batchRiders) {
+    if (node !== "status") continue;
+    for (const placement of lookup(key) ?? []) {
+      if (["status", "full"].includes(placement.node)) continue;
+      const owner = graph.nodes.get(displayNode(placement.node));
+      if (!owner) throw Error("Missing damage node for " + key);
+      let group = owner.groups.find(([name]) => name === placement.formula);
+      if (!group) {
+        group = [placement.formula, []];
+        owner.groups.push(group);
+      }
+      group[1].push([key, label, new Set()]);
+    }
+  }
+  graph.nodes.get("passive")?.groups.sort(([a], [b]) =>
+    Number(a === "OnDamaged") - Number(b === "OnDamaged"));
+  return graph;
 }
 
 function assemble(honour, include, lookup) {

@@ -8,7 +8,7 @@ import {
 
 import { addSummons, type Actor, type Summons } from "./summons";
 import { addSurfacePages, type Surface, type SurfaceRefs } from "./surfaces";
-import type { Sprite } from "../../shared/display";
+import type { GraphTarget, Sprite } from "../../shared/display";
 import { nodeNames } from "../../../packages/damage/node-names.js";
 
 // Rank direct and inherited links together. Keep clause order within a node.
@@ -104,7 +104,7 @@ export interface Entry {
   projectileDefault?: { id: string; source: string };
   from: string[];
   tickType?: string | null;
-  graph: [string, string, string[], string, [string, string][]][];
+  graph: [string, string, string[], string, [string, string][], GraphTarget[]][];
   classes: string[];
   uuid: string;
   desc: string[];

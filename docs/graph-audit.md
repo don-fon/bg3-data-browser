@@ -6,19 +6,32 @@
 
 | 项目 | 荣誉 | 非荣誉 |
 |---|---:|---:|
-| 有向图键 | 250 | 250 |
-| 独立状态键 | 19 | 19 |
-| 人工渠道（分句） | 144 | 141 |
-| 伤害段候选（分句） | 736 | 726 |
+| 有向图键 | 253 | 251 |
+| 独立状态键 | 16 | 18 |
+| 人工渠道（分句） | 149 | 142 |
+| 伤害段候选（分句） | 843 | 833 |
 | 加值或事件候选（分句） | 62 | 62 |
 | 同族待查（分句） | 140 | 101 |
-| 同源字段（分句） | 113 | 174 |
+| 同源字段（分句） | 107 | 168 |
 | 已收其他段（分句） | 26 | 27 |
 | 明确排除（分句） | 6 | 6 |
 | 渠道吻合（分句） | 277 | 268 |
-| 独立状态（分句） | 25 | 25 |
-| 独立状态待查（分句） | 140 | 140 |
-| 纯主手（分句） | 177 | 176 |
+| 独立状态（分句） | 20 | 24 |
+| 独立状态待查（分句） | 176 | 176 |
+| 纯主手（分句） | 178 | 177 |
+
+## 词条链接定位
+
+每条链接携带有效 Stats ID、字段分句、节点、分区和攻击渠道。继承使用子词条的有效字段，被引用伤害使用调用方。冰刃术的穿刺与寒冷共用同一图谱键，分别定位到 spellAttack 与 save。矮人投手的两条投掷伤害保留不同的 SpellSuccess 分句。
+
+以下统计覆盖全部导出定义，包括非常规内容。排除失败字段，按界面合并前的分句计数。缺少渠道依据时只定位分区，不推断上下游。构建时写入 `.stats-cache/graph-targets-pending-{honour,standard}.json`。
+
+| 待核实 | 荣誉 | 非荣誉 |
+|---|---:|---:|
+| 未确定攻击渠道 | 831 | 798 |
+| 节点无对应渠道 | 0 | 0 |
+
+例如未标记 IsSpell 的豁免动作不能直接套用法术豁免渠道。投掷的重量伤害走二等投掷，Target_TWN_Slam_Zombie_Brewer 的 SpellSuccess#1 走三等徒手。这些渠道独立于图上展示的示例。
 
 ## 自动判定边界
 
@@ -33,9 +46,9 @@
 
 ## 两套规则差异
 
-- 仅荣誉 DivineSmiteHigh、DivineSmiteLow、DivineSmiteReaction
+- 仅荣誉 DivineSmiteHigh、DivineSmiteLow、DivineSmiteReaction、batch:ARCANEBURSTING_DAMAGE、batch:BOOMING_BLADE_DAMAGE
 - 仅非荣誉 Crimson_Mischief、DivineSmite、Divine_Strike
-- 独立状态键差异 无
+- 独立状态键差异 batch:ARCANEBURSTING_DAMAGE、batch:BOOMING_BLADE_DAMAGE
 
 | 同键渠道差异 | 仅荣誉 | 仅非荣誉 |
 |---|---|---|
@@ -87,16 +100,13 @@
 | Stats ID | 名称 | 荣誉 | 非荣誉 |
 |---|---|---:|---:|
 | ACCURSED_SPECTER | 诅咒幽魂 | 1 | 1 |
-| ARM_MartialArtsLethality_1_Passive | 致命拳脚 | 1 | 1 |
-| ARM_MartialArtsLethality_2_Passive | 致命拳脚 | 1 | 1 |
+| BURNING_AZER | 灼烧 | 1 | 1 |
 | BURNING_HELLFIRE | 汹涌地狱火 | 1 | 1 |
-| FOR_OwlbearCubs_Armor_Passive | 自然秩序 | 1 | 1 |
+| FOR_OwlbearCubs_Armor_Passive | 自然秩序 | 2 | 2 |
 | GOB_PainPriest_Axe_Passive | 鞭刑女士之灾 | 1 | 1 |
-| HAV_MAG_INFERNAL_FIRE | 地狱灼烧 | 1 | 1 |
+| HuntersMark_RangerCompanion | 猎物的气味 | 1 | 1 |
 | MAG_DarkJusticiar_Armor_Protection_Passive | 莎尔的保护 | 1 | 1 |
 | MAG_INFERNAL_BURNING | 燃烧 | 1 | 1 |
-| MAG_PLANE_SHIFTER_SLAYER_BLESS | 跨位面杀手 | 1 | 1 |
-| MAG_POISON_POISON_WEAPON | 侍女的毒药 | 1 | 1 |
 | RAGE_BOAR | 狂暴 | 2 | 2 |
 | REDUCE | 缩小 | 1 | 1 |
 | SCL_MastiffPoachers_Ring_Passive | 影贼 | 2 | 2 |
@@ -112,7 +122,9 @@
 | TotemSpirit_Tiger_Rage_Boosts_2 | 野兽之心：猛虎狂暴加成 | 4 | 4 |
 | TotemSpirit_Wolf_Rage_Boosts | 野兽之心：狂狼狂暴加成 | 4 | 4 |
 | TotemSpirit_Wolf_Rage_Boosts_2 | 野兽之心：狂狼狂暴加成 | 4 | 4 |
+| UND_Justiciar_ChainShirt_Magic_Passive | 夜咏者的答复 | 1 | 1 |
 | WPN_Bonesaw | 骨锯 | 1 | 1 |
 | WPN_Leech | 人工吸血器 | 1 | 1 |
 | WPN_Syringe | 注射器 | 1 | 1 |
 | WPN_Trepan | 环锯 | 1 | 1 |
+| WoodWoad_MagicClub | 魔法短棒 | 1 | 1 |

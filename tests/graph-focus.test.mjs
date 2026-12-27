@@ -26,6 +26,10 @@ for (const honour of [true, false]) {
     assert.deepEqual(trace("HuntersMarkThrow"), all);
     assert.ok(focus.trace("bonus", "throw").nodes.has("restricted"));
     assert.equal(focus.trace("bonus", "weaponSpell").nodes.has("restricted"), honour);
+    assert.deepEqual([...focus.trace("restricted", "unarmed").edges.keys()],
+      ["restricted:passive", "passive:bonus"]);
+    assert.deepEqual(new Set(focus.trace("full", "throw").edges.keys()),
+      new Set(["full:passive", "full:bonus", "passive:bonus"]));
     assert.equal(focus.resolve("missing"), undefined);
     assert.equal(focus.resolve(statusRiders(honour)[0].key).node, "full");
   });

@@ -380,7 +380,7 @@ test("honour sneak reaction and force dice have no outgoing edges", () => {
     assert.deepEqual(channelsFor("attackBonus", "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON"), ["weapon"]);
     assert.deepEqual(channelsFor("restricted", "batch:MAG_LIGHTNING_THROW"), ["throw"]);
     assert.deepEqual(channelsFor(honour ? "attackBonus" : "full", "batch:FullSwing_Passive"), ["weapon"]);
-    assert.ok(channelsFor("full", "batch:MAG_Druid_Ironvine_Shield_Passive").includes("throw"));
+    assert.ok(channelsFor("passive", "batch:MAG_Druid_Ironvine_Shield_Passive").includes("throw"));
     assert.deepEqual(channelsFor("full", "batch:ArmorOfAgathys"), ["weapon", "unarmed", "weaponSpell", "spellAttack"]);
     assert.deepEqual(channelsFor("full", "batch:Interrupt_TAD_PsionicBacklash"), ["weaponSpell", "spellAttack", "missile", "save"]);
     if (honour) {
@@ -481,16 +481,16 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
     );
     if (!honour) {
       assert.ok(!nodes.has("received"));
-      assert.equal(nodes.get("passive").groups.length, 1);
+      assert.equal(nodes.get("passive").groups.length, 2);
       const target = nodes.get("passive");
       assert.ok(links.some(([a, b]) => a === "restricted" && b === "passive"));
       assert.ok(!links.some(([a, b]) => a === "restricted" && b === "bonus"));
       assert.deepEqual(
         target.groups.map(([title]) => title),
-        ["OnDamage"],
+        ["OnDamage", "OnDamaged"],
       );
       assert.ok(
-        target.groups[0][1].some(([key]) => key === "Phalar_Aluve_Shriek"),
+        target.groups[1][1].some(([key]) => key === "Phalar_Aluve_Shriek"),
       );
     }
   }

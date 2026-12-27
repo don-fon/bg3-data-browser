@@ -159,6 +159,7 @@ function rollIcon() {
 }
 // Source labels describe the parent action. Riders show only the restrictions they impose.
 function labelFor(scopes, source, saveOnly) {
+  if (!scopes.size) return ["any", "any"];
   if (scopes.size === 2 && scopes.has("throw") && scopes.has("weapon"))
     return ["weaponThrow", "yes"];
   if (source && scopes.has("weapon") && scopes.has("spellAttack"))
@@ -240,7 +241,9 @@ async function render(honour) {
   let pinned = null;
   let channel;
   let activeKey;
-  function pin(id, selected, key) {
+  let activeFormula;
+  let activeItem;
+  function pin(id, selected, key, formula, item) {
     const same =
       id === pinned &&
       selected === channel &&
@@ -248,6 +251,8 @@ async function render(honour) {
     pinned = same ? null : id;
     channel = pinned ? selected : undefined;
     activeKey = pinned ? key : undefined;
+    activeFormula = pinned ? formula : undefined;
+    activeItem = pinned ? item : undefined;
     for (const [cardKey, node] of cards) {
       node.box.classList.toggle("pinned", cardKey === pinned);
       for (const toggle of node.box.querySelectorAll(
@@ -510,7 +515,7 @@ async function render(honour) {
   for (const { box } of cards.values()) activeResizeObserver.observe(box);
 
   function highlight(id, selected) {
-    const active = id ? focus.trace(id, selected) : null;
+    const active = id ? focus.trace(id, selected, activeFormula, activeItem) : null;
     for (const { from, to, path } of edges)
       path.classList.toggle("fade", !!active && !active.edges.has(from + ":" + to));
     for (const [key, node] of cards)
@@ -535,10 +540,12 @@ async function render(honour) {
   );
   board.style.visibility = "";
   const focusKey = query.get("key");
-  const target = focus.resolve(focusKey, query.get("destination"));
+  const sameMode = (query.get("mode") !== "standard") === honour;
+  const target = focus.resolve(focusKey, query.get("destination"),
+    sameMode ? Object.fromEntries(query) : undefined);
   if (target) {
     const { node, item, channel } = target;
-    pin(node, channel, focusKey);
+    pin(node, channel, focusKey, target.formula, item);
     const link = anchors.get(item);
     const element = link ?? cards.get(node).box;
     if (link) {

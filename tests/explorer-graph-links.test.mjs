@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import details from "../src/entry-details.json" with { type: "json" };
 import { nodeNames } from "../packages/damage/node-names.js";
-import { getGraph } from "../src/rules.js";
+import { getGraph, statusRiders } from "../src/rules.js";
+import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { classifyLink, matchesFormula, damageContext, classifyDamage } from "../packages/damage/match.js";
 import { stats } from "../evidence-roll/local-stats.mjs";
 import { isDamageClause } from "../packages/references/index.js";
@@ -71,6 +72,15 @@ test("graph formula checks distinguish functors, weapon bases and positional fla
 
 test("engine weapon sources and limits classify independently of graph membership", () => {
   const classify = (part) => classifyDamage("SpellSuccess", part);
+  const counter = { StatsFunctorContext: "OnDamaged" };
+  for (const [call, node] of [
+    ["DealDamage(MainMeleeWeapon,Slashing,,,0,,true,true)", "attack"],
+    ["DealDamage(1d6,Cold,,,0,,true,true)", "terminal"],
+    ["DealDamage(1d6,Cold,,,0,,true,false,true)", "restricted"],
+    ["DealDamage(SWAP,1d6,Cold)", "received"],
+  ]) assert.equal(classifyDamage("StatsFunctors", call, counter).node, node);
+  assert.equal(classifyDamage("StatsFunctors", "DealDamage(SWAP,1d6,Cold)",
+    { StatsFunctorContext: "OnAttacked" }).node, "full");
   for (const amount of [
     "MainMeleeWeapon+5",
     "(MainMeleeWeapon)/2",
@@ -133,7 +143,13 @@ for (const honour of [false, true])
             total++;
             const c = classifyDamage(field, part, entry, origins);
             assert.ok(c);
-            if (c.excluded) { excluded++; assert.equal(c.formula,null); continue; }
+            if (c.excluded) {
+              excluded++;
+              assert.equal(c.node, "full");
+              assert.equal(c.formula, "DealDamage(n)");
+              assert.equal(classifyLink(field, part, entry, origins), null);
+              continue;
+            }
             if (c.reason) {
               pending++;
               assert.equal(c.formula, null);
@@ -157,12 +173,15 @@ for (const honour of [false, true])
       assert.equal(
         result("MAG_Acid_AcidMeleeCounter_Cloak_Passive", "StatsFunctors")
           .formula,
-        "DealDamage(SWAP)",
+        "OnDamaged",
       );
       assert.equal(
         result("ColossusSlayer", "StatsFunctors").node,
         honour ? "terminal" : "passive",
       );
+      assert.equal(result("TAD_Displace_FallDamage", "StatsFunctors").node, honour ? "terminal" : "received");
+      for (const id of ["BOOMING_BLADE_DAMAGE", "BOOMING_BLADE_5_DAMAGE", "BOOMING_BLADE_11_DAMAGE", "ARCANEBURSTING_DAMAGE"])
+        assert.equal(result(id, "OnApplyFunctors").node, honour ? "terminal" : "status", id);
       const leech = "Target_MAG_WeaponAction_Leech";
       assert.equal(result(leech, "SpellSuccess", 1).node, "attack");
       assert.equal(result(leech, "SpellSuccess", 2).node, "full");
@@ -185,6 +204,42 @@ for (const mode of ["honour", "standard"])
     const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));
     const origins = damageContext(stats,mode === "honour");
     const byId = new Map(rows.map((x) => [x[0], x]));
+    const honour = mode === "honour";
+    const graph = getGraph(honour);
+    const focus = createGraphFocus(graph, statusRiders(honour));
+    function targets(id) {
+      const row = byId.get(id);
+      return [...row[9] || [], ...row[25] || []].flatMap(l => l[5]);
+    }
+    for (const id of ["Projectile_IceKnife", "Projectile_IceKnife_2", "Projectile_LightningArrow"]) {
+      const hits = targets(id).filter(t => t.ref.startsWith("SpellSuccess"));
+      assert.deepEqual(hits.map(t => t.channel),
+        id === "Projectile_LightningArrow" ? ["save", "spellAttack"] : ["spellAttack", "save"]);
+    }
+    assert.equal(targets("Projectile_MagicMissile_2")[0].channel, "missile");
+    assert.equal(targets("Projectile_EnsnaringStrike").find(t => t.node === "attack").channel, "weapon");
+    assert.deepEqual(targets("MAG_INFERNAL_BURNING").map(t => t.source),
+      Array(3).fill("MAG_INFERNAL_BURNING"));
+    for (const row of rows) {
+      for (const [key, , refs, destination, , positions] of [...row[9] || [], ...row[25] || []]) {
+        assert.equal(positions.length, refs.length);
+        positions.forEach((t, i) => {
+          assert.equal(t.ref, refs[i]);
+          assert.equal(t.source, row[0]);
+          const query = new URLSearchParams(t);
+          const resolved = focus.resolve(key, destination, Object.fromEntries(query));
+          assert.equal(resolved.ref, t.ref);
+          assert.ok(graph.nodes.get(t.node).groups.some(([f]) => f === t.formula));
+          if (!key.startsWith("node:")) assert.equal(resolved.item[0], key);
+          if (key === "Ice_Knife") assert.deepEqual([...resolved.item[2]], [t.channel]);
+          const active = focus.trace(t.node, t.channel, t.formula, resolved.item);
+          assert.deepEqual([...active.groups.get(t.node).keys()], [t.formula]);
+          if (!t.channel) assert.equal(active.edges.size, 0);
+          for (const set of active.edges.values())
+            for (const c of set) assert.ok(t.channel.split(" ").includes(c));
+        });
+      }
+    }
     const has = (id, key) => byId.get(id)[9]?.some(([k]) => k === key);
     const proof = (id, key) =>
       byId.get(id)[9]?.find(([k]) => k === key)?.[2] || [];
