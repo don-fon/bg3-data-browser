@@ -61,8 +61,16 @@ const armorProficiencies = {
   LightArmor: "轻甲",
 };
 export const bodyOrder = [...Object.values(armorProficiencies), "无甲"];
+const bodyTypes = {
+  重甲: ["RingMail", "ChainMail", "Splint", "Plate"],
+  中甲: ["Hide", "ChainShirt", "ScaleMail", "BreastPlate", "HalfPlate"],
+  轻甲: ["Padded", "Leather", "StuddedLeather"],
+  无甲: ["None"],
+};
 function armorClass(entry) {
-  if (!["Breast", "Helmet", "Gloves", "Boots"].includes(entry.Slot)) return;
+  if (entry.Slot === "Breast")
+    return Object.keys(bodyTypes).find(label => bodyTypes[label].includes(entry.raw("ArmorType"))) ?? "其他";
+  if (!["Helmet", "Gloves", "Boots"].includes(entry.Slot)) return;
   const proficiency = entry.raw("Proficiency Group");
   return proficiency ? armorProficiencies[proficiency] || "其他" : "无甲";
 }
@@ -224,6 +232,7 @@ export function categoryBasis(path) {
         Object.keys(weaponBases).filter(id => weaponBases[id] === child).join(" 或 ");
     case "防具":
       if (!child) return fieldRule("Slot", armor, group, "");
+      if (group === "身体") return "ArmorType = " + bodyTypes[child].join(" 或 ");
       return fieldRule("Proficiency Group", armorProficiencies, child, "Proficiency Group 为空或未填写");
     case "动作":
       if (!child) return group === "法术" ? "SpellFlags 含 IsSpell" : "SpellFlags 不含 IsSpell";

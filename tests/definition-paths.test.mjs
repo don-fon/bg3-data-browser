@@ -99,7 +99,7 @@ for (const mode of ["honour", "standard"]) {
     for (const [group, count] of [["钥匙",237],["染料",42],["营地补给",211]])
       assert.equal(visibleItems.filter(x=>x.paths[0][1]===group).length,count,group);
     for (const [slot, counts] of [
-      ["身体", [22, 35, 26, 30]],
+      ["身体", [23, 36, 26, 28]],
       ["头部", [1, 31, 10, 58]],
       ["手套", [0, 12, 0, 68]],
       ["靴子", [0, 14, 0, 43]],
@@ -107,12 +107,18 @@ for (const mode of ["honour", "standard"]) {
       const equipment = items.filter(x => x.v && x.group === x.id && x.paths[0][1] === slot);
       assert.deepEqual(["重甲","中甲","轻甲","无甲"].map(label =>
         equipment.filter(x => x.paths[0][2] === label).length), counts, slot);
+      if (slot === "身体") {
+        assert.match(categoryBasis(["防具",slot,"中甲"]), /ArmorType = .*ChainShirt/);
+        assert.match(categoryBasis(["防具",slot,"重甲"]), /ArmorType = .*Plate$/);
+        assert.equal(categoryBasis(["防具",slot,"无甲"]), "ArmorType = None");
+        continue;
+      }
       assert.equal(categoryBasis(["防具",slot,"中甲"]), "Proficiency Group = MediumArmor");
       assert.match(categoryBasis(["防具",slot,"无甲"]), /Proficiency Group 为空/);
     }
     for (const [id, slot, label] of [
-      ["MAG_Infernal_Plate_Armor", "身体", "无甲"],
-      ["MAG_PHB_ElvenChain_Armor", "身体", "无甲"],
+      ["MAG_Infernal_Plate_Armor", "身体", "重甲"],
+      ["MAG_PHB_ElvenChain_Armor", "身体", "中甲"],
       ["MAG_Orin_Cloth", "身体", "无甲"],
       ["MAG_Paladin_SmiteSpellsSupport_Helmet", "头部", "中甲"],
       ["UNI_UND_KC_AdamantineGolem_Helmet", "头部", "重甲"],
