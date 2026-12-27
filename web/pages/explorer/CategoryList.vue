@@ -214,7 +214,7 @@ const displayed = computed(() => {
         <EntityIcon :item="x" /><span
           ><span class="result-heading">
             <span class="result-name">{{ x.variant?.[1] || x.n }}</span>
-            <b v-if="!x.v" class="unusual">非常规</b>
+            <b v-if="!x.v" class="unusual" :title="x.excluded ? '已核实为正常游戏不可用' : '尚未确认常规来源'">非常规</b>
             <b v-if="index.get(x.family)?.members.length" class="variant-count">
               {{ index.get(x.family)?.members.length }} 变体
             </b> </span

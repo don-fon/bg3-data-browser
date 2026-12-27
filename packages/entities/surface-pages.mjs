@@ -58,5 +58,5 @@ export function surfacePages(idx, rows, items) {
     }
     if (stats?.evidence.length) refs[item.id].evidence = stats.evidence;
   }
-  return { surfaces, refs };
+  return { surfaces: structuredClone(surfaces), refs };
 }

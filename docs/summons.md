@@ -1,6 +1,6 @@
 # Summon 召唤物路径
 
-代码查询页在「派生」和原始 Summon 首参提供入口。「来源」按直接关系返回。物品沿用已有模板页，角色以 template:UUID 为独立页，展示选取的 RootTemplate 字段、技能组、装备组和 Character.txt 的 Stats 继承链。召唤参数中施加给召唤物的状态仍挂在施法词条。目录中的角色以当前可见的直接召唤者为依据，尚未执行第 100 项全量可见性重算。
+代码查询页在「派生」和原始 Summon 首参提供入口。「来源」按直接关系返回。物品沿用已有模板页，角色以 template:UUID 为独立页，展示选取的 RootTemplate 字段、技能组、装备组和 Character.txt 的 Stats 继承链。召唤参数中施加给召唤物的状态仍挂在施法词条。目录中的角色沿常规施法者的直接召唤路径判定，详见[常规来源审计](visibility-audit.md)。
 
 来源列表只接受已收录的角色 RootTemplate。Character.txt 的角色 Stats 仍供字段继承、技能和被动解析，不单列为来源。以 AttackOfOpportunity 为例，荣誉保留 92 个召唤物模板和 5 个状态，非荣誉保留 91 个模板和 5 个状态。
 

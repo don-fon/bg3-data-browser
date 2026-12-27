@@ -110,3 +110,13 @@ export function groupRelated(rows, reachable, independent, idx) {
   }
   for (const x of visible) resolve(x);
 }
+export function retainIndependentRoots(rows) {
+  const visible = Object.values(rows).filter(x => x.v);
+  // A cycle can leave a provisional root attached to another owner later.
+  // Only retain independent roots in the flattened attribution index.
+  const attached = new Set(visible.filter(x => x.statusPaths || x.owners).map(x => x.id));
+  for (const x of visible) if (x.statusPaths) {
+    x.statusPaths = x.statusPaths.filter(([id]) => !attached.has(id));
+    if (!x.statusPaths.length) delete x.statusPaths;
+  }
+}

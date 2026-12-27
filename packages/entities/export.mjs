@@ -33,6 +33,7 @@ const damageMaps = read(".stats-cache/level-maps.json");
 const { origins } = read("evidence-roll/status-origins.json");
 // Review traces are not sufficient player grants for these legacy / NPC effects.
 const unconfirmed = new Set([
+
   // References in CommonConditions and using chains are not acquisition routes.
   "Target_BoomingBlade",
   "Target_BoomingBladeEx",
@@ -198,16 +199,14 @@ for (const honour of [false, true]) {
       !["角色", "其他"].includes(t);
     if (
       valid &&
-      ((reviewed.has(id) && !unconfirmed.has(id) && !reviewOnly.has(id)) ||
-        (types.has(t) &&
-          row.uuid &&
-          !/^(?:WPN|ARM)_(?:NPC|Monster)|_(?:Myrmidon|Wildshape|ConjureElemental|Dummy|Cutscene|Tutorial|NPC)(?:_|$)/i.test(
-            id,
-          )))
+      reviewed.has(id) && !unconfirmed.has(id) && !reviewOnly.has(id)
     )
       seeds.add(id);
   }
-  const routes = applyVisibility(rows, idx, seeds, unavailable, technical);
+  const items = exportItems({output, mode, templates, idx, rows, icons});
+  const summons = summonPages(idx, rows, items);
+  const terrain = surfacePages(idx, rows, items);
+  const routes = applyVisibility(rows, idx, seeds, unavailable, types, items, summons, terrain);
   const damageOrigins = damageContext(stats,honour);
   const graphIcons = {};
   const graphLinks = [];
@@ -402,16 +401,17 @@ for (const honour of [false, true]) {
     if (!row.g) continue;
     for (const id of row.g) if (rows[id]) (rows[id].from ??= []).push(row.id);
   }
-  if (process.argv.includes("--audit")) {
+  {
     const evidence = Object.fromEntries(
       [...routes].map(([id, { previous, edge }]) => [
         id,
         {
           previous,
-          kind: edge?.kind,
+          kind: edge?.kind ?? (classes[id] ? "class" : feats.has(id) ? "feat" :
+            origins[id] || external[id] ? "external" : reviewed.has(id) ? "review" : "entry"),
           field: edge?.field,
           source: edge?.source,
-          visible: !!rows[id].v,
+          visible: true,
         },
       ]),
     );
@@ -494,12 +494,8 @@ for (const honour of [false, true]) {
     ],
   );
 
-  // Preserve the Stats-only audit. Template grants belong to the explorer index.
-  const items = exportItems({output, mode, templates, idx, rows, icons});
-  const seedsFromItems = new Set(items.filter(x=>x.v).flatMap(x=>x.g));
-  applyVisibility(rows,idx,seedsFromItems,unavailable,technical,true);
-  const unlocked = compact.filter(x=>!x[5] && rows[x[0]].v).map(x=>x[0]);
-  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,unlocked,summons:summonPages(idx, rows, items),...surfacePages(idx, rows, items)})+";");
+  const excluded = [...unavailable].filter(id => rows[id]);
+  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,unlocked:[],excluded,summons,...terrain})+";");
   writeFileSync(
     output + "/" + mode + ".js",
     "window.bg3Catalog." + mode + "=" + JSON.stringify(compact) + ";",

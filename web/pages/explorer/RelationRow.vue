@@ -82,7 +82,7 @@ const fields = computed(() => {
   }
   return groups;
 });
-const name = (x: Entry) => props.label === "来源" && x.origin && !x.v ? x.origin[0] + " · " + x.id : x.n;
+const name = (x: Entry) => props.label === "来源" && x.origin && (!x.v || x.n === x.id) ? x.origin[0] + " · " + x.id : x.n;
 const duplicates = computed(() => {
   const seen = new Set<string>(), repeated = new Set<string>();
   for (const { page } of props.entries) {

@@ -79,6 +79,14 @@ export function templateFacts(template, rows) {
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
+  const {categories, results} = JSON.parse(readFileSync(".stats-cache/item-availability.json"));
+  const byTemplate = new Map();
+  for (const row of Object.values(rows)) {
+    if (!row.uuid || !["物品","武器","防具"].includes(row.t) || unavailable.has(row.id)) continue;
+    const proof = categories["I_"+row.id] || results[row.id];
+    if (proof && (row.t === '物品' || results[row.id]) && idx.get(row.id).origin("RootTemplate")?.path.endsWith(" › " + row.id))
+      byTemplate.set(row.uuid, proof + " › " + row.id);
+  }
   const items = [],
     chunks = new Map();
   // Keep instance overrides separate from their shared templates.
@@ -107,11 +115,13 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       ? overrides[uuid].placement
       : roots[uuid].reward ||
         roots[uuid].placement ||
-        (canonical && treasure[stats.id]);
+        (canonical && treasure[stats.id]) || byTemplate.get(uuid) ||
+        (canonical && type === "物品" && (idx.get(stats.id).ObjectCategory || "")
+          .split(";").map(k => categories[k.trim()]).find(Boolean));
     const visible = !!(
       proof &&
       name &&
-      !technical.test(code) &&
+      !technical.test(code) && !/DONOTUSE/i.test(code) &&
       !unavailable.has(fields.Stats)
     );
     const { useEffects, throwEffects, explosionEffects, projectileDefault } = effects;

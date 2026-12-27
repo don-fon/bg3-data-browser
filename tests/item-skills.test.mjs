@@ -11,6 +11,7 @@ for (const mode of ["honour", "standard"])
       );
       const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));
       const byId = new Map(rows.map((x) => [x[0], x]));
+      assert.ok(!byId.get("ARM_MartialArtsLethality_1_Passive")[5]);
       const paths = (id) => byId.get(id)[15];
       assert.deepEqual(paths("Projectile_ArrowOfAcid"), [["OBJ_ArrowOfAcid"]]);
       assert.deepEqual(paths("Target_MAG_WeaponAction_SilencingBlade"), [
@@ -39,7 +40,7 @@ for (const mode of ["honour", "standard"])
         "Target_Slash_New",
         "Target_Topple",
         "Target_PiercingThrust",
-        "ARM_MartialArtsLethality_1_Passive",
+
         "Overwhelm",
       ]) {
         const direct = byId

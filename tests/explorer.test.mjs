@@ -226,6 +226,7 @@ test("each definition exposes only its own variants and direct grants", async ()
           assert.deepEqual(await external.locator(".damage-row").evaluateAll(rows => rows.map(row =>
             [row.querySelector(".damage-value").textContent, row.querySelector(".damage-scope").textContent])),
             [["2d8 火焰", "适用于 焚寂凝视"],
+              ["4d4 + 徒手属性调整值 钝击 · 4d4 火焰 · 4d4 + 徒手属性调整值 钝击", "适用于 多重攻击"],
               ["1d4 穿刺", mode === "honour" ? "适用于 引火者" : "适用于 烈火焚身"],
               ["1d4 挥砍", mode === "honour" ? "适用于 巨龙之握" : "适用于 烈火焚身"]]);
         }
@@ -361,8 +362,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       await toggle.click();
       assert.equal(await toggle.innerText(), caption);
       assert.deepEqual(await toggle.boundingBox(), box);
-      assert.equal(await citedBy.locator(".citation-pair").count(), 10);
-      assert.equal(await citedBy.locator(".citation-pair em").count(), 10);
+      assert.equal(await citedBy.locator(".citation-pair").count(), 11);
+      assert.equal(await citedBy.locator(".citation-pair em").count(), 11);
       await toggle.click();
       assert.equal(await toggle.getAttribute("aria-expanded"), "false");
       assert.deepEqual(await toggle.boundingBox(), box);
@@ -1062,7 +1063,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.deepEqual(await preview.locator(".passive button").evaluateAll(
         (nodes) => nodes.map((n) => n.title).sort()
       ), ["CRE_LathandersBlessing_Passive", "CRE_LathandersLight_Passive"]);
-      assert.deepEqual(await directIds(), ["GROUNDED", "LEVITATE"]);
+      assert.deepEqual(await directIds(), ["CRE_LathandersBlessing_Cooldown_Passive", "GROUNDED", "LEVITATE", "MAG_LATHANDERS_LIGHT_TECHNICAL"]);
       await preview.locator('[title="Target_ConcussiveSmash"]').click();
       await selected("Target_ConcussiveSmash");
       await page
@@ -1657,7 +1658,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       )
       .click();
     await page
-      .locator('.tabs [title="Shout_MAG_Harpers_SingingSword_Shriek"]')
+      .locator(".variants button").filter({hasText:"尖啸"})
       .click();
     await page
       .locator(".code pre")

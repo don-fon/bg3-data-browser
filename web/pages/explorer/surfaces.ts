@@ -3,6 +3,7 @@ import { actions, ids } from "../../../packages/entities/surface-reactions.js";
 import { actionId, surfaceCalls, surfaceResolver } from "../../../packages/entities/surface-calls.js";
 
 export type Surface = {
+  v?: number;
   layers: { path: string; tree: TemplateNode }[];
   n: string; en: string; icon: string; desc: string;
 };
@@ -51,7 +52,7 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
     entries.set(id, {
       id, code: id, n, en, icon, uuid, surface, t: "地表", paths: [["地表", surfaceLayer(surface)]],
       desc: desc ? [desc] : [], search: normalize([n, en, id, uuid, desc].join("|")),
-      v: 0, b: -1, family: id, directoryKey: id, container: false,
+      v: surface.v ?? 0, b: -1, family: id, directoryKey: id, container: false,
       g: [...g], removes: [...removes], from: [], templateGrants: [], cites: [], citedBy: [],
       statements: [], graph: [], classes: [], owners: [], origin: null, references: [], variant: null, members: [],
     });
@@ -85,7 +86,7 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
     for (const key of edge.creates) {
       const surface = entries.get(key)!;
       surface.from.push(id);
-      if (page.v) surface.v = 1;
+
     }
     for (const key of edge.checks) {
       const surface = entries.get(key)!;

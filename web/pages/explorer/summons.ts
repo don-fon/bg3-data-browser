@@ -2,6 +2,7 @@ import type { Entry } from "./catalog";
 import type { Surface } from "./surfaces";
 
 export type Actor = {
+  v?: number;
   layers: Surface["layers"];
   groups: { name: string; path: string; code: string }[];
   grants: string[];
@@ -37,7 +38,7 @@ export function addSummons(
       paths: [["角色", "召唤物"]],
       family: id,
       directoryKey: id,
-      v: 0,
+      v: actor.v ?? 0,
       from: [],
       g: [...actor.grants],
       templateGrants: actor.grants,
@@ -49,7 +50,11 @@ export function addSummons(
       owners: [],
       search: normalize([n, "", code, uuid, stats.id].join("|")),
     });
-    for (const child of actor.grants) entries.get(child)!.from.push(id);
+    for (const child of actor.grants) {
+      const page = entries.get(child)!;
+      page.from.push(id);
+      if (actor.v && page.summonEquipment) page.v = 1;
+    }
   }
   for (const [id, { targets, shortcuts }] of Object.entries(summons.calls)) {
     const source = entries.get(id)!;
@@ -68,7 +73,7 @@ export function addSummons(
       for (const target of targets) {
         const page = entries.get(target)!;
         page.from.push(key);
-        if (page.actor && caller.v) page.v = 1;
+
       }
     }
   }

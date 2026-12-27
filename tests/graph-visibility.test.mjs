@@ -26,6 +26,7 @@ for (const mode of ["honour", "standard"]) {
         "WPN_Club_WoodWoad_Conjure",
         "LOW_RamazithsTower_Nightsong_Silver_Shield",
         "LOW_RamazithsTower_Nightsong_Silver_Sword",
+        "WPN_WoodWoad_Club",
         "WPN_Mace_Deva",
         "WPN_Ogre_Club",
         "WPN_Gnoll_Bow",
@@ -39,7 +40,7 @@ for (const mode of ["honour", "standard"]) {
         assert.ok(row && !row[5], id);
         assert.ok(!row[9]?.length, id);
       }
-      for (const id of ["WPN_Longbow", "WPN_Spear", "WPN_Sickle", "WPN_WoodWoad_Club"])
+      for (const id of ["WPN_Longbow", "WPN_Spear", "WPN_Sickle"])
         assert.ok(byId.get(id)[5], id);
       const parts = rows.filter(([id]) => id.startsWith("TWN_TollCollector_ArmorPart_"));
       assert.equal(parts.length, 6);

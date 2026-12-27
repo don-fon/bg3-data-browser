@@ -89,8 +89,8 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
     await relation("Shout_Overheat_Azer").waitFor();
     await relation("Bipedal_Elemental_Azer").waitFor();
     for (const [id, count] of [
-      ["AttackOfOpportunity", mode === "honour" ? 97 : 96],
-      ["DarknessRules", 102],
+      ["AttackOfOpportunity", 70],
+      ["DarknessRules", 71],
     ]) {
       await open(id);
       const toggle = page.locator(".sources .source-toggle");
@@ -100,7 +100,7 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
       await relation("Elemental_Earth_ConjureElemental").waitFor();
       assert.equal(await relation("Earth_Elemental").count(), 0);
       assert.equal(await relation("ANIM_Test_Sorcerer").count(), 0);
-      if (id === "AttackOfOpportunity") await relation("ENABLE_AOO").waitFor();
+      if (id === "AttackOfOpportunity") assert.equal(await relation("ENABLE_AOO").count(), 0);
     }
     await open("Target_DancingLights");
     await relation("LTS_DancingLights_01").click();

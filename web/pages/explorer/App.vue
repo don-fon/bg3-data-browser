@@ -173,7 +173,7 @@ const direct = computed(() => {
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
-    ? direct.value.filter((x) => x.t === "技能" || x.t === "被动" ||
+    ? direct.value.filter((x) => x.t === "技能" || (x.t === "被动" && (x.n !== x.id || x.desc.length)) ||
         active.value?.useEffects?.includes(x.id) || active.value?.throwEffects?.includes(x.id))
     : [],
 );
@@ -327,7 +327,7 @@ const parents = computed(() =>
                   .filter(Boolean)
                   .join(" · ")
               }}</small>
-              <b v-if="!active.v" class="unusual">非常规</b>
+              <b v-if="!active.v" class="unusual" :title="active.excluded ? '已核实为正常游戏不可用' : '尚未确认常规来源'">非常规</b>
               <h1 v-if="active.n !== (active.code || active.id)">{{ active.n }}</h1>
               <component :is="active.n === (active.code || active.id) ? 'h1' : 'div'" class="code-actions">
                 <CopyId :key="active.id" :id="active.code || active.id" />

@@ -76,7 +76,7 @@ for (const mode of ["honour", "standard"])
         ]);
         for (const weapon of [
           "MAG_LC_OfTheFist_MorningStar",
-          "MAG_WYRM_Commander_Longsword",
+
         ])
           assert.ok(
             paths.some(

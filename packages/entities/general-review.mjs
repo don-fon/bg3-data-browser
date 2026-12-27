@@ -39,6 +39,7 @@ function pathsFor(x, rows, routes) {
 function destinations(paths, rows) {
   return new Set(paths.map((p) => family(rows[p[0]])));
 }
+import { retainIndependentRoots } from "./related-sources.mjs";
 export function reviewGeneral(rows, routes, independent, mode) {
   const all = Object.values(rows);
   // Resolve at page granularity after individual effects have settled.
@@ -56,6 +57,7 @@ export function reviewGeneral(rows, routes, independent, mode) {
     // Multiple unrelated granting pages are all valid search destinations.
     if (paths.length) x.statusPaths = paths;
   }
+  retainIndependentRoots(rows);
   // Exact-ID hits render the variant itself, not the family representative.
   // Keep its category consistent with the page shown when browsing.
   for (const x of general()) {
@@ -106,7 +108,9 @@ export function reviewGeneral(rows, routes, independent, mode) {
             ? "复查单一来源"
             : basic.has(id)
               ? "基础动作"
-              : "未确认独立授予";
+              : routes.get(id)?.previous
+                ? "已追溯至 " + routes.get(id).previous
+                : "未确认独立授予";
     }
     report.push({
       id,

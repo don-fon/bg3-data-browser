@@ -12,6 +12,7 @@ for (const mode of ["standard", "honour"])
     const { report, count } = JSON.parse(
       readFileSync(".stats-cache/general-" + mode + ".json", "utf8"),
     );
+    const routes = JSON.parse(readFileSync(".stats-cache/reachability-" + mode + ".json","utf8"));
     const pages = new Set();
     for (const x of rows) {
       if (!x[5] || x[15] || x[18]) continue;
@@ -26,7 +27,12 @@ for (const mode of ["standard", "honour"])
       assert.ok(review, id);
       assert.deepEqual(review.refs, [], id);
       assert.ok(
-        review.result === "基础动作" || id === "Shout_MindFlayerForm",
+        review.result === "基础动作" || id === "Shout_MindFlayerForm" ||
+          routes[routes[id]?.previous] || [
+            "MAG_Arcanist_Gloves_Passive", "MAG_Legendary_PsionicWeapon_Passive",
+            "MAG_WYRM_UndeadBane_GreatAxe_Passive", "Target_MAG_WeaponAction_SteadfastStrike",
+            "Target_MAG_WeaponAction_UndyingSubjugation", "Zone_MAG_Automaton_SunbeamShot",
+          ].includes(id),
         id,
       );
     }

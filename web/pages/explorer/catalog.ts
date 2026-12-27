@@ -74,6 +74,7 @@ declare global {
   }
 }
 export interface Entry {
+  excluded?: boolean;
   actor?: Actor;
   summonEquipment?: boolean;
   surface?: Surface;
@@ -213,15 +214,15 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
-  const { items, unlocked, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
+  const { items, excluded, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
     items: (Entry & { group: string })[];
-    unlocked: string[];
+    excluded: string[];
     summons: Summons;
     surfaces: Record<string, Surface>;
     refs: Record<string, SurfaceRefs>;
   };
   const equipment = new Set(Object.values(summons.pages).flatMap(actor => actor.grants));
-  for (const id of unlocked) entries.get(id)!.v = 1;
+  const blocked = new Set(excluded);
   for (const x of entries.values()) {
     if (!["物品", "武器", "防具"].includes(x.t)) continue;
     x.users = [];
@@ -273,6 +274,7 @@ export async function catalog(mode: string) {
       );
       x.v = Number(x.users.some((id) => entries.get(id)?.v));
     }
+    x.excluded = blocked.has(x.statsId ?? x.id);
     x.from = x.from.filter((id) => !entries.get(id)?.users || entries.get(id)?.summonEquipment);
   }
   for (const item of items) {

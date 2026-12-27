@@ -117,6 +117,11 @@ for (const honour of [true, false])
       assert.ok(byId.get(path.at(-1))?.[5], path.at(-1));
     }
     for (const id of [
+      "BOOMINGBLADE_BLOCK",
+      "AttackOfOpportunity",
+      "Target_Multiattack_Elemental_Earth",
+      "HEAT_METAL_TECHNICAL_4",
+      "CLOUDKILL_CASTER_1",
       "ArmorOfAgathys_6",
       "Target_VampiricTouch_Free_5",
       "Interrupt_Smite_Divine_Critical_4",
@@ -126,8 +131,8 @@ for (const honour of [true, false])
       "Projectile_FOR_Ogre_AcidArrow",
       "Projectile_AcidArrow_7",
       "Target_HeatMetal_Reapply_MagmaMephit",
-      "HEAT_METAL_TECHNICAL_4",
-      "CLOUDKILL_CASTER_1",
+      "Target_ArcaneEye",
+      "Target_DispelMagic",
       "Projectile_ArrowOfFire_Trap",
     ])
       assert.ok(!byId.get(id)?.[5], id);

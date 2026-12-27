@@ -20,27 +20,67 @@ export function reachableDefinitions(index, seeds, blocked) {
 
 const locationClone =
   /(?:_AnimTest|_Azer|_NPC|_Ogre|_Goblin|_Myrmidon)(?:_|$)|^[^_]+_(?:FOR|LOW|MOO|TWN|SHA|GOB|HAG|END|TUT|WYR|PLA|UND|DEN|CRE|COL|GLO|SCL|BGO|GUS|GOBLIN|NPC|TRAPS?)_/i;
-export function applyVisibility(rows, index, seeds, unavailable, technical, directGrants = false) {
+export function applyVisibility(rows, index, seeds, unavailable, types, items, summons, terrain) {
+  // Model exact template paths before projecting back to Stats for graph queries.
+  const templates = new Map(items.map(x => [x.id, x]));
+  const actors = summons.pages;
+  const {surfaces, refs} = terrain;
+  const outgoing = new Map();
+  const connect = (from, to, field) => {
+    if (!outgoing.has(from)) outgoing.set(from, []);
+    outgoing.get(from).push({kind:"grant", from, to, field});
+  };
+  for (const row of Object.values(rows)) {
+    const edges = (index.outgoing.get(row.id) ?? []).filter(e =>
+      e.kind === "grant" && e.field !== "RootTemplate" &&
+      !summons.calls[row.id]?.shortcuts.includes(e.to) &&
+      !refs[row.id]?.via?.includes(e.to));
+    outgoing.set(row.id, edges);
+  }
+  for (const item of items) {
+    if (item.statsId) connect(item.id, item.statsId, "Stats");
+    for (const id of item.templateGrants) connect(item.id, id, "RootTemplate");
+    for (const id of item.objectStatuses) connect(item.id, id, "StatusList");
+  }
+  for (const [id, actor] of Object.entries(actors))
+    for (const child of actor.grants) connect(id, child, "CharacterTemplate");
+  for (const [id, call] of Object.entries(summons.calls))
+    for (const child of call.targets) connect(id, child, "Summon");
+  for (const [id, ref] of Object.entries(refs))
+    for (const child of ref.creates) connect(id, child, "CreateSurface");
+  for (const [id, surface] of Object.entries(surfaces)) {
+    const groups = surface.layers.find(l => l.tree.children.length)?.tree.children ?? [];
+    for (const group of groups) for (const {fields} of group.children)
+      if (fields.Remove !== "true" && rows[fields.StatusId]?.t === "状态")
+        connect(id, fields.StatusId, "StatusData");
+  }
+  // An equipped Stats definition can be active on a summon even when
+  // its item template cannot be looted or equipped by a player.
+  const equipped = new Set(Object.values(actors).flatMap(x => x.grants).filter(id => types.has(rows[id]?.t)));
   const blocked = (id) => {
+    if (actors[id] || surfaces[id]) return false;
+    if (templates.has(id)) return unavailable.has(templates.get(id).statsId);
     const row = rows[id];
-    if (!row || unavailable.has(id) || row.t === "角色" || row.t === "其他")
+    if (!row || (unavailable.has(id) && !equipped.has(id)) || row.t === "角色" || row.t === "其他")
       return true;
     if (row.t !== "技能") return false;
+    if (id === "Target_HeatMetal_Reapply_MagmaMephit") return true; // requires MEPHIT
+
     const root = index.get(id).RootSpellID;
     if (root && /_[789]\s*$/.test(id)) return true;
-    return (
-      /(?:_AnimTest|_NPC|_MagmaMephit|_Trap)(?:_|$)/i.test(id) && !row.classes
-    );
+    return false;
   };
   // A regional clone appearing in a review trace is not itself a player grant.
-  const starts = directGrants ? seeds : [...seeds].filter(
+  const starts = [...seeds].filter(id => !types.has(rows[id]?.t)).filter(
     (id) =>
-      rows[id]?.t !== "技能" || rows[id].classes || !locationClone.test(id),
+      rows[id]?.t !== "技能" || rows[id].classes || (!locationClone.test(id) && !/_(?:MagmaMephit|Trap)(?:_|$)/i.test(id)),
   );
-  const routes = reachableDefinitions(index, starts, blocked);
+  for (const item of items) if (item.v) starts.push(item.id);
+  const routes = reachableDefinitions({outgoing, incoming:index.incoming}, starts, blocked);
   for (const id of routes.keys()) {
-    const row = rows[id];
-    if (row.n !== id && !technical.test(id)) row.v = 1;
+    const row = rows[id] ?? templates.get(id) ?? actors[id] ?? surfaces[id];
+    if (!rows[id] || !types.has(row.t) || !unavailable.has(id)) row.v = 1;
+    if (templates.has(id) && !row.proof) row.proof = "Summon › " + routes.get(id).previous;
   }
   return routes;
 }

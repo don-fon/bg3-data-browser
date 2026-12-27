@@ -66,8 +66,8 @@ export function classifyGeneral(rows, routes, independent, classes) {
     const parents = (x.from || [])
       .filter((i) => routes.has(i))
       .map((i) => rows[i]);
-    const hidden = parents.filter((y) => !y.v && y.classes);
-    if (!hidden.length || parents.some((y) => y.v)) continue;
+    const hidden = parents.filter((y) => (!y.v || y.n === y.id) && y.classes && classes[y.id]);
+    if (!hidden.length || parents.some((y) => y.v && y.n !== y.id)) continue;
     x.classes = [...new Set(hidden.flatMap((y) => y.classes))];
     const jobs = [...new Set(x.classes.map((c) => c.split("（")[0]))];
     x.path = ["职业", jobs.length === 1 ? jobs[0] : "多职业共用"];
