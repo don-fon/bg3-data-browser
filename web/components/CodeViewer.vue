@@ -111,6 +111,7 @@ watch(
         :links="forwarded" :compact="compact" :show-conditions="showConditions" :mode="mode" />
     </div>
   </section>
+  <slot name="after-description" />
   <CodeViewer v-for="status in appliedStatuses" :key="status.page.id"
     :entry="status.page" :index="index" :mode="mode" :status-preview="status" @select="emit('select', $event)" />
   <slot name="notes" />

@@ -168,7 +168,7 @@ const direct = computed(() => {
   if (!row) return [];
   if (row.surface) return lookup(row.g);
   const grants = directRelations(index.value, row, !row.v);
-  return [...new Set([...grants, ...lookup(row.objectStatuses ?? []), ...lookup(row.surfaceRefs?.creates ?? [])])];
+  return [...new Set([...grants, ...lookup(row.objectStatuses ?? []), ...lookup(row.surfaceRefs?.creates ?? []), ...lookup(row.surfaceRefs?.operations?.map(op => op.target) ?? [])])];
 });
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
@@ -382,13 +382,16 @@ const parents = computed(() =>
               @select="openEntry($event)"
             />
           </section>
-          <SurfaceReactions v-if="active.surface" :key="active.id" :entry="active" :index="index" @select="go($event)" />
-          <CodeViewer
+          <SurfaceReactions v-if="active.operation" :key="active.id" :entry="active" :index="index" @select="go($event)" />
+          <CodeViewer v-else
             :entry="active"
             :index="index"
             :mode="mode"
             @select="go($event)"
           >
+            <template #after-description>
+              <SurfaceReactions v-if="active.surface" :key="active.id" :entry="active" :index="index" @select="go($event)" />
+            </template>
             <template #notes>
               <div
                 :key="'notes-' + mode + active.id"

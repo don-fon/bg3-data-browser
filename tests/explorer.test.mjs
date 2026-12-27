@@ -466,7 +466,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("Throw_Throw");
       await directory();
       assert.deepEqual(await page.locator(".group-heading span").allTextContents(),
-        ["物品", "武器", "防具", "动作", "被动", "反应", "状态", "地表"]);
+        ["物品", "武器", "防具", "动作", "被动", "反应", "状态", "地表", "地表转化"]);
       for (const label of ["动作", "非法术", "投掷 Throw"])
         await page.locator(".group-heading span").filter({hasText:new RegExp("^" + label + "$")}).click();
       const throwEntry = page.locator('.results [title="Throw_Throw"]');
@@ -590,6 +590,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("SurfaceDrowPoisonCloud");
       assert.equal(await page.locator(".hero h1").innerText(), "卓尔毒药云");
       await page.locator('.sources [title="CONS_Poison_Drow"]').waitFor();
+      await page.locator(".content > .code-card .root-template").first().waitFor();
+      const gaps = await page.locator(".content > :visible").evaluateAll(nodes =>
+        nodes.slice(1).map((node, i) => node.getBoundingClientRect().top - nodes[i].getBoundingClientRect().bottom));
+      assert.ok(gaps.length >= 4 && gaps.every(gap => gap === 16), gaps.join(", "));
       await page.locator('.derived [title="POISON_DROW_CONDITION"]').waitFor();
       assert.match(await page.locator(".derived").first().innerText(), /派生/);
       assert.match(await page.locator(".root-template > table").innerText(), /SavingThrow\(Ability.Constitution, 13,/);

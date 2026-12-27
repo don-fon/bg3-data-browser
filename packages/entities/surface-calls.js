@@ -9,13 +9,17 @@ export function surfaceResolver(names) {
   return name => exact.has(name) ? name : folded.get(name.toLowerCase());
 }
 
+export const actionId = name => "SurfaceChange_" + name;
+
 export function surfaceCalls(text) {
   const result = [];
-  const calls = /\b(CreateSurface\s*\(\s*[^,();]*,[^,();]*,\s*|(?:InSurface|Surface|IgnoreSurfaceCover)\s*\(\s*)['"]?(\w+)['"]?(?=\s*[,)])/g;
+  const calls = /\b(CreateSurface\s*\(\s*[^,();]*,[^,();]*,\s*|(?:SurfaceChange|InSurface|Surface|IgnoreSurfaceCover)\s*\(\s*)['"]?(\w+)['"]?(?=\s*[,)])/g;
   for (const m of text.matchAll(calls)) {
     const value = m[2];
+    const change = m[1].startsWith("SurfaceChange");
     result.push({
-      id: value.startsWith("Surface") ? value : "Surface" + value,
+      change,
+      id: change ? actionId(value) : value.startsWith("Surface") ? value : "Surface" + value,
       cover: m[1].startsWith("IgnoreSurfaceCover"),
       creates: m[1].startsWith("CreateSurface"),
       start: m.index + m[0].lastIndexOf(value), value,

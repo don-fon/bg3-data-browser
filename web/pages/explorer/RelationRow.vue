@@ -55,15 +55,20 @@ const selected = computed(() => visible.value.find(({ page }) => page.id === pre
 const forward = computed(() => props.label === "引用" || props.label === "派生");
 const caller = computed(() => forward.value ? props.current : selected.value);
 const target = computed(() => forward.value ? selected.value?.id : props.current?.id);
+const highlight = computed(() => {
+  const page = forward.value ? selected.value : props.current;
+  return page?.operation ? page.code : target.value;
+});
 function canPreview(page: Entry) {
-  if (citation.value) return true;
+  if (citation.value || (forward.value ? page.operation : props.current?.operation)) return true;
   if (props.label === "派生") return props.current?.objectStatuses?.includes(page.id);
   return props.label === "来源" && page.objectStatuses?.includes(props.current?.id ?? "");
 }
 const snippets = computed(() => {
   const id = target.value;
   if (!id || !caller.value) return [];
-  return caller.value.statements.filter(row => row.targets.includes(id) && (citation.value !== row.ref.startsWith("StatusList#"))).map(row => ({
+  const operation = forward.value ? selected.value?.operation : props.current?.operation;
+  return caller.value.statements.filter(row => row.targets.includes(id) && (operation || citation.value !== row.ref.startsWith("StatusList#"))).map(row => ({
     ...row, tokens: row.text.split(/([\w-]+)/),
   }));
 });
@@ -171,7 +176,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
           <div v-for="[field, rows] in fields" :key="field" class="preview-field">
             <b>{{ field }}</b>
             <div>
-              <code v-for="row in rows" :key="row.ref"><template v-for="(token, i) in row.tokens" :key="i"><strong v-if="token === target">{{ token }}</strong><template v-else>{{ token }}</template></template></code>
+              <code v-for="row in rows" :key="row.ref"><template v-for="(token, i) in row.tokens" :key="i"><strong v-if="token === highlight">{{ token }}</strong><template v-else>{{ token }}</template></template></code>
             </div>
           </div>
         </section>

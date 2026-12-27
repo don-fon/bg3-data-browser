@@ -16,9 +16,17 @@
 - 父模板 SurfacePoisonCloud 的条件含 SourceSpellDC(11)。页面按层显示原始定义，不把父模板的 POISONED 追加进子模板的状态列表。
 - 另一个模板 SurfaceDrowPoison 指向 POISON_DROW。仅凭相似名称会把毒云和地面液体混淆。
 
+## 地表转化操作页
+
+目录「地表转化」列出全部 13 种非 None 操作，按原始枚举名展示，可搜索 Electrify 或 SurfaceChange(Electrify)。路由使用合成 ID `SurfaceChange_Electrify`。由技能派生、代码参数、地表的转化操作和转化来源跳转。操作页沿用来源列表及语句速览，保留有效定义中的升环、重施、非常规词条，按当前规则的直接调用者去重。物品引用有效 Stats 时显示物品页。调用可能有前置条件，数量不代表独立法术数。
+
+「受影响地表」复用单格判定，省略不变项，空层排在末尾。「地表相遇」仅列合并时实际调用该操作的有序组合。Electrify 的 7 组接触与 5 个单格变化分别统计。水和蒸汽云变为带电形态，三种毒素表值为零。非荣誉 42 个直接来源，荣誉另有 Projectile_ChainStaticBolt 和 Projectile_ChainStaticBolt_Explosion。未追踪引擎或剧情脚本直接发起的操作。
+
 ## 地表相遇与转化
 
-页面把碰撞合并、主动操作、主动操作的反向索引分开。「地表相遇」仅列任一方向调用转化操作的 58 对，其中 5 对交换输入会改变结果。勾选「含覆盖与共存」可查其余组合。按结果分组，左侧为任选其一，右侧加号表示同时输出。示例为 SurfaceOil 遇 SurfaceFire，返回 SurfaceFire 和 SurfaceExplosionCloud。「转化来源」只反查操作表，不把它当作技能直接创建的来源。
+详情页由 `.content` 统一控制区块间距，卡片不单独设置外边距。地表描述下方显示交互，再显示关联状态预览和代码。没有描述时直接显示交互。页面把碰撞合并、主动操作、主动操作的反向索引分开。「地表相遇」仅列任一方向调用转化操作的 58 对，其中 5 对交换输入会改变结果。勾选「含覆盖与共存」可查其余组合。按结果分组，左侧为任选其一，右侧加号表示同时输出。示例为 SurfaceOil 遇 SurfaceFire，返回 SurfaceFire 和 SurfaceExplosionCloud。「转化来源」只反查操作表，不把它当作技能直接创建的来源。
+
+`Surface Change` 枚举没有独立的本地化句柄。「枯水术」是技能 `Target_DestroyWater` 的简中名称，操作仅显示 `DestroyWater`。转化表仅展示 `SurfaceChange(DestroyWater)`，技能另行执行 `RemoveStatus(WET)`。
 
 ### 代码与证据
 
@@ -32,6 +40,6 @@
 
 Shared、Gustav、GustavX 和补丁包共 87 个名称唯一的地表模板，关联 68 个不同状态。各模式有 47 个能追溯到常规词条直接创建，其他 40 个按非常规处理，搜索可达。此口径未覆盖关卡预置和脚本动态生成。4 个缺少汉化名的模板使用代码名。
 
-物品缓存 136 处非空 SurfaceType 涉及 24 种类型，全部解析。Stats 显式参数先按模板名匹配，缺少 Surface 前缀时补齐。大小写不同仅允许唯一候选，保留原始拼写。两套规则各有 10 处 None，未绑定地表。SurfaceChange、SurfaceClearLayer 等操作未指定唯一模板，不作猜测。ApplyTypes 位标记、负数 Duration 和实际触发顺序未实测，页面保留代码值。
+物品缓存 136 处非空 SurfaceType 涉及 24 种类型，全部解析。Stats 显式参数先按模板名匹配，缺少 Surface 前缀时补齐。大小写不同仅允许唯一候选，保留原始拼写。两套规则各有 10 处 None，未绑定地表。SurfaceChange 按操作名跳转。SurfaceClearLayer 未指定唯一模板，不作猜测。ApplyTypes 位标记、负数 Duration 和实际触发顺序未实测，页面保留代码值。
 
 运行 `npm run stats:refresh -- "$data"` 会重建索引。已有 templates.json 时也可单独运行 `python -X utf8 evidence-roll/surfaces.py "$data"`，随后执行 `npm run build` 和 `node --test tests/surfaces.test.mjs tests/explorer.test.mjs`。

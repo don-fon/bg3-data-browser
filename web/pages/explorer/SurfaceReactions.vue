@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { actionId } from "../../../packages/entities/surface-calls.js";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 import {
@@ -7,26 +8,15 @@ import {
   actions,
   category,
   reactions,
+  operationRows,
 } from "../../../packages/entities/surface-reactions.js";
 
 const props = defineProps<{ entry: Entry; index: Map<string, Entry> }>();
 defineEmits<{ select: [id: string] }>();
-const names = [
-  "",
-  "点燃",
-  "浇灭",
-  "通电",
-  "解除通电",
-  "冻结",
-  "融化",
-  "汽化",
-  "凝结",
-  "摧毁水源",
-  "清除",
-  "日光",
-  "转为地狱火",
-  "解除地狱火",
-];
+const operation = computed(() => props.entry.operation);
+const operationInfo = computed(() =>
+  operation.value ? operationRows(operation.value, cats.value) : null,
+);
 const current = computed(() => ids.indexOf(props.entry.id));
 const cats = computed(() =>
   ids.map((id) => (id ? category(props.index.get(id)?.surface) : 0)),
@@ -65,6 +55,10 @@ const view = ref(
 );
 const tabs = ["地表相遇", "转化操作", "转化来源"];
 const rows = computed(() => {
+  if (operationInfo.value)
+    return view.value === 1
+      ? operationInfo.value.changes
+      : operationInfo.value.contacts;
   if (!info.value) return [];
   if (!view.value) return groups.value.map((g) => ({ ...g, action: 0 }));
   return (view.value === 1 ? info.value.changes : info.value.incoming).map(
@@ -79,8 +73,8 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <section v-if="info" class="reactions" aria-label="地表转化">
-    <header>
+  <section v-if="info || operationInfo" class="reactions" aria-label="地表转化">
+    <header v-if="!operationInfo">
       <button
         v-for="(label, i) in tabs"
         :key="label"
@@ -93,6 +87,27 @@ const rows = computed(() => {
         ><input type="checkbox" v-model="all" />含覆盖与共存</label
       >
     </header>
+    <header v-else>
+      <button :aria-pressed="view === 1" @click="view = 1">
+        受影响地表 · {{ operationInfo.changes.length }}
+      </button>
+      <button :aria-pressed="view === 2" @click="view = 2">
+        地表相遇 · {{ operationInfo.contacts.length }}
+      </button>
+    </header>
+    <div v-if="operationInfo && !entry.from.length" class="hint">
+      未找到直接调用此操作的 Stats 词条
+    </div>
+    <div
+      v-if="
+        operationInfo &&
+        view === 1 &&
+        operationInfo.changes.some((row) => !row.result.length)
+      "
+      class="hint"
+    >
+      空层表示转化表返回 0，实际清除效果受施法范围和地表限制。
+    </div>
     <div v-if="!view" class="hint">
       与下列任一地表相遇 · 仅在结果不同时区分先后
     </div>
@@ -101,7 +116,8 @@ const rows = computed(() => {
       <div class="side">
         <small v-if="row.order">{{ row.order }}</small>
         <button
-          v-for="x in row.inputs"
+          v-for="(x, pos) in row.inputs"
+          :data-order="operation && view === 2 ? pos : undefined"
           :key="x"
           :title="ids[x]"
           @click="$emit('select', ids[x])"
@@ -115,9 +131,14 @@ const rows = computed(() => {
             ></span
           >
         </button>
-        <span v-if="row.action" class="operation"
-          >{{ names[row.action] }} <code>{{ actions[row.action] }}</code></span
+        <button
+          v-if="row.action"
+          class="operation"
+          :title="actions[row.action]"
+          @click="$emit('select', actionId(actions[row.action]))"
         >
+          {{ actions[row.action] }}
+        </button>
       </div>
       <span class="arrow">→</span>
       <div class="side">
@@ -137,7 +158,12 @@ const rows = computed(() => {
     </div>
     <details>
       <summary>判定依据</summary>
-      <p>
+      <p v-if="operation">
+        Surface Change = {{ operation }} · SurfaceChange({{
+          actions[operation]
+        }})
+      </p>
+      <p v-else>
         Surface Type = {{ current }} · SurfaceCategory = {{ cats[current] }}
       </p>
       <p>
@@ -151,6 +177,16 @@ const rows = computed(() => {
 </template>
 
 <style scoped>
+[data-order="0"]::before {
+  content: "原有";
+}
+[data-order="1"]::before {
+  content: "新铺";
+}
+[data-order]::before {
+  font-size: 12px;
+  color: #546c91;
+}
 .dup {
   display: block;
   font-size: 11px;
@@ -167,10 +203,6 @@ const rows = computed(() => {
   color: #2457ba;
 }
 .reactions {
-  background: white;
-  border: 1px solid #dae4f4;
-  border-radius: 14px;
-  overflow: hidden;
   color: #263e62;
   font-size: 14px;
 }

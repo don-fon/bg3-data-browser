@@ -178,14 +178,19 @@ article {
   font-size: 13px;
 }
 .content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   max-width: 1120px;
   padding: 32px clamp(18px, 4vw, 62px) 80px;
   margin: auto;
   overflow-wrap: anywhere;
 }
+.content > * {
+  margin-block: 0;
+}
 .hero {
   gap: 18px;
-  margin: 0 0 24px;
 }
 .hero .icon {
   width: 68px;
@@ -368,11 +373,6 @@ h2 {
 .relations {
   --tint: #315eb1;
   --soft: #eaf1ff;
-  background: white;
-  border: 1px solid #dce4ef;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  overflow: hidden;
 }
 .relation-row {
   display: grid;
@@ -467,12 +467,10 @@ h2 {
   outline: 2px solid #345db5;
   outline-offset: 1px;
 }
-.description,
-.code-card {
+.content > :is(.relations, .description, .reactions, .code-card) {
   border: 1px solid #dce4ef;
   border-radius: 12px;
   background: white;
-  margin-bottom: 18px;
   overflow: hidden;
 }
 .description:empty {
@@ -554,7 +552,6 @@ p {
   overflow-wrap: anywhere;
 }
 details {
-  margin-top: 14px;
   color: #486283;
 }
 summary {
@@ -693,8 +690,5 @@ td span {
   }
   .variants .steps button {
     min-width: 36px;
-  }
-  .hero {
-    margin-bottom: 16px;
   }
 }

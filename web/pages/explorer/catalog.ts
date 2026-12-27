@@ -74,6 +74,7 @@ declare global {
 }
 export interface Entry {
   surface?: Surface;
+  operation?: number;
   surfaceRefs?: SurfaceRefs;
   removes?: string[];
   id: string;

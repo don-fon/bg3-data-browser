@@ -42,6 +42,35 @@ export function merge(old, added, categories, recursive = true) {
   return { result, operations };
 }
 
+// One common predicate for surface pages and the inverse action index.
+function changed(action, source) {
+  if (source === 25) return null; // CanTransformSurface skips Chasm
+  const result = data.changes[action][source].filter(Boolean);
+  return result.length === 1 && result[0] === source ? null : result;
+}
+
+export function operationRows(action, categories) {
+  const changes = [],
+    contacts = [];
+  for (let source = 1; source < ids.length; source++) {
+    const result = changed(action, source);
+    if (result)
+      changes.push({ inputs: [source], result, order: "", action: 0 });
+    for (let next = 1; next < ids.length; next++) {
+      const pair = merge(source, next, categories);
+      if (pair.operations.includes(action))
+        contacts.push({
+          inputs: [source, next],
+          result: pair.result.filter(Boolean),
+          order: "",
+          action: 0,
+        });
+    }
+  }
+  changes.sort((a, b) => Number(!a.result.length) - Number(!b.result.length));
+  return { changes, contacts };
+}
+
 export function reactions(id, categories) {
   const current = ids.indexOf(id);
   if (current < 1) return null;
@@ -50,9 +79,8 @@ export function reactions(id, categories) {
     contact = [];
   for (let action = 1; action < actions.length; action++) {
     for (let source = 1; source < ids.length; source++) {
-      if (source === 25) continue; // Chasm is skipped in CanTransformSurface
-      const result = data.changes[action][source].filter(Boolean);
-      if (result.includes(source) && result.length === 1) continue;
+      const result = changed(action, source);
+      if (!result) continue;
       const row = { action, source, result };
       if (source === current) changes.push(row);
       if (result.includes(current)) incoming.push(row);

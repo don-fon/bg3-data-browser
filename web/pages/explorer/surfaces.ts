@@ -1,11 +1,13 @@
 import type { Entry, TemplateNode } from "./catalog";
-import { surfaceCalls, surfaceResolver } from "../../../packages/entities/surface-calls.js";
+import { actions } from "../../../packages/entities/surface-reactions.js";
+import { actionId, surfaceCalls, surfaceResolver } from "../../../packages/entities/surface-calls.js";
 
 export type Surface = {
   layers: { path: string; tree: TemplateNode }[];
   n: string; en: string; icon: string; desc: string;
 };
 export type SurfaceRefs = {
+  operations?: { ref: string; target: string; text: string }[];
   creates: string[]; checks: string[]; via?: string[];
   evidence: { ref: string; text: string; target: string; check: boolean }[];
 };
@@ -13,7 +15,19 @@ const resolvers = new WeakMap<Map<string, Entry>, (name: string) => string | und
 
 export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<string, Surface>,
   refs: Record<string, SurfaceRefs>, normalize: (s: string) => string) {
-  resolvers.set(entries, surfaceResolver(Object.keys(surfaces)));
+  const operations = actions.slice(1).map(actionId);
+  resolvers.set(entries, surfaceResolver([...Object.keys(surfaces), ...operations]));
+  for (const [i, id] of operations.entries()) {
+    if (entries.has(id)) throw Error("Ambiguous operation ID " + id);
+    const operation = i + 1, code = actions[operation];
+    entries.set(id, {
+      id, operation, code, n: code, en: code, icon: "", uuid: "", t: "地表转化", paths: [["地表转化"]],
+      desc: [], search: normalize([code, id, "SurfaceChange(" + code + ")"].join("|")),
+      v: 1, b: -1, family: id, directoryKey: id, container: false,
+      g: [], from: [], templateGrants: [], cites: [], citedBy: [],
+      statements: [], graph: [], classes: [], owners: [], origin: null, references: [], variant: null, members: [],
+    });
+  }
   for (const [id, surface] of Object.entries(surfaces)) {
     if (entries.has(id)) throw Error("Ambiguous surface ID " + id);
     const { layers, n, en, icon } = surface;
@@ -48,6 +62,15 @@ export function addSurfacePages(entries: Map<string, Entry>, surfaces: Record<st
       page.statements = page.statements.slice();
       for (const { ref, text, target, check } of edge.evidence)
         page.statements.push({ ref, text, targets: [target], checks: check ? [target] : [] });
+    }
+    if (edge.operations) {
+      page.statements = page.statements.slice();
+      for (const { target, text, ref } of edge.operations) {
+        const op = entries.get(target);
+        if (!op?.operation) continue;
+        page.statements.push({ ref, text, targets: [target], checks: [] });
+        if (!page.users) op.from.push(id);
+      }
     }
     if (page.users) continue;
     for (const key of edge.creates) {

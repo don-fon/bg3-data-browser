@@ -17,6 +17,11 @@ export function surfacePages(idx, rows, items) {
       if (!text?.includes("Surface")) continue;
       text.split(";").forEach((part, i) => {
         for (const call of surfaceCalls(part)) {
+          if (call.change) {
+            const row = refs[id] ??= { creates: [], checks: [], evidence: [] };
+            (row.operations ??= []).push({ ref: key + "#" + i, target: call.id, text: part });
+            continue;
+          }
           const keyName = resolve(call.id);
           if (!keyName) continue;
           add(id, keyName, call.creates);
@@ -38,6 +43,10 @@ export function surfacePages(idx, rows, items) {
     const stats = refs[item.statsId];
     for (const name of stats?.creates ?? []) add(item.id, name, true);
     for (const name of stats?.checks ?? []) add(item.id, name, false);
+    if (stats?.operations) {
+      const row = refs[item.id] ??= { creates: [], checks: [], evidence: [] };
+      row.operations = stats.operations;
+    }
     if (stats?.evidence.length) refs[item.id].evidence = stats.evidence;
   }
   return { surfaces, refs };
