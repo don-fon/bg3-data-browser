@@ -45,6 +45,8 @@ for (const mode of ["honour", "standard"]) {
     for (const [id, actor] of Object.entries(pages))
       check(id, actor.grants, actor.statsId);
     for (const [id, surface] of Object.entries(surfaces)) {
+      for (const [to, field, code] of previews[id] ?? [])
+        if (field === "StatusData") assert.equal(code, "StatusId = " + to, id);
       const groups =
         surface.layers.find((l) => l.tree.children.length)?.tree.children ?? [];
       check(

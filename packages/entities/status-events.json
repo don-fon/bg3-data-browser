@@ -1,0 +1,978 @@
+[
+  {
+    "target": "Character",
+    "incoming": "BURNING",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "WET"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "WET",
+          "WEB",
+          "SPIDER_INFESTATION"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "CHILLED"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "CHILLED",
+          "WEB",
+          "SPIDER_INFESTATION"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "WET",
+        "remove": [
+          "FROZEN",
+          "WEB",
+          "SPIDER_INFESTATION"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "BURNING",
+        "remove": [
+          "WEB",
+          "SPIDER_INFESTATION"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetBurning",
+    "code": "EVENT CharacterSetBurning\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, BURNING)\nACTIONS\n\tSet(_Result,BURNING)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, WET)\n\tTHEN\n\t\tListAdd(_RemoveList, WET)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, CHILLED)\n\tTHEN\n\t\tListAdd(_RemoveList, CHILLED)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, FROZEN)\n\tTHEN\n\t\tListAdd(_RemoveList, FROZEN)\n\t\tSet(_Result, WET)\n\tENDIF\n\tListAdd(_RemoveList, WEB)\n\tListAdd(_RemoveList, SPIDER_INFESTATION)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 3
+  },
+  {
+    "target": "Character",
+    "incoming": "WET",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "CHILLED"
+          ]
+        ],
+        "result": "FROZEN",
+        "remove": [
+          "CHILLED"
+        ],
+        "extra": [],
+        "turns": 1
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "null",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "WET",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetWet",
+    "code": "EVENT CharacterSetWet\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchCharacterApplyStatusData(_Character, WET)\nACTIONS\n\tSet(_Result,WET)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList, BURNING)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, CHILLED)\n\tTHEN\n\t\tListAdd(_RemoveList, CHILLED)\n\t\tSet(_Result,FROZEN)\n\t\tSet(_Turns,1)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, FROZEN)\n\tTHEN\n\t\tSet(_Result,null)\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 33
+  },
+  {
+    "target": "Character",
+    "incoming": "CHILLED",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "null",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "CHILLED",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetChilled",
+    "code": "EVENT CharacterSetChilled\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchCharacterApplyStatusData(_Character, CHILLED)\nACTIONS\n\tSet(_Result,CHILLED)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList, BURNING)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, FROZEN)\n\tTHEN\t\t\n\t\tSet(_Result,null)\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 63
+  },
+  {
+    "target": "Character",
+    "incoming": "FROZEN",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "WET",
+        "remove": [
+          "CHILLED",
+          "WET",
+          "INVISIBLE",
+          "SLEEPING",
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA",
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "FROZEN",
+        "remove": [
+          "CHILLED",
+          "WET",
+          "INVISIBLE",
+          "SLEEPING",
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetFrozen",
+    "code": "EVENT CharacterSetFrozen\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, FROZEN)\nACTIONS\n\tSet(_Result,FROZEN)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, CHILLED)\n\tListAdd(_RemoveList, WET)\n\tListAdd(_RemoveList, INVISIBLE)\n\tListAdd(_RemoveList, SLEEPING)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList, BURNING)\n\t\tSet(_Result, WET)\n\tENDIF\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 87
+  },
+  {
+    "target": "Character",
+    "incoming": "PETRIFIED",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "IsEqual",
+            "PETRIFIED"
+          ]
+        ],
+        "result": "PETRIFIED",
+        "remove": [
+          "SHOCKED",
+          "BLEEDING",
+          "BURNING",
+          "POISONED",
+          "INVISIBLE",
+          "SLEEPING",
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "PETRIFIED",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetPetrified",
+    "code": "EVENT CharacterSetPetrified\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, PETRIFIED)\nACTIONS\n\tSet(_Result,PETRIFIED)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tIsEqual(_Result, PETRIFIED)\n\tTHEN\t\n\t\tListAdd(_RemoveList, SHOCKED)\n\t\tListAdd(_RemoveList, BLEEDING)\n\t\tListAdd(_RemoveList, BURNING)\n\t\tListAdd(_RemoveList, POISONED)\n\t\tListAdd(_RemoveList, INVISIBLE)\n\t\tListAdd(_RemoveList, SLEEPING)\n\t\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\t\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tENDIF\t\t\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 111
+  },
+  {
+    "target": "Character",
+    "incoming": "DRUNK",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "DRUNK"
+          ]
+        ],
+        "result": "SLEEPING",
+        "remove": [
+          "DRUNK"
+        ],
+        "extra": [],
+        "turns": 2
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "DRUNK",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetDrunk",
+    "code": "EVENT CharacterSetDrunk\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchCharacterApplyStatusData(_Character, DRUNK)\nACTIONS\t\n\tSet(_Result,DRUNK)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, DRUNK)\n\tTHEN\n\t\tListAdd(_RemoveList, DRUNK)\n\t\tSet(_Result, SLEEPING)\t\t\n\t\tSet(_Turns,2)\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 135
+  },
+  {
+    "target": "Character",
+    "incoming": "DRUNK",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "DRINK_ALCOHOL"
+          ]
+        ],
+        "result": "SLEEPING",
+        "remove": [
+          "DRINK_ALCOHOL"
+        ],
+        "extra": [],
+        "turns": 2
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "DRINK_ALCOHOL",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetAlcohol",
+    "code": "EVENT CharacterSetAlcohol\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchCharacterApplyStatusData(_Character, DRUNK)\nACTIONS\t\n\tSet(_Result,DRINK_ALCOHOL)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, DRINK_ALCOHOL)\n\tTHEN\n\t\tListAdd(_RemoveList, DRINK_ALCOHOL)\n\t\tSet(_Result, SLEEPING)\t\t\n\t\tSet(_Turns,2)\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 156
+  },
+  {
+    "target": "Character",
+    "incoming": "FRIGHTENED",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "FRIGHTENED",
+        "remove": [
+          "CHARMED",
+          "SLEEPING"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetFrightened",
+    "code": "EVENT CharacterSetFrightened\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, FRIGHTENED)\nACTIONS\t\n\tSet(_Result,FRIGHTENED)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, CHARMED)\n\tListAdd(_RemoveList, SLEEPING)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 177
+  },
+  {
+    "target": "Character",
+    "incoming": "CHARMED",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "CHARMED",
+        "remove": [
+          "FRIGHTENED",
+          "SLEEPING"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetCharmed",
+    "code": "EVENT CharacterSetCharmed\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, CHARMED)\nACTIONS\t\n\tSet(_Result,CHARMED)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, FRIGHTENED)\n\tListAdd(_RemoveList, SLEEPING)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 191
+  },
+  {
+    "target": "Character",
+    "incoming": "SLEEPING",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "SLEEPING",
+        "remove": [
+          "INVISIBLE",
+          "CHARMED",
+          "FRIGHTENED",
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetSleeping",
+    "code": "EVENT CharacterSetSleeping\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, SLEEPING)\nACTIONS\t\n\tSet(_Result,SLEEPING)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, INVISIBLE)\n\tListAdd(_RemoveList, CHARMED)\n\tListAdd(_RemoveList, FRIGHTENED)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 205
+  },
+  {
+    "target": "Character",
+    "incoming": "KNOCKED_DOWN",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "KNOCKED_DOWN",
+        "remove": [
+          "SLEEPING"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetKnockedDown",
+    "code": "EVENT CharacterSetKnockedDown\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, KNOCKED_DOWN)\nACTIONS\t\n\tSet(_Result,KNOCKED_DOWN)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, SLEEPING)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 222
+  },
+  {
+    "target": "Character",
+    "incoming": "KNOCKED_OUT",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "KNOCKED_OUT",
+        "remove": [
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetKnockedOut",
+    "code": "EVENT CharacterSetKnockedOut\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, KNOCKED_OUT)\nACTIONS\t\n\tSet(_Result,KNOCKED_OUT)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 235
+  },
+  {
+    "target": "Character",
+    "incoming": "STUNNED",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "STUNNED",
+        "remove": [
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetStunned",
+    "code": "EVENT CharacterSetStunned\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, STUNNED)\nACTIONS\t\n\tSet(_Result,STUNNED)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 249
+  },
+  {
+    "target": "Character",
+    "incoming": "PRONE",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "PRONE",
+        "remove": [
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetProne",
+    "code": "EVENT CharacterSetProne\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, PRONE)\nACTIONS\t\n\tSet(_Result,PRONE)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 263
+  },
+  {
+    "target": "Character",
+    "incoming": "LIE_DYING",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "LIE_DYING",
+        "remove": [
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetLieDying",
+    "code": "EVENT CharacterSetLieDying\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, LIE_DYING)\nACTIONS\t\n\tSet(_Result,LIE_DYING)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 277
+  },
+  {
+    "target": "Character",
+    "incoming": "PARALYZED",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "PARALYZED",
+        "remove": [
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetParalyzed",
+    "code": "EVENT CharacterSetParalyzed\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, PARALYZED)\nACTIONS\t\n\tSet(_Result,PARALYZED)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 291
+  },
+  {
+    "target": "Character",
+    "incoming": "SURRENDERED",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "SURRENDERED",
+        "remove": [
+          "HOBGOBLIN_LEADERSHIP_AURA",
+          "GNOLL_AURABLOODTHIRST_AURA"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetSurrendered",
+    "code": "EVENT CharacterSetSurrendered\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, SURRENDERED)\nACTIONS\t\n\tSet(_Result,SURRENDERED)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, HOBGOBLIN_LEADERSHIP_AURA)\n\tListAdd(_RemoveList, GNOLL_AURABLOODTHIRST_AURA)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 305
+  },
+  {
+    "target": "Character",
+    "incoming": "POISONED",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "POISONED",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetPoisoned",
+    "code": "EVENT CharacterSetPoisoned\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, POISONED)\nACTIONS\t\n\tSet(_Result,POISONED)\n\tListClear(_RemoveList)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 319
+  },
+  {
+    "target": "Character",
+    "incoming": "BLEEDING",
+    "cases": [
+      {
+        "expr": "c1&c2",
+        "tests": [
+          [
+            "IsTagged",
+            "UNDEAD"
+          ],
+          [
+            "CharacterIsPlayer",
+            "_Character"
+          ]
+        ],
+        "result": "null",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "BLEEDING",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetBleeding",
+    "code": "EVENT CharacterSetBleeding\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, BLEEDING)\nACTIONS\t\n\tSet(_Result,BLEEDING)\n\tListClear(_RemoveList)\n\tIF \"c1&c2\"\t\n\t\tIsTagged(_Character, UNDEAD)\n\t\tCharacterIsPlayer(_Character)\n\tTHEN\n\t\tSet(_Result,null)\n\tENDIF\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 331
+  },
+  {
+    "target": "Character",
+    "incoming": "ACID",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "ACID",
+        "remove": [
+          "SPIDER_INFESTATION"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetAcid",
+    "code": "EVENT CharacterSetAcid\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON\n\tFetchCharacterApplyStatusData(_Character, ACID)\nACTIONS\n\tSet(_Result,ACID)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, SPIDER_INFESTATION)\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 349
+  },
+  {
+    "target": "Character",
+    "incoming": "SPIDER_INFESTATION",
+    "cases": [
+      {
+        "expr": "!c1&!c2",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "BURNING"
+          ],
+          [
+            "CharacterHasStatus",
+            "ACID"
+          ]
+        ],
+        "result": "SPIDER_INFESTATION",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSpiderInfestation",
+    "code": "EVENT CharacterSpiderInfestation\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchCharacterApplyStatusData(_Character, SPIDER_INFESTATION)\nACTIONS\n\tIF \"!c1&!c2\"\n\t\tCharacterHasStatus(_Character, BURNING)\n\t\tCharacterHasStatus(_Character, ACID)\n\tTHEN\n\t\tSet(_Result,SPIDER_INFESTATION)\n\t\tListClear(_RemoveList)\n\tENDIF\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 362
+  },
+  {
+    "target": "Item",
+    "incoming": "BURNING",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "CHILLED"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "CHILLED"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "WET"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "WET"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "WET",
+        "remove": [
+          "FROZEN"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "BURNING",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "ItemSetBurning",
+    "code": "EVENT ItemSetBurning\nVARS\n\tITEM:_Item\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchItemApplyStatusData(_Item, BURNING)\nACTIONS\n\tSet(_Result,BURNING)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tItemHasStatus(_Item, CHILLED)\n\tTHEN\n\t\tListAdd(_RemoveList,CHILLED)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tItemHasStatus(_Item, WET)\n\tTHEN\n\t\tListAdd(_RemoveList,WET)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tItemHasStatus(_Item, FROZEN)\n\tTHEN\n\t\tListAdd(_RemoveList,FROZEN)\n\t\tSet(_Result, WET)\n\tENDIF\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 380
+  },
+  {
+    "target": "Item",
+    "incoming": "WET",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "INVISIBLE",
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "CHILLED"
+          ]
+        ],
+        "result": "FROZEN",
+        "remove": [
+          "INVISIBLE",
+          "CHILLED"
+        ],
+        "extra": [],
+        "turns": 1
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "INVISIBLE"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "WET",
+        "remove": [
+          "INVISIBLE"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "ItemSetWet",
+    "code": "EVENT ItemSetWet\nVARS\n\tITEM:_Item\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchItemApplyStatusData(_Item, WET)\nACTIONS\n\tSet(_Result,WET)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, INVISIBLE)\n\tIF \"c1\"\n\t\tItemHasStatus(_Item, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList,BURNING)\n\t\tSet(_Result,null)\t\n\tELIF \"c1\"\n\t\tItemHasStatus(_Item, CHILLED)\n\tTHEN\n\t\tListAdd(_RemoveList,CHILLED)\n\t\tSet(_Result, FROZEN)\n\t\tSet(_Turns, 1)\n\tELIF \"c1\"\n\t\tItemHasStatus(_Item, FROZEN)\n\tTHEN\n\t\tSet(_Result,null)\t\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 408
+  },
+  {
+    "target": "Item",
+    "incoming": "CHILLED",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1|c2",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "CHILLED"
+          ],
+          [
+            "ItemHasStatus",
+            "WET"
+          ]
+        ],
+        "result": "FROZEN",
+        "remove": [
+          "CHILLED",
+          "WET"
+        ],
+        "extra": [],
+        "turns": 1
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "null",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "CHILLED",
+        "remove": [],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "ItemSetChilled",
+    "code": "EVENT ItemSetChilled\nVARS\n\tITEM:_Item\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchItemApplyStatusData(_Item, CHILLED)\nACTIONS\n\tSet(_Result,CHILLED)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tIF \"c1\"\n\t\tItemHasStatus(_Item, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList,BURNING)\n\t\tSet(_Result, null)\n\tELIF \"c1|c2\"\n\t\tItemHasStatus(_Item, CHILLED)\n\t\tItemHasStatus(_Item, WET)\n\tTHEN\n\t\tListAdd(_RemoveList,CHILLED)\n\t\tListAdd(_RemoveList,WET)\n\t\tSet(_Result, FROZEN)\n\t\tSet(_Turns, 1)\n\tELIF \"c1\"\n\t\tItemHasStatus(_Item, FROZEN)\n\tTHEN\t\t\n\t\tSet(_Result,null)\t\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 439
+  },
+  {
+    "target": "Item",
+    "incoming": "FROZEN",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "ItemHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "WET",
+        "remove": [
+          "CHILLED",
+          "WET",
+          "INVISIBLE",
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "FROZEN",
+        "remove": [
+          "CHILLED",
+          "WET",
+          "INVISIBLE"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "ItemSetFrozen",
+    "code": "EVENT ItemSetFrozen\nVARS\n\tITEM:_Item\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchItemApplyStatusData(_Item, FROZEN)\nACTIONS\n\tSet(_Result,FROZEN)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList,CHILLED)\n\tListAdd(_RemoveList,WET)\n\tListAdd(_RemoveList, INVISIBLE)\n\tIF \"c1\"\n\t\tItemHasStatus(_Item, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList,BURNING)\n\t\tSet(_Result, WET)\t\n\tENDIF\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 471
+  },
+  {
+    "target": "Item",
+    "incoming": "LIGHT",
+    "cases": [
+      {
+        "expr": "",
+        "tests": [],
+        "result": "LIGHT",
+        "remove": [
+          "INVISIBLE"
+        ],
+        "extra": [
+          "SwitchGameplayLight(_Item, 1, 12, 0, 0)"
+        ],
+        "turns": null
+      }
+    ],
+    "event": "ItemSetLight",
+    "code": "EVENT ItemSetLight\nVARS\n\tITEM:_Item\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\nON \n\tFetchItemApplyStatusData(_Item, LIGHT)\nACTIONS\n\tSwitchGameplayLight(_Item, 1, 12, 0, 0)\n\tSet(_Result,LIGHT)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList,INVISIBLE)\t\n\tRETURN(_RemoveList,_Result,null)",
+    "source": "Shared.pak › Public/Shared/Scripts/Game/Statuses.gameScript",
+    "line": 492
+  },
+  {
+    "target": "Character",
+    "incoming": "WET",
+    "cases": [
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "BURNING"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "GLO_PIXIECURSE",
+          "BURNING"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "CHILLED"
+          ]
+        ],
+        "result": "FROZEN",
+        "remove": [
+          "GLO_PIXIECURSE",
+          "CHILLED"
+        ],
+        "extra": [],
+        "turns": 1
+      },
+      {
+        "expr": "c1",
+        "tests": [
+          [
+            "CharacterHasStatus",
+            "FROZEN"
+          ]
+        ],
+        "result": "null",
+        "remove": [
+          "GLO_PIXIECURSE"
+        ],
+        "extra": [],
+        "turns": null
+      },
+      {
+        "expr": "",
+        "tests": [],
+        "result": "WET",
+        "remove": [
+          "GLO_PIXIECURSE"
+        ],
+        "extra": [],
+        "turns": null
+      }
+    ],
+    "event": "CharacterSetWetDev",
+    "code": "EVENT CharacterSetWetDev\nVARS\n\tCHARACTER:_Character\n\tLIST<STATUS>:_RemoveList\n\tSTATUS:_Result\n\tINT:_Turns\nON \n\tFetchCharacterApplyStatusData(_Character, WET)\nACTIONS\n\tSet(_Result,WET)\n\tSet(_Turns,null)\n\tListClear(_RemoveList)\n\tListAdd(_RemoveList, GLO_PIXIECURSE)\n\tIF \"c1\"\n\t\tCharacterHasStatus(_Character, BURNING)\n\tTHEN\n\t\tListAdd(_RemoveList, BURNING)\n\t\tSet(_Result, null)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, CHILLED)\n\tTHEN\n\t\tListAdd(_RemoveList, CHILLED)\n\t\tSet(_Result,FROZEN)\n\t\tSet(_Turns,1)\n\tELIF \"c1\"\n\t\tCharacterHasStatus(_Character, FROZEN)\n\tTHEN\n\t\tSet(_Result,null)\n\tENDIF\n\tRETURN(_RemoveList,_Result,_Turns)",
+    "source": "Shared.pak › Public/SharedDev/Scripts/StatusesDev.gameScript",
+    "line": 3
+  }
+]

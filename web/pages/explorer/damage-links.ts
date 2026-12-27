@@ -23,15 +23,12 @@ export function formatLink(
   tickType?: string | null,
 ) {
   if (!refs) return [];
-  type Group = { value: string; types: Set<string> };
-  const cases = new Map<string, { condition: string; raw: string; timing: string; byField: Map<string, Map<string, Group>> }>();
-  // Count individual hits before formatting joins repeated dice or alternative elements.
+  // Each proof position represents one hit, even when dice and guards repeat.
   const kinds = new Set<string>();
-  const occurrences = new Map<string, number>();
-  proof.forEach((ref, i) => {
-    if (!linkable(ref)) return;
+  return proof.flatMap((ref, i) => {
+    if (!linkable(ref)) return [];
     const part = refs.get(ref);
-    if (!part) return;
+    if (!part) return [];
     const [value, type] = labels[i];
     kinds.add(JSON.stringify([destination, value, type]));
     // Equal amounts or translated captions do not imply equal guards.
@@ -40,38 +37,9 @@ export function formatLink(
     const raw = guard.scope ? guard.scope + "IF(" + guard.raw + ")" : guard.raw;
     const field = ref.split("#")[0];
     const timing = timingOf(field, tickType);
-    const caseId = JSON.stringify([timing, raw]);
-    if (!cases.has(caseId)) cases.set(caseId, { condition, raw, timing, byField: new Map() });
-    const byField = cases.get(caseId)!.byField;
-    if (!byField.has(field)) byField.set(field, new Map());
-    const groups = byField.get(field)!;
-    let occurrence = 0;
-    if (/\bDealDamage\(/.test(part)) {
-      const clause = part.trim().replace(/^Cast\d+\[([\s\S]*)\]$/, "$1");
-      const signature = ref.split("#")[0] + ":" + clause.replace(/\s+/g, "");
-      occurrence = occurrences.get(signature) ?? 0;
-      occurrences.set(signature, occurrence + 1);
-    }
-    const group = occurrence + ":" + value;
-    if (!groups.has(group)) groups.set(group, { value, types: new Set() });
-    groups.get(group)!.types.add(type);
-  });
-  function amount(groups: Map<string, Group>) {
-    return Array.from(groups.values(), ({ value, types }) => {
-      if (types.has("随近战主手") && types.has("随远程主手")) {
-        types.delete("随近战主手");
-        types.delete("随远程主手");
-        types.add("随主手武器");
-      }
-      return [value, [...types].filter(Boolean).join("／")].filter(Boolean).join(" ");
-    }).join(" · ");
-  }
-  return [...cases.values()].flatMap(({ raw, timing, condition, byField }) => {
     const phase = timing === "施加时" ? 0 : timing === "移除时" ? 2 : 1;
-    const amounts = new Set(Array.from(byField.values(), amount));
-    return Array.from(amounts, damage => ({
-      key, name, destination, damage, condition, raw, kinds, timing, phase,
-    }));
+    const damage = [value, type].filter(Boolean).join(" ");
+    return [{ key, name, destination, damage, condition, raw, kinds, timing, phase, ref }];
   });
 }
 

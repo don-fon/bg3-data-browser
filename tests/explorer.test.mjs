@@ -226,7 +226,8 @@ test("each definition exposes only its own variants and direct grants", async ()
           assert.deepEqual(await external.locator(".damage-row").evaluateAll(rows => rows.map(row =>
             [row.querySelector(".damage-value").textContent, row.querySelector(".damage-scope").textContent])),
             [["2d8 火焰", "适用于 焚寂凝视"],
-              ["4d4 + 徒手属性调整值 钝击 · 4d4 火焰 · 4d4 + 徒手属性调整值 钝击", "适用于 多重攻击"],
+              ...["4d4 + 徒手属性调整值 钝击", "4d4 火焰", "4d4 + 徒手属性调整值 钝击", "4d4 火焰"]
+                .map(value => [value, "适用于 多重攻击"]),
               ["1d4 穿刺", mode === "honour" ? "适用于 引火者" : "适用于 烈火焚身"],
               ["1d4 挥砍", mode === "honour" ? "适用于 巨龙之握" : "适用于 烈火焚身"]]);
         }
@@ -242,6 +243,11 @@ test("each definition exposes only its own variants and direct grants", async ()
           await selected(code);
         }
       }
+      await open("CHILLED");
+      await selected("CHILLED");
+      await currentCard.waitFor();
+      assert.deepEqual(await page.locator(".forwarded-damage a .damage-value").allTextContents(),
+        ["4d4 + 徒手属性调整值 钝击", "4d4 寒冷", "4d4 + 徒手属性调整值 钝击", "4d4 寒冷"]);
       await open("Target_MainHandAttack");
       await selected("Target_MainHandAttack");
       await allLinks.first().waitFor();
@@ -270,17 +276,17 @@ test("each definition exposes only its own variants and direct grants", async ()
       await target.locator('article[data-node="full"].pinned').waitFor({timeout:5000});
       await target.close();
       for (const [id, expected] of [
-        ["Projectile_ArrowOfDragonSlaying", "远程主手 · 远程主手"],
-        ["Target_FlurryOfBlows", "徒手伤害 钝击 · 徒手伤害 钝击"],
+        ["Projectile_ArrowOfDragonSlaying", "远程主手"],
+        ["Target_FlurryOfBlows", "徒手伤害 钝击"],
       ]) {
         await open(id);
         await selected(id);
         await currentCard.waitFor();
         if (id === "Projectile_ArrowOfDragonSlaying") {
-          assert.equal(await links.locator(".damage-value").innerText(), expected, id);
+          assert.deepEqual(await links.locator(".damage-value").allTextContents(), [expected, expected], id);
           await currentCard.locator(".using-row [aria-expanded]").click();
         }
-        assert.equal(await links.locator(".damage-value").innerText(), expected, id);
+        assert.deepEqual(await links.locator(".damage-value").allTextContents(), [expected, expected], id);
       }
       await open("Zone_WintersBreath_Elemental_Water");
       await selected("Zone_WintersBreath_Elemental_Water");

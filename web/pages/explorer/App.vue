@@ -7,6 +7,7 @@ import { sourcePages } from "./source-pages";
 import { searchEntries } from "./search";
 import { graph } from "../../shared/display";
 import EntityIcon from "../../components/EntityIcon.vue";
+import StatusEvents from "./StatusEvents.vue";
 import SurfaceReactions from "./SurfaceReactions.vue";
 import RelationRow from "./RelationRow.vue";
 import CopyId from "./CopyId.vue";
@@ -392,6 +393,7 @@ const parents = computed(() =>
             @select="go($event)"
           >
             <template #after-description>
+              <StatusEvents v-if="active.t === '状态'" :key="active.id" :entry="active" :index="index" @select="go($event)" />
               <SurfaceReactions v-if="active.surface" :key="active.id" :entry="active" :index="index" @select="go($event)" />
             </template>
             <template #notes>

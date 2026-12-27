@@ -51,14 +51,7 @@ export function grantPreviews(idx, rows, items, summons, terrain) {
     for (const group of groups)
       for (const { fields } of group.children)
         if (fields.Remove !== "true" && fields.StatusId)
-          add(
-            id,
-            fields.StatusId,
-            "StatusData",
-            Object.entries(fields)
-              .map(([k, v]) => k + " = " + v)
-              .join("\n"),
-          );
+          add(id, fields.StatusId, "StatusData", "StatusId = " + fields.StatusId);
   }
   return previews;
 }
