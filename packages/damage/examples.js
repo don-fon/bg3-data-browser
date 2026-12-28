@@ -40,7 +40,11 @@ const families = [
 
 // Pair only reviewed siblings within the same formula and channel row.
 const familyByKey = new Map(families.flatMap(group => group.map(key => [key, group])));
-const rangeSuffix = /(?:·|（)(近战|远程)(?:武器)?）?$/u;
+const rangeSuffix = /\s*(?:·|[（(])\s*(近战|远程)(?:武器)?\s*[）)]?$/u;
+function exampleName(name) {
+  return name.replace(rangeSuffix, "·$1").replace(/\s*·\s*/gu, "·").replace(/·(武器|徒手|投掷)$/u, "");
+}
+
 function mergeRanges(entries) {
   const result = [];
   for (const entry of entries) {
@@ -62,7 +66,8 @@ function mergeRanges(entries) {
         items: variants.flatMap(v => v.items) };
     }
   }
-  return result;
+  // Use raw names for pairing, then normalize even siblings in separate nodes.
+  return result.map(entry => ({ ...entry, name: exampleName(entry.name) }));
 }
 
 // Count merged display entries before filtering, then share all selected keys across modes.

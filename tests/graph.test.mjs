@@ -355,6 +355,12 @@ test("shared examples cover every placement across modes, including merged varia
         // Include categories that filtering by the shared list would hide entirely.
         const complete = exampleRows(node, formula, all, new Set(all.map(([key]) => key)));
         for (const { type, examples, members } of complete) {
+          for (const { name, variants, items } of examples) {
+            assert.doesNotMatch(name, /\s·|·\s|[（(](?:近战|远程)|·(?:武器|徒手|投掷)$/u);
+            const range = items[0][1].match(/(近战|远程)(?:武器)?[）)]?$/u)?.[1];
+            if (variants) assert.doesNotMatch(name, /·(?:近战|远程)$/u);
+            else if (range) assert.ok(name.endsWith("·" + range), name);
+          }
           if (examples.length <= 2)
             assert.deepEqual(rows.find(row => row.type === type)?.examples.flatMap(e => e.items),
               examples.flatMap(e => e.items), [honour, node, formula, type, members.length].join(" / "));
@@ -624,6 +630,10 @@ test("real pointer and keyboard input across all views", async () => {
           await selected.close();
         }
         assert.equal(groups.length, [...graph.nodes.values()].reduce((n,v) => n + v.groups.length, 0));
+        for (const name of ["印记斩", "放逐斩"]) {
+          const names = await page.locator("article a").filter({ hasText: name }).allTextContents();
+          assert.deepEqual(names.sort(), honour ? [name + "·近战", name + "·远程"].sort() : [name]);
+        }
         const barrage = page.locator('article a').filter({ hasText: "召唤箭雨" });
         assert.deepEqual(await barrage.allTextContents(), ["召唤箭雨"]);
         assert.deepEqual(await page.locator("article a").filter({ hasText: "副手攻击" }).allTextContents(), ["副手攻击"]);
@@ -712,8 +722,12 @@ test("real pointer and keyboard input across all views", async () => {
           await pendant.evaluate(
             (a) => a.closest("section").querySelector("button").textContent,
           ),
-          "OnDamage",
+          "OnDamage → DealDamage(n)",
         );
+        for (const event of ["OnDamage", "OnDamaged"]) {
+          const title = page.locator(`article[data-node=passive] [data-formula="${event}"] .toggle`);
+          assert.equal(await title.textContent(), `${event} → DealDamage(n)`);
+        }
         assert.equal(
           await page.locator("article[data-node=spellEvent]").count(),
           0,

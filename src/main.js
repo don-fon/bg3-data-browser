@@ -127,7 +127,9 @@ async function render(honour) {
       } else {
         const toggle = document.createElement("button");
         toggle.className = "toggle";
-        toggle.textContent = formula.replace(/ · 法术(攻击)?$/u, "");
+        toggle.textContent = id === "passive" && ["OnDamage", "OnDamaged"].includes(formula)
+          ? `${formula} → DealDamage(n)`
+          : formula.replace(/ · 法术(攻击)?$/u, "");
         if (split) toggle.dataset.channel = group.dataset.channel;
         toggle.setAttribute("aria-pressed", "false");
         title.append(toggle);
@@ -175,7 +177,7 @@ async function render(honour) {
           link.dataset.scope = types[type];
           link.dataset.contexts = [...entry.contexts].join(" ");
           link.title = variants ? name : dest;
-          link.append(entryIcon(key, honour, dest), name.replace(/\s*·\s*(武器|徒手|投掷)$/u, ""));
+          link.append(entryIcon(key, honour, dest), name);
           links.append(link);
           shown.push({ link, items: matching });
           for (const item of matching) anchors.set(item, link);
