@@ -57,7 +57,7 @@ function attackRules(honour, context, lookup) {
   }
   const spell = ["spellAttack", "spellNormal"].includes(context);
   const hybrid = context === "weaponSpell";
-  const attackRoll = context !== "other" && context !== "spellNormal";
+  const attackRoll = !["other", "spellNormal", "weaponSave"].includes(context);
   if (spell) {
     const channels = {
       spellAttack: [
@@ -115,7 +115,6 @@ function attackRules(honour, context, lookup) {
       ["Projectile_PushingAttack", "推撞攻击（远程）"],
       ["Target_DreadAmbusher", "惧怖伏兵（近战）"],
       ["Projectile_DreadAmbusher", "惧怖伏兵（远程）"],
-      ["Zone_ArcaneShot_PiercingArrow", "奥术射击：穿刺箭"],
       ["Target_DivineStrike_Melee_War", "神圣打击：武器·近战"],
       ["Projectile_DivineStrike_Ranged_War", "神圣打击：武器·远程"],
       ["Rush_Charger_Attack", "冲锋：武器攻击"],
@@ -197,7 +196,6 @@ function attackRules(honour, context, lookup) {
       ["Zone_Mag_WeaponAction_GiantBlade", "巨大冲击"],
       ["Target_MAG_WeaponAction_SilencingBlade", "你丫闭嘴！"],
       ["Target_MAG_WeaponAction_Trepan", "劈颅"],
-      ["Target_MAG_WeaponAction_GrandSlam", "全垒打"],
       ["Projectile_MAG_Victory_Longbow_RoaringShot", "天界光箭"],
       ["Zone_Mag_WeaponAction_RazorGale", "剃刀狂风"],
       ["Target_MAG_WeaponAction_MoonlightButterfly", "月光蝴蝶"],
@@ -224,6 +222,13 @@ function attackRules(honour, context, lookup) {
     add("full", "source", [["DealDamage(n)", full]]);
     add("restricted", "limit", [
       ["DealDamage(ExcludeDamageBonus)", restricted],
+    ]);
+  } else if (context === "weaponSave") {
+    add("attack", "source", [
+      ["DealDamage(MainWeapon)", [["Zone_ArcaneShot_PiercingArrow", "奥术射击：穿刺箭"]]],
+    ]);
+    add("full", "source", [
+      ["DealDamage(n)", [["Target_MAG_WeaponAction_GrandSlam", "全垒打"]]],
     ]);
   } else if (context === "unarmed") {
     add("attack", "source", [
@@ -466,6 +471,10 @@ export function getGraph(honour, lookup) {
         graph.edgeScopes.get(from + ":" + to).add(channel);
     }
   }
+  // The weapon formula can reach limited bonuses even without an attack roll.
+  const limited = graph.edgeScopes.get("attack:attackBonus");
+  for (const channel of ["weaponSave", "spellNormal"])
+    if (graph.nodes.get("attack")?.contexts.has(channel)) limited?.add(channel);
   // Moving or falling can deal limited or event damage without an attack roll.
   // Attach such entries after channel assembly, never as a saving-throw spell.
   for (const { key, label, node } of batchRiders) {
@@ -500,6 +509,7 @@ function assemble(honour, include, lookup) {
     "spellAttack",
     "attack",
     "spellNormal",
+    "weaponSave",
     "other",
   ]) {
     const attack = attackRules(honour, context, lookup);

@@ -208,22 +208,6 @@ button:focus-visible {
   justify-content: center;
   gap: 5px;
 }
-.reticle {
-  position: relative;
-  display: inline-flex;
-  width: 19px;
-  height: 19px;
-  flex: none;
-}
-.reticle svg {
-  width: 100%;
-  height: 100%;
-  stroke: currentColor;
-  stroke-width: 2.1;
-  stroke-linecap: round;
-  fill: none;
-  stroke-linejoin: round;
-}
 .markers {
   display: flex;
   cursor: default;
@@ -249,8 +233,6 @@ button:focus-visible {
   --fg: #166440;
   --bg: #d5f4e3;
 }
-.type[data-type="spellAttack"],
-.type[data-type="spellNormal"],
 .type[data-type="spell"] {
   --fg: #7036a7;
   --bg: #efe1ff;
@@ -261,6 +243,7 @@ button:focus-visible {
 }
 .type[data-type="incomingAttack"],
 .type[data-type="incomingSpell"],
+.type[data-type="other"],
 .type[data-type="any"] {
   --fg: #485869;
   --bg: #edf1f5;
@@ -598,12 +581,13 @@ p:has(.type[data-type="weaponThrow"]) {
 article[data-node="attackBonus"] .links,
 article[data-node="bonus"] .links,
 article[data-node="passive"] .links {
-  max-height: 112px;
+  max-height: 144px;
   overflow-y: auto;
   scrollbar-width: thin;
   align-content: start;
 }
 
+article[data-node="passive"] .links,
 #other-riders .links {
   max-height: 112px;
   overflow-y: auto;

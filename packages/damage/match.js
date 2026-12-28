@@ -25,7 +25,7 @@ export function argumentsOf(call) {
 
 // Reverse the direct ApplyStatus edge only. A normal duration effect can be
 // applied by many unrelated spells and is not itself an OnDamage functor.
-export function damageContext(stats, honour) {
+export function damageContext(stats, honour, eventSources) {
   const origins = new Map();
   for (const id of stats.ids) {
     const e = stats.get(id, { honour });
@@ -52,6 +52,10 @@ export function damageContext(stats, honour) {
           const event =
             field === "StatsFunctors" &&
             /^(OnDamage|OnDamaged)$/.test(e.StatsFunctorContext);
+          if (eventSources && event && duration === "0") {
+            if (!eventSources.has(status)) eventSources.set(status, []);
+            eventSources.get(status).push({ entry: e, part });
+          }
           origins
             .get(status)
             .add(event && duration === "0" ? e.StatsFunctorContext : "status");

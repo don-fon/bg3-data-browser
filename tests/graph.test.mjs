@@ -435,7 +435,7 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
       ],
     );
     // Conjure Barrage reads the weapon source even on its saving-throw branch.
-    assert.deepEqual([...nodes.get("attack").contexts], [...contexts, "spellNormal", "attack"]);
+    assert.deepEqual([...nodes.get("attack").contexts], [...contexts, "spellNormal", "weaponSave", "attack"]);
     assert.deepEqual(
       nodes.get("full").groups.map(([title, items]) => [title, items.length > 0]),
       [
@@ -524,53 +524,21 @@ test("real pointer and keyboard input across all views", async () => {
             .count(),
           0,
         );
-        for (const [slug, type, roll] of [
-          ["Ice_Knife", "spellAttack", "yes"],
-          ["Magic_Missile", "spellNormal", "no"],
-          ["Chain_Lightning", "spellNormal", "no"],
-          ["Thunderous_Smite", "weaponSpell", "yes"],
-          ["Divine_Smite", "weapon", "yes"],
-          ["Spellmight_Gloves", "spell", "yes"],
-          ["Lightning_Blast", "spell", "any"],
+        assert.equal(await page.locator(".reticle,[data-roll]").count(), 0);
+        for (const [key, type] of [
+          ["Ice_Knife", "spell"], ["Magic_Missile", "spell"], ["Chain_Lightning", "spell"],
+          ["Thunderous_Smite", "weaponSpell"], [rule === "honour" ? "DivineSmiteHigh" : "DivineSmite", "weapon"],
+          ["Spellmight_Gloves", "spell"], ["Lightning_Blast", "spell"],
+          ["Zone_ConjureBarrage_Melee", "weaponSpell"], ["Zone_ConjureBarrage_Ranged", "weaponSpell"],
+          ["Zone_ArcaneShot_PiercingArrow", "weapon"], ["Target_MAG_WeaponAction_GrandSlam", "weapon"],
+          ["batch:Projectile_ArrowOfSmokepowder", "other"], ["Hex", "any"],
         ]) {
-          const marker = page
-            .locator('article a[data-wiki$="/' + slug + '"]')
-            .first()
-            .locator("xpath=ancestor::p")
-            .locator(".type");
-          assert.equal(await marker.getAttribute("data-type"), type);
-          assert.equal(await marker.getAttribute("data-roll"), roll);
-          assert.equal(
-            await marker.locator(".reticle").count(),
-            roll === "yes" ? 1 : 0,
-          );
-        }
-        for (const key of ["batch:Projectile_ArrowOfSmokepowder", "Target_MAG_WeaponAction_GrandSlam", "Zone_ArcaneShot_PiercingArrow"]) {
-          const marker = page.locator('article a[data-keys*="' + key + '"]').first()
+          const marker = page.locator('article a[data-keys*=\'"' + key + '"\']').first()
             .locator("xpath=ancestor::p").locator(".type");
-          assert.equal(await marker.getAttribute("data-type"), key.includes("Smokepowder") ? "other" : "weapon");
-          assert.equal(await marker.getAttribute("data-roll"), "no");
-          assert.equal(await marker.locator(".reticle").count(), 0);
+          assert.equal(await marker.getAttribute("data-type", { timeout: 2500 }), type, key);
         }
-        for (const [label, roll] of [
-          ["冰刃术·主目标2段", "yes"],
-          ["冰刃术·次目标", "no"],
-        ]) {
-          const link = page.locator('article a[data-wiki$="/Ice_Knife"]', {
-            hasText: label,
-          });
-          assert.equal(await link.count(), 1);
-          assert.equal(await link.innerText(), label);
-          const marker = link
-            .locator("xpath=ancestor::p")
-            .locator(".type");
-          assert.equal(await marker.getAttribute("data-type"), roll === "yes" ? "spellAttack" : "spellNormal");
-          assert.equal(await marker.getAttribute("data-roll"), roll);
-          assert.equal(
-            await marker.locator(".reticle").count(),
-            roll === "yes" ? 1 : 0,
-          );
-        }
+        assert.equal(await page.locator('article[data-node=full] p:has(a[data-wiki$="/Ice_Knife"])').count(), 1);
+        assert.equal(await page.locator('article:is([data-node=bonus],[data-node=attackBonus],[data-node=passive]) .type:text-is("其他")').count(), 0);
         await page
           .locator("article[data-node=bonus] .markers .type")
           .first()
@@ -634,7 +602,7 @@ test("real pointer and keyboard input across all views", async () => {
         for (const type of contexts) {
           const button = page
             .locator(
-              "article[data-node=attack] .markers button[data-channel=" +
+              "article[data-node=attack] .markers button[data-channel~=" +
                 type +
                 "]",
             )
@@ -645,15 +613,13 @@ test("real pointer and keyboard input across all views", async () => {
           );
           await button.click();
         }
-        for (const channel of ["spellAttack", "spellNormal"]) {
+        {
           const btn = page.locator(
-            "article[data-node=full] .markers button[data-channel=" +
-              channel +
-              "]",
+            "article[data-node=full] .markers button[data-type=spell]",
           );
           await btn.click();
           assert.ok(await pendant.evaluate((a) => !a.closest(".fade")));
-          const roll = channel === "spellAttack";
+          assert.deepEqual(new Set((await btn.getAttribute("data-channel")).split(" ")), new Set(["spellAttack", "spellNormal"]));
           for (const slug of [
             "Hex",
             "Spellmight_Gloves",
@@ -661,7 +627,7 @@ test("real pointer and keyboard input across all views", async () => {
           ]) {
             assert.equal(
               await page.locator('a[data-wiki$="/' + slug + '"].fade').count(),
-              roll ? 0 : 1,
+              0,
             );
           }
           assert.equal(
@@ -1356,7 +1322,7 @@ test("real pointer and keyboard input across all views", async () => {
               "article[data-node=attack] section:not(.fade) p[data-channel]",
             )
             .first()
-            .getAttribute("data-channel"),
+            .getAttribute("data-channel").then(s => s.split(" ")[0]),
           type,
         );
       }

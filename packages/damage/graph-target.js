@@ -34,6 +34,8 @@ export function infer(e, formula, part) {
   if (/\bAttack\(/.test(roll)) return "";
   if (!spell) {
     const base = baseChannel(formula);
+    if (/SavingThrow\(/.test(roll) && (base === "weapon" || flags.includes("IsDefaultWeaponAction")))
+      return "weaponSave";
     if (base) return base;
     if (flags.includes("IsDefaultWeaponAction")) return "weapon";
     // IsAttack() reads HitDescription.AttackType, not the spell flags.
@@ -57,7 +59,7 @@ function counterChannels(entry, part, contexts) {
   const spell = /\bIsSpell\(\)/.test(condition);
   if (!attack && !spell && !/\bIsSavingThrow\(\)/.test(condition)) return "";
   return [...contexts].filter(c =>
-    (!attack || !["other", "spellNormal"].includes(c)) &&
+    (!attack || !["other", "spellNormal", "weaponSave"].includes(c)) &&
     (!melee || c !== "throw") &&
     (!spell || ["weaponSpell", "spellAttack", "spellNormal"].includes(c))
   ).join(" ");

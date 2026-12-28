@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import details from "../src/entry-details.json" with { type: "json" };
+import { triggerChannels } from "../packages/damage/trigger-channels.js";
+import { linkable } from "../packages/damage/graph-target.js";
 import { nodeNames } from "../packages/damage/node-names.js";
 import { getGraph, statusRiders } from "../src/rules.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
@@ -9,6 +11,18 @@ import { classifyLink, matchesFormula, damageContext, classifyDamage } from "../
 import { stats } from "../evidence-roll/local-stats.mjs";
 import { isDamageClause } from "../packages/references/index.js";
 import { entryId } from "../packages/stats/store.js";
+
+test("automatic channels preserve uncertain conditions and combine alternatives", () => {
+  const scopes = new Set(["weapon", "throw", "spellAttack", "other"]);
+  const select = condition => triggerChannels({ raw: () => condition },
+    { ref: "StatsFunctors#0" }, "DealDamage(1,Force)", scopes, () => undefined);
+  assert.equal(select("UnknownGate()"), "");
+  assert.equal(select("IsWeaponAttack() or UnknownGate()"), "");
+  assert.equal(select("IsWeaponAttack() or IsThrowAttackRoll()"), "weapon throw");
+  assert.equal(select("not SpellId('Target_Shove')"), [...scopes].join(" "));
+  assert.equal(select("SpellId('Missing')"), "");
+  assert.equal(select("IsAttackType(AttackType.RangedOffHandWeaponAttack)"), "weapon");
+});
 
 test("position-only damage is not linkable, even with guards and cast wrappers", () => {
   for (const part of [
@@ -224,9 +238,34 @@ for (const mode of ["honour", "standard"])
     for (const id of ["Projectile_AirBlast_Elemental_Air", "Target_LOW_DevilsFee_Gold", "Shout_MAG_Martial_Exertion"])
       assert.equal(targets(id)[0].channel, "other", id);
     assert.equal(targets("Target_SoberingRealisation")[0].channel, "unarmed");
+    for (const id of ["Interrupt_Smite_Divine_Critical", "Interrupt_DivineStrike_Cold_Critical"])
+      assert.equal(targets(id)[0].channel, "weapon");
+    assert.equal(targets("Interrupt_SneakAttack_Critical")[0].channel, "weapon throw");
+    assert.deepEqual(targets("MartialAdvantage").map(t => t.channel),
+      ["weapon weaponSpell", "weapon weaponSpell"]);
+    assert.equal(targets("MAG_Shove_DealDamage")[0].channel, "other");
+    assert.equal(targets("OgreCurse")[0].channel, "unarmed throw");
+    assert.equal(targets(honour ? "AgonizingBlast_VlaakithKillers_Technical" :
+      "LOW_RaphaelImp_AgonizingBlast")[0].channel, "spellAttack");
+    assert.equal(targets("GAPING_WOUND_DAMAGE")[0].channel.includes("spellNormal"), false);
+    if (!honour) {
+      const brawler = targets("TavernBrawler");
+      assert.equal(brawler.find(t => t.ref === "StatsFunctors#0").channel, "throw");
+      assert.deepEqual(new Set(brawler.find(t => t.ref === "Boosts#3").channel.split(" ")),
+        graph.nodes.get("bonus").contexts);
+    }
     assert.equal(targets("ACID_ARROW_3")[0].channel, "other");
     assert.equal(targets("Projectile_HailOfThorns").find(t => t.node === "full").channel, "spellNormal");
-    assert.equal(targets("Zone_ArcaneShot_PiercingArrow")[0].channel, "weapon");
+    for (const id of ["Zone_ArcaneShot_PiercingArrow", "Zone_ConjureBarrage_Melee", "Zone_ConjureBarrage_Ranged", "Zone_MAG_Automaton_Human_Steelwatcher_HellfireCleave"]) {
+      const t = targets(id).find(t => t.ref.startsWith("SpellSuccess") && t.node === "attack");
+      const spell = id !== "Zone_ArcaneShot_PiercingArrow";
+      assert.equal(t.channel, spell ? "spellNormal" : "weaponSave");
+      const active = focus.trace(t.node, t.channel, t.formula);
+      assert.deepEqual([...active.nodes.get("attackBonus")], ["weapon"]);
+      const keys = [...active.groups.get("bonus").get("DamageBonus()")].map(i => i[0]);
+      assert.ok(!keys.includes("Hex") && !keys.includes("Spellmight_Gloves"));
+      assert.equal(keys.includes("batch:MAG_CQC_ARCANE_CHARGE"), spell);
+    }
     const counter = id => new Set(targets(id).find(t => t.formula === "DealDamage(SWAP)").channel.split(" "));
     for (const suffix of ["_2", "_3", "_4", "_5", "_6"])
       assert.deepEqual(counter("ArmorOfAgathys" + suffix), counter("ArmorOfAgathys"));
@@ -251,7 +290,10 @@ for (const mode of ["honour", "standard"])
           if (key === "Ice_Knife") assert.deepEqual([...resolved.item[2]], [t.channel]);
           const active = focus.trace(t.node, t.channel, t.formula, resolved.item);
           assert.deepEqual([...active.groups.get(t.node).keys()], [t.formula]);
-          if (!t.channel) assert.equal(active.edges.size, 0);
+          if (linkable(t.ref)) {
+            assert.ok(t.channel, t.source + " " + t.ref);
+            for (const c of t.channel.split(" ")) assert.ok(graph.nodes.get(t.node).contexts.has(c));
+          }
           for (const set of active.edges.values())
             for (const c of set) assert.ok(t.channel.split(" ").includes(c));
         });

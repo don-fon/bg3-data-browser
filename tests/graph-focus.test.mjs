@@ -46,6 +46,11 @@ for (const honour of [true, false]) {
       assert.deepEqual([...hit.nodes.get("bonus")], ["attack"]);
       assert.ok(hit.edges.has("attack:attackBonus"));
     }
+    const reverse = focus.trace("attackBonus", "weapon");
+    assert.ok(!reverse.nodes.has("bonus"));
+    const weapons = [...reverse.groups.get("attack").get("DealDamage(MainWeapon)")].map(i => i[0]);
+    assert.ok(weapons.includes("Zone_ConjureBarrage_Ranged"));
+    assert.ok(weapons.includes("Zone_ArcaneShot_PiercingArrow"));
     const attack = bonuses("attack"), other = bonuses("other");
     assert.deepEqual([...attack].filter(key => !other.has(key)).sort(),
       ["Hex", "batch:Curse_ExtraDamage", "batch:TAD_PSIONIC_OVERLOAD"]);

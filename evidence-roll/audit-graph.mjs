@@ -74,7 +74,7 @@ function scan(mode) {
           else if (!channels.has(expected)) category = "渠道冲突";
           else category = "渠道吻合";
           if (
-            channels?.has("weapon") &&
+            (channels?.has("weapon") || channels?.has("weaponSave")) &&
             type === "技能" &&
             !e.SpellRoll?.includes("Attack") &&
             e.SpellRoll?.includes("SavingThrow")
@@ -179,6 +179,8 @@ report.push(
   "",
   "每条链接携带有效 Stats ID、字段分句、节点、分区和攻击渠道。继承使用子词条的有效字段，被引用伤害使用调用方。冰刃术的穿刺与寒冷共用同一图谱键，分别定位到 spellAttack 与 spellNormal。矮人投手的两条投掷伤害保留不同的 SpellSuccess 分句。",
   "",
+  "自动链接按字段读取条件。反应和被动效果读取 Conditions，加值读取 BoostConditions，各自再与本句 IF 取交集。或条件取并集，指定 SpellId 时核对本模式的技能定义。由伤害事件瞬时施加的状态沿用施加方的条件。没有渠道限制的加值或触发效果保留该节点的全部可能渠道。多渠道高亮表示可能路径，不保证同时生效。",
+  "",
   "以下统计覆盖全部导出定义，包括非常规内容。排除失败字段，按界面合并前的分句计数。缺少渠道依据时只定位分区，不推断上下游。构建时写入 `.stats-cache/graph-targets-pending-{honour,standard}.json`。",
   "",
   "| 待核实 | 荣誉 | 非荣誉 |",
@@ -194,7 +196,7 @@ report.push(
   "",
   "限定加值看 WeaponDamage、CharacterWeaponDamage、CharacterUnarmedDamage、EntityThrowDamage。技能先看 Throw 类型，再看有效 SpellRoll 的 AttackType 与 SpellFlags 的 IsSpell。法术分武器（weaponSpell）、攻击（spellAttack）、普通（spellNormal）。普通包括豁免和无攻击掷骰的法术。非法术且非攻击的独立伤害归其它（other）。缺少触发上下文时保留未知。仅在单一渠道与推断一致时计入吻合。不同标签共享同一键和分区时合并渠道集合，冰刃术的主次目标仍需分开看。",
   "",
-  "武器渠道与攻击掷骰分开。有效 SpellRoll 只含豁免且成功、失败、属性字段无额外 Attack 调用时不显示攻击掷骰图标。参见 CommonConditions.khn 的 HasAttackRoll 和 evidence-roll/data.txt 第 225 行。武器渠道中符合该条件的定义如下。",
+  "武器渠道与攻击掷骰分开。只做豁免的武器动作归 weaponSave，显示为武器。召唤箭雨显示为法术·武器。两者的限定加值按伤害公式判断，泛型加值分别按非法术、法术的无攻击分支判断。参见 CommonConditions.khn 的 HasAttackRoll 和 evidence-roll/data.txt 第 225 行。武器渠道中符合该条件的定义如下。",
   "",
   ...["honour", "standard"].map(
     (mode, i) => "- " + mode + " " + [...(i ? s : h).review].sort().join("、"),

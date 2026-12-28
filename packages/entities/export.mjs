@@ -7,6 +7,7 @@ import { referenceIndex } from "../references/index.js";
 import { displayNode, nodeNames } from "../damage/node-names.js";
 import { getGraph, getCatalog } from "../damage/rules.js";
 import { isDamageClause } from "../references/index.js";
+import { triggerChannels } from "../damage/trigger-channels.js";
 import { linkable, targetFor } from "../damage/graph-target.js";
 import { scopedParts } from "../damage/functor.js";
 import { damageLabel } from "../damage/label.js";
@@ -210,7 +211,8 @@ for (const honour of [false, true]) {
   const summons = summonPages(idx, rows, items);
   const terrain = surfacePages(idx, rows, items);
   const routes = applyVisibility(rows, idx, seeds, unavailable, types, items, summons, terrain);
-  const damageOrigins = damageContext(stats,honour);
+  const eventSources = new Map();
+  const damageOrigins = damageContext(stats, honour, eventSources);
   const graphIcons = {};
   const graphLinks = [];
   for (const [key, { keys, id }] of Object.entries(links)) {
@@ -407,6 +409,8 @@ for (const honour of [false, true]) {
         const part = scopedParts(entry.raw(field))[i];
         const result = classifyLink(field, part, entry, damageOrigins);
         const target = targetFor(visibleGraph, entry, key, ref, result, part);
+        if (!target.channel && linkable(ref))
+          target.channel = triggerChannels(entry, target, part, visibleGraph.nodes.get(target.node).contexts, idx.get, eventSources);
         if (nodeNames[target.node] !== link[3]) throw Error("Inconsistent damage target " + key);
         return target;
       });

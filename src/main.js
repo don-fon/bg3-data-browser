@@ -1,5 +1,5 @@
 import { openEntryDetails } from "./entry-details.js";
-import { getGraph, statusRiders, visiblePaths, visibleEntry } from "./rules.js";
+import { getGraph, statusRiders, visiblePaths } from "./rules.js";
 import { nodeNames } from "../packages/damage/node-names.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { layoutGraph, drawEdges } from "./layout.js";
@@ -144,51 +144,32 @@ const types = {
   throw: "投掷",
   spell: "法术",
   weaponSpell: "法术·武器",
-  spellAttack: "法术·攻击",
-  spellNormal: "法术·普通",
-  attack: "攻击",
-  other: "其它",
+  other: "其他",
   incomingAttack: "随原攻击",
   incomingSpell: "随原法术",
   any: "通用",
   weaponThrow: "武器／投掷",
 };
-const rollNames = { yes: "有攻击掷骰", no: "无攻击掷骰", any: "不限攻击掷骰" };
-function rollIcon() {
-  const icon = document.createElement("span");
-  icon.className = "reticle";
-  icon.setAttribute("role", "img");
-  icon.setAttribute("aria-label", rollNames.yes);
-  icon.innerHTML =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg>';
-  return icon;
-}
-// Source labels describe the parent action. Riders show only the restrictions they impose.
-function labelFor(scopes, source, saveOnly) {
-  if (!scopes.size) return ["any", "any"];
+// Keep precise channels on each link even when the display row is shared.
+function labelFor(scopes, id, isSwap) {
+  if (isSwap) return scopes.has("spellNormal") ? "incomingSpell" : "incomingAttack";
+  const rider = ["passive", "bonus", "attackBonus"].includes(id);
+  const fallback = rider ? "any" : "other";
   if (scopes.size === 2 && scopes.has("throw") && scopes.has("weapon"))
-    return ["weaponThrow", "yes"];
-  if (source && scopes.has("weapon") && scopes.has("spellAttack"))
-    return ["any", scopes.has("spellNormal") ? "any" : "yes"];
-  if (source) {
-    const [context] = scopes;
-    if (context === "spellNormal" || context === "other") return [context, "no"];
-    return [context, saveOnly ? "no" : "yes"];
-  }
-  if (scopes.has("weapon") && scopes.has("spellAttack"))
-    return ["any", scopes.has("spellNormal") ? "any" : "yes"];
-  if (scopes.has("spellAttack"))
-    return ["spell", scopes.has("spellNormal") ? "any" : "yes"];
-  return [[...scopes][0], "any"];
+    return "weaponThrow";
+  if (scopes.has("weapon") && scopes.has("spellAttack")) return fallback;
+  if (scopes.has("spellAttack") || scopes.has("spellNormal"))
+    return id === "attack" ? "weaponSpell" : "spell";
+  const [context] = scopes;
+  if (context === "weaponSave") return "weapon";
+  if (!context || context === "other" || context === "attack") return fallback;
+  return context;
 }
-function badge(type, roll, interactive) {
+function badge(type, interactive) {
   const el = document.createElement(interactive ? "button" : "span");
   el.className = "type";
   el.dataset.type = type;
-  el.dataset.roll = roll;
-  if (roll === "yes") el.append(rollIcon());
-  el.append(types[type]);
-  el.setAttribute("aria-label", types[type] + " · " + rollNames[roll]);
+  el.textContent = types[type];
   return el;
 }
 function entryLink(key, name, honour) {
@@ -211,7 +192,7 @@ function statusRow(honour, riders, register) {
   row.id = "other-riders";
   const markers = document.createElement("span");
   markers.className = "markers";
-  markers.append(badge("other", "no", false));
+  markers.append(badge("other", false));
   const links = document.createElement("span");
   links.className = "links";
   for (const item of riders) {
@@ -362,18 +343,14 @@ async function render(honour) {
               );
         a.dataset.keys = JSON.stringify(entryItems.map(([id])=>id));
         a.dataset.contexts = [...mergedContexts].join(" ");
-        const sourceRow = kind === "source" || kind === "limit";
-        const [type, roll] = isSwap
-          ? [mergedContexts.has("spellNormal") ? "incomingSpell" : "incomingAttack", "any"]
-          : labelFor(mergedContexts, sourceRow,
-              entryItems.every(([id]) => visibleEntry(id, honour)?.saveOnly));
-        const rowKey = type + "-" + roll;
+        const type = labelFor(mergedContexts, id, isSwap);
+        const rowKey = type;
         a.dataset.scope = types[type];
         if (!rows.has(rowKey)) {
           const row = document.createElement("p");
           const markers = document.createElement("span");
           markers.className = "markers";
-          const marker = badge(type, roll, scopedRows);
+          const marker = badge(type, scopedRows);
           if (isSwap) marker.title = "高亮汇总可能的联动，实际加值取决于触发这次反伤的攻击或法术。";
           if (scopedRows) {
             marker.setAttribute("aria-pressed", "false");

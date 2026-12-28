@@ -85,14 +85,21 @@ export function createGraphFocus(graph, riders = []) {
         }
       }
     }
-    // A spell attack roll can use a weapon or unarmed damage formula.
-    // Only its limited bonus uses that formula, never the generic bonus path.
-    if (origin === "attack" && filter?.has("attack") && formulaFilter) {
-      const base = baseChannel(formulaFilter);
+    // Limited bonuses follow the damage formula even on a save or spell attack.
+    for (const scope of nodes.get("attack") ?? []) {
+      if (origin !== "attack" || !["attack", "spellNormal", "weaponSave"].includes(scope)) continue;
+      const base = formulaFilter ? baseChannel(formulaFilter) : scope === "attack" ? "" : "weapon";
       if (graph.edgeScopes.get("attack:attackBonus")?.has(base)) {
-        add(edges, "attack:attackBonus", "attack");
+        add(edges, "attack:attackBonus", scope);
         add(nodes, "attackBonus", base);
       }
+    }
+    // Reverse lookup is limited to matching source formulas. Do not continue
+    // from the weapon bonus to unrelated generic bonuses.
+    if (origin === "attackBonus" && nodes.get(origin)?.has("weapon")) {
+      for (const scope of ["weaponSave", "spellNormal"])
+        if (graph.edgeScopes.get("attack:attackBonus")?.has(scope))
+          add(nodes, "attack", scope);
     }
     // An automatic damage clause can have no representative in its channel.
     if (channels && !nodes.has(origin)) nodes.set(origin, new Set());
