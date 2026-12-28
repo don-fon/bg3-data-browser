@@ -86,3 +86,7 @@ console.log(spell.inheritanceChain());
 - [ ] 若一次攻击最多放电一次，且后续触发能力与元素箭爆炸段一致，将满层放电视为左侧第二档独立伤害段，移除指向放电的入边并更新测试。验证前保留当前图。
 
 [放电被动和状态原文](evidence-charges/data.txt) · [元素箭原文](evidence-charges/arrows.txt) · [引擎事件证据](evidence/README.md)
+
+### 直接施加的状态
+
+派生栏保留本词条通过 `ApplyStatus` 直接施加的状态，即使重新施展的技能也会施加它们。查看猎人印记的投掷附伤时，从 `Target_HuntersMark` 进入「猎人印记猎物」`HUNTERS_MARK`，再看「被引用」中的投掷 `Throw_Throw` 的 `SpellSuccess`。

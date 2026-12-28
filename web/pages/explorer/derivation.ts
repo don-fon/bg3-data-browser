@@ -34,6 +34,8 @@ export function directRelations(
     (child) =>
       // A template may apply the same status independently of a thrown spell.
       row.templateGrants.includes(child.id) ||
+      // A recast granting the same status does not replace the initial application.
+      row.grants?.some(([id, , text]) => id === child.id && /\bApplyStatus\(/.test(text)) ||
       !result.some(
         (other) =>
           downstream.get(other)!.has(child) &&

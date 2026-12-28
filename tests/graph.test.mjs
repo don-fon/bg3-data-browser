@@ -1381,3 +1381,26 @@ test("unavailable abilities and item owners stay out of both rule sets", () => {
   assert.deepEqual(catalog.names.Target_MAG_WeaponAction_Fleshrend, ["血肉裁决者"]);
   assert.ok(sources["batch:ALCH_OIL_DAMAGEATTACKBUFF_DIPPED"]);
 });
+
+test("Hunter's Mark exposes both directly applied statuses and the throw reference", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    for (const mode of ["honour", "standard"]) {
+      const page = await browser.newPage();
+      page.setDefaultTimeout(5000);
+      await page.goto(new URL("../../bg3-explorer.html#mode=" + mode + "&id=Target_HuntersMark", import.meta.url).href);
+      await page.locator('.derived button[title="HUNTERS_MARK_OWNER"]').waitFor();
+      await page.locator('.derived button[title="HUNTERS_MARK"]').click();
+      const refs = page.locator('.citation[aria-label="被引用"]');
+      await refs.waitFor();
+      const toggle = refs.locator('.source-toggle[aria-expanded="false"]');
+      if (await toggle.count()) await toggle.click();
+      await refs.locator('button[title="Throw_Throw"]').click();
+      await page.locator(".hero code").filter({ hasText: /^Throw_Throw$/ }).waitFor();
+      await page.locator(".damage-row").filter({ hasText: "猎人印记猎物" }).first().waitFor();
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
