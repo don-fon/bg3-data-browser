@@ -172,3 +172,38 @@ test("level map tooltips follow each damage expression and its graph link", asyn
     await browser.close();
   }
 });
+
+test("mobile touch navigation restores a focused throw across entries and modes", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    for (const mode of ["honour", "standard"]) {
+      const other = mode === "honour" ? "standard" : "honour";
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+      page.setDefaultTimeout(6000);
+      const home = new URL("../../index.html", import.meta.url);
+      await page.goto(home.href + "#mode=" + mode + "&id=Throw_Throw");
+      const jump = page.locator(".damage-group h3 a").filter({ hasText: "三等伤害段" });
+      await jump.tap();
+      const graph = page.locator('.damage-graph[data-status="ready"]');
+      const dwarf = graph.locator('.target-entry[data-key="Dwarven_Thrower"]').first();
+      await dwarf.waitFor();
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await dwarf.tap();
+      await page.locator(".hero h1").filter({ hasText: "矮人投手" }).waitFor();
+      await page.locator('.crumb[data-id="damage-graph"]').tap();
+      await dwarf.waitFor();
+      await page.locator(`.modes button[value="${other}"]`).tap();
+      await page.locator(`.damage-graph[data-mode="${other}"][data-status="ready"]`).waitFor();
+      await dwarf.waitFor();
+      await graph.locator('[data-node="attack"] .node-name').tap();
+      assert.equal(await graph.locator(".target-entry").count(), 0);
+      await graph.locator(".focus-bar button").first().tap();
+      await dwarf.waitFor();
+      await page.locator('.crumb[data-id="Throw_Throw"]').tap();
+      await jump.waitFor();
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

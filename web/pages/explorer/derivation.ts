@@ -34,12 +34,26 @@ export function directRelations(
     (child) =>
       // A template may apply the same status independently of a thrown spell.
       row.templateGrants.includes(child.id) ||
-      // A recast granting the same status does not replace the initial application.
-      row.grants?.some(([id, , text]) => id === child.id && /\bApplyStatus\(/.test(text)) ||
+      // Another path cannot supersede an explicit grant in this definition.
+      row.grants?.some(([id]) => id === child.id) ||
       !result.some(
         (other) =>
           downstream.get(other)!.has(child) &&
           !downstream.get(child)!.has(other),
       ),
   );
+}
+
+// Includes item skills linked in the description and surface links shown in tabs.
+export function pageChildren(index: Map<string, Entry>, row: Entry) {
+  const lookup = (ids: string[]) => ids.flatMap(id => index.get(id) ?? []);
+  if (row.surface || row.actor || row.summonEquipment) return lookup(row.g);
+  const grants = directRelations(index, row, !row.v);
+  if (row.users) return grants; // Equipment effects belong to the template pages.
+  return [...new Set([
+    ...grants,
+    ...lookup(row.objectStatuses ?? []),
+    ...lookup(row.surfaceRefs?.creates ?? []),
+    ...lookup(row.surfaceRefs?.operations?.map(op => op.target) ?? []),
+  ])];
 }

@@ -2,7 +2,12 @@ import type { Entry } from "./catalog";
 
 export type Source = { page: Entry; summoned?: boolean; variants?: Source[] };
 
-// Keep the detail view's order, intersected with the actual direct callers.
+export function variantChoices(index: Map<string, Entry>, row: Entry) {
+  const all = (index.get(row.family)?.members ?? []).flatMap(id => index.get(id) ?? []);
+  const choices = all.filter(x => !x.container);
+  return choices.length ? choices : all;
+}
+
 export function groupSources(
   index: Map<string, Entry>,
   sources: Source[],
@@ -16,7 +21,7 @@ export function groupSources(
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(source);
   }
-  return [...groups].map(([key, variants]) => {
+  return [...groups].flatMap(([key, variants]) => {
     if (variants.length === 1) return variants[0];
     const order = index.get(key)!.members;
     variants.sort(
@@ -24,7 +29,14 @@ export function groupSources(
         b.page.v - a.page.v ||
         order.indexOf(a.page.id) - order.indexOf(b.page.id),
     );
-    return { ...variants[0], variants };
+    // A mixed family can open its spells from a container, but the spell
+    // selector cannot navigate back to a container or between containers.
+    const selectable = new Set(variantChoices(index, variants[0].page));
+    const containers = variants.filter(x => !selectable.has(x.page));
+    const choices = variants.filter(x => selectable.has(x.page));
+    const primary = choices.shift() ?? containers.shift()!;
+    const group = choices.length ? { ...primary, variants: [primary, ...choices] } : primary;
+    return [group, ...containers];
   });
 }
 

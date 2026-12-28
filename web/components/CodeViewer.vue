@@ -7,8 +7,7 @@ import BookText from "./BookText.vue";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
-import { scopedParts } from "../../packages/damage/functor.js";
-import { callerGroups, formatLink } from "../pages/explorer/damage-links";
+import { directDamage, forwardedDamage } from "../pages/explorer/page-damage";
 import DamageLinks from "./DamageLinks.vue";
 const props = defineProps<{
   entry: Entry;
@@ -42,26 +41,8 @@ const visibleBlocks = computed(() =>
         (block) => !block.inherited || expanded.value,
       ) ?? []),
 );
-// Only the code table follows disclosure state. Definitions already resolve overrides.
-const effectiveLinks = computed(() => {
-  const matchedRefs = new Map<string, Map<string, string>>();
-  for (const block of result.value?.blocks ?? [])
-    for (const field of block.fields) {
-      const scoped = scopedParts(field.parts.map(p => p.text).join(";"));
-      field.parts.forEach((part, i) => {
-        for (const key of part.keys) {
-          if (!matchedRefs.has(key)) matchedRefs.set(key, new Map());
-          matchedRefs.get(key)!.set(field.name + "#" + i, scoped[i]);
-        }
-      });
-    }
-  return props.entry.graph.flatMap(link => formatLink(link, matchedRefs.get(link[0]), props.entry.tickType));
-});
-const forwarded = computed(() => callerGroups(props.entry,
-  props.entry.citedBy.flatMap(id => props.index.get(id) ?? []),
-).flatMap(({ links, scope }) => links.map(link => ({
-  ...link, scope,
-}))));
+const effectiveLinks = computed(() => directDamage(props.entry, result.value?.blocks ?? []));
+const forwarded = computed(() => forwardedDamage(props.entry, props.index));
 const compact = computed(() => effectiveLinks.value.length + forwarded.value.length === 1);
 const showConditions = computed(() => {
   const links = [...effectiveLinks.value, ...forwarded.value];

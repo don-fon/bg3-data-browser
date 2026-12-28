@@ -3,8 +3,8 @@ import { ref, shallowRef, computed, watch, nextTick } from "vue";
 import { vGrowth } from "../../shared/growth";
 import { catalog, normalize, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
-import { directRelations } from "./derivation";
-import { sourcePages } from "./source-pages";
+import { pageChildren } from "./derivation";
+import { sourcePages, variantChoices } from "./source-pages";
 import { searchEntries } from "./search";
 import DamageGraph from "./DamageGraph.vue";
 import { graphId } from "../../shared/display";
@@ -122,7 +122,8 @@ async function sync(action: Navigation = "restore") {
     const visit: Visit = { root: selected.value, selected: selected.value };
     if (isGraph && p.has("key") && !p.has("ref")) visit.graph = p.toString();
     if (isGraph && p.has("ref")) {
-      visit.graph = selection.value?.query ?? p.toString();
+      // Keep the requested group intact when a mode omits or merges hits.
+      visit.graph = p.toString();
       if (!selection.value) error.value = "当前规则下找不到这条伤害，点击目录中的伤害联动图查看总览。";
     }
     if (action === "restoreVisit") visit.offset = previous.find(v => v.selected === visit.selected)?.offset;
@@ -231,20 +232,8 @@ watch(query, () => {
   listOffset = 0;
   if (list.value) list.value.scrollTop = 0;
 });
-const members = computed(() => {
-  const row = active.value;
-  if (!row) return [];
-  const all = lookup(index.value.get(row.family)?.members || []);
-  const choices = all.filter((x) => !x.container);
-  return choices.length ? choices : all;
-});
-const direct = computed(() => {
-  const row = active.value;
-  if (!row) return [];
-  if (row.surface || row.actor || row.summonEquipment) return lookup(row.g);
-  const grants = directRelations(index.value, row, !row.v);
-  return [...new Set([...grants, ...lookup(row.objectStatuses ?? []), ...lookup(row.surfaceRefs?.creates ?? []), ...lookup(row.surfaceRefs?.operations?.map(op => op.target) ?? [])])];
-});
+const members = computed(() => active.value ? variantChoices(index.value, active.value) : []);
+const direct = computed(() => active.value ? pageChildren(index.value, active.value) : []);
 const itemSkills = computed(() =>
   active.value && ["物品", "武器", "防具"].includes(active.value.t)
     ? direct.value.filter((x) => x.t === "技能" || (x.t === "被动" && (x.n !== x.id || x.desc.length)) ||

@@ -1,3 +1,4 @@
+import { linkable } from "../../../packages/damage/graph-target.js";
 import type { Entry } from "./catalog";
 import { graphGroup, spriteStyle } from "../../shared/display";
 
@@ -6,21 +7,38 @@ import { graphGroup, spriteStyle } from "../../shared/display";
 function resolveHit(index: Map<string, Entry>, params: URLSearchParams) {
   const source = index.get(params.get("source") ?? "");
   const ref = params.get("ref");
-  if (!source || !ref) return;
+  if (!source || !ref || !linkable(ref)) return [];
   const from = index.get(params.get("from") ?? "") ?? source;
-  const matches = source.graph.flatMap(([key, , , destination, labels, targets]) =>
-    targets.flatMap((target, i) => target.source === source.id && target.ref === ref
-      ? [{ key, destination, target, damage: labels[i].filter(Boolean).join(" ") }] : []));
-  const match = matches.find(m => m.key === params.get("key") && m.target.node === params.get("node"))
-    ?? (matches.length === 1 ? matches[0] : undefined);
-  if (!match) return;
-  const { key, destination, target, damage } = match;
   const entry = from.statsId === source.id ? from : source;
-  return {
-    key, target,
-    id: entry.id, name: entry.n || entry.id, damage, destination, ref,
-    icon: spriteStyle(window.bg3Icons?.[entry.icon]),
-  };
+  const requested = params.get("key");
+  const proofs = source.graph.flatMap(([key, , , destination, labels, targets]) =>
+    targets.flatMap((target, i) => target.source === source.id && linkable(target.ref)
+      ? [{ key, destination, target, damage: labels[i].filter(Boolean).join(" ") }] : []));
+  const exact = proofs.filter(m => m.target.ref === ref && m.key === requested);
+  if (exact.length) {
+    const hit = exact.find(m => m.target.node === params.get("node")) ?? exact[0];
+    return [describe(hit)];
+  }
+  // An override may move a named effect to another field on this definition.
+  // Do not mistake an unrelated effect at the old offset for it.
+  const moved = proofs.filter(m => m.key === requested && !m.key.startsWith("node:"));
+  if (moved.length && new Set(moved.map(m => m.target.node)).size === 1)
+    return moved.map(describe);
+  const samePosition = proofs.filter(m => m.target.ref === ref);
+  if (samePosition.length !== 1) return [];
+  const candidate = samePosition[0];
+  const smite = /^DivineSmite(?:Low|High|Reaction)?$/;
+  if (requested && !requested.startsWith("node:") && !candidate.key.startsWith("node:") &&
+      !(smite.test(requested) && smite.test(candidate.key))) return [];
+  return [describe(candidate)];
+
+  function describe({ key, destination, target, damage }: typeof proofs[number]) {
+    return {
+      key, target,
+      id: entry.id, name: entry.n || entry.id, damage, destination, ref: target.ref,
+      icon: spriteStyle(window.bg3Icons?.[entry.icon]),
+    };
+  }
 }
 
 export function graphSelection(index: Map<string, Entry>, mode: string, params: URLSearchParams) {
@@ -34,12 +52,14 @@ export function graphSelection(index: Map<string, Entry>, mode: string, params: 
       requests.push(new URLSearchParams({ from: from?.id ?? "", source, ref, key, node }));
     } catch { continue; }
   }
-  const hits = requests.map(p => resolveHit(index, p)).filter(hit => hit !== undefined);
+  const resolved = requests.map(p => resolveHit(index, p));
+  const hits = [...new Map(resolved.flat().map(hit => [hit.target, hit])).values()];
+  const missing = resolved.filter(group => !group.length).length;
   if (!hits.length) return;
   const first = hits[0];
   const mixed = from && hits.some(h => h.id !== first.id);
   return {
-    hits, query: graphGroup(mode, from?.id ?? first.id, hits).slice(1),
+    hits, missing, query: graphGroup(mode, from?.id ?? first.id, hits).slice(1),
     id: mixed ? from.id : first.id, name: mixed ? from.n || from.id : first.name,
     damage: hits.length === 1 ? first.damage : "",
     destination: [...new Set(hits.map(h => h.destination))].join("、"),
