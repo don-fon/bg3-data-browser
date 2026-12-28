@@ -16,10 +16,11 @@ await build({
   target: "es2022",
 });
 async function compile() {
-  const [template, css, bugCss, bundle] = await Promise.all([
+  const [template, css, bugCss, growthCss, bundle] = await Promise.all([
     readFile("src/graph.html", "utf8"),
     readFile("src/graph.css", "utf8"),
     readFile("packages/damage/bugs.css", "utf8"),
+    readFile("packages/damage/growth.css", "utf8"),
     build({
       entryPoints: ["src/main.js"],
       bundle: true,
@@ -29,7 +30,7 @@ async function compile() {
     }),
   ]);
   return template
-    .replace("<!-- styles -->", () => "<style>" + css + bugCss + "</style>")
+    .replace("<!-- styles -->", () => "<style>" + css + bugCss + growthCss + "</style>")
     .replace(
       "<!-- app -->",
       () => "<script>" + bundle.outputFiles[0].text + "</script>",

@@ -12,3 +12,14 @@ test("compact weapon labels retain explicit different types and meaningful floor
   assert.deepEqual(damageLabel("DamageBonus(1d4+max(1,StrengthModifier))"),["1d4 + 力量调整值",""]);
   assert.deepEqual(damageLabel("DamageBonus(LevelMapValue(Unknown))"),["LevelMapValue(Unknown)",""]);
 });
+
+test("growth labels retain arithmetic and the original tables in expression order", () => {
+  const growth = [];
+  const maps = { A: { levels: {1:"1", 5:"2"} }, B: { levels: {3:"1d6"} } };
+  assert.deepEqual(damageLabel("DealDamage(LevelMapValue(A)+LevelMapValue(B)*2,Fire)", maps, growth),
+    ["等级成长值 + 等级成长值 × 2", "火焰"]);
+  assert.deepEqual(growth, [
+    { expression: "LevelMapValue(A)", levels: maps.A.levels },
+    { expression: "LevelMapValue(B)", levels: maps.B.levels },
+  ]);
+});

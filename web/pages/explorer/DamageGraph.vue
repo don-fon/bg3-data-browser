@@ -23,6 +23,7 @@ function loadGraph() {
 </script>
 
 <script setup lang="ts">
+import { vGrowth } from "../../shared/growth";
 import { ref, watchEffect } from "vue";
 const props = defineProps<{ mode: string; selection?: GraphSelection }>();
 const restore = ref<() => void>();
@@ -58,7 +59,7 @@ watchEffect(async onCleanup => {
       <strong :title="selection.id">{{ selection.name }}</strong>
       <button type="button" :disabled="status !== 'ready'" :title="'高亮' + selection.name + '的相关链路'"
         @click="restore?.()">{{ selection.destination }}</button>
-      <span v-if="selection.damage" :title="selection.ref">· {{ selection.damage }}</span>
+      <span v-if="selection.damage" :title="selection.ref">· <span v-growth="[selection.damage, selection.hits[0].target.growth]" /></span>
     </div>
     <div ref="host" class="canvas" />
     <span v-if="status === 'loading'" role="status">正在加载伤害联动图…</span>

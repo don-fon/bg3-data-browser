@@ -1,3 +1,4 @@
+import { translateGrowth } from "../packages/damage/growth.js";
 import { graphEntries, levelMaps, stats } from "./stats.js";
 import { descriptionEntries, isItem } from "./stat-references.js";
 
@@ -37,10 +38,6 @@ const modifiers = {
 };
 function describeAmount(value) {
   return value
-    .replace(/LevelMapValue\((\w+)\)/g, (raw, key) => {
-      const levels = levelMaps[key]?.levels;
-      return levels ? [...new Set(Object.values(levels))].join("／") : raw;
-    })
     .replace(/ClassLevel\(Druid\)\*4/g, "德鲁伊等级 × 4")
     .replace(/max\(1,\s*(?:Cause\.)?(\w+Modifier)\)/g, "$1（最低为 1）")
     .replace(
@@ -137,7 +134,7 @@ export function localizedGroups(
   return collectGroups(descriptionEntries(textEntries, ids), primary, honour);
 }
 
-export function collectGroups(entries, primary, honour, store = stats, includeItems = false) {
+export function collectGroups(entries, primary, honour, store = stats, includeItems = false, maps = levelMaps) {
   const groups = new Map();
   for (const data of entries) {
     const id = data.id;
@@ -194,6 +191,13 @@ export function collectGroups(entries, primary, honour, store = stats, includeIt
     const signature = JSON.stringify([group.bonus, group.descriptions]);
     if (seen.has(signature) && group.descriptions.length) return false;
     seen.add(signature);
+    // Deduplicate by the original expressions before shortening the labels.
+    group.descriptions = group.descriptions.map((text, i) => {
+      const growth = [];
+      const label = translateGrowth(text, maps, growth);
+      if (growth.length) (group.growth ??= [])[i] = growth;
+      return label;
+    });
     return true;
   });
 }

@@ -8,7 +8,7 @@ import {
 
 import { addSummons, type Actor, type Summons } from "./summons";
 import { addSurfacePages, type Surface, type SurfaceRefs } from "./surfaces";
-import type { GraphTarget, Sprite } from "../../shared/display";
+import type { GraphTarget, Growth, Sprite } from "../../shared/display";
 import { nodeNames } from "../../../packages/damage/node-names.js";
 
 // Rank direct and inherited links together. Keep clause order within a node.
@@ -47,6 +47,7 @@ type Raw = [
   Entry["statements"],
   Entry["graph"],
   string | null,
+  Entry["descGrowth"]?,
 ];
 export type TemplateNode = {
   tagName?: string;
@@ -108,6 +109,7 @@ export interface Entry {
   classes: string[];
   uuid: string;
   desc: string[];
+  descGrowth?: (Growth[] | null)[];
   container: boolean;
   paths: string[][];
   code?: string;
@@ -179,6 +181,7 @@ export async function catalog(mode: string) {
     statements,
     nodeLinks,
     tickType,
+    descGrowth,
   ] of window.bg3Catalog[mode])
     entries.set(id, {
       id,
@@ -199,6 +202,7 @@ export async function catalog(mode: string) {
       classes: classes || [],
       uuid,
       desc: desc || [],
+      descGrowth,
       container,
       paths,
       // Upcasts share an entry. Other distinct classifications need their own

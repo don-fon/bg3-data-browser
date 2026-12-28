@@ -1,3 +1,4 @@
+import { renderGrowth } from "../packages/damage/growth-view.js";
 import { renderBugNotes } from "../packages/damage/bug-view.js";
 import { classOrigin } from "./class-origin.js";
 import catalog from "./source-categories.json";
@@ -400,7 +401,7 @@ const stages = {
 
 function renderDescription(groups) {
   chinese.replaceChildren();
-  for (const { name, bonus, descriptions } of groups) {
+  for (const { name, bonus, descriptions, growth } of groups) {
     if (name || bonus.length) {
       const heading = document.createElement("strong");
       heading.textContent = name;
@@ -412,9 +413,9 @@ function renderDescription(groups) {
       }
       chinese.append(heading);
     }
-    for (const text of descriptions) {
+    for (const [i, text] of descriptions.entries()) {
       const line = document.createElement("div");
-      line.textContent = text;
+      renderGrowth(line, text, growth?.[i]);
       chinese.append(line);
     }
   }
@@ -428,6 +429,7 @@ function groupsForVariant(variant, variants, groups, honour) {
   if (groups.length === 1) {
     const group = groups[0];
     if (group.descriptions.length <= 1 || variants.length <= 1) return [group];
+    const pick = i => [{ ...group, descriptions: [group.descriptions[i]], growth: [group.growth?.[i]] }];
     const prefix = group.name ? group.name + "（" : "";
     if (
       prefix &&
@@ -438,11 +440,11 @@ function groupsForVariant(variant, variants, groups, honour) {
       const matches = group.descriptions.filter((text) =>
         text.includes(keyword),
       );
-      if (matches.length === 1) return [{ ...group, descriptions: matches }];
+      if (matches.length === 1) return pick(group.descriptions.indexOf(matches[0]));
     }
     const index = variants.indexOf(variant);
     if (group.descriptions.length === variants.length && index >= 0)
-      return [{ ...group, descriptions: [group.descriptions[index]] }];
+      return pick(index);
     return [group];
   }
   const index = variants.indexOf(variant);

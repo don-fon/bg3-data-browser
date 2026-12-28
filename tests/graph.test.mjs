@@ -69,7 +69,7 @@ test("localized entries keep variants together and show only additional attack d
     );
     assert.match(
       read("batch:BOOMING_BLADE_DAMAGE")[0].descriptions[0],
-      /移动时受到1d8／2d8／3d8 雷鸣/,
+      /移动时受到等级成长值 雷鸣/,
     );
     assert.deepEqual(read("Thunderous_Smite")[0].bonus, ["+2d6 雷鸣"]);
     assert.deepEqual(read("Dwarven_Thrower"), [

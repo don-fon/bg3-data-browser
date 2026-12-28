@@ -136,3 +136,39 @@ test("damage links preserve exact hits, graph focus, and the reading position", 
     await browser.close();
   }
 });
+
+test("level map tooltips follow each damage expression and its graph link", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(5000);
+    const home = new URL("../../index.html", import.meta.url);
+    const terms = page.locator(".damage-value .growth-term");
+    const tip = page.locator(".growth-tip:popover-open");
+    for (const mode of ["honour", "standard"]) {
+      const url = home.href + "#mode=" + mode + "&id=";
+      await page.goto(url + "Target_TollTheDead");
+      await terms.first().waitFor();
+      assert.equal(await terms.count(), 2);
+      assert.equal(await page.locator(".damage-condition").count(), 2);
+      for (const [i, die] of [8, 12].entries()) {
+        await terms.nth(i).hover();
+        assert.equal(await tip.locator("code").innerText(), "LevelMapValue(D" + die + "Cantrip)");
+        assert.equal(await tip.locator("tbody tr").first().innerText(), "1\t1d" + die);
+        assert.ok((await tip.boundingBox()).width < 400);
+      }
+      await page.goto(url + "Projectile_FireBolt");
+      await page.locator(".hero code:text-is('Projectile_FireBolt')").waitFor();
+      await page.locator(".damage-group h3 a").click();
+      await page.locator(".damage-graph[data-status=ready] .target-entry").first().waitFor();
+      const term = page.locator(".focus-bar .growth-term");
+      await term.focus();
+      assert.equal(await tip.locator("code").innerText(), "LevelMapValue(D10Cantrip)");
+      await page.keyboard.press("Escape");
+      assert.equal(await tip.count(), 0);
+      assert.equal(await page.locator(".target-entry").count(), 1);
+    }
+  } finally {
+    await browser.close();
+  }
+});

@@ -1,3 +1,4 @@
+import { translateGrowth } from "./growth.js";
 import { argumentsOf } from "./match.js";
 import { damageTypes } from "../../src/localized-groups.js";
 import { levelMaps } from "../../src/stats.js";
@@ -25,18 +26,10 @@ const terms = {
   ProficiencyBonus: "熟练加值",
 };
 
-function amount(raw, maps) {
-  return raw
+function amount(raw, maps, growth) {
+  return translateGrowth(raw, maps, growth)
     .replace(/\s/g, "")
     .replace(/^\((max\(.*\)|\d+d\d+|\d+d\d+\/2)\)$/i, "$1")
-    .replace(/LevelMapValue\((\w+)\)/g, (match, key) => {
-      const levels = maps[key]?.levels;
-      if (!levels) return match;
-      const values = [...new Set(Object.values(levels))];
-      return values.length > 2
-        ? values[0] + "–" + values.at(-1)
-        : values.join("／");
-    })
     .replace(/\bmax\((\d+),([^(),]+)\)/g, (_, min, value) =>
       Number(min) <= 1 ? value : value + "（至少 " + min + "）")
     .replace(
@@ -59,7 +52,7 @@ function amount(raw, maps) {
 }
 
 // One pair per proof, in the same order. Never derive damage from tooltip dice.
-export function damageLabel(part, maps = levelMaps) {
+export function damageLabel(part, maps = levelMaps, growth = []) {
   const call = part.match(
     /\b(DealDamage|CharacterWeaponDamage|WeaponDamage|CharacterUnarmedDamage|EntityThrowDamage|DamageBonus|DamageTakenBonus)\s*\((.*)/s,
   );
@@ -69,7 +62,7 @@ export function damageLabel(part, maps = levelMaps) {
   if (self || ["SWAP", "OBSERVER_SOURCE"].includes(args[0])) args.shift();
   const [raw, type] = args;
   const weapon = type?.endsWith("DamageType") && terms[type.slice(0, -10)];
-  const value = amount(raw, maps);
+  const value = amount(raw, maps, growth);
   const attribute = weapon
     ? value.includes(weapon)
       ? ""

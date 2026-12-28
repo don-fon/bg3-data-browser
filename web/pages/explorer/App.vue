@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, nextTick } from "vue";
+import { vGrowth } from "../../shared/growth";
 import { catalog, normalize, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { directRelations } from "./derivation";
@@ -497,7 +498,7 @@ const parents = computed(() =>
               :item="active"
               @open="openEntry"
             />
-            <p v-for="line of active.desc" :class="{ lore: itemSkills.length }">{{ line }}</p>
+            <p v-for="(line, i) of active.desc" :class="{ lore: itemSkills.length }" v-growth="[line, active.descGrowth?.[i] ?? undefined]" />
           </CodeViewer>
         </div>
       </article>

@@ -26,7 +26,7 @@ export function formatLink(
     const part = refs.get(ref);
     if (!part) return [];
     const [value, type] = labels[i];
-    kinds.add(JSON.stringify([destination, value, type]));
+    kinds.add(JSON.stringify([destination, value, type, targets[i].growth?.map(g => g.expression)]));
     // Equal amounts or translated captions do not imply equal guards.
     const guard = damageCondition(part);
     const condition = guard.text;

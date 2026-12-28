@@ -162,8 +162,12 @@ for (const honour of [false, true]) {
       honour,
       stats,
       true,
+      damageMaps,
     )[0];
-    if (group) row.desc = [...group.bonus, ...group.descriptions];
+    if (group) {
+      row.desc = [...group.bonus, ...group.descriptions];
+      if (group.growth) row.descGrowth = [...group.bonus.map(() => null), ...group.growth];
+    }
     if (e.ContainerSpells) row.container = true;
     if (e.RootTemplate) row.uuid = e.RootTemplate;
     if (classes[id]) row.classes = Object.keys(classes[id]);
@@ -381,8 +385,7 @@ for (const honour of [false, true]) {
           [],
         );
       for (const [destination, parts] of byNode) {
-        const labels = parts.map((ref) => damageLabel(clause(id, ref), damageMaps));
-        (rows[id].graph ??= []).push([key, label, parts, destination, labels]);
+        (rows[id].graph ??= []).push([key, label, parts, destination, []]);
       }
     }
   }
@@ -407,7 +410,6 @@ for (const honour of [false, true]) {
         if (!groups.has(node)) groups.set(node, ["node:" + node + ":" + row.id, row.n, [], nodeNames[node], []]);
         const link = groups.get(node);
         link[2].push(ref);
-        link[4].push(damageLabel(part, damageMaps));
       });
     }
     if (groups.size) row.nodeLinks = [...groups.values()];
@@ -418,6 +420,9 @@ for (const honour of [false, true]) {
         const part = scopedParts(entry.raw(field))[i];
         const result = classifyLink(field, part, entry, damageOrigins);
         const target = targetFor(visibleGraph, entry, key, ref, result, part);
+        const growth = [];
+        link[4].push(damageLabel(part, damageMaps, growth));
+        if (growth.length) target.growth = growth;
         if (!target.channel && linkable(ref))
           target.channel = triggerChannels(entry, target, part, visibleGraph.nodes.get(target.node).contexts, idx.get, eventSources);
         if (nodeNames[target.node] !== link[3]) throw Error("Inconsistent damage target " + key);
@@ -552,6 +557,7 @@ for (const honour of [false, true]) {
       [...(idx.statements.get(id)?.values() ?? [])],
       rows[id].nodeLinks,
       t === "状态" ? idx.get(id)?.raw("TickType") : undefined,
+      ...(rows[id].descGrowth ? [rows[id].descGrowth] : []),
     ],
   );
 

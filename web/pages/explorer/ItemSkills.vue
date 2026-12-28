@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { vGrowth } from "../../shared/growth";
+import { growthLabel } from "../../../packages/damage/growth.js";
 import { computed } from "vue";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
@@ -35,7 +37,14 @@ const effects = computed(() =>
   ].filter((group) => group.entries.length),
 );
 const paragraphs = (x: Entry) =>
-  x.desc.flatMap((line) => line.trim().split(/\n\s*\n/)).filter(Boolean);
+  x.desc.flatMap((line, i) => {
+    let offset = 0;
+    return line.trim().split(/\n\s*\n/).filter(Boolean).map(text => {
+      const start = offset;
+      offset += text.split(growthLabel).length - 1;
+      return { text, growth: x.descGrowth?.[i]?.slice(start, offset) };
+    });
+  });
 </script>
 <template>
   <section class="item-skills" aria-label="物品技能">
@@ -55,9 +64,7 @@ const paragraphs = (x: Entry) =>
           </small>
         </div>
         <div v-if="x.t === '状态' && x.desc.length" class="effect-text">
-          <p v-for="(paragraph, i) in paragraphs(x)" :key="i">
-            {{ paragraph }}
-          </p>
+          <p v-for="(paragraph, i) in paragraphs(x)" :key="i" v-growth="[paragraph.text, paragraph.growth]" />
         </div>
       </div>
     </div>
@@ -65,7 +72,7 @@ const paragraphs = (x: Entry) =>
       <button :title="x.id" @click="$emit('open', x)">
         {{ x.n }}
       </button>
-      <span v-for="line in x.desc" :key="line">{{ line }}</span>
+      <span v-for="(line, i) in x.desc" :key="i" v-growth="[line, x.descGrowth?.[i] ?? undefined]" />
     </div>
     <div v-if="actions.length" class="actions">
       <button

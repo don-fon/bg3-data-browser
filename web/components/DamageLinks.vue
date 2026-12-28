@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { nodeRank, type Entry } from "../pages/explorer/catalog";
 import type { formatLink } from "../pages/explorer/damage-links";
 import EntityIcon from "./EntityIcon.vue";
+import { vGrowth } from "../shared/growth";
 import { graphGroup } from "../shared/display";
 
 const icons = window.bg3Icons || {};
@@ -64,7 +65,7 @@ function tokens(condition: string, raw: string) {
         :key="JSON.stringify([row.key, row.ref, row.scope?.codes])"
         class="damage-row" :class="{ conditional: conditions, scoped: row.scope }">
         <div class="damage-amount" :data-key="row.key" :title="row.name">
-          <strong class="damage-value">{{ row.damage || row.name }}</strong>
+          <strong class="damage-value" v-growth="[row.damage || row.name, row.target.growth]" />
           <span v-if="row.timing" class="damage-timing">{{ row.timing }}</span>
         </div>
         <span v-if="showConditions && row.condition" class="damage-condition" :title="row.raw">
