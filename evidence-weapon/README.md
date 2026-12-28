@@ -28,6 +28,18 @@ if (expressionSource == 8) flags |= 0x200;
 
 这里只确认查询路径。具体装备是否带有该加值、条件是否成立、最终掷骰数仍需分别判断。
 
+## 灵体武器与火焰刀打击
+
+两种模式各有 12 条灵体武器伤害和 1 条 Target_FlameBlade_Attack 使用 MeleeSpellAttack 且没有 IsSpell。前者用 UnarmedDamage + Owner.SpellCastingAbilityModifier，后者用 MainMeleeWeapon。保留[攻击渠道](../evidence-ice/README.md#非法术攻击与泛型加值)，单独按公式追踪限定加值。
+
+1. 普通分句的两个实体引用见 [SELF/SWAP 模拟](../evidence-roll/self-target.py)。36D6A9F、36D6AA7 取上下文 +98，36D8776 将其作为 R8 传入 36E9FD0。36EA00A、36EA25F 至 36EA269 构造来源引用。36EA997、36E8B27、36E92C1 至 36E92C8、36E93A0、1070E8D 将来源传到 1070E50 的 [rbp-58]。这里没有按 Owner 表达式切换加值主体。灵体武器作为施攻者时查灵体武器自身，Owner 只用于公式中的施法属性调整值。
+2. 36E8D9A 至 36E8DF7 按公式来源置位。36E8F66 另读攻击类型并在 2–5 间选择槽位，其他值跳到 36E900B。此处分支不清除上述标志。1071150 至 107115C 会在标志含 0x800 时跳过加值，本文分句均未指定排除参数。107160E 至 1071632 校验来源句柄。
+3. UnarmedDamage 对应 8，置 0x200。1071683 检查第 9 位，1071690 至 10716FE 取角色数据，107173A 调用 1063150，10631E1 查找 0x74 即 CharacterUnarmedDamage。1071795 将结果交给 1078300。
+4. MainMeleeWeapon 对应 3，置 0x40。前文所述 WeaponDamage 查询需要有效武器句柄。1071642 另查第 6 位，107166B → 1073780 → 1073879 → 107A330，107A35E、107A366 查询 0x3B 即 CharacterWeaponDamage，10738DE 交给 1078300。两次查询独立。
+5. [复核脚本](character-boost.py) 用名称注册、构造表偏移和查询指令交叉校验两个编号。安装项目所用 Unicorn 后运行 python -B evidence-weapon/character-boost.py。模拟 2 种公式来源 × 10 种攻击类型输入 × 2 种武器句柄有效性，仅运行置位和分支指令。未执行完整伤害流程，具体加值自身的 IF 条件仍须成立。
+
+范围限制：Shout_FlameBlade 生成 WPN_Scimitar_FlameBlade 系列弯刀。荣誉与非荣誉已导出词条的有效 Stats 字段中均未找到对 Target_FlameBlade_Attack 的明确引用。不能把该打击的掷骰结论套用到拿着弯刀发动的全部动作。
+
 ## ExecuteWeaponFunctors
 
 [108F1B0](0108F1B0.asm) 的类型注册，5542220 名称表索引 17 对应 5542DA0 的 0x0E。构造分支 [103A26E](01039840.asm) 调用 [1039230](01039230.asm)，初始手位为 0。虚表第二项指向 [1041120](01041120.asm)。单参数匹配 MainHand、OffHand、BothHands 得到 0、1、2，未知单参数写 3 并返回失败。非单参数分支保持初值返回成功。
@@ -52,7 +64,7 @@ return result;
 
 37DB3F8 和 37DB4E3 选手位，37DB476 和 37DB574 检查列表。37DB48E、37DB61A 进入 [36D96A0](036D96A0.asm)，36D983D 又调回 36D6940 分发子项。[36E6D20](036E6D20.asm) 在 36E6E21–36E6E41 按键累加数值。另一个分发入口 [36D9E30](036D9E30.asm) 调用 [37DBBA0](037DBBA0.asm)，使用 [36DB850](036DB850.asm)。不推断所有事件都走同一个入口。
 
-该函数执行武器携带的函数列表。不能据此推断同一段脚本里的所有 DealDamage 都获得 CharacterWeaponDamage。图上的箭头是同渠道具备触发路径，不保证每个装备都会生效。投掷和徒手还要分别核对 EntityThrowDamage 与 CharacterUnarmedDamage。
+该函数执行武器携带的函数列表。不能据此推断同一段脚本里的所有 DealDamage 都获得 CharacterWeaponDamage。图上的箭头是同渠道具备触发路径，不保证每个装备都会生效。投掷还要单独核对 EntityThrowDamage。
 
 ## 复核
 

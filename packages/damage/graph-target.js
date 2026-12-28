@@ -14,30 +14,53 @@ const boostChannels = new Map([
 ]);
 export function infer(e, formula, part) {
   if (boostChannels.has(formula)) return boostChannels.get(formula);
+  if (formula === "status") return "other";
   if (!e.SpellType) return "";
   if (e.SpellType === "Throw") return "throw";
-  const spell = (e.SpellFlags || "").split(";").includes("IsSpell");
-  const roll = e.SpellRoll || "";
+  const flags = (e.SpellFlags || "").split(";");
+  const spell = flags.includes("IsSpell");
+  // A local attack or a secondary area save can have a different roll.
+  const local = /\bAttack\(/.test(part);
+  const areaSave = /\bAOE:/.test(part) && /\bSavingThrow\(/.test(part);
+  const roll = local ? part : areaSave ? "" : e.SpellRoll || "";
   const types = new Set(
-    [...roll.matchAll(/\bAttack\(AttackType\.(\w+)\)/g)].map(([, t]) =>
-      t.replace(/^(Melee|Ranged)(OffHand)?/, "").replace(/Attack$/, ""),
-    ),
+    [...roll.matchAll(/\bAttack\(\s*AttackType\.(\w+)\s*(?=[,)])/g)].map(([, t]) =>
+      t.replace(/^(Melee|Ranged)(OffHand)?/, "").replace(/Attack$/, "")),
   );
-  if (types.size > 1 || /\bAttack\(/.test(part) || /\bAOE:/.test(part))
-    return "";
+  if (types.size > 1) return "";
   if (types.has("Weapon")) return spell ? "weaponSpell" : "weapon";
   if (types.has("Unarmed") && !spell) return "unarmed";
-  if (types.has("Spell") && spell) return "spellAttack";
-  if (
-    !types.size &&
-    spell &&
-    /SavingThrow\(/.test(roll) &&
-    !["SpellSuccess", "SpellFail", "SpellProperties"].some((f) =>
-      e.raw(f)?.includes("Attack("),
-    )
-  )
-    return "save";
-  return "";
+  if (types.has("Spell")) return spell ? "spellAttack" : "attack";
+  if (/\bAttack\(/.test(roll)) return "";
+  if (!spell) {
+    const base = baseChannel(formula);
+    if (base) return base;
+    if (flags.includes("IsDefaultWeaponAction")) return "weapon";
+    // IsAttack() reads HitDescription.AttackType, not the spell flags.
+    if (flags.includes("IsSwarmAttack") && !/SavingThrow\(/.test(roll)) return "";
+  }
+  if (!areaSave && !/SavingThrow\(/.test(roll) &&
+      (flags.includes("IsAttack") || ["SpellSuccess", "SpellFail", "SpellProperties"]
+        .some(f => e.raw?.(f)?.match(/\bAttack\s*\(/)))) return "";
+  return spell ? "spellNormal" : "other";
+}
+
+// Counter links show the union of possible incoming channels. This is not
+// evidence that SWAP copies an attack record or applies every highlighted bonus.
+function counterChannels(entry, part, contexts) {
+  if (entry.StatsFunctorContext !== "OnAttacked") return "";
+  const condition = [entry.Conditions, part.split("DealDamage(")[0]].join(" ");
+  if (/\bnot\s+Is(?:MeleeAttack|Attack|Spell|SavingThrow)\s*\(|\bor\b.*\bIs(?:MeleeAttack|Attack|Spell|SavingThrow)\s*\(/.test(condition))
+    return "";
+  const melee = /\bIsMeleeAttack\(\)/.test(condition);
+  const attack = melee || /\bIsAttack\(\)/.test(condition);
+  const spell = /\bIsSpell\(\)/.test(condition);
+  if (!attack && !spell && !/\bIsSavingThrow\(\)/.test(condition)) return "";
+  return [...contexts].filter(c =>
+    (!attack || !["other", "spellNormal"].includes(c)) &&
+    (!melee || c !== "throw") &&
+    (!spell || ["weaponSpell", "spellAttack", "spellNormal"].includes(c))
+  ).join(" ");
 }
 
 // A proof belongs to the effective entry, even if its field came from using.
@@ -50,13 +73,14 @@ export function targetFor(graph, entry, key, ref, result, part) {
   for (const [id, , channels] of group?.[1] ?? []) {
     if (id === key) for (const c of channels) configured.add(c);
   }
-  // Curated status riders use the same all-channel placement as graph-focus.
-  if (result.node === "status" && !key.startsWith("node:"))
-    for (const c of graph.nodes.get(node).contexts) configured.add(c);
+  if (result.node === "status") configured.add("other");
+  if (formula === "DealDamage(SWAP)" && !configured.size)
+    return { source: entry.id, ref, node, formula,
+      channel: counterChannels(entry, part, graph.nodes.get(node).contexts) };
   const inferred = infer(entry, formula, part);
   // Hybrid attacks put their base weapon damage in the weapon partition.
   const channel = node === "attack" && inferred === "weaponSpell"
-    ? "weapon" : inferred || clauseChannel(entry, formula, part);
+    ? "weapon" : inferred || baseChannel(formula);
   // Curated entries may deliberately span multiple parent attack channels.
   // Never pick the first placement of a duplicated key.
   const selected = configured.size && !configured.has(channel)
@@ -65,24 +89,10 @@ export function targetFor(graph, entry, key, ref, result, part) {
   return { source: entry.id, ref, node, formula, channel: selected };
 }
 
-function clauseChannel(entry, formula, part) {
+export function baseChannel(formula) {
   if (formula === "DealDamage(ThrownWeapon)") return "throw";
   if (formula === "DealDamage(UnarmedDamage)") return "unarmed";
   if (/^DealDamage\((MainWeapon|OffhandWeapon|ImprovisedWeapon)\)$/.test(formula))
     return "weapon";
-  if (!entry.SpellType) return "";
-  const spell = entry.SpellFlags?.split(";").includes("IsSpell");
-  if (!spell) return "";
-  const roll = entry.SpellRoll || "";
-  if (/\bAttack\(/.test(part)) {
-    if (/\bIF\(Attack\(AttackType\.(Melee|Ranged)SpellAttack\)\):/.test(part)) return "spellAttack";
-    return "";
-  }
-  if (/\bSavingThrow\(/.test(roll) || (/\bAOE:/.test(part) && /\bSavingThrow\(/.test(part)))
-    return "save";
-  if (/^Attack\(AttackType\.(Melee|Ranged)SpellAttack,/.test(roll)) return "spellAttack";
-  if (!roll && entry.SpellType === "Projectile" && !/\bSavingThrow\(/.test(part) &&
-      !entry.raw("SpellSuccess") && !entry.raw("SpellFail")) return "missile";
-  if (/^HeatMetal(Initial|Reapply)Check\(/.test(entry.SpellRoll)) return "save";
   return "";
 }

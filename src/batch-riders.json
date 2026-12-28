@@ -777,7 +777,8 @@
       "weapon",
       "weaponSpell",
       "unarmed",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1120,7 +1121,8 @@
       "weapon",
       "weaponSpell",
       "unarmed",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1133,8 +1135,7 @@
     "node": "bonus",
     "contexts": [
       "spellAttack",
-      "missile",
-      "save",
+      "spellNormal",
       "weaponSpell"
     ]
   },
@@ -1233,9 +1234,9 @@
       "standard",
       "honour"
     ],
-    "node": "castHit",
+    "node": "full",
     "contexts": [
-      "weaponSpell"
+      "spellNormal"
     ]
   },
   {
@@ -1306,7 +1307,8 @@
       "weapon",
       "unarmed",
       "weaponSpell",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1321,7 +1323,8 @@
       "weapon",
       "unarmed",
       "weaponSpell",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1336,7 +1339,8 @@
       "weapon",
       "unarmed",
       "weaponSpell",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1351,7 +1355,8 @@
       "weapon",
       "unarmed",
       "weaponSpell",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1378,7 +1383,8 @@
       "weapon",
       "unarmed",
       "weaponSpell",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1392,8 +1398,7 @@
     "contexts": [
       "weaponSpell",
       "spellAttack",
-      "missile",
-      "save"
+      "spellNormal"
     ]
   },
   {
@@ -1407,8 +1412,7 @@
     "contexts": [
       "weaponSpell",
       "spellAttack",
-      "missile",
-      "save"
+      "spellNormal"
     ]
   },
   {
@@ -1840,7 +1844,8 @@
       "weapon",
       "unarmed",
       "weaponSpell",
-      "spellAttack"
+      "spellAttack",
+      "attack"
     ]
   },
   {
@@ -1850,9 +1855,9 @@
       "standard",
       "honour"
     ],
-    "node": "castHit",
+    "node": "full",
     "contexts": [
-      "weapon"
+      "other"
     ]
   },
   {

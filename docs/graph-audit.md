@@ -8,39 +8,41 @@
 |---|---:|---:|
 | 有向图键 | 253 | 251 |
 | 独立状态键 | 16 | 18 |
-| 人工渠道（分句） | 149 | 142 |
+| 人工渠道（分句） | 129 | 122 |
 | 伤害段候选（分句） | 843 | 833 |
 | 加值或事件候选（分句） | 62 | 62 |
 | 同族待查（分句） | 140 | 101 |
 | 同源字段（分句） | 107 | 168 |
 | 已收其他段（分句） | 26 | 27 |
 | 明确排除（分句） | 6 | 6 |
-| 渠道吻合（分句） | 277 | 268 |
+| 渠道吻合（分句） | 297 | 288 |
 | 独立状态（分句） | 20 | 24 |
 | 独立状态待查（分句） | 176 | 176 |
 | 纯主手（分句） | 178 | 177 |
 
 ## 词条链接定位
 
-每条链接携带有效 Stats ID、字段分句、节点、分区和攻击渠道。继承使用子词条的有效字段，被引用伤害使用调用方。冰刃术的穿刺与寒冷共用同一图谱键，分别定位到 spellAttack 与 save。矮人投手的两条投掷伤害保留不同的 SpellSuccess 分句。
+每条链接携带有效 Stats ID、字段分句、节点、分区和攻击渠道。继承使用子词条的有效字段，被引用伤害使用调用方。冰刃术的穿刺与寒冷共用同一图谱键，分别定位到 spellAttack 与 spellNormal。矮人投手的两条投掷伤害保留不同的 SpellSuccess 分句。
 
 以下统计覆盖全部导出定义，包括非常规内容。排除失败字段，按界面合并前的分句计数。缺少渠道依据时只定位分区，不推断上下游。构建时写入 `.stats-cache/graph-targets-pending-{honour,standard}.json`。
 
 | 待核实 | 荣誉 | 非荣誉 |
 |---|---:|---:|
-| 未确定攻击渠道 | 831 | 798 |
+| 未确定攻击渠道 | 116 | 120 |
 | 节点无对应渠道 | 0 | 0 |
 
-例如未标记 IsSpell 的豁免动作不能直接套用法术豁免渠道。投掷的重量伤害走二等投掷，Target_TWN_Slam_Zombie_Brewer 的 SpellSuccess#1 走三等徒手。这些渠道独立于图上展示的示例。
+[攻击渠道的判定证据](../evidence-ice/README.md#非法术攻击与泛型加值)。非法术的近战、远程法术攻击掷骰归攻击（attack）。仅有 IsAttack 或 IsSwarmAttack 标记、实际只做豁免的非法术动作归其它。投掷的重量伤害走二等投掷，Target_TWN_Slam_Zombie_Brewer 的 SpellSuccess#1 走三等徒手。这些渠道独立于图上展示的示例。
+
+反伤仍归二等。DealDamage(SWAP) 以触发条件允许的渠道合集表示可能联动。艾嘉西斯之铠各环均按近战攻击范围处理。只要求豁免且没有法术限制时保留全部可能渠道。此处不认定引擎复制原攻击记录，也不保证高亮的加值同时生效。
 
 ## 自动判定边界
 
-限定加值看 WeaponDamage、CharacterWeaponDamage、CharacterUnarmedDamage、EntityThrowDamage。技能先看 Throw 类型，再看有效 SpellRoll 的 AttackType 与 SpellFlags 的 IsSpell。无嵌套攻击的普通豁免法术可以推断为 save。仅在单一渠道与推断一致时计入吻合。不同标签共享同一键和分区时合并渠道集合，冰刃术的主次目标仍需分开看。
+限定加值看 WeaponDamage、CharacterWeaponDamage、CharacterUnarmedDamage、EntityThrowDamage。技能先看 Throw 类型，再看有效 SpellRoll 的 AttackType 与 SpellFlags 的 IsSpell。法术分武器（weaponSpell）、攻击（spellAttack）、普通（spellNormal）。普通包括豁免和无攻击掷骰的法术。非法术且非攻击的独立伤害归其它（other）。缺少触发上下文时保留未知。仅在单一渠道与推断一致时计入吻合。不同标签共享同一键和分区时合并渠道集合，冰刃术的主次目标仍需分开看。
 
 武器渠道与攻击掷骰分开。有效 SpellRoll 只含豁免且成功、失败、属性字段无额外 Attack 调用时不显示攻击掷骰图标。参见 CommonConditions.khn 的 HasAttackRoll 和 evidence-roll/data.txt 第 225 行。武器渠道中符合该条件的定义如下。
 
-- honour Projectile_ArrowOfSmokepowder、Target_MAG_WeaponAction_GrandSlam、Zone_ArcaneShot_PiercingArrow
-- standard Projectile_ArrowOfSmokepowder、Target_MAG_WeaponAction_GrandSlam、Zone_ArcaneShot_PiercingArrow
+- honour Target_MAG_WeaponAction_GrandSlam、Zone_ArcaneShot_PiercingArrow
+- standard Target_MAG_WeaponAction_GrandSlam、Zone_ArcaneShot_PiercingArrow
 
 按施加者或事件判断的被动、反应、跨渠道加值、范围次目标、自动命中和嵌套攻击保留人工复核。渠道吻合只说明静态字段一致，不证明运行时触发。
 
@@ -56,7 +58,7 @@
 | Crimson_Mischief_Vicious | — | weaponSpell |
 | Dragons_Grasp | — | weaponSpell |
 | Firestoker | — | weaponSpell |
-| Gaping_Wounds | missile, save | — |
+| Gaping_Wounds | other, spellNormal | — |
 | Render_of_Mind_and_Body | — | weaponSpell |
 | batch:DEN_CapturedGoblin_MurderDagger | — | weaponSpell |
 | batch:UND_DuergarRaft_PestKillerAxe | — | weaponSpell |
@@ -66,7 +68,7 @@
 
 ## 复核处理
 
-- ColossusSlayer 的 Conditions 要求 IsWeaponAttack()。荣誉 StatsFunctors 第 0–3 段均为 true,true，仍造成伤害，补入武器与法术·斩击的四等伤害段。非荣誉仍为触发伤害段。
+- ColossusSlayer 的 Conditions 要求 IsWeaponAttack()。荣誉 StatsFunctors 第 0–3 段均为 true,true，仍造成伤害，补入武器与法术·武器的四等伤害段。非荣誉仍为触发伤害段。
 - Interrupt_GatheredSwarm_Bee_Attack、Interrupt_GatheredSwarm_Jellyfish_Attack、Interrupt_GatheredSwarm_Moth_Attack 均在 Properties 第 1 段造成伤害。荣誉的两个限制参数均为 true，补入四等。两套规则的 Conditions 都允许武器、近战、徒手或 SpellRoll 含 Attack，保留命中、非致死、角色与非物品限制。图中渠道表示可能的父动作，无法保证每个投掷目标都满足条件。
 - 同键渠道差异共 9 组。复查保留的八组 weaponSpell 差异来自荣誉改用 WeaponDamage()，只附着于武器段。开放伤口非荣誉由 GAPING_WOUND_DAMAGE.OnApplyFunctors 结算，荣誉改用 GAPING_WOUND.Boosts 的 DamageTakenBonus(2)。
 - Interrupt_SneakAttack.Conditions 在两套规则都允许 IsThrowAttackRoll()。普通 Throw_Throw 使用 RangedUnarmedAttack，符合 IsRangedAttack()。补齐非荣誉投掷的反应偷袭和追猎手套。其他要求仍需满足。

@@ -214,9 +214,26 @@ for (const mode of ["honour", "standard"])
     for (const id of ["Projectile_IceKnife", "Projectile_IceKnife_2", "Projectile_LightningArrow"]) {
       const hits = targets(id).filter(t => t.ref.startsWith("SpellSuccess"));
       assert.deepEqual(hits.map(t => t.channel),
-        id === "Projectile_LightningArrow" ? ["save", "spellAttack"] : ["spellAttack", "save"]);
+        id === "Projectile_LightningArrow" ? ["spellNormal", "spellAttack"] : ["spellAttack", "spellNormal"]);
     }
-    assert.equal(targets("Projectile_MagicMissile_2")[0].channel, "missile");
+    assert.equal(targets("Projectile_MagicMissile_2")[0].channel, "spellNormal");
+    assert.equal(targets("Zone_BreathWeapon_Fire_Cone")[0].channel, "other");
+    assert.equal(targets("Shout_WitchBolt_Activate")[0].channel, "spellNormal");
+    for (const id of ["Projectile_ChromaticOrb_Acid_Monk", "Target_ShockingGrasp_Monk", "Target_FlameBlade_Attack", "Target_MainHandAttack_SpiritualWeapon_Maul"])
+      assert.equal(targets(id)[0].channel, "attack", id);
+    for (const id of ["Projectile_AirBlast_Elemental_Air", "Target_LOW_DevilsFee_Gold", "Shout_MAG_Martial_Exertion"])
+      assert.equal(targets(id)[0].channel, "other", id);
+    assert.equal(targets("Target_SoberingRealisation")[0].channel, "unarmed");
+    assert.equal(targets("ACID_ARROW_3")[0].channel, "other");
+    assert.equal(targets("Projectile_HailOfThorns").find(t => t.node === "full").channel, "spellNormal");
+    assert.equal(targets("Zone_ArcaneShot_PiercingArrow")[0].channel, "weapon");
+    const counter = id => new Set(targets(id).find(t => t.formula === "DealDamage(SWAP)").channel.split(" "));
+    for (const suffix of ["_2", "_3", "_4", "_5", "_6"])
+      assert.deepEqual(counter("ArmorOfAgathys" + suffix), counter("ArmorOfAgathys"));
+    assert.deepEqual(counter("MAG_FlamingFist_BlazingRetaliation_Passive"), counter("ArmorOfAgathys"));
+    assert.ok(counter("StaticDischarge_Aura").has("throw"));
+    assert.ok(!counter("StaticDischarge_Aura").has("spellNormal"));
+    assert.deepEqual(counter("MAG_Githborn_Circlet_Passive"), graph.nodes.get("full").contexts);
     assert.equal(targets("Projectile_EnsnaringStrike").find(t => t.node === "attack").channel, "weapon");
     assert.deepEqual(targets("MAG_INFERNAL_BURNING").map(t => t.source),
       Array(3).fill("MAG_INFERNAL_BURNING"));

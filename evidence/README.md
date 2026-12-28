@@ -17,6 +17,14 @@
 3. [分发表之一](036E4DB0.asm) 36E57C2 读取 +45，减一，用 36E6AA8 和 36E6A58 两张表定位到 36E5E94。36E5EA2 复制命中记录，36E5F6F 提供备用 HitWith 值 2，36E5FC8 调用[通用伤害例程](036E9FD0.asm)。另有[事件类型 0 分发](036D6940.asm) 36D7374 经表 36D9598 索引 12 到 36D86B8，36D8784 也调用同一例程。这些是静态可达入口，没有把某一次实战投掷绑定到唯一调用栈。
 4. 通用例程在 36EA9A6 调用[伤害计算准备](036E8AF0.asm)。36E8D19 把 +5F 写入命中记录 +188，36E8D70 至 36E8D82 根据 +5E 设置局部计算标志 0x800。36E93B2 调用[计算函数](01070E50.asm)，1071A85 测试第 11 位并决定是否跳过一段计算。该标志与后文被动事件掩码属于不同字段。
 
+## OnAttacked 与 OnDamaged 的派发时机
+
+事件名称表 5542940 和 64 位值表 55420B0 中，索引 17 为 OnAttacked（0x10000），索引 23 为 OnDamaged（0x400000）。
+
+- 360C0B0 的一条路径在 360C3FC、360C4BA、360C539 调用效果分派 36D96A0。DealDamage 可由 36D6940 在 36D8784 进入 36E9FD0，在该调用内按结算值选择 OnDamaged 或 OnDamagedPrevented，见下节。
+- 外层在 360CDE7 设置 OnAttack，在 360CF03 设置 OnAttacked，360CF1C 调用 3013EE0。另一路径 36F6B8F 设置 OnAttacked，36F6BAB 调用 32BD110。这些调用位置不能直接当作所有被动最终执行的顺序。
+- ArmorOfAgathys 监听 OnAttacked，另要求近战攻击、Hit 且非投掷。MAG_FlamingFist_BlazingRetaliation_Passive 同样监听 OnAttacked，却要求 IsMiss() 或 IsCriticalMiss()。不能从事件名推断已经命中或扣血。
+
 ## 三、Hit 和 OnDamaged
 
 - [伤害标志注册](0108B950.asm) 关联 5545290 与 55453B0。Hit、Dodge、Miss、Critical 依次为 1、2、4、8。[HitWith 注册](0108B430.asm) 关联 5544F50 与 5544E50。Redirection 为 7。[事件注册](0108EC90.asm) 关联 5542940 与 55420B0。OnDamage 为 0x20000，OnDamaged 为 0x400000。

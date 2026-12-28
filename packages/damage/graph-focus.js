@@ -1,3 +1,4 @@
+import { baseChannel } from "./graph-target.js";
 import { displayNode, nodeNames } from "./node-names.js";
 
 function add(map, key, value) {
@@ -25,7 +26,7 @@ export function createGraphFocus(graph, riders = []) {
   const statusItems = [];
   const other = entries.get("full")?.get("DealDamage(n)");
   if (other) {
-    const scopes = graph.nodes.get("full").contexts;
+    const scopes = new Set(["other"]);
     for (const { key, label } of riders) {
       const item = [key, label, scopes];
       statusItems.push(item);
@@ -38,11 +39,12 @@ export function createGraphFocus(graph, riders = []) {
     const options = placements.get(key);
     if (target?.source && target.ref && graph.nodes.has(target.node) &&
         nodeNames[target.node] === destination && target.formula) {
-      const { node, formula, channel } = target;
+      const { node, formula } = target;
+      const channel = target.channel?.replace(/\b(save|missile)\b/g, "spellNormal");
       const match = options?.find(p => p.node === node && p.formula === formula &&
         (!channel || channel.split(" ").every(c => p.item[2].has(c))));
       if (match || key === "node:" + node + ":" + target.source)
-        return { ...target, item: match?.item };
+        return { ...target, channel, item: match?.item };
     }
     if (options) return options.find(p => nodeNames[p.node] === destination) ?? options[0];
     if (!key?.startsWith("node:")) return;
@@ -81,6 +83,15 @@ export function createGraphFocus(graph, riders = []) {
             pending.push(next);
           }
         }
+      }
+    }
+    // A spell attack roll can use a weapon or unarmed damage formula.
+    // Only its limited bonus uses that formula, never the generic bonus path.
+    if (origin === "attack" && filter?.has("attack") && formulaFilter) {
+      const base = baseChannel(formulaFilter);
+      if (graph.edgeScopes.get("attack:attackBonus")?.has(base)) {
+        add(edges, "attack:attackBonus", "attack");
+        add(nodes, "attackBonus", base);
       }
     }
     // An automatic damage clause can have no representative in its channel.

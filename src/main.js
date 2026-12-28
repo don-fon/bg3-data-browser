@@ -143,7 +143,13 @@ const types = {
   unarmed: "徒手",
   throw: "投掷",
   spell: "法术",
-  weaponSpell: "法术·斩击",
+  weaponSpell: "法术·武器",
+  spellAttack: "法术·攻击",
+  spellNormal: "法术·普通",
+  attack: "攻击",
+  other: "其它",
+  incomingAttack: "随原攻击",
+  incomingSpell: "随原法术",
   any: "通用",
   weaponThrow: "武器／投掷",
 };
@@ -163,16 +169,16 @@ function labelFor(scopes, source, saveOnly) {
   if (scopes.size === 2 && scopes.has("throw") && scopes.has("weapon"))
     return ["weaponThrow", "yes"];
   if (source && scopes.has("weapon") && scopes.has("spellAttack"))
-    return ["any", scopes.has("save") ? "any" : "yes"];
+    return ["any", scopes.has("spellNormal") ? "any" : "yes"];
   if (source) {
     const [context] = scopes;
-    if (context === "missile" || context === "save") return ["spell", "no"];
-    return [context === "spellAttack" ? "spell" : context, saveOnly ? "no" : "yes"];
+    if (context === "spellNormal" || context === "other") return [context, "no"];
+    return [context, saveOnly ? "no" : "yes"];
   }
   if (scopes.has("weapon") && scopes.has("spellAttack"))
-    return ["any", scopes.has("save") ? "any" : "yes"];
+    return ["any", scopes.has("spellNormal") ? "any" : "yes"];
   if (scopes.has("spellAttack"))
-    return ["spell", scopes.has("save") ? "any" : "yes"];
+    return ["spell", scopes.has("spellNormal") ? "any" : "yes"];
   return [[...scopes][0], "any"];
 }
 function badge(type, roll, interactive) {
@@ -205,14 +211,14 @@ function statusRow(honour, riders, register) {
   row.id = "other-riders";
   const markers = document.createElement("span");
   markers.className = "markers";
-  markers.append(badge("any", "any", false));
+  markers.append(badge("other", "no", false));
   const links = document.createElement("span");
   links.className = "links";
   for (const item of riders) {
     const [key, label, contexts] = item;
     const link = entryLink(key, label, honour);
     link.dataset.contexts = [...contexts].join(" ");
-    link.dataset.scope = types.any;
+    link.dataset.scope = types.other;
     links.append(link);
     register(link, [item], markers);
   }
@@ -358,7 +364,7 @@ async function render(honour) {
         a.dataset.contexts = [...mergedContexts].join(" ");
         const sourceRow = kind === "source" || kind === "limit";
         const [type, roll] = isSwap
-          ? ["any", "any"]
+          ? [mergedContexts.has("spellNormal") ? "incomingSpell" : "incomingAttack", "any"]
           : labelFor(mergedContexts, sourceRow,
               entryItems.every(([id]) => visibleEntry(id, honour)?.saveOnly));
         const rowKey = type + "-" + roll;
@@ -368,6 +374,7 @@ async function render(honour) {
           const markers = document.createElement("span");
           markers.className = "markers";
           const marker = badge(type, roll, scopedRows);
+          if (isSwap) marker.title = "高亮汇总可能的联动，实际加值取决于触发这次反伤的攻击或法术。";
           if (scopedRows) {
             marker.setAttribute("aria-pressed", "false");
             marker.onclick = () => pin(id, row.dataset.channel);

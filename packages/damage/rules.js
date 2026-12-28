@@ -44,7 +44,7 @@ function project(nodes, context, lookup) {
     for (const [, items] of groups)
       for (const [key, label] of items) insert(key, label);
   // A reactivated spell in the old status catalogue still executes SpellProperties.
-  if (context === "save")
+  if (context === "spellNormal")
     for (const { key, node, label } of batchRiders)
       if (node === "status" && lookup(key)?.some(p => p.node === "full")) insert(key, label);
   return projected;
@@ -55,9 +55,9 @@ function attackRules(honour, context, lookup) {
   function add(id, kind, groups) {
     nodes.set(id, { kind, groups });
   }
-  const spell = ["spellAttack", "missile", "save"].includes(context);
+  const spell = ["spellAttack", "spellNormal"].includes(context);
   const hybrid = context === "weaponSpell";
-  const attackRoll = !spell || context === "spellAttack";
+  const attackRoll = context !== "other" && context !== "spellNormal";
   if (spell) {
     const channels = {
       spellAttack: [
@@ -66,8 +66,8 @@ function attackRules(honour, context, lookup) {
         ["Ice_Knife", "冰刃术·主目标2段"],
         ["Witch_Bolt", "巫术箭"],
       ],
-      missile: [["Magic_Missile", "魔法飞弹·每段"]],
-      save: [
+      spellNormal: [
+        ["Magic_Missile", "魔法飞弹·每段"],
         ["Ice_Knife", "冰刃术·次目标"],
         ["Ice_Storm", "冰风暴"],
         ["Flame_Strike", "焰击术"],
@@ -244,7 +244,7 @@ function attackRules(honour, context, lookup) {
         [["Fangs_of_the_Fire_Snake", "火蛇利牙·火焰直伤"]],
       ],
     ]);
-  } else {
+  } else if (context === "throw") {
     add("attack", "source", [
       ["DealDamage(ThrownWeapon)", [["Throw", "投掷·武器段"]]],
     ]);
@@ -371,7 +371,9 @@ function attackRules(honour, context, lookup) {
         ["DealDamage(ExcludeDamageBonus, DisableOnDamage)", []],
       ]);
     }
-    const groups = nodes.get(node === "castHit" ? "full" : node).groups;
+    const owner = node === "castHit" ? "full" : node;
+    if (owner === "full" && !nodes.has(owner)) add(owner, "source", []);
+    const groups = nodes.get(owner).groups;
     if (node === "attackBonus" && context === "weapon" && boost?.length) {
       const titles = new Set(
         boost.map(
@@ -449,6 +451,10 @@ export function getGraph(honour, lookup) {
   // A channel can occur only in automatic links. Keep its existing outgoing
   // rules even when the catalogue has no representative in that channel.
   for (const [id, channel] of [
+    ["attack", "attack"], // e.g. Spiritual Weapon rolls a non-spell melee spell attack
+    ["full", "attack"],
+    ["full", "other"],
+    ["restricted", "other"],
     ["full", "throw"],          // Throw_Throw, weight-based damage
     ["restricted", "unarmed"], // Target_TWN_Slam_Zombie_Brewer
   ]) {
@@ -473,7 +479,8 @@ export function getGraph(honour, lookup) {
         group = [placement.formula, []];
         owner.groups.push(group);
       }
-      group[1].push([key, label, new Set()]);
+      owner.contexts.add("other");
+      group[1].push([key, label, new Set(["other"])]);
     }
   }
   graph.nodes.get("passive")?.groups.sort(([a], [b]) =>
@@ -491,8 +498,9 @@ function assemble(honour, include, lookup) {
     "throw",
     "weaponSpell",
     "spellAttack",
-    "missile",
-    "save",
+    "attack",
+    "spellNormal",
+    "other",
   ]) {
     const attack = attackRules(honour, context, lookup);
     for (const [id, node] of attack.nodes) {

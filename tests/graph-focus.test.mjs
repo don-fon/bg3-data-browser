@@ -34,6 +34,41 @@ for (const honour of [true, false]) {
     assert.equal(focus.resolve(statusRiders(honour)[0].key).node, "full");
   });
 
+  test("non-spell attacks only reach applicable generic bonuses, honour=" + honour, () => {
+    const focus = createGraphFocus(getGraph(honour), statusRiders(honour));
+    function bonuses(channel) {
+      const hit = focus.trace("full", channel, "DealDamage(n)");
+      return new Set([...hit.groups.get("bonus").get("DamageBonus()")].map(([key]) => key));
+    }
+    for (const [formula, base] of [["UnarmedDamage", "unarmed"], ["MainWeapon", "weapon"]]) {
+      const hit = focus.trace("attack", "attack", "DealDamage(" + formula + ")");
+      assert.deepEqual([...hit.nodes.get("attackBonus")], [base]);
+      assert.deepEqual([...hit.nodes.get("bonus")], ["attack"]);
+      assert.ok(hit.edges.has("attack:attackBonus"));
+    }
+    const attack = bonuses("attack"), other = bonuses("other");
+    assert.deepEqual([...attack].filter(key => !other.has(key)).sort(),
+      ["Hex", "batch:Curse_ExtraDamage", "batch:TAD_PSIONIC_OVERLOAD"]);
+    for (const key of other) assert.ok(attack.has(key));
+    for (const key of ["Spellmight_Gloves", "Potent_Robe", "batch:MAG_MartialBravery_Passive"])
+      assert.ok(!attack.has(key));
+  });
+
+  test("other excludes attack and spell riders, honour=" + honour, () => {
+    const focus = createGraphFocus(getGraph(honour), statusRiders(honour));
+    const result = focus.trace("full", "other");
+    const keys = [...result.groups.get("bonus").values()].flatMap(items =>
+      [...items].map(([key]) => key));
+    assert.ok(keys.includes("Callous_Glow_Ring"));
+    for (const key of ["Hex", "Spellmight_Gloves", "Potent_Robe"])
+      assert.ok(!keys.includes(key));
+    for (const channel of ["missile", "save"]) {
+      const target = { source: "Projectile_IceKnife", node: "full", ref: "SpellSuccess#1",
+        formula: "DealDamage(n)", channel };
+      assert.equal(focus.resolve("Ice_Knife", "二等伤害段", target).channel, "spellNormal");
+    }
+  });
+
   test("all placements preserve their own channels, honour=" + honour, () => {
     const graph = getGraph(honour);
     const focus = createGraphFocus(graph);

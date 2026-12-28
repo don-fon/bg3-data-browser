@@ -249,6 +249,8 @@ button:focus-visible {
   --fg: #166440;
   --bg: #d5f4e3;
 }
+.type[data-type="spellAttack"],
+.type[data-type="spellNormal"],
 .type[data-type="spell"] {
   --fg: #7036a7;
   --bg: #efe1ff;
@@ -257,6 +259,8 @@ button:focus-visible {
   --fg: #4931a2;
   --bg: #e3e4ff;
 }
+.type[data-type="incomingAttack"],
+.type[data-type="incomingSpell"],
 .type[data-type="any"] {
   --fg: #485869;
   --bg: #edf1f5;
