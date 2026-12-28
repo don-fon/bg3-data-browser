@@ -120,6 +120,7 @@ async function sync(action: Navigation = "restore") {
     const isGraph = selected.value === graphId;
     selection.value = isGraph ? graphSelection(index.value, rule, p) : undefined;
     const visit: Visit = { root: selected.value, selected: selected.value };
+    if (isGraph && p.has("key") && !p.has("ref")) visit.graph = p.toString();
     if (isGraph && p.has("ref")) {
       visit.graph = selection.value?.query ?? p.toString();
       if (!selection.value) error.value = "当前规则下找不到这条伤害，点击目录中的伤害联动图查看总览。";
@@ -173,6 +174,14 @@ function go(
 }
 function openDamage(event: MouseEvent) {
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  // The graph lives in an open shadow root, so event.target is its host.
+  const entry = event.composedPath().find((el): el is HTMLAnchorElement =>
+    el instanceof HTMLAnchorElement && !!el.dataset.entry);
+  if (entry?.dataset.entry) {
+    event.preventDefault();
+    go(entry.dataset.entry, "", mode.value, "restoreVisit");
+    return;
+  }
   const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-damage-link]");
   if (!link || !panel.value) return;
   event.preventDefault();
@@ -386,7 +395,7 @@ const parents = computed(() =>
       </nav>
       <article ref="panel" @click="openDamage">
         <p v-if="error" role="alert">{{ error }}</p>
-        <DamageGraph v-else-if="selected === graphId" :mode="mode" :selection="selection" :key="overviewKey" />
+        <DamageGraph v-else-if="selected === graphId" :mode="mode" :selection="selection" :legacy-query="visits[cursor]?.graph" :key="overviewKey" />
         <div class="content" v-else-if="active">
           <header class="hero">
             <EntityIcon :item="active" />

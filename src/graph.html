@@ -1,94 +1,14 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>博德之门 3 · 伤害联动图</title>
-    <!-- styles -->
-  </head>
-  <body>
-    <main>
-      <aside id="search-panel" aria-label="伤害来源分类与检索">
-        <div class="search-head">
-          <nav aria-label="主导航"><a id="explorer-link">← 代码查询</a></nav>
-          <h1>伤害联动图</h1>
-          <input
-            id="search-input"
-            type="search"
-            placeholder="名称 / ID / 关键词"
-            autocomplete="off"
-            spellcheck="false"
-            aria-label="搜索伤害来源"
-          />
-          <p id="search-status" role="status" aria-live="polite"></p>
-        </div>
-        <div id="search-results"></div>
-      </aside>
-      <div id="stage">
-        <div id="viewport">
-          <div id="graph">
-            <nav id="rules" aria-label="规则">
-              <button value="honour" aria-pressed="true">荣誉</button
-              ><button value="standard" aria-pressed="false">非荣誉</button>
-            </nav>
-            <svg viewBox="0 0 1280 1100" aria-hidden="true"></svg>
-            <div id="nodes"></div>
-          </div>
-        </div>
-      </div>
-    </main>
-    <dialog id="entry-details" aria-labelledby="entry-title">
-      <header>
-        <span id="entry-icon"></span><h2 id="entry-title"></h2>
-        <form method="dialog">
-          <button aria-label="关闭详情" autofocus>×</button>
-        </form>
-      </header>
-      <div class="entry-body">
-        <div
-          id="entry-members"
-          class="trace-tabs"
-          role="tablist"
-          aria-label="变体技能"
-          hidden
-        ></div>
-        <div
-          id="entry-tabs"
-          class="trace-tabs"
-          role="tablist"
-          aria-label="变体"
-          hidden
-        ></div>
-        <div id="entry-origin" hidden>
-          <span>效果来源</span>
-          <strong></strong>
-        </div>
-        <div
-          id="entry-mechanisms"
-          class="entry-mechanisms"
-          aria-label="附伤机制"
-          hidden
-        ></div>
-        <section aria-label="技能描述">
-          <div id="entry-chinese"></div>
-        </section>
-        <div
-          id="entry-notes"
-          class="entry-notes"
-          aria-label="备注"
-          hidden
-        ></div>
-        <section id="entry-code-section" aria-labelledby="entry-code-heading">
-          <h3 id="entry-code-heading">代码位置与内容</h3>
-          <div id="entry-code"></div>
-        </section>
-      </div>
-      <footer><a id="entry-explorer">查看完整代码 ↗</a>
-        <a id="entry-wiki" target="_blank" rel="noopener noreferrer"
-          >查看 Wiki ↗</a
-        >
-      </footer>
-    </dialog>
-    <!-- app -->
-  </body>
+<meta charset="utf-8">
+<title>博德之门 3 · 伤害联动图</title>
+<a href="./index.html#id=damage-graph">打开伤害联动图</a>
+<script>
+  const params = new URLSearchParams(location.search);
+  for (const [key, value] of new URLSearchParams(location.hash.slice(1)))
+    params.append(key, value);
+  params.set("id", "damage-graph");
+  params.delete("ability");
+  location.replace("./index.html#" + params);
+</script>
 </html>

@@ -12,9 +12,6 @@ export function spriteStyle(sprite?: Sprite) {
       "%",
   };
 }
-export function explorer(mode: string, id = "") {
-  return id ? "./bg3-explorer.html#" + new URLSearchParams({ mode, id }) : "./index.html#" + new URLSearchParams({ mode });
-}
 export type Growth = { expression: string; levels: Record<string, string> };
 export type GraphTarget = { growth?: Growth[]; source: string; ref: string; node: string; formula: string; channel: string };
 export const graphId = "damage-graph";

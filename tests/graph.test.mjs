@@ -3,11 +3,11 @@ import { unavailable } from "../evidence-roll/unavailable.mjs";
 import catalog from "../src/source-categories.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
+import { linkable } from "../packages/damage/graph-target.js";
 import { nodeNames } from "../packages/damage/node-names.js";
 import { getGraph, visibleEntry, statusRiders } from "../src/rules.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows } from "../packages/damage/examples.js";
-import { build } from "esbuild";
 import sources from "../src/sources.json" with { type: "json" };
 import { localizedGroups, localizedVariantGroups } from "../src/localized-groups.js";
 import { splitVariantTabs } from "../src/variants.js";
@@ -557,19 +557,12 @@ test("real pointer and keyboard input across all views", async () => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(pageUrl);
-    // Legacy details are still used by the sidebar. Exercise the full trace
-    // renderer independently of which examples are currently on the board.
-    const detailsBundle = await build({ entryPoints: ["src/entry-details.js"],
-      bundle: true, write: false, globalName: "traceDialog" });
-    await page.addScriptTag({content: detailsBundle.outputFiles[0].text});
-    const waitLayout = () =>
-      page.waitForFunction(
-        () => document.documentElement.dataset.layoutReady === "true",
-      );
-    await waitLayout();
+    const waitLayout = rule =>
+      page.locator('.damage-graph[data-status="ready"][data-mode="' + rule + '"]').waitFor();
+    await waitLayout("honour");
     for (const rule of ["standard", "honour"]) {
       await page.locator("button[value=" + rule + "]").click();
-      await waitLayout();
+      await waitLayout(rule);
       {
         const defaults = sharedDefaults();
         const graph = getGraph(rule === "honour");
@@ -577,7 +570,7 @@ test("real pointer and keyboard input across all views", async () => {
         assert.equal(
           await page
             .locator(
-              ".legend,#types,article:not([data-node=attack]):not([data-node=full]) .markers button",
+              ".legend,#types,article[data-node]:not([data-node=attack]):not([data-node=full]) .markers button",
             )
             .count(),
           0,
@@ -602,16 +595,6 @@ test("real pointer and keyboard input across all views", async () => {
               row.members.some(([key]) => !defaults.has(key)) ? "…" : "");
           }));
         assert.deepEqual(marks, expectedMarks);
-        const catalog = [...graph.nodes.values()].flatMap(v => v.groups.flatMap(g => g[1]));
-        catalog.push(...statusRiders(honour).map(r => [r.key, r.label]));
-        function show(slug, name) {
-          const item = catalog.find(([key, label]) => (key === slug || sources[key].wiki?.endsWith("/" + slug)) &&
-            (!name || name === label));
-          assert.ok(item, slug);
-          const [key, label] = item;
-          return page.evaluate(args => window.traceDialog.openEntryDetails(...args),
-            [key, label.replace(/\s*·\s*(武器|徒手|投掷)$/u, ""), sources[key], honour]);
-        }
         const taxblade = "Target_MAG_WeaponAction_Taxblade";
         assert.equal(await page.locator('article [data-key="' + taxblade + '"]').count(), 1);
         const selected = await browser.newPage();
@@ -624,7 +607,10 @@ test("real pointer and keyboard input across all views", async () => {
             await selected.goto(pageUrl + "?mode=" + rule + "&key=" + key);
             const active = selected.locator("article .target-entry");
             assert.equal(await active.innerText(), name);
-            assert.equal(new URLSearchParams(new URL(await active.getAttribute("href"), pageUrl).hash.slice(1)).get("id"), key);
+            const overview = page.locator("#nodes a").filter({ hasText: name }).first();
+            assert.equal(await active.getAttribute("href"), await overview.getAttribute("href"));
+            assert.equal(await active.locator(".game-icon").getAttribute("style"),
+              await overview.locator(".game-icon").getAttribute("style"));
           }
         } finally {
           await selected.close();
@@ -696,16 +682,16 @@ test("real pointer and keyboard input across all views", async () => {
           );
           assert.ok(
             await page.evaluate(() => {
-              const bottom = document
+              const bottom = document.querySelector(".canvas").shadowRoot
                 .querySelector("article[data-node=terminal]")
                 .getBoundingClientRect();
-              const smite = document
+              const smite = document.querySelector(".canvas").shadowRoot
                 .querySelector("article[data-node=restricted]")
                 .getBoundingClientRect();
               return (
                 bottom.top > smite.bottom &&
                 bottom.bottom <=
-                  document.querySelector("#viewport").getBoundingClientRect()
+                  document.querySelector(".canvas").shadowRoot.querySelector("#viewport").getBoundingClientRect()
                     .bottom
               );
             }),
@@ -798,441 +784,14 @@ test("real pointer and keyboard input across all views", async () => {
         );
 
         await restricted.click();
-        assert.equal(await page.locator("nav button").count(), 2);
-        await show("BanishingSmiteRanged");
-        const banishing = page.getByRole("dialog", { name: "放逐斩" });
-        const translation = await banishing
-          .locator("#entry-chinese")
-          .innerText();
-        assert.match(translation, /放逐斩\(远程\)/);
-        assert.doesNotMatch(translation, /近战|远程攻击|主手攻击/);
-        assert.doesNotMatch(
-          await banishing.locator("#entry-code").innerText(),
-          /Target_Smite_Banishing/,
-        );
-        await page.keyboard.press("Escape");
-        if (rule === "honour") {
-          await show("DivineSmiteHigh");
-          assert.deepEqual(
-            await page.locator("#entry-chinese > *").allTextContents(),
-            ["至圣斩 +5d8 光耀", "对邪魔和不死生物额外造成1d8 光耀伤害。"],
-          );
-          await page.keyboard.press("Escape");
-          await show("DivineSmiteReaction");
-          const reactionDialog = page.getByRole("dialog", {
-            name: "至圣斩·反应",
-          });
-          const reactionTabs = reactionDialog.locator('.trace-tabs [role="tab"]');
-          assert.deepEqual(await reactionTabs.allTextContents(), [
-            "1环",
-            "2环",
-            "3环",
-            "4环",
-            "5环",
-            "6环",
-          ]);
-          const overrides = [];
-          const inherited = [];
-          const locations = [];
-          const reactionTexts = [];
-          for (let index = 0; index < 6; index++) {
-            await reactionTabs.nth(index).click();
-            reactionTexts.push(
-              await page.locator("#entry-chinese").innerText(),
-            );
-            const code = reactionDialog.locator("#entry-code");
-            locations.push(
-              ...(await code.locator("details > summary").allTextContents()),
-            );
-            overrides.push(
-              ...(await code.locator("tr.origin-override > th").allTextContents()),
-            );
-            inherited.push(
-              ...(await code.locator("tr.origin-inherited > th").allTextContents()),
-            );
-          }
-          assert.deepEqual(
-            reactionTexts.map(
-              (text) => text.match(/额外的(\d+d\d+) 光耀伤害/)?.[1],
-            ),
-            ["2d8", "3d8", "4d8", "5d8", "5d8", "5d8"],
-          );
-          const levels = (locations) =>
-            locations.map((location) =>
-              Number(
-                location.match(/Interrupt_Smite_Divine(?:_(\d+))?$/)[1] ?? 1,
-              ),
-            );
-          assert.equal(locations.length, 6);
-          assert.ok(locations.every((location) => location.includes("/Honour/")));
-          assert.deepEqual(levels(locations), [1, 2, 3, 4, 5, 6]);
-          assert.ok(overrides.includes("Properties"));
-          assert.ok(inherited.includes("DisplayName"));
-          assert.ok(inherited.includes("Description"));
-          assert.equal(
-            await reactionDialog.locator("#entry-code h5").count(),
-            0,
-          );
-          await reactionTabs.nth(0).click();
-          const smiteText = await page.locator("#entry-chinese").innerText();
-          assert.match(smiteText, /2d8 光耀伤害/);
-          assert.doesNotMatch(smiteText, /5d8 光耀伤害/);
-          assert.match(
-            smiteText,
-            /你的武器造成一个额外的2d8 光耀伤害，攻击邪魔或不死生物时增加1d8 光耀伤害。/,
-          );
-          assert.doesNotMatch(smiteText, /伤害说明|查看游戏原文/);
-          assert.equal(await page.locator("#entry-chinese a").count(), 0);
-          assert.match(smiteText, /1d8 光耀/);
-          assert.doesNotMatch(smiteText, /\[[12]\]/);
-          await page.keyboard.press("Escape");
-        }
-        if (rule === "honour") {
-          await show("DivineSmiteLow");
-          const active = page.getByRole("dialog", {
-            name: "至圣斩·主动1至3环",
-          });
-          const activeTabs = active.locator('#entry-tabs [role="tab"]');
-          assert.deepEqual(await activeTabs.allTextContents(), [
-            "1环",
-            "2环",
-            "3环",
-          ]);
-          const activeTexts = [];
-          for (let index = 0; index < 3; index++) {
-            await activeTabs.nth(index).click();
-            activeTexts.push(
-              await active.locator("#entry-chinese").innerText(),
-            );
-          }
-          assert.deepEqual(
-            activeTexts.map(
-              (text) => text.match(/[+]\d+d\d+ 光耀/)?.[0],
-            ),
-            ["+2d8 光耀", "+3d8 光耀", "+4d8 光耀"],
-          );
-          assert.ok(
-            activeTexts.every((text) =>
-              text.includes("对邪魔和不死生物额外造成1d8 光耀伤害。"),
-            ),
-          );
-          await page.keyboard.press("Escape");
-        }
-        const swap = page.locator('article[data-node="full"] .subgroup');
-        assert.equal(await swap.getByText("随原攻击", { exact: true }).count(), 1);
-        assert.equal(await swap.getByText("随原法术", { exact: true }).count(), 1);
-        await show("batch:MAG_Barbarian_Armor_BoneSpike_Passive");
-        const counter = page.getByRole("dialog", { name: "骨刺装束" });
-        assert.match(
-          await counter.locator("#entry-code").innerText(),
-          /MAG_Barbarian_Armor_BoneSpike_Passive/,
-        );
-        await page.keyboard.press("Escape");
-        await show("Titanstring_Bow");
-        const bow = page.getByRole("dialog", { name: "泰坦弦弓" });
-        assert.doesNotMatch(await bow.textContent(), /偷袭|SneakAttack/);
-        assert.equal(
-          await bow
-            .locator("mark, .trace-fields, th[title], tr[data-line]")
-            .count(),
-          0,
-        );
-        const bowEntries = await bow.locator("summary").allTextContents();
-        assert.equal(bowEntries.length, 2);
-        for (const location of bowEntries)
-          assert.match(
-            location,
-            / › MAG_(StrongString_Longbow|StrengthBonusToWeaponDamage_Passive)$/,
-          );
-        const weapon = bow.locator('[data-stage="item"]');
-        if (rule === "honour") {
-          assert.equal(await weapon.locator("h5").count(), 0);
-          assert.deepEqual(await weapon.locator("summary").allTextContents(), [
-            "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_StrongString_Longbow",
-          ]);
-        }
-        const bowBase = weapon.locator("details").last();
-        await bowBase.locator("summary").click();
-        assert.match(
-          await bowBase.locator("pre").innerText(),
-          /using "WPN_Longbow_1"/,
-        );
-        assert.doesNotMatch(
-          await bowBase.locator("table").innerText(),
-          /using "WPN_Longbow_1"/,
-        );
-        if (rule === "honour") {
-          assert.deepEqual(
-            await bowBase.locator("tr.origin-override > th").allTextContents(),
-            ["ValueScale"],
-          );
-          assert.ok(
-            (
-              await bowBase.locator("tr.origin-inherited > th").allTextContents()
-            ).includes("PassivesOnEquip"),
-          );
-        }
-        await page.keyboard.press("Escape");
-        if (rule === "honour") {
-          await show("Gaping_Wounds");
-          const wound = page.getByRole("dialog", { name: "开放伤口" });
-          const woundCode = await wound.locator("#entry-code").innerText();
-          assert.doesNotMatch(woundCode, /GapingWound_Passive|GAPING_WOUND_DAMAGE/);
-          assert.equal(await wound.locator('[data-stage="item"]').count(), 0);
-          assert.doesNotMatch(woundCode, /WPN_Dagger/);
-          const damage = wound.locator('[data-stage="damage"]');
-          assert.equal(await damage.locator("h5").count(), 0);
-          const woundCard = damage.locator(
-            'details[data-entry="GAPING_WOUND"]',
-          );
-          assert.equal(await woundCard.count(), 1);
-          assert.equal(
-            await woundCard.locator("summary").textContent(),
-            "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
-          );
-          const woundSummaries = (
-            await wound.locator("summary").allTextContents()
-          ).filter((location) => location.endsWith(" › GAPING_WOUND"));
-          assert.deepEqual(woundSummaries, [
-            "Gustav.pak › Public/Honour/Stats/Generated/Data/Status_BOOST.txt › GAPING_WOUND",
-          ]);
-          await woundCard.locator("summary").click();
-          assert.deepEqual(
-            await woundCard
-              .locator("tr.origin-override > th")
-              .allTextContents(),
-            ["Boosts", "Passives"],
-          );
-          const inheritedFields = await woundCard
-            .locator("tr.origin-inherited > th")
-            .allTextContents();
-          for (const field of [
-            "DisplayName",
-            "Description",
-            "DescriptionParams",
-            "Icon",
-            "TickFunctors",
-          ])
-            assert.ok(inheritedFields.includes(field), field);
-          const woundRows = await woundCard.locator("tr").evaluateAll((rows) =>
-            Object.fromEntries(
-              rows.map((row) => [
-                row.querySelector("th").textContent,
-                {
-                  value: row.querySelector("td").innerText,
-                  override: row.classList.contains("origin-override"),
-                  inherited: row.classList.contains("origin-inherited"),
-                },
-              ]),
-            ),
-          );
-          assert.equal(woundRows.Boosts.value, "DamageTakenBonus(2)");
-          assert.equal(woundRows.Boosts.override, true);
-          assert.equal(woundRows.Passives.value, "");
-          assert.equal(woundRows.Passives.override, true);
-          assert.equal(woundRows.TickFunctors.inherited, true);
-          assert.notEqual(
-            await woundCard
-              .locator("tr.origin-override > th")
-              .first()
-              .evaluate((cell) => getComputedStyle(cell).backgroundColor),
-            await woundCard
-              .locator("tr.origin-inherited > th")
-              .first()
-              .evaluate((cell) => getComputedStyle(cell).backgroundColor),
-          );
-          await page.keyboard.press("Escape");
-        }
-        {
-          await show("Dwarven_Thrower");
-          const stages = page.locator("#entry-code .trace-stage");
-          assert.deepEqual(
-            await stages.evaluateAll((nodes) =>
-              nodes.map((n) => n.dataset.stage),
-            ),
-            ["damage", "link", "description", "item"],
-          );
-          const status = stages.nth(1).locator("details").first();
-          await status.locator("summary").click();
-          assert.match(
-            await status.locator("pre").innerText(),
-            /data "StatusType" "BOOST"/,
-          );
-          assert.ok(
-            !(await status.locator("th").allTextContents()).includes(
-              "StatusType",
-            ),
-          );
-          await stages.first().locator("summary").first().click();
-          assert.match(
-            await stages.first().locator("table").first().innerText(),
-            /MAG_DWARVEN_THROWER_TECHNICAL/,
-          );
-          const highlighted = await stages
-            .first()
-            .locator(".code-reference")
-            .allTextContents();
-          assert.equal(highlighted.length, 2);
-          for (const part of highlighted) {
-            assert.match(part, /MAG_DWARVEN_THROWER_TECHNICAL.*DealDamage/);
-          }
-          const itemDetails = stages.last().locator("details").last();
-          await itemDetails.locator("summary").click();
-          const jump = itemDetails
-            .locator(
-              '.code-reference[data-target="MAG_PHB_DwarvenThrower_Passive"]',
-            )
-            .first();
-          assert.ok(await jump.count());
-          await jump.click();
-          const description = stages.nth(2).locator("details").first();
-          assert.ok(await description.evaluate((node) => node.open));
-          const templateRef = itemDetails.locator(
-            '.template-evidence .code-reference[data-target="MAG_DWARVEN_THROWER_TECHNICAL"]',
-          );
-          assert.ok(await templateRef.count());
-          await status.evaluate((node) => {
-            node.open = false;
-          });
-          await templateRef.click();
-          assert.ok(await status.evaluate((node) => node.open));
-          assert.match(
-            await stages.last().textContent(),
-            /StatusList.Status.Object = MAG_DWARVEN_THROWER_TECHNICAL/,
-          );
-          await page.keyboard.press("Escape");
-        }
-        await show("Arcane_Shot:_Bursting_Arrow");
-        const burstingDialog = page.getByRole("dialog", {
-          name: "奥术射击：爆裂箭·爆炸",
-        });
-        const burstingRefs = await burstingDialog
-          .locator("#entry-code .code-reference")
-          .allTextContents();
-        assert.ok(burstingRefs.some((text) => text.includes("DealDamage(2d6")));
-        assert.ok(
-          !burstingRefs.some(
-            (text) =>
-              text.includes("MainRangedWeapon") ||
-              text.includes("MainRangedWeaponDamageType"),
-          ),
-        );
-        await page.keyboard.press("Escape");
-        await show("Aura_of_Hate");
-        const auraDialog = page.getByRole("dialog", { name: "仇恨灵光" });
-        const auraRefs = await auraDialog
-          .locator('#entry-code details[data-entry="AURA_OF_HATE"] .code-reference')
-          .allTextContents();
-        assert.ok(
-          auraRefs.some((text) =>
-            text.includes("ApplyStatus(AURA_OF_HATE_BUFF)"),
-          ),
-        );
-        await page.keyboard.press("Escape");
-        await show("Arrow_of_Lightning");
-        const arrowDialog = page.getByRole("dialog", {
-          name: "元素箭·爆炸段",
-        });
-        const arrowTabs = arrowDialog.locator('#entry-tabs [role="tab"]');
-        assert.equal(await arrowDialog.locator("#entry-code .trace-tabs").count(), 0);
-        assert.deepEqual(await arrowTabs.allTextContents(), [
-          "火焰箭",
-          "寒冰箭",
-          "强酸箭",
-          "闪电箭",
-        ]);
-        assert.equal(await arrowTabs.first().getAttribute("aria-selected"), "true");
-        let arrowCode = await arrowDialog.locator("#entry-code").innerText();
-        let arrowChinese = await arrowDialog.locator("#entry-chinese").innerText();
-        assert.match(arrowCode, /Projectile_ArrowOfFire/);
-        assert.match(arrowCode, /OBJ_ArrowOfFire/);
-        assert.doesNotMatch(arrowCode, /Projectile_ArrowOfIce/);
-        assert.match(arrowChinese, /火焰箭/);
-        assert.match(arrowChinese, /火焰爆炸/);
-        assert.doesNotMatch(arrowChinese, /寒冰爆炸/);
-        await arrowTabs.nth(3).click();
-        assert.equal(await arrowTabs.nth(3).getAttribute("aria-selected"), "true");
-        assert.equal(await arrowTabs.first().getAttribute("aria-selected"), "false");
-        arrowCode = await arrowDialog.locator("#entry-code").innerText();
-        arrowChinese = await arrowDialog.locator("#entry-chinese").innerText();
-        assert.match(arrowCode, /Projectile_ArrowOfLightning/);
-        assert.match(arrowCode, /OBJ_ArrowOfLightning/);
-        assert.doesNotMatch(arrowCode, /Projectile_ArrowOfFire/);
-        assert.match(arrowChinese, /闪电箭/);
-        assert.match(arrowChinese, /闪电爆炸/);
-        const origin = page.locator("#entry-origin strong");
-        assert.equal(await origin.innerText(), "物品 · 箭矢 · 闪电箭");
-        assert.doesNotMatch(arrowChinese, /火焰爆炸/);
-        await arrowTabs.nth(3).press("ArrowLeft");
-        assert.equal(await arrowTabs.nth(2).getAttribute("aria-selected"), "true");
-        await page.keyboard.press("Escape");
-        await show("Target_MAG_WeaponAction_SilencingBlade");
-        assert.equal(await origin.innerText(), "装备 · 近战武器 · 巫术破除");
-        await page.keyboard.press("Escape");
-        for (const [slug, expected] of [
-          ["Tenacity", "来自链枷等 26 种武器"],
-          ["Duelling", "职业能力 · 战士、圣武士、游侠、吟游诗人（剑刃学院）"],
-          ["Potent_Spellcasting", "职业能力 · 牧师（知识领域）、牧师（光明领域）"],
-          ["Arcane_Synergy_%28Condition%29", "装备 · 奥术协同王冠、奥术协同戒指"],
-          ["Dip", "动作 · 蘸取"],
-          ["Shadow_Possession", "装备 · 生死相依"],
-          ["Lathander_Boon", "谜题奖励 · 玫瑰晨曦修道院的仪式武器谜题"],
-          ["Target_PommelStrike", "来自巨剑等 23 种武器"],
-        ]) {
-          await show(slug);
-          assert.equal(await origin.innerText(), expected);
-          await page.keyboard.press("Escape");
-        }
-        await show("Ice_Knife", "冰刃术·主目标2段");
-        assert.equal(await origin.innerText(), "法术 · 1环");
-        const dialog = page.getByRole("dialog", { name: "冰刃术·主目标2段" });
-        assert.ok(await dialog.isVisible());
-        assert.match(
-          await dialog.locator("#entry-chinese").innerText(),
-          /投掷一个冰块/,
-        );
-        const block = dialog.locator("details").first();
-        assert.match(
-          await block.locator("summary").innerText(),
-          /Spell_Projectile.txt.*Projectile_IceKnife/,
-        );
-        await block.locator("summary").click();
-        assert.match(
-          await block.locator("pre").innerText(),
-          /new entry "Projectile_IceKnife"/,
-        );
-        assert.match(
-          await block.locator("pre").innerText(),
-          /data "SpellType" "Projectile"/,
-        );
-        const headers = await block.locator("th").allTextContents();
-        assert.ok(headers.includes("Level"));
-        assert.ok(headers.includes("SpellSchool"));
-        assert.ok(headers.includes("SpellProperties"));
-        const cells = await block.locator("td").allInnerTexts();
-        assert.ok(cells.includes("1"));
-        assert.ok(cells.includes("Conjuration"));
-        assert.match(cells.join("\n"), /GROUND:SurfaceChange\(Freeze\)/);
-        assert.equal(
-          await block.locator("tr").count(),
-          await block.locator("td").count(),
-        );
-        assert.equal(
-          await dialog.getByRole("link", { name: /Wiki/ }).getAttribute("href"),
-          "https://bg3.wiki/wiki/Ice_Knife",
-        );
-        assert.equal(page.url(), pageUrl);
-        await page.keyboard.press("Escape");
-        assert.ok(!(await dialog.isVisible()));
-
-        assert.equal(await page.locator("article").count(), graph.nodes.size);
+        assert.equal(await page.locator("article[data-node]").count(), graph.nodes.size);
         assert.equal(
           await page.locator("path.edge").count(),
           graph.links.length,
         );
         const columns = await page.evaluate(() =>
           Object.fromEntries(
-            [...document.querySelectorAll("article")].map((card) => [
+            [...document.querySelector(".canvas").shadowRoot.querySelectorAll("article")].map((card) => [
               card.dataset.node,
               { x: card.offsetLeft, y: card.offsetTop },
             ]),
@@ -1255,7 +814,7 @@ test("real pointer and keyboard input across all views", async () => {
           assert.ok(columns.terminal.y > columns.restricted.y);
         }
         const spans = await page.evaluate((rule) => {
-          const cards = [...document.querySelectorAll("article")];
+          const cards = [...document.querySelector(".canvas").shadowRoot.querySelectorAll("article")];
           const span = (ids) => {
             const selected = ids
               .map((id) => cards.find((card) => card.dataset.node === id))
@@ -1284,10 +843,10 @@ test("real pointer and keyboard input across all views", async () => {
           rule + " left/right vertical centers differ",
         );
         // Columns have different numbers of formulas. Neither may crop a row.
-        assert.ok(await page.locator("article").evaluateAll(cards =>
+        assert.ok(await page.locator("article[data-node]").evaluateAll(cards =>
           cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
         const issues = await page.evaluate(() => {
-          const cards = [...document.querySelectorAll("article")];
+          const cards = [...document.querySelector(".canvas").shadowRoot.querySelectorAll("article")];
           const issues = [];
           for (const a of cards)
             for (const b of cards) {
@@ -1300,7 +859,7 @@ test("real pointer and keyboard input across all views", async () => {
               )
                 issues.push(a.dataset.node + " overlaps " + b.dataset.node);
             }
-          for (const edge of document.querySelectorAll("path.edge")) {
+          for (const edge of document.querySelector(".canvas").shadowRoot.querySelectorAll("path.edge")) {
             const length = edge.getTotalLength();
             const name = edge.dataset.from + " → " + edge.dataset.to;
             const start = edge.getPointAtLength(0);
@@ -1308,10 +867,10 @@ test("real pointer and keyboard input across all views", async () => {
             const matrix = edge.ownerSVGElement.getScreenCTM();
             const startScreen = new DOMPoint(start.x, start.y).matrixTransform(matrix);
             const endScreen = new DOMPoint(end.x, end.y).matrixTransform(matrix);
-            const fromCard = document.querySelector(
+            const fromCard = document.querySelector(".canvas").shadowRoot.querySelector(
               'article[data-node="' + edge.dataset.from + '"]',
             );
-            const toCard = document.querySelector(
+            const toCard = document.querySelector(".canvas").shadowRoot.querySelector(
               'article[data-node="' + edge.dataset.to + '"]',
             );
             const startGap =
@@ -1392,7 +951,7 @@ test("real pointer and keyboard input across all views", async () => {
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("button[value=honour]").click();
-    await waitLayout();
+    await waitLayout("honour");
     const smite = page.locator("article[data-node=restricted] .toggle");
     await smite.press("Enter");
     assert.equal(await page.locator("article.pinned").count(), 1);
@@ -1432,6 +991,80 @@ test("Hunter's Mark exposes both directly applied statuses and the throw referen
       await refs.locator('button[title="Throw_Throw"]').click();
       await page.locator(".hero code").filter({ hasText: /^Throw_Throw$/ }).waitFor();
       await page.locator(".damage-row").filter({ hasText: "猎人印记猎物" }).first().waitFor();
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
+
+test("highlighting keeps the graph example identity across all indexed proofs", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    for (const mode of ["honour", "standard"]) {
+      const page = await browser.newPage();
+      page.setDefaultTimeout(8000);
+      const home = new URL("../../index.html", import.meta.url);
+      await page.goto(home.href + "#mode=" + mode + "&id=Throw_Throw");
+      await page.locator("h3 a[data-damage-link]").filter({ hasText: "三等伤害段" }).click();
+      const ready = page.locator('.damage-graph[data-status="ready"]');
+      const selected = ready.locator(".target-entry");
+      await selected.first().waitFor();
+      const throwing = await selected.evaluateAll(els => els.map(el => [
+        el.textContent, el.dataset.entry, el.querySelector(".game-icon").style.cssText,
+      ]));
+      assert.deepEqual(throwing.map(([name]) => name), ["猎人印记", "矮人投手", "元素战刃", "闪电混语", "投掷"]);
+      assert.equal(new Set(throwing.map(([,id]) => id)).size, 5);
+      assert.equal(new Set(throwing.map(([, ,sprite]) => sprite)).size, 5);
+      assert.equal(throwing.at(-1)[1], "Throw_Throw");
+
+      // Batch the proofs into one focus request, including non-default examples.
+      const honour = mode === "honour";
+      const focus = createGraphFocus(getGraph(honour), statusRiders(honour));
+      const hits = await page.evaluate(mode => window.bg3Catalog[mode].flatMap(row =>
+        (row[9] ?? []).flatMap(([key, , , destination, , targets]) =>
+          targets.map(t => ({ key, destination, ...t })))), mode);
+      const params = new URLSearchParams({mode, id:"damage-graph"});
+      const expected = new Set();
+      const representative = new Map();
+      for (const [node, groups] of focus.entries)
+        for (const [formula, items] of groups)
+          for (const row of exampleRows(node, formula, items))
+            for (const entry of row.examples)
+              for (const item of entry.items) representative.set(item, entry);
+      for (const { source, ref, key, node, destination, ...rest } of hits) {
+        if (!linkable(ref)) continue;
+        const target = focus.resolve(key, destination, { source, ref, node, ...rest });
+        expected.add(representative.get(target.item).key);
+        if (!params.has("key")) {
+          for (const [k,v] of Object.entries({source, ref, key, node})) params.set(k, v);
+        } else params.append("hit", JSON.stringify([source, ref, key, node]));
+      }
+      await page.goto("about:blank");
+      await page.goto(home.href + "#" + params);
+      await selected.first().waitFor();
+      const rendered = await selected.evaluateAll(els => els.map(a => {
+        const { backgroundImage, backgroundPosition } = a.querySelector(".game-icon").style;
+        return [a.dataset.key, new URLSearchParams(a.hash.slice(1)).get("id"),
+          a.textContent, backgroundImage, backgroundPosition];
+      }));
+      assert.deepEqual(new Set(rendered.map(([key]) => key)), expected);
+      const names = new Map([...representative.values()].map(entry => [entry.key, entry.name]));
+      for (const [key, id, name, icon, position] of rendered) {
+        assert.equal(name, names.get(key), key);
+        const entry = visibleEntry(key, honour);
+        assert.equal(id, entry.exampleId ?? entry.id, name);
+        const sprite = (entry.exampleId ? entry.exampleIcon : entry.variants[entry.id]) ?? entry.icon;
+        if (!sprite) {
+          assert.equal(icon, "", name);
+          continue;
+        }
+        const [file, x, y, width, height] = sprite;
+        assert.ok(icon.includes(file + ".webp"), name);
+        const [left, top] = position.split(" ").map(parseFloat);
+        assert.ok(Math.abs(left - x * 100 / Math.max(1, width - 64)) < .001, name);
+        assert.ok(Math.abs(top - y * 100 / Math.max(1, height - 64)) < .001, name);
+      }
       await page.close();
     }
   } finally {

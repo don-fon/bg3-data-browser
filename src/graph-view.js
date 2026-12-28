@@ -4,7 +4,6 @@ import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows, types } from "../packages/damage/examples.js";
 import { entryIcon } from "../web/pages/damage-graph/links.ts";
 import { layoutGraph, drawEdges } from "./layout.js";
-import { explorer } from "../web/shared/display.ts";
 const modes = [true, false].map(honour => {
   const graph = getGraph(honour);
   return { graph, focus: createGraphFocus(graph, statusRiders(honour)) };
@@ -18,7 +17,7 @@ function badge(type, interactive) {
   return el;
 }
 
-export async function renderGraph(root, honour, signal, query = new URLSearchParams(), sidebar, selection) {
+export async function renderGraph(root, honour, signal, query, selection) {
   const board = root.querySelector("#graph");
   const stage = root.querySelector("#stage");
   const viewport = root.querySelector("#viewport");
@@ -70,7 +69,6 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
         );
     }
     highlight(pinned, channel);
-    sidebar?.setActive(pinned, channel, activeKey);
   }
   board.addEventListener("click", (event) => {
     if (!event.target.closest("article,nav")) pin(null);
@@ -97,7 +95,6 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
     }
     examplesToShow = withFocusedExample(examplesToShow, t.item?.[0] ?? key);
   }
-  const byItem = new Map(targets.map(t => [t.item, t]));
   const sections = [];
   const anchors = new Map();
   function card(id, kind, groups) {
@@ -166,26 +163,20 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
         const shown = [];
         bindings.set(markers, { members, shown });
         for (const entry of examples) {
-          const { name, items: matching, variants } = entry;
-          const target = byItem.get(matching.find(item => byItem.has(item)));
-          const chosen = variants?.find(v => v.items.includes(target?.item)) ?? entry;
-          const { key } = chosen;
-          const transient = temporary.get(target?.item);
-          const data = transient ? { id: transient.id, visibleIds: [] } : visibleEntry(key, honour);
+          // A proof selects a row, never its presentation or destination.
+          // Merged variants keep the same representative as the overview.
+          const { key, name, items: matching, variants } = entry;
+          const transient = temporary.get(matching[0]);
+          const data = visibleEntry(key, honour);
+          const dest = data ? data.exampleId ?? data.id : transient.id;
           const link = document.createElement("a");
-          const selected = !!target;
-          const dest = selected && data.visibleIds.includes(target.source) ? target.source
-            : selected && variants ? data.id : data.exampleId ?? data.id;
-          link.href = explorer(honour ? "honour" : "standard", dest);
+          link.href = "#" + new URLSearchParams({ mode: honour ? "honour" : "standard", id: dest });
+          link.dataset.entry = dest;
           link.dataset.key = key;
           link.dataset.scope = types[type];
           link.dataset.contexts = [...entry.contexts].join(" ");
           link.title = variants ? name : dest;
-          const icon = entryIcon(key, honour, dest);
-          if (transient && transient.icon.backgroundImage) {
-            icon.classList.remove("missing");
-            Object.assign(icon.style, transient.icon);
-          }
+          const icon = entryIcon(data, transient?.icon);
           link.append(icon, name);
           links.append(link);
           shown.push({ link, items: matching });
@@ -308,9 +299,6 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
       }
     }
   }
-  sidebar?.render(honour, graph, (target) =>
-    pin(target.node, target.channel, target.key),
-  );
   board.style.visibility = "";
   function restore() {
     if (!targets.length || signal.aborted) return;

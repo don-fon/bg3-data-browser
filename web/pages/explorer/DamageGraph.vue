@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { GraphSelection } from "./graph-selection";
 type GraphView = {
-  mount(host: HTMLElement, honour: boolean, signal: AbortSignal, selection?: GraphSelection): Promise<(() => void) | undefined>;
+  mount(host: HTMLElement, honour: boolean, signal: AbortSignal, selection?: GraphSelection, legacyQuery?: string): Promise<(() => void) | undefined>;
 };
 declare global {
   interface Window { BG3DamageView?: GraphView }
@@ -25,7 +25,7 @@ function loadGraph() {
 <script setup lang="ts">
 import { vGrowth } from "../../shared/growth";
 import { ref, watchEffect } from "vue";
-const props = defineProps<{ mode: string; selection?: GraphSelection }>();
+const props = defineProps<{ mode: string; selection?: GraphSelection; legacyQuery?: string }>();
 const restore = ref<() => void>();
 const host = ref<HTMLElement>();
 const status = ref("loading");
@@ -33,7 +33,7 @@ watchEffect(async onCleanup => {
   const el = host.value;
   if (!el) return;
   const honour = props.mode === "honour";
-  const selection = props.selection;
+  const { selection, legacyQuery } = props;
   const controller = new AbortController();
   const { signal } = controller;
   onCleanup(() => controller.abort());
@@ -41,7 +41,7 @@ watchEffect(async onCleanup => {
   try {
     const view = await loadGraph();
     if (signal.aborted) return;
-    const reset = await view.mount(el, honour, signal, selection);
+    const reset = await view.mount(el, honour, signal, selection, legacyQuery);
     if (signal.aborted) return;
     restore.value = reset;
     status.value = "ready";
