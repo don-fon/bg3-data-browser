@@ -457,7 +457,7 @@ test("sidebar groups damage sources by final game source in collapsible levels",
   }
 });
 
-test("battle master maneuvers merge in graph nodes and container skills collapse in sidebar", async () => {
+test("graph examples stay compact while container skills remain searchable", async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
     const page = await browser.newPage({
@@ -472,74 +472,9 @@ test("battle master maneuvers merge in graph nodes and container skills collapse
     );
 
     const attack = page.locator('article[data-node="attack"]');
-    const attackNames = await attack.locator(".links a").allTextContents();
-    assert.deepEqual(
-      attackNames.filter((name) => name.startsWith("战斗大师")),
-      ["战斗大师"],
-    );
-    for (const label of [
-      "策动攻击",
-      "反击",
-      "分神攻击",
-      "诡诈攻击",
-      "缴械攻击",
-      "恐吓攻击",
-      "摔绊攻击",
-      "挑衅攻击",
-      "突刺攻击",
-      "推撞攻击",
-      "策动攻击（近战）",
-      "策动攻击（远程）",
-    ])
-      assert.equal(attackNames.includes(label), false, label);
-    assert.deepEqual(
-      await attack
-        .locator(".links a")
-        .evaluateAll((links) =>
-          links
-            .map((link) => link.textContent)
-            .filter((text) => text.startsWith("副手攻击")),
-        ),
-      ["副手攻击"],
-    );
-
-    const masters = attack.locator(".links a", {
-      hasText: /^战斗大师$/,
-    });
-    await masters.click();
-    assert.equal(
-      await page.locator("#entry-details").evaluate((el) => el.open),
-      true,
-    );
-    assert.equal(await page.locator("#entry-title").innerText(), "战斗大师");
-    const memberTabs = page.locator("#entry-members [role=tab]");
-    assert.deepEqual(await memberTabs.allTextContents(), [
-      "策动攻击",
-      "反击",
-      "分神攻击",
-      "诡诈攻击",
-      "缴械攻击",
-      "恐吓攻击",
-      "摔绊攻击",
-      "挑衅攻击",
-      "推撞攻击",
-    ]);
-    assert.equal(await memberTabs.first().getAttribute("aria-selected"), "true");
-    const variantTabs = page.locator("#entry-tabs [role=tab]");
-    assert.deepEqual(await variantTabs.allTextContents(), ["近战", "远程"]);
-    await memberTabs.nth(1).click();
-    assert.equal(await memberTabs.nth(1).getAttribute("aria-selected"), "true");
-    assert.equal(await memberTabs.first().getAttribute("aria-selected"), "false");
-    assert.equal(
-      await page.locator("#entry-tabs").evaluate((el) => el.hidden),
-      true,
-    );
-    assert.match(await page.locator("#entry-chinese").innerText(), /反击/);
-    await page.keyboard.press("Escape");
-    assert.equal(
-      await page.locator("#entry-details").evaluate((el) => el.open),
-      false,
-    );
+    assert.equal(await attack.getByText("主手攻击", { exact: true }).count(), 1);
+    assert.equal(await attack.getByText("战斗大师", { exact: true }).count(), 0);
+    assert.equal(await attack.getByText(/^副手攻击/).count(), 1);
 
     const input = page.locator("#search-input");
     const rows = () => page.locator(".source-row .source-name").allTextContents();

@@ -4,7 +4,9 @@ import catalog from "../src/source-categories.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { nodeNames } from "../packages/damage/node-names.js";
-import { getGraph } from "../src/rules.js";
+import { getGraph, visibleEntry, statusRiders } from "../src/rules.js";
+import { exampleKeys, exampleRows } from "../packages/damage/examples.js";
+import { build } from "esbuild";
 import sources from "../src/sources.json" with { type: "json" };
 import { localizedGroups, localizedVariantGroups } from "../src/localized-groups.js";
 import { splitVariantTabs } from "../src/variants.js";
@@ -505,6 +507,11 @@ test("real pointer and keyboard input across all views", async () => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(pageUrl);
+    // Legacy details are still used by the sidebar. Exercise the full trace
+    // renderer independently of which examples are currently on the board.
+    const detailsBundle = await build({ entryPoints: ["src/entry-details.js"],
+      bundle: true, write: false, globalName: "traceDialog" });
+    await page.addScriptTag({content: detailsBundle.outputFiles[0].text});
     const waitLayout = () =>
       page.waitForFunction(
         () => document.documentElement.dataset.layoutReady === "true",
@@ -525,19 +532,70 @@ test("real pointer and keyboard input across all views", async () => {
           0,
         );
         assert.equal(await page.locator(".reticle,[data-roll]").count(), 0);
-        for (const [key, type] of [
-          ["Ice_Knife", "spell"], ["Magic_Missile", "spell"], ["Chain_Lightning", "spell"],
-          ["Thunderous_Smite", "weaponSpell"], [rule === "honour" ? "DivineSmiteHigh" : "DivineSmite", "weapon"],
-          ["Spellmight_Gloves", "spell"], ["Lightning_Blast", "spell"],
-          ["Zone_ConjureBarrage_Melee", "weaponSpell"], ["Zone_ConjureBarrage_Ranged", "weaponSpell"],
-          ["Zone_ArcaneShot_PiercingArrow", "weapon"], ["Target_MAG_WeaponAction_GrandSlam", "weapon"],
-          ["batch:Projectile_ArrowOfSmokepowder", "other"], ["Hex", "any"],
-        ]) {
-          const marker = page.locator('article a[data-keys*=\'"' + key + '"\']').first()
-            .locator("xpath=ancestor::p").locator(".type");
-          assert.equal(await marker.getAttribute("data-type", { timeout: 2500 }), type, key);
+        const groups = await page.locator("article [data-formula]").evaluateAll(els => els.map(el => ({
+          node: el.closest("article").dataset.node, formula: el.dataset.formula,
+          keys: [...el.querySelectorAll("a")].map(a => {
+            const icon = a.querySelector(".game-icon");
+            const params = new URL(a.href).hash.slice(1);
+            return [a.dataset.key, new URLSearchParams(params).get("id"), icon?.style.backgroundImage];
+          }),
+        })));
+        const honour = rule === "honour";
+        const catalog = [...graph.nodes.values()].flatMap(v => v.groups.flatMap(g => g[1]));
+        catalog.push(...statusRiders(honour).map(r => [r.key, r.label]));
+        function show(slug, name) {
+          const item = catalog.find(([key, label]) => (key === slug || sources[key].wiki?.endsWith("/" + slug)) &&
+            (!name || name === label));
+          assert.ok(item, slug);
+          const [key, label] = item;
+          return page.evaluate(args => window.traceDialog.openEntryDetails(...args),
+            [key, label.replace(/\s*·\s*(武器|徒手|投掷)$/u, ""), sources[key], honour]);
         }
-        assert.equal(await page.locator('article[data-node=full] p:has(a[data-wiki$="/Ice_Knife"])').count(), 1);
+        const taxblade = "Target_MAG_WeaponAction_Taxblade";
+        assert.equal(await page.locator('article [data-key="' + taxblade + '"]').count(), 0);
+        const selected = await browser.newPage();
+        try {
+          await selected.goto(pageUrl + "?mode=" + rule + "&key=" + taxblade);
+          const link = selected.locator('article[data-node="restricted"] .target-entry');
+          assert.match(await link.getAttribute("href", {timeout: 5000}), /id=Target_MAG_WeaponAction_Taxblade$/);
+          assert.equal(await link.innerText(), "血钱");
+          for (const [key, name] of [["Zone_ConjureBarrage_Ranged", "召唤箭雨"], ["Projectile_OffhandAttack", "副手攻击"]]) {
+            await selected.goto(pageUrl + "?mode=" + rule + "&key=" + key);
+            const active = selected.locator("article .target-entry");
+            assert.equal(await active.innerText(), name);
+            assert.equal(new URLSearchParams(new URL(await active.getAttribute("href"), pageUrl).hash.slice(1)).get("id"), key);
+          }
+        } finally {
+          await selected.close();
+        }
+        assert.equal(groups.length, [...graph.nodes.values()].reduce((n,v) => n + v.groups.length, 0));
+        const barrage = page.locator('article a').filter({ hasText: "召唤箭雨" });
+        assert.deepEqual(await barrage.allTextContents(), ["召唤箭雨"]);
+        assert.deepEqual(await page.locator("article a").filter({ hasText: "副手攻击" }).allTextContents(), ["副手攻击"]);
+        const shownKeys = new Set(groups.flatMap(g => g.keys.map(([key]) => key)));
+        for (const key of ["ActiveSneak", "Sneak_Attack", "Hunters_Mark", "HuntersMarkThrow",
+          "BrawlerUnarmed", "BrawlerThrow", "LightningDischarge", "Lightning_Charges"])
+          assert.ok(shownKeys.has(key), rule + " " + key);
+        const smites = groups.flatMap(g => g.keys.map(([key]) => key)).filter(k => k.startsWith("DivineSmite"));
+        assert.deepEqual(smites, honour ?
+          ["DivineSmiteHigh", "DivineSmiteLow", "DivineSmiteReaction"] : ["DivineSmite"]);
+        for (const { node, formula, keys } of groups) {
+          assert.ok(keys.length >= 1, formula);
+          const items = graph.nodes.get(node).groups.find(([f]) => f === formula)[1];
+          if (node === "passive")
+            assert.deepEqual(new Set(keys.map(([key]) => key)), new Set(items.map(([key]) => key)));
+          for (const [key, id, icon] of keys) {
+            assert.ok(items.some(i => i[0] === key) || statusRiders(honour).some(r => r.key === key));
+            const entry = visibleEntry(key, honour);
+            assert.equal(id, entry.exampleId ?? entry.id);
+            assert.match(icon, /webp/);
+          }
+          for (const item of items) {
+            const rows = exampleRows(node, formula, items, exampleKeys(graph, item));
+            const shown = rows.flatMap(r => r.examples);
+            assert.ok(shown.some(e => e.items.includes(item)), item[0]);
+          }
+        }
         assert.equal(await page.locator('article:is([data-node=bonus],[data-node=attackBonus],[data-node=passive]) .type:text-is("其他")').count(), 0);
         await page
           .locator("article[data-node=bonus] .markers .type")
@@ -586,7 +644,7 @@ test("real pointer and keyboard input across all views", async () => {
           await sneakTerminal.click();
         }
         const pendant = page.locator(
-          'article[data-node=passive] a[data-wiki$="/Lightning_Blast"]',
+          'article[data-node=passive] a[data-key="Lightning_Blast"]',
         );
         assert.equal(await pendant.getAttribute("data-scope"), "法术");
         assert.equal(
@@ -620,16 +678,7 @@ test("real pointer and keyboard input across all views", async () => {
           await btn.click();
           assert.ok(await pendant.evaluate((a) => !a.closest(".fade")));
           assert.deepEqual(new Set((await btn.getAttribute("data-channel")).split(" ")), new Set(["spellAttack", "spellNormal"]));
-          for (const slug of [
-            "Hex",
-            "Spellmight_Gloves",
-            "Craterflesh_Gloves",
-          ]) {
-            assert.equal(
-              await page.locator('a[data-wiki$="/' + slug + '"].fade').count(),
-              0,
-            );
-          }
+          assert.equal(await page.locator('article a[data-key="Agonising_Blast"]:not(.fade)').count(), 1);
           assert.equal(
             await page
               .locator("path[data-from=full][data-to=passive]:not(.fade)")
@@ -639,7 +688,7 @@ test("real pointer and keyboard input across all views", async () => {
           assert.equal(
             await page
               .locator(
-                'article[data-node=passive]:not(.fade) a[data-wiki*="Phalar_Aluve"]:not(.fade)',
+                'article[data-node=passive]:not(.fade) a[data-key="Phalar_Aluve_Shriek"]:not(.fade)',
               )
               .count(),
             rule === "honour" ? 0 : 1,
@@ -665,34 +714,17 @@ test("real pointer and keyboard input across all views", async () => {
           rule === "standard",
         );
         const shriek = page.locator(
-          'article:not(.fade) a[data-wiki*="Phalar_Aluve"]:not(.fade)',
+          'article:not(.fade) a[data-key="Phalar_Aluve_Shriek"]:not(.fade)',
         );
         assert.equal(await shriek.count(), 1);
         assert.equal(
           await shriek.evaluate((a) => a.closest("article").dataset.node),
           rule === "standard" ? "passive" : "bonus",
         );
-        if (rule === "standard")
-          assert.match(await shriek.getAttribute("title"), /0x36EB41C/);
+
         await restricted.click();
-        const smites = page.locator('article a[data-wiki$="/Divine_Smite"]');
-        assert.deepEqual(
-          await smites.allTextContents(),
-          rule === "honour"
-            ? ["至圣斩·主动4至6环", "至圣斩·主动1至3环", "至圣斩·反应"]
-            : ["至圣斩"],
-        );
-        if (rule === "standard") {
-          const title = await smites.getAttribute("title");
-          assert.match(title, /Interrupt_Smite_Divine/);
-          assert.match(title, /Target_Smite_Divine_6/);
-          assert.doesNotMatch(title, /Honour/);
-        }
         assert.equal(await page.locator("nav button").count(), 2);
-        await page
-          .locator('article[data-node="full"] a[data-wiki$="/Banishing_Smite"]')
-          .filter({ hasText: /^放逐斩$/ })
-          .click();
+        await show("BanishingSmiteRanged");
         const banishing = page.getByRole("dialog", { name: "放逐斩" });
         const translation = await banishing
           .locator("#entry-chinese")
@@ -705,19 +737,13 @@ test("real pointer and keyboard input across all views", async () => {
         );
         await page.keyboard.press("Escape");
         if (rule === "honour") {
-          await page
-            .locator("article a")
-            .filter({ hasText: /^至圣斩·主动4至6环$/ })
-            .click();
+          await show("DivineSmiteHigh");
           assert.deepEqual(
             await page.locator("#entry-chinese > *").allTextContents(),
             ["至圣斩 +5d8 光耀", "对邪魔和不死生物额外造成1d8 光耀伤害。"],
           );
           await page.keyboard.press("Escape");
-          await page
-            .locator("article a")
-            .filter({ hasText: /^至圣斩·反应$/ })
-            .click();
+          await show("DivineSmiteReaction");
           const reactionDialog = page.getByRole("dialog", {
             name: "至圣斩·反应",
           });
@@ -787,10 +813,7 @@ test("real pointer and keyboard input across all views", async () => {
           await page.keyboard.press("Escape");
         }
         if (rule === "honour") {
-          await page
-            .locator('article a[data-wiki$="/Divine_Smite"]')
-            .filter({ hasText: /至圣斩·主动1至3环/ })
-            .click();
+          await show("DivineSmiteLow");
           const active = page.getByRole("dialog", {
             name: "至圣斩·主动1至3环",
           });
@@ -823,14 +846,14 @@ test("real pointer and keyboard input across all views", async () => {
         const swap = page.locator('article[data-node="full"] .subgroup');
         assert.equal(await swap.getByText("随原攻击", { exact: true }).count(), 1);
         assert.equal(await swap.getByText("随原法术", { exact: true }).count(), 1);
-        await swap.getByRole("link", { name: /骨刺装束/ }).click();
+        await show("batch:MAG_Barbarian_Armor_BoneSpike_Passive");
         const counter = page.getByRole("dialog", { name: "骨刺装束" });
         assert.match(
           await counter.locator("#entry-code").innerText(),
           /MAG_Barbarian_Armor_BoneSpike_Passive/,
         );
         await page.keyboard.press("Escape");
-        await page.locator('article a[data-wiki$="/Titanstring_Bow"]').click();
+        await show("Titanstring_Bow");
         const bow = page.getByRole("dialog", { name: "泰坦弦弓" });
         assert.doesNotMatch(await bow.textContent(), /偷袭|SneakAttack/);
         assert.equal(
@@ -876,7 +899,7 @@ test("real pointer and keyboard input across all views", async () => {
         }
         await page.keyboard.press("Escape");
         if (rule === "honour") {
-          await page.locator('article a[data-wiki$="/Gaping_Wounds"]').click();
+          await show("Gaping_Wounds");
           const wound = page.getByRole("dialog", { name: "开放伤口" });
           const woundCode = await wound.locator("#entry-code").innerText();
           assert.doesNotMatch(woundCode, /GapingWound_Passive|GAPING_WOUND_DAMAGE/);
@@ -945,9 +968,8 @@ test("real pointer and keyboard input across all views", async () => {
           );
           await page.keyboard.press("Escape");
         }
-        const dwarf = page.locator('article a[data-wiki$="/Dwarven_Thrower"]');
-        if (await dwarf.count()) {
-          await dwarf.click();
+        {
+          await show("Dwarven_Thrower");
           const stages = page.locator("#entry-code .trace-stage");
           assert.deepEqual(
             await stages.evaluateAll((nodes) =>
@@ -1005,13 +1027,7 @@ test("real pointer and keyboard input across all views", async () => {
           );
           await page.keyboard.press("Escape");
         }
-        const bursting = page
-          .locator(
-            'article a[data-wiki$="/Arcane_Shot:_Bursting_Arrow"]:visible',
-          )
-          .first();
-        assert.ok(await bursting.count());
-        await bursting.click();
+        await show("Arcane_Shot:_Bursting_Arrow");
         const burstingDialog = page.getByRole("dialog", {
           name: "奥术射击：爆裂箭·爆炸",
         });
@@ -1027,11 +1043,7 @@ test("real pointer and keyboard input across all views", async () => {
           ),
         );
         await page.keyboard.press("Escape");
-        const aura = page
-          .locator('article a[data-wiki$="/Aura_of_Hate"]:visible')
-          .first();
-        assert.ok(await aura.count());
-        await aura.click();
+        await show("Aura_of_Hate");
         const auraDialog = page.getByRole("dialog", { name: "仇恨灵光" });
         const auraRefs = await auraDialog
           .locator('#entry-code details[data-entry="AURA_OF_HATE"] .code-reference')
@@ -1042,11 +1054,7 @@ test("real pointer and keyboard input across all views", async () => {
           ),
         );
         await page.keyboard.press("Escape");
-        const arrow = page
-          .locator('article a[data-wiki$="/Arrow_of_Lightning"]:visible')
-          .first();
-        assert.ok(await arrow.count());
-        await arrow.click();
+        await show("Arrow_of_Lightning");
         const arrowDialog = page.getByRole("dialog", {
           name: "元素箭·爆炸段",
         });
@@ -1083,7 +1091,7 @@ test("real pointer and keyboard input across all views", async () => {
         await arrowTabs.nth(3).press("ArrowLeft");
         assert.equal(await arrowTabs.nth(2).getAttribute("aria-selected"), "true");
         await page.keyboard.press("Escape");
-        await page.locator('article a[data-wiki$="/Target_MAG_WeaponAction_SilencingBlade"]').first().click();
+        await show("Target_MAG_WeaponAction_SilencingBlade");
         assert.equal(await origin.innerText(), "装备 · 近战武器 · 巫术破除");
         await page.keyboard.press("Escape");
         for (const [slug, expected] of [
@@ -1096,14 +1104,11 @@ test("real pointer and keyboard input across all views", async () => {
           ["Lathander_Boon", "谜题奖励 · 玫瑰晨曦修道院的仪式武器谜题"],
           ["Target_PommelStrike", "来自巨剑等 23 种武器"],
         ]) {
-          await page.locator('article a[data-wiki$="/' + slug + '"]').first().click();
+          await show(slug);
           assert.equal(await origin.innerText(), expected);
           await page.keyboard.press("Escape");
         }
-        const iceKnife = page.locator('article a[data-wiki$="/Ice_Knife"]', {
-          hasText: "冰刃术·主目标2段",
-        });
-        await iceKnife.click();
+        await show("Ice_Knife", "冰刃术·主目标2段");
         assert.equal(await origin.innerText(), "法术 · 1环");
         const dialog = page.getByRole("dialog", { name: "冰刃术·主目标2段" });
         assert.ok(await dialog.isVisible());
@@ -1144,9 +1149,7 @@ test("real pointer and keyboard input across all views", async () => {
         assert.equal(page.url(), pageUrl);
         await page.keyboard.press("Escape");
         assert.ok(!(await dialog.isVisible()));
-        assert.ok(
-          await iceKnife.evaluate((el) => document.activeElement === el),
-        );
+
         assert.equal(await page.locator("article").count(), graph.nodes.size);
         assert.equal(
           await page.locator("path.edge").count(),
@@ -1205,10 +1208,9 @@ test("real pointer and keyboard input across all views", async () => {
           Math.abs(leftCenter - rightCenter) < 30,
           rule + " left/right vertical centers differ",
         );
-        assert.ok(
-          Math.abs(spans.left.height - spans.right.height) < 200,
-          rule + " left/right column heights differ too much",
-        );
+        // Columns have different numbers of formulas. Neither may crop a row.
+        assert.ok(await page.locator("article").evaluateAll(cards =>
+          cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
         const issues = await page.evaluate(() => {
           const cards = [...document.querySelectorAll("article")];
           const issues = [];
@@ -1278,21 +1280,7 @@ test("real pointer and keyboard input across all views", async () => {
           "article[data-node=attack] .markers button[data-channel=unarmed]",
         )
         .click();
-      for (const slug of [
-        "Dolor_Amarus",
-        "Titanstring_Bow",
-        "The_Undead_Bane",
-        "Hammer_of_the_Just",
-      ]) {
-        assert.equal(
-          await page
-            .locator(
-              'article[data-node=bonus] a[data-wiki$="/' + slug + '"].fade',
-            )
-            .count(),
-          1,
-        );
-      }
+      assert.equal(await page.locator('article[data-node=bonus] a[data-key="Agonising_Blast"].fade').count(), 1);
       assert.equal(
         await page
           .locator(

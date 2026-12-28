@@ -295,7 +295,16 @@ for (const honour of [false, true]) {
         !["SpellProperties", "SpellSuccess", "SpellFail"].some(field =>
           /\bAttack\s*\(/.test(entry.raw(field)));
     });
+    // Link a named equipment example to its unique playable template.
+    // A shared passive or a matching display name alone is insufficient.
+    const exampleName = meta?.name?.split("·")[0].trim();
+    const exampleItems = items.filter(item => item.v && item.n === exampleName &&
+      candidates.includes(item.statsId));
+    const example = exampleItems.length === 1 ? exampleItems[0] : undefined;
+    const namedEntries = candidates.filter(k => rows[k]?.n === exampleName);
     graphIcons[key] = {
+      exampleId: example?.id ?? (namedEntries.length === 1 ? namedEntries[0] : undefined),
+      exampleIcon: example && icons[example.icon],
       saveOnly: saveOnly || undefined,
       placements,
       id: rows[id]?.v ? id : candidates[0],

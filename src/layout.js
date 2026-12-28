@@ -8,7 +8,7 @@ const LAYOUT_OPTIONS = {
   "elk.direction": "RIGHT",
   "elk.edgeRouting": "ORTHOGONAL",
   "elk.separateConnectedComponents": "false",
-  "elk.spacing.nodeNode": "70",
+  "elk.spacing.nodeNode": "36",
   "elk.spacing.componentComponent": "80",
   "elk.spacing.edgeNode": "32",
   "elk.spacing.edgeEdge": "18",

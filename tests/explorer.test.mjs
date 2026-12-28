@@ -1708,7 +1708,6 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       "true",
     );
     await page.locator(".target-entry").click();
-    await page.locator("#entry-explorer").click();
     await page.locator(".code").first().waitFor();
     assert.match(page.url(), /mode=standard/);
     await page.setViewportSize({ width: 390, height: 800 });

@@ -8,6 +8,8 @@ function lookup(key: string, honour: boolean) {
       id: string;
       visibleIds: string[];
       icon?: Sprite;
+      exampleId?: string;
+      exampleIcon?: Sprite;
       variants: Record<string, Sprite>;
     }
   >;
@@ -15,7 +17,7 @@ function lookup(key: string, honour: boolean) {
 }
 export function entryIcon(key: string, honour: boolean, variant?: string) {
   const { row } = lookup(key, honour);
-  const sprite = (variant && row?.variants[variant]) || row?.icon;
+  const sprite = (variant && (variant === row?.exampleId ? row.exampleIcon : row?.variants[variant])) || row?.icon;
   const icon = document.createElement("span");
   icon.className = "game-icon";
   icon.setAttribute("aria-hidden", "true");

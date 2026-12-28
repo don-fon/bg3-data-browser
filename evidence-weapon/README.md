@@ -28,6 +28,16 @@ if (expressionSource == 8) flags |= 0x200;
 
 这里只确认查询路径。具体装备是否带有该加值、条件是否成立、最终掷骰数仍需分别判断。
 
+## 投掷与蘸取火焰
+
+两种规则下 DIPPED_FIRE.Boosts 都使用 `WeaponDamage(1d4, Fire)`。Throw_Throw.SpellSuccess 仅对有 Thrown 属性的物品使用 `DealDamage(ThrownWeapon, ThrownWeaponDamageType)`。扫描两套有效技能的 SpellSuccess 和 SpellProperties，每套 31 处分句使用这一写法，均无显式武器来源覆盖。
+
+- ThrownWeapon 编号 9 在 36E8DC7 设置 0x40。36EA464 选取来源，41EE698 的索引 8 跳到 41EE689，返回槽位 8。
+- 41EE771 初始化无效句柄 0xFFC0000000000000。41EE90C 的槽位 8 直接跳到 41EE8D4，未取武器。41EE8D9 保存该值，F0E1F4 和 F0E203 将其复制到结果开头。
+- 36E92A3 取出句柄。10715CA 至 10715D1 检查高位，0xFFC0000000000000 右移 54 位为 0x3FF，大于 0x40，跳至 107160E，绕过 1071609 的 WeaponDamage 查询。投掷武器段因此不连到蘸取火焰。另写在投掷技能中的伤害与 EntityThrowDamage 单独判断。
+
+以上为本机 DX11 静态核对，未做游戏内掷骰对照。
+
 ## 灵体武器与火焰刀打击
 
 两种模式各有 12 条灵体武器伤害和 1 条 Target_FlameBlade_Attack 使用 MeleeSpellAttack 且没有 IsSpell。前者用 UnarmedDamage + Owner.SpellCastingAbilityModifier，后者用 MainMeleeWeapon。保留[攻击渠道](../evidence-ice/README.md#非法术攻击与泛型加值)，单独按公式追踪限定加值。
