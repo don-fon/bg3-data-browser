@@ -1,4 +1,5 @@
 import { linkable } from "../../../packages/damage/graph-target.js";
+import { descendants } from "./derivation";
 import type { Entry } from "./catalog";
 import { graphGroup, spriteStyle } from "../../shared/display";
 
@@ -11,9 +12,10 @@ function resolveHit(index: Map<string, Entry>, params: URLSearchParams) {
   const from = index.get(params.get("from") ?? "") ?? source;
   const entry = from.statsId === source.id ? from : source;
   const requested = params.get("key");
-  const proofs = source.graph.flatMap(([key, , , destination, labels, targets]) =>
+  const evidence = (source: Entry) => source.graph.flatMap(([key, , , destination, labels, targets]) =>
     targets.flatMap((target, i) => target.source === source.id && linkable(target.ref)
       ? [{ key, destination, target, damage: labels[i].filter(Boolean).join(" ") }] : []));
+  const proofs = evidence(source);
   const exact = proofs.filter(m => m.target.ref === ref && m.key === requested);
   if (exact.length) {
     const hit = exact.find(m => m.target.node === params.get("node")) ?? exact[0];
@@ -23,7 +25,31 @@ function resolveHit(index: Map<string, Entry>, params: URLSearchParams) {
   // Do not mistake an unrelated effect at the old offset for it.
   const moved = proofs.filter(m => m.key === requested && !m.key.startsWith("node:"));
   if (moved.length && new Set(moved.map(m => m.target.node)).size === 1)
-    return moved.map(describe);
+    return moved.map(hit => describe(hit));
+  // Named equipment effects can move from Stats to a granted passive or back.
+  // Accept only a unique definition on the same equipment path.
+  if (requested && !requested.startsWith("node:") && !moved.length) {
+    const owners = from.statsId ? [from] : (from.users ?? from.from).flatMap(id => {
+      const page = index.get(id);
+      return page?.statsId && (page.statsId === from.id || page.g.includes(from.id)) ? [page] : [];
+    });
+    const matches = new Map<Entry, typeof proofs>();
+    for (const owner of owners) {
+      const path = descendants(index, owner);
+      path.add(owner);
+      if (owner.statsId !== source.id && !path.has(source)) continue;
+      for (const page of path) {
+        const definition = page.statsId ? index.get(page.statsId) : page;
+        if (!definition || matches.has(definition)) continue;
+        const hits = evidence(definition).filter(m => m.key === requested);
+        if (hits.length) matches.set(definition, hits);
+      }
+    }
+    if (matches.size === 1) {
+      const [definition, hits] = [...matches][0];
+      if (hits.length === 1) return [describe(hits[0], from.statsId === definition.id ? from : definition)];
+    }
+  }
   const samePosition = proofs.filter(m => m.target.ref === ref);
   if (samePosition.length !== 1) return [];
   const candidate = samePosition[0];
@@ -32,11 +58,11 @@ function resolveHit(index: Map<string, Entry>, params: URLSearchParams) {
       !(smite.test(requested) && smite.test(candidate.key))) return [];
   return [describe(candidate)];
 
-  function describe({ key, destination, target, damage }: typeof proofs[number]) {
+  function describe({ key, destination, target, damage }: typeof proofs[number], page = entry) {
     return {
       key, target,
-      id: entry.id, name: entry.n || entry.id, damage, destination, ref: target.ref,
-      icon: spriteStyle(window.bg3Icons?.[entry.icon]),
+      id: page.id, name: page.n || page.id, damage, destination, ref: target.ref,
+      icon: spriteStyle(window.bg3Icons?.[page.icon]),
     };
   }
 }

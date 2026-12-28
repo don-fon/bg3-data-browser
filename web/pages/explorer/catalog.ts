@@ -517,6 +517,7 @@ export async function definitions(
     const top: string[] = [];
     const fields: {
       name: string;
+      effective: boolean;
       parts: { text: string; hit: boolean; keys: string[] }[];
     }[] = [];
     const seen = new Set<string>();
@@ -549,7 +550,7 @@ export async function definitions(
         const origin = data.origin(name);
         const effective = origin?.path === path && origin.line === r.line;
         fields.push({
-          name,
+          name, effective,
           parts: r.value!.split(";").map((text: string, i: number) => {
             const keys = effective
               ? entry.graph

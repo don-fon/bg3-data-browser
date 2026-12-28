@@ -57,3 +57,13 @@ export function pageChildren(index: Map<string, Entry>, row: Entry) {
     ...lookup(row.surfaceRefs?.operations?.map(op => op.target) ?? []),
   ])];
 }
+
+// Traverse only the same forward links that a reader can follow. Never walk
+// sources, condition references or all variants of a granted spell.
+export function descendants(index: Map<string, Entry>, root: Entry) {
+  const seen = new Set([root]);
+  for (const page of seen)
+    for (const child of pageChildren(index, page)) seen.add(child);
+  seen.delete(root);
+  return seen;
+}

@@ -7,6 +7,7 @@ import BookText from "./BookText.vue";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
 import { definitions, type Entry } from "../pages/explorer/catalog";
+import DerivedDamage from "./DerivedDamage.vue";
 import { directDamage, forwardedDamage } from "../pages/explorer/page-damage";
 import DamageLinks from "./DamageLinks.vue";
 const props = defineProps<{
@@ -97,6 +98,7 @@ watch(
     </div>
   </section>
   <BookText v-for="(text, i) in result?.templates[0]?.books" :key="entry.id + i" :text="text" />
+  <DerivedDamage v-if="!statusPreview" :entry="entry" :index="index" :mode="mode" @select="emit('select', $event)" />
   <slot name="notes" />
   <slot name="after-description" />
   <CodeViewer v-for="status in appliedStatuses" :key="status.page.id"

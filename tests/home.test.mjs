@@ -207,3 +207,32 @@ test("mobile touch navigation restores a focused throw across entries and modes"
     await browser.close();
   }
 });
+
+test("Crimson Mischief navigates to the damage definition and keeps its effect on mode change", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(6000);
+    const home = new URL("../../index.html", import.meta.url);
+    const sword = "template:5961d027-75fd-4ad7-964c-8b786b5839fb";
+    await page.goto(home.href + "#mode=standard&id=" + sword);
+    const passive = page.locator('.derived-damage button[title="MAG_TheCrimson_Vicious_Passive"]');
+    await passive.click();
+    await page.locator('.hero code:text-is("MAG_TheCrimson_Vicious_Passive")').waitFor();
+    const back = page.locator(`.crumb[data-id="${sword}"]`);
+    await back.click();
+    const effect = page.locator(".derived-damage .effect").filter({ hasText: "猩红残暴" });
+    await effect.locator("h3 a").click();
+    const graph = page.locator('.damage-graph[data-status="ready"]');
+    await graph.locator('.target-entry[data-key="Crimson_Mischief_Vicious"]').first().waitFor();
+    await page.locator('.modes button[value="honour"]').click();
+    await page.locator('.damage-graph[data-mode="honour"][data-status="ready"] .target-entry[data-key="Crimson_Mischief_Vicious"]').first().waitFor();
+    assert.match(await graph.locator(".focus-bar").innerText(), /7 穿刺/);
+    await back.click();
+    await page.locator('.damage-value:text-is("7 穿刺")').waitFor();
+    await page.locator(".derived-damage").waitFor();
+    assert.equal(await passive.count(), 0);
+  } finally {
+    await browser.close();
+  }
+});

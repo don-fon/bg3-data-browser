@@ -118,7 +118,10 @@ test("mode changes follow the same named effect and reject unrelated damage at i
   const sword = "MAG_TheCrimson_Shortsword";
   const vicious = "Crimson_Mischief_Vicious";
   assert.equal(switchEffect(honour, "honour", sword, vicious, "DefaultBoosts#2")?.[0].key, vicious);
-  assert.equal(switchEffect(standard, "standard", sword, vicious, "DefaultBoosts#2"), undefined);
+  const passive = "MAG_TheCrimson_Vicious_Passive";
+  const migrated = switchEffect(standard, "standard", sword, vicious, "DefaultBoosts#2");
+  assert.deepEqual(migrated.map(h => [h.id, h.damage]), [[passive, "7 穿刺"]]);
+  assert.equal(switchEffect(honour, "honour", passive, vicious, "StatsFunctors#0")[0].target.source, sword);
   const brawler = switchEffect(honour, "honour", "TavernBrawler", "BrawlerThrow", "StatsFunctors#0");
   assert.equal(brawler?.length, 2);
   for (const hit of brawler) {
@@ -127,3 +130,45 @@ test("mode changes follow the same named effect and reject unrelated damage at i
   }
   assert.equal(switchEffect(honour, "honour", sword, vicious, "SpellFail#0"), undefined);
 });
+
+for (const mode of ["honour", "standard"]) {
+  test(mode + " derived damage preserves definitions, conditions and independent hits", async () => {
+    const index = await reader.catalog(mode);
+    const honour = mode === "honour";
+    const other = honour ? "standard" : "honour";
+    const alternate = await reader.catalog(other);
+    let pages = 0, groups = 0, jumps = 0, absent = 0, partial = 0;
+    for (const entry of index.values()) {
+      if (entry.t === "角色" && !entry.actor) continue;
+      const effects = await reader.derivedDamage(entry, index, honour);
+      if (effects.length) pages++;
+      groups += effects.length;
+      const ids = new Set([entry.statsId || entry.id]);
+      for (const { page, links } of effects) {
+        const id = page.statsId || page.id;
+        assert.ok(!ids.has(id), entry.id + " -> " + id);
+        ids.add(id);
+        for (const list of Map.groupBy(links, r => r.destination).values()) {
+          const url = reader.graphGroup(mode, entry.id, list);
+          const selection = reader.graphSelection(index, mode, new URLSearchParams(url.slice(1)));
+          assert.deepEqual(selection?.hits.map(h => h.target), list.map(l => l.target), entry.id);
+          jumps++;
+          const switched = reader.graphSelection(alternate, other, new URLSearchParams(url.slice(1)));
+          if (!switched) absent++;
+          else if (switched.missing) partial++;
+        }
+      }
+      if (entry.statsId === "MAG_TheCrimson_Shortsword") {
+        const vicious = effects.filter(g => g.page.id === "MAG_TheCrimson_Vicious_Passive");
+        assert.equal(vicious.length, honour ? 0 : 1);
+        if (!honour) {
+          assert.equal(vicious[0].links[0].damage, "7 穿刺");
+          assert.match(vicious[0].links[0].raw, /HasAdvantage/);
+        }
+      }
+      if (entry.id === "Target_HuntersMark")
+        assert.deepEqual(effects.map(g => g.page.id), ["HuntersMark"]);
+    }
+    console.log(mode, { pages, groups, jumps, absent, partial });
+  });
+}

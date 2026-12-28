@@ -4,7 +4,7 @@ import { build } from "esbuild";
 const bundle = await build({
   stdin: { resolveDir: process.cwd(), contents: `
     export { catalog, definitions } from "./web/pages/explorer/catalog.ts";
-    export { directDamage, forwardedDamage } from "./web/pages/explorer/page-damage.ts";
+    export { directDamage, forwardedDamage, derivedDamage } from "./web/pages/explorer/page-damage.ts";
     export { pageChildren } from "./web/pages/explorer/derivation.ts";
     export { sourcePages, variantChoices } from "./web/pages/explorer/source-pages.ts";
     export { graphGroup } from "./web/shared/display.ts";

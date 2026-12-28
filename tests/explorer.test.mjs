@@ -60,7 +60,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         if (expected.includes("BG3-007"))
           assert.match(await page.locator(".entry-note").innerText(), /均显示 3d8，实测分别掷 5d8、6d8/);
         if (expected.length)
-          await page.locator(".description + .entry-notes + .code-card").waitFor();
+          await page.locator(".description + .entry-notes + .code-card, .description + .derived-damage + .entry-notes + .code-card").waitFor();
         for (const proof of await page.locator(".bug-proof").all()) {
           await proof.locator("summary").click();
           assert.ok(await proof.locator("pre").first().isVisible());
@@ -448,7 +448,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.deepEqual(await page.locator(".description .damage-group").evaluateAll(groups =>
         groups.map(group => [group.querySelector("h3").textContent, group.querySelectorAll(".damage-row").length])),
         [["一等伤害段", 1], ["二等伤害段", 3], ["三等伤害段", 18]]);
-      assert.equal(await page.locator(".damage-row:visible").count(), 22);
+      assert.equal(await page.locator(".description .damage-row:visible").count(), 22);
       const mark = conditions.filter({hasText:"猎人印记猎物"});
       assert.ok((await mark.getAttribute("title")).includes("HasStatus"));
       assert.equal(await mark.textContent(), "投掷物具有<投掷>属性 且 目标具有来自来源的猎人印记猎物状态");
