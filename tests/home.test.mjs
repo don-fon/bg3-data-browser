@@ -117,8 +117,9 @@ test("damage links preserve exact hits, graph focus, and the reading position", 
       const url = page.url();
       const other = mode === "honour" ? "standard" : "honour";
       await page.locator(`.modes button[value="${other}"]`).click();
-      await page.locator(`.damage-graph[data-mode="${other}"][data-status="ready"] .target-entry`).waitFor();
-      assert.equal(await active.innerText(), "火球术");
+      await page.locator(`.damage-graph[data-mode="${other}"][data-status="ready"]`).waitFor();
+      assert.equal(await graph.locator(".target-entry, .pinned, .fade, .focus-bar").count(), 0);
+      assert.doesNotMatch(page.url(), /[&](key|ref|source|hit|from)=/);
       await page.goBack();
       await page.locator(`.damage-graph[data-mode="${mode}"][data-status="ready"] .target-entry`).waitFor();
       await page.goBack();
@@ -192,13 +193,13 @@ test("mobile touch navigation restores a focused throw across entries and modes"
       await page.locator(".hero h1").filter({ hasText: "矮人投手" }).waitFor();
       await page.locator('.crumb[data-id="damage-graph"]').tap();
       await dwarf.waitFor();
-      await page.locator(`.modes button[value="${other}"]`).tap();
-      await page.locator(`.damage-graph[data-mode="${other}"][data-status="ready"]`).waitFor();
-      await dwarf.waitFor();
       await graph.locator('[data-node="attack"] .node-name').tap();
       assert.equal(await graph.locator(".target-entry").count(), 0);
       await graph.locator(".focus-bar button").first().tap();
       await dwarf.waitFor();
+      await page.locator(`.modes button[value="${other}"]`).tap();
+      await page.locator(`.damage-graph[data-mode="${other}"][data-status="ready"]`).waitFor();
+      assert.equal(await graph.locator(".target-entry, .pinned, .fade, .focus-bar").count(), 0);
       await page.locator('.crumb[data-id="Throw_Throw"]').tap();
       await jump.waitFor();
       await page.close();
@@ -208,7 +209,7 @@ test("mobile touch navigation restores a focused throw across entries and modes"
   }
 });
 
-test("Crimson Mischief navigates to the damage definition and keeps its effect on mode change", async () => {
+test("Changing rules recalculates item damage and clears a saved graph breadcrumb", async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
     const page = await browser.newPage();
@@ -225,13 +226,14 @@ test("Crimson Mischief navigates to the damage definition and keeps its effect o
     await effect.locator("h3 a").click();
     const graph = page.locator('.damage-graph[data-status="ready"]');
     await graph.locator('.target-entry[data-key="Crimson_Mischief_Vicious"]').first().waitFor();
-    await page.locator('.modes button[value="honour"]').click();
-    await page.locator('.damage-graph[data-mode="honour"][data-status="ready"] .target-entry[data-key="Crimson_Mischief_Vicious"]').first().waitFor();
-    assert.match(await graph.locator(".focus-bar").innerText(), /7 穿刺/);
     await back.click();
-    await page.locator('.damage-value:text-is("7 穿刺")').waitFor();
+    await page.locator('.modes button[value="honour"]').click();
+    await page.locator('.description .damage-value:text-is("7 穿刺")').waitFor();
     await page.locator(".derived-damage").waitFor();
     assert.equal(await passive.count(), 0);
+    await page.locator('.crumb[data-id="damage-graph"]').click();
+    await page.locator('.damage-graph[data-mode="honour"][data-status="ready"]').waitFor();
+    assert.equal(await graph.locator(".target-entry, .focus-bar").count(), 0);
   } finally {
     await browser.close();
   }

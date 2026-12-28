@@ -45,9 +45,7 @@ function checkPaths(graph, targets, active, id) {
 for (const { mode, focus, graph } of modes) {
   test(mode + " page links resolve exact hits, examples and channel paths", async () => {
     const index = await reader.catalog(mode);
-    const other = mode === "honour" ? "standard" : "honour";
-    const alternate = await reader.catalog(other);
-    const counts = { absent: 0, partial: 0, direct: 0, forwarded: 0, hits: 0, automatic: 0, extra: 0 };
+    const counts = { direct: 0, forwarded: 0, hits: 0, automatic: 0, extra: 0 };
     const missing = [];
     for (const entry of index.values()) {
       const groups = [];
@@ -66,13 +64,6 @@ for (const { mode, focus, graph } of modes) {
           list.sort((a,b) => a.phase - b.phase);
           const url = reader.graphGroup(mode, entry.id, list);
           const selection = reader.graphSelection(index, mode, new URLSearchParams(url.slice(1)));
-          const switched = reader.graphSelection(alternate, other, new URLSearchParams(url.slice(1)));
-          if (!switched) counts.absent++;
-          else {
-            if (switched.missing) counts.partial++;
-            for (const hit of switched.hits)
-              assert.ok(modes.find(m => m.mode === other).focus.resolve(hit.key, hit.destination, hit.target), url);
-          }
           assert.equal(selection?.query, url.slice(1), entry.id);
           const targets = selection.hits.map(({key,destination,target}, i) => {
             counts.hits++;
@@ -108,36 +99,11 @@ for (const { mode, focus, graph } of modes) {
   });
 }
 
-test("mode changes follow the same named effect and reject unrelated damage at its old offset", async () => {
-  const standard = await reader.catalog("standard");
-  const honour = await reader.catalog("honour");
-  function switchEffect(index, mode, source, key, ref) {
-    const params = new URLSearchParams({ source, key, ref });
-    return reader.graphSelection(index, mode, params)?.hits;
-  }
-  const sword = "MAG_TheCrimson_Shortsword";
-  const vicious = "Crimson_Mischief_Vicious";
-  assert.equal(switchEffect(honour, "honour", sword, vicious, "DefaultBoosts#2")?.[0].key, vicious);
-  const passive = "MAG_TheCrimson_Vicious_Passive";
-  const migrated = switchEffect(standard, "standard", sword, vicious, "DefaultBoosts#2");
-  assert.deepEqual(migrated.map(h => [h.id, h.damage]), [[passive, "7 穿刺"]]);
-  assert.equal(switchEffect(honour, "honour", passive, vicious, "StatsFunctors#0")[0].target.source, sword);
-  const brawler = switchEffect(honour, "honour", "TavernBrawler", "BrawlerThrow", "StatsFunctors#0");
-  assert.equal(brawler?.length, 2);
-  for (const hit of brawler) {
-    const back = switchEffect(standard, "standard", "TavernBrawler", hit.key, hit.ref);
-    assert.equal(back?.[0].key, "BrawlerThrow");
-  }
-  assert.equal(switchEffect(honour, "honour", sword, vicious, "SpellFail#0"), undefined);
-});
-
 for (const mode of ["honour", "standard"]) {
   test(mode + " derived damage preserves definitions, conditions and independent hits", async () => {
     const index = await reader.catalog(mode);
     const honour = mode === "honour";
-    const other = honour ? "standard" : "honour";
-    const alternate = await reader.catalog(other);
-    let pages = 0, groups = 0, jumps = 0, absent = 0, partial = 0;
+    let pages = 0, groups = 0, jumps = 0;
     for (const entry of index.values()) {
       if (entry.t === "角色" && !entry.actor) continue;
       const effects = await reader.derivedDamage(entry, index, honour);
@@ -153,9 +119,6 @@ for (const mode of ["honour", "standard"]) {
           const selection = reader.graphSelection(index, mode, new URLSearchParams(url.slice(1)));
           assert.deepEqual(selection?.hits.map(h => h.target), list.map(l => l.target), entry.id);
           jumps++;
-          const switched = reader.graphSelection(alternate, other, new URLSearchParams(url.slice(1)));
-          if (!switched) absent++;
-          else if (switched.missing) partial++;
         }
       }
       if (entry.statsId === "MAG_TheCrimson_Shortsword") {
@@ -169,6 +132,6 @@ for (const mode of ["honour", "standard"]) {
       if (entry.id === "Target_HuntersMark")
         assert.deepEqual(effects.map(g => g.page.id), ["HuntersMark"]);
     }
-    console.log(mode, { pages, groups, jumps, absent, partial });
+    console.log(mode, { pages, groups, jumps });
   });
 }

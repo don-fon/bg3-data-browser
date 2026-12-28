@@ -60,7 +60,6 @@ watchEffect(async onCleanup => {
       <button type="button" :disabled="status !== 'ready'" :title="'高亮' + selection.name + '的相关链路'"
         @click="restore?.()">{{ selection.destination }}</button>
       <span v-if="selection.damage" :title="selection.ref">· <span v-growth="[selection.damage, selection.hits[0].target.growth]" /></span>
-      <small v-if="selection.missing">当前规则下有 {{ selection.missing }} 条伤害未匹配</small>
       <small class="scope-note">高亮表示可能联动，实际触发取决于各词条的条件。</small>
     </div>
     <div ref="host" class="canvas" />

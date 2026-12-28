@@ -103,6 +103,7 @@ async function sync(action: Navigation = "restore") {
   requestedMode.value = rule;
   try {
     error.value = "";
+    const switching = mode.value !== rule && action === "variant";
     if (mode.value !== rule) {
       const data = await catalog(rule);
       if (token !== generation) return;
@@ -122,12 +123,15 @@ async function sync(action: Navigation = "restore") {
     const visit: Visit = { root: selected.value, selected: selected.value };
     if (isGraph && p.has("key") && !p.has("ref")) visit.graph = p.toString();
     if (isGraph && p.has("ref")) {
-      // Keep the requested group intact when a mode omits or merges hits.
       visit.graph = p.toString();
       if (!selection.value) error.value = "当前规则下找不到这条伤害，点击目录中的伤害联动图查看总览。";
     }
     if (action === "restoreVisit") visit.offset = previous.find(v => v.selected === visit.selected)?.offset;
-    const saved = navigate(previous, at, visit, action);
+    // Discard the old graph focus even when switching on a detail page.
+    // Keep the browser's earlier history state intact for Back.
+    const trail = switching ? previous.map(v => v.selected === graphId
+      ? { root: graphId, selected: graphId } : v) : previous;
+    const saved = navigate(trail, at, visit, action);
     const from = p.get("from");
     if (visit.graph && saved.length === 1 && from && index.value.has(from))
       saved.unshift({ root: from, selected: from });
@@ -161,7 +165,7 @@ function go(
   rule = mode.value,
   action: Navigation = "open",
 ) {
-  const savedGraph = id === graphId && action !== "reset"
+  const savedGraph = id === graphId && action !== "reset" && rule === mode.value
     ? visits.value.find(v => v.selected === graphId)?.graph : undefined;
   const params = savedGraph ? new URLSearchParams(savedGraph) : new URLSearchParams({ mode: rule, id, ability });
   params.set("mode", rule);
