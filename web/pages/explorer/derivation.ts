@@ -58,12 +58,27 @@ export function pageChildren(index: Map<string, Entry>, row: Entry) {
   ])];
 }
 
-// Traverse only the same forward links that a reader can follow. Never walk
-// sources, condition references or all variants of a granted spell.
-export function descendants(index: Map<string, Entry>, root: Entry) {
+// A granted action has its own damage preview. Item use, thrown projectiles
+// and scripted explosions also point to spells, but execute the item effect.
+function separateAction(parent: Entry, child: Entry) {
+  if (child.t === "反应") return true;
+  if (child.t !== "技能") return false;
+  if (parent.actor) return true;
+  if (parent.useEffects?.includes(child.id) || parent.throwEffects?.includes(child.id)) return false;
+  return parent.grants?.some(([id, , text]) => id === child.id && /\bUnlockSpell\s*\(/.test(text));
+}
+
+export function damageDescendants(index: Map<string, Entry>, root: Entry) {
+  const owner = root.actor || root.summonEquipment || ["物品", "武器", "防具"].includes(root.t);
   const seen = new Set([root]);
-  for (const page of seen)
-    for (const child of pageChildren(index, page)) seen.add(child);
+  for (const page of seen) {
+    for (const child of pageChildren(index, page)) {
+      // Prune this path before visiting the child. Another allowed path can
+      // still lead to the same status or passive.
+      if (owner && separateAction(page, child)) continue;
+      seen.add(child);
+    }
+  }
   seen.delete(root);
   return seen;
 }

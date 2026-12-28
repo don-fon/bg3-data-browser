@@ -60,7 +60,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         if (expected.includes("BG3-007"))
           assert.match(await page.locator(".entry-note").innerText(), /均显示 3d8，实测分别掷 5d8、6d8/);
         if (expected.length)
-          await page.locator(".description + .entry-notes + .code-card, .description + .derived-damage + .entry-notes + .code-card").waitFor();
+          await page.locator(".description + .entry-notes + .code-card").waitFor();
         for (const proof of await page.locator(".bug-proof").all()) {
           await proof.locator("summary").click();
           assert.ok(await proof.locator("pre").first().isVisible());
@@ -118,10 +118,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.ok(await evidence.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       await origin.click();
       await evidence.waitFor({ state: "hidden" });
-      const mechanisms = page.locator(".description h3 a[data-damage-link]");
-      const allLinks = page.locator(".description .damage-list .damage-amount");
-      const conditions = page.locator(".description .damage-list .damage-condition");
-      const links = page.locator('.description .damage-amount:not([data-key^="node:"])');
+      const mechanisms = page.locator(".description h3 a[data-damage-link]:not(.derived-damage *)");
+      const allLinks = page.locator(".description .damage-list:not(.derived-damage *) .damage-amount");
+      const conditions = page.locator(".description .damage-list:not(.derived-damage *) .damage-condition");
+      const links = page.locator('.description .damage-amount:not(.derived-damage *):not([data-key^="node:"])');
       const currentCard = page.locator(".content > .code-card:not(.status-script)");
       for (const id of [
         "UND_SwordInStone",
@@ -197,7 +197,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         await open(id);
         await selected(id);
         await currentCard.waitFor();
-        assert.deepEqual(await page.locator(".description .damage-group h3").allTextContents(),
+        assert.deepEqual(await page.locator(".description .damage-group:not(.derived-damage *) h3").allTextContents(),
           ["二等伤害段", "限定伤害加值"], id);
         assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), [burn, burn, "1d4 火焰"], id);
         assert.deepEqual(await allLinks.locator(".damage-timing").allTextContents(), ["施加时", "回合开始"]);
@@ -445,10 +445,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       for (const id of ["HUNTERS_MARK", "ELEMENTAL_CLEAVER_ACID", marker])
         await cites.locator('[title="' + id + '"]').waitFor();
       assert.equal(await links.count(), 10);
-      assert.deepEqual(await page.locator(".description .damage-group").evaluateAll(groups =>
+      assert.deepEqual(await page.locator(".description .damage-group:not(.derived-damage *)").evaluateAll(groups =>
         groups.map(group => [group.querySelector("h3").textContent, group.querySelectorAll(".damage-row").length])),
         [["一等伤害段", 1], ["二等伤害段", 3], ["三等伤害段", 18]]);
-      assert.equal(await page.locator(".description .damage-row:visible").count(), 22);
+      assert.equal(await page.locator(".description .damage-row:not(.derived-damage *):visible").count(), 22);
       const mark = conditions.filter({hasText:"猎人印记猎物"});
       assert.ok((await mark.getAttribute("title")).includes("HasStatus"));
       assert.equal(await mark.textContent(), "投掷物具有<投掷>属性 且 目标具有来自来源的猎人印记猎物状态");

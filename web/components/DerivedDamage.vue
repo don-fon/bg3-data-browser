@@ -5,7 +5,7 @@ import { derivedDamage } from "../pages/explorer/page-damage";
 import DamageLinks from "./DamageLinks.vue";
 import EntityIcon from "./EntityIcon.vue";
 
-const props = defineProps<{ entry: Entry; index: Map<string, Entry>; mode: string }>();
+const props = defineProps<{ entry: Entry; index: Map<string, Entry>; mode: string; preview: boolean; hasOwn: boolean }>();
 defineEmits<{ select: [id: string] }>();
 const groups = shallowRef<Awaited<ReturnType<typeof derivedDamage>>>([]);
 const limit = 5;
@@ -19,6 +19,7 @@ watch(() => [props.entry, props.mode] as const, async ([entry, mode], _, cleanup
   groups.value = [];
   error.value = "";
   expanded.value = false;
+  if (props.preview) return;
   try {
     const data = await derivedDamage(entry, props.index, mode === "honour");
     if (current) groups.value = data;
@@ -29,37 +30,44 @@ watch(() => [props.entry, props.mode] as const, async ([entry, mode], _, cleanup
 </script>
 
 <template>
-  <p v-if="error" role="alert">派生伤害加载失败，{{ error }}</p>
-  <section v-else-if="groups.length" class="derived-damage" aria-label="派生伤害">
-    <header>
-      <h2 class="damage-heading">派生伤害</h2>
-      <button v-if="groups.length > limit" type="button" :aria-expanded="expanded" @click="expanded = !expanded">
-        {{ expanded ? "收起" : "展开全部 " + groups.length + " 个词条" }}
+  <slot v-if="!groups.length" />
+  <section v-else class="damage-summary" aria-label="伤害明细">
+    <div v-if="hasOwn" class="effect"><slot /></div>
+    <div class="derived-damage">
+      <div v-for="{ page, links } in expanded ? groups : groups.slice(0, limit)" :key="page.id" class="effect">
+        <DamageLinks :links="links" :index="index" :entry-id="entry.id" :mode="mode"
+          :compact="false" show-conditions @select="$emit('select', $event)" />
+        <div class="origin">
+          <small>派生</small>
+          <button type="button" class="definition" :title="page.code || page.id" @click="$emit('select', page.id)">
+            <EntityIcon v-if="icons[page.icon]" :item="page" />
+            <span>{{ page.n || page.id }}</span>
+          </button>
+        </div>
+      </div>
+      <button v-if="groups.length > limit" class="more" type="button" :aria-expanded="expanded" @click="expanded = !expanded">
+        {{ expanded ? "收起" : "展开全部 " + groups.length + " 个派生词条" }}
       </button>
-    </header>
-    <div v-for="{ page, links } in expanded ? groups : groups.slice(0, limit)" :key="page.id" class="effect">
-      <button type="button" class="definition" :title="page.code || page.id" @click="$emit('select', page.id)">
-        <EntityIcon v-if="icons[page.icon]" :item="page" />
-        <span>{{ page.n || page.id }}</span><small>{{ page.t }}</small>
-      </button>
-      <DamageLinks :links="links" :index="index" :entry-id="entry.id" :mode="mode"
-        :compact="links.length === 1 && !links[0].condition" show-conditions @select="$emit('select', $event)" />
     </div>
   </section>
+  <p v-if="error" role="alert">派生伤害加载失败，{{ error }}</p>
 </template>
 
 <style scoped>
-.derived-damage { border: 1px solid #dbe5f5; border-radius: 12px; background: white; }
-header, .effect { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
-header { justify-content: space-between; }
-header h2 { margin: 0; }
+.damage-summary { margin-top: 16px; container-type: inline-size; border: 1px solid #dee7f4; border-radius: 10px; overflow: hidden; }
+.effect { display: grid; grid-template-columns: minmax(0, 1fr) min(21%, 170px); align-items: center; gap: 12px; padding: 0 13px; }
+.effect + .effect, .effect + .derived-damage, .more { border-top: 1px solid #e6edf8; }
+.effect:hover { background: #f9fbff; }
+.origin, .definition { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.origin { padding-block: 9px; }
+small { color: #526987; flex: none; }
 button { color: #2354ab; background: none; padding: 0; font: inherit; }
 button:hover { text-decoration: underline; }
-.effect { border-top: 1px solid #e6edf8; flex-wrap: wrap; }
-.definition { display: flex; align-items: center; gap: 7px; text-align: left; overflow-wrap: anywhere; }
-.definition .icon { width: 24px; height: 24px; flex: none; border-radius: 5px; }
-small { color: #526987; flex: none; }
-.effect .actions { margin: 0; min-width: 0; }
-.effect .actions.compact { container-type: normal; }
-.effect .actions:not(.compact) { flex-basis: 100%; }
+.definition { text-align: left; overflow-wrap: anywhere; font-size: 13px; }
+.definition .icon { width: 21px; height: 21px; flex: none; border-radius: 5px; }
+.more { width: 100%; padding: 9px; font-size: 13px; }
+@container (max-width: 650px) {
+  .effect { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .origin { justify-content: end; padding-top: 0; }
+}
 </style>

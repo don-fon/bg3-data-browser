@@ -160,4 +160,22 @@ function tokens(condition: string, raw: string) {
   .damage-row.conditional, .damage-row.scoped { grid-template-columns: minmax(0, 1fr); }
   .damage-scope { grid-column: 1; }
 }
+.damage-summary .actions.damage-list { container-type: normal; min-width: 0; margin: 0; }
+.damage-summary .damage-group {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center;
+  border: 0; background: none; margin: 0; padding: 0; gap: 0 10px; border-radius: 0;
+}
+.damage-summary .damage-group + .damage-group { border-top: 1px solid #eaf0f7; }
+.damage-summary .damage-group h3 { grid-row: 1; background: none; padding: 9px 0; }
+.damage-summary .damage-row { grid-column: 2; display: grid; padding: 9px 0; }
+.damage-summary .damage-row.conditional { grid-template-columns: minmax(90px, 17%) minmax(0, 1fr); }
+.damage-summary .damage-condition { overflow-wrap: anywhere; }
+@container (max-width: 800px) {
+  .damage-summary .damage-row.conditional { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 380px) {
+  .damage-summary .damage-group { grid-template-columns: minmax(0, 1fr); }
+  .damage-summary .damage-row { grid-column: 1; }
+  .damage-summary .damage-group h3 { padding-bottom: 0; }
+}
 </style>

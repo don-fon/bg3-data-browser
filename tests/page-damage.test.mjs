@@ -135,3 +135,29 @@ for (const mode of ["honour", "standard"]) {
     console.log(mode, { pages, groups, jumps });
   });
 }
+
+for (const mode of ["honour", "standard"]) {
+  test(mode + " owners exclude granted actions and reactions but keep item effects", async () => {
+    const index = await reader.catalog(mode);
+    const effects = async code => {
+      const entry = [...index.values()].find(x => x.code === code) ?? index.get(code);
+      assert.ok(entry, code);
+      return (await reader.derivedDamage(entry, index, mode === "honour")).map(g => g.page.id);
+    };
+    const sword = await effects("MAG_TheCrimson_Shortsword");
+    assert.ok(sword.includes("MAG_NECROTIC_NECROTIC_WEAPON"));
+    assert.equal(sword.includes("MAG_TheCrimson_Vicious_Passive"), mode === "standard");
+    for (const id of ["Target_OpeningAttack", "Target_PiercingThrust", "GAPING_WOUND", "GAPING_WOUND_DAMAGE"])
+      assert.ok(!sword.includes(id), id);
+    assert.deepEqual(await effects("Elemental_Earth_ConjureElemental"), []);
+    assert.deepEqual(await effects("CONS_Potion_Of_Fire_Breath_DONOTUSE"), []);
+    for (const [code, effect] of [
+      ["Interrupt_AttackOfOpportunity", "Target_Sentinel_AttackOfOpportunity"],
+      ["LOOT_SCROLL_Fireball", "Projectile_Fireball_FromScroll"],
+      ["ARR_Arrow_Of_Slaying_Fiend", "Projectile_ArrowOfFiendSlaying"],
+      ["GRN_Bomb_A", "Projectile_Grenade_Bomb"],
+      ["GRN_FireFlask_A", "BURNING"],
+      ["CONT_GEN_Box_Fireworks_B", "Projectile_Fireworks_Box_B"],
+    ]) assert.ok((await effects(code)).includes(effect), code);
+  });
+}

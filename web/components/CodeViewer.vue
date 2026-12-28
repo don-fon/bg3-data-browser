@@ -81,7 +81,7 @@ watch(
 </script>
 <template>
   <section
-    v-if="(!statusPreview && (entry.desc.length || (entry.code && !entry.surface && !entry.actor))) || effectiveLinks.length || forwarded.length"
+    v-if="!statusPreview || effectiveLinks.length || forwarded.length"
     :class="{ description: !!$slots.default || statusPreview, 'status-preview': statusPreview }"
   >
     <h2 v-if="statusPreview" class="damage-heading">关联状态 · <button class="code-id"
@@ -89,8 +89,11 @@ watch(
     <p v-if="statusPreview?.noTick" class="surface-note" title="DontTickWhileOnSurface = true">此地表设置了停留期间暂停该状态的周期结算。下方列出状态本身的伤害规则。</p>
     <slot />
     <h2 v-if="effectiveLinks.length && forwarded.length" class="damage-heading">自身效果</h2>
-    <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
-      :links="effectiveLinks" :compact="compact" :show-conditions="showConditions" :mode="mode" />
+    <DerivedDamage :entry="entry" :index="index" :mode="mode" :preview="!!statusPreview"
+      :has-own="!!effectiveLinks.length" @select="emit('select', $event)">
+      <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
+        :links="effectiveLinks" :compact="compact" :show-conditions="showConditions" :mode="mode" />
+    </DerivedDamage>
     <div v-if="forwarded.length" class="forwarded-damage">
       <h2 class="damage-heading">以此{{ entry.t }}为条件的效果</h2>
       <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
@@ -98,7 +101,6 @@ watch(
     </div>
   </section>
   <BookText v-for="(text, i) in result?.templates[0]?.books" :key="entry.id + i" :text="text" />
-  <DerivedDamage v-if="!statusPreview" :entry="entry" :index="index" :mode="mode" @select="emit('select', $event)" />
   <slot name="notes" />
   <slot name="after-description" />
   <CodeViewer v-for="status in appliedStatuses" :key="status.page.id"

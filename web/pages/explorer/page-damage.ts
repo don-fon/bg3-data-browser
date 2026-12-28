@@ -1,6 +1,6 @@
 import { definitions, type Entry } from "./catalog";
 import { parseCondition, translateCondition } from "../../../packages/damage/conditions.js";
-import { descendants } from "./derivation";
+import { damageDescendants } from "./derivation";
 import { linkable } from "../../../packages/damage/graph-target.js";
 import { scopedParts } from "../../../packages/damage/functor.js";
 import { callerGroups, formatLink } from "./damage-links";
@@ -30,7 +30,7 @@ export function forwardedDamage(entry: Entry, index: Map<string, Entry>) {
 export async function derivedDamage(entry: Entry, index: Map<string, Entry>, honour: boolean) {
   const seen = new Set([entry.statsId || entry.id]);
   const pages = [];
-  for (const page of descendants(index, entry)) {
+  for (const page of damageDescendants(index, entry)) {
     // Surface pages already render immediate status effects with their tick notes.
     if (entry.surface && entry.g.includes(page.id)) continue;
     const id = page.statsId || page.id;

@@ -218,6 +218,12 @@ test("Changing rules recalculates item damage and clears a saved graph breadcrum
     const sword = "template:5961d027-75fd-4ad7-964c-8b786b5839fb";
     await page.goto(home.href + "#mode=standard&id=" + sword);
     const passive = page.locator('.derived-damage button[title="MAG_TheCrimson_Vicious_Passive"]');
+    const summary = page.locator(".damage-summary");
+    await passive.waitFor();
+    assert.deepEqual(await summary.locator(".damage-value").allTextContents(), ["1d4 穿刺", "7 穿刺", "1d4 黯蚀"]);
+    assert.equal(await summary.locator(".origin").count(), 2);
+    const offsets = await summary.locator(".damage-value").evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().left));
+    assert.equal(new Set(offsets).size, 1);
     await passive.click();
     await page.locator('.hero code:text-is("MAG_TheCrimson_Vicious_Passive")').waitFor();
     const back = page.locator(`.crumb[data-id="${sword}"]`);
@@ -228,7 +234,7 @@ test("Changing rules recalculates item damage and clears a saved graph breadcrum
     await graph.locator('.target-entry[data-key="Crimson_Mischief_Vicious"]').first().waitFor();
     await back.click();
     await page.locator('.modes button[value="honour"]').click();
-    await page.locator('.description .damage-value:text-is("7 穿刺")').waitFor();
+    await page.locator('.damage-summary > .effect .damage-value:text-is("7 穿刺")').waitFor();
     await page.locator(".derived-damage").waitFor();
     assert.equal(await passive.count(), 0);
     await page.locator('.crumb[data-id="damage-graph"]').click();
