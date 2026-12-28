@@ -118,5 +118,5 @@ export function createGraphFocus(graph, riders = []) {
     }
     return { nodes, edges, groups };
   }
-  return { resolve, trace, statusItems };
+  return { resolve, trace, statusItems, entries };
 }

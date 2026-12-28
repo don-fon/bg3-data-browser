@@ -1,12 +1,16 @@
 // Pick sources once for the whole graph. A key can move between nodes or
 // occur in several formulas. Keep only placements supplied by the active mode.
 const preferred = [
-  "MainHandAttack", "Zone_ConjureBarrage_Melee", "Target_Topple", "Target_OffhandAttack",
-  "Flurry_of_Blows", "Throw", "Magic_Missile", "Eldritch_Blast", "DivineSmiteLow",
+  "MainHandAttack", "Zone_ConjureBarrage_Melee", "Target_Topple", "Target_PommelStrike", "Target_OffhandAttack",
+  "Flurry_of_Blows", "Throw", "Magic_Missile", "Eldritch_Blast", "DivineSmiteLow", "Arrow_of_Lightning",
+  "Fangs_of_the_Fire_Snake", "BanishingSmiteRanged", "batch:Target_BoomingBlade_ClassSpell",
+  "batch:MAG_Thunder_Reverberation", "batch:BURNING",
+  "Titanstring_Bow", "batch:MAG_SPELLBLADE_ACID_ENERGY",
+  "Target_MAG_WeaponAction_Taxblade", // Only standard weapon example for the restricted segment.
   "batch:ArmorOfAgathys", "batch:Interrupt_TAD_PsionicBacklash",
-  "Dwarven_Thrower", "Sneak_Attack", "ForcefulSneak", "Colossus_Slayer",
+  "Elemental_Cleaver", "batch:MAG_LIGHTNING_THROW", "Sneak_Attack", "ForcefulSneak", "Colossus_Slayer",
   "Dip", "Caustic_Band", "Hunters_Mark", "BrawlerUnarmed", "Ring_of_Flinging",
-  "Callous_Glow_Ring", "Agonising_Blast", "Hex", "Phalar_Aluve_Shriek", "Gaping_Wounds",
+  "Callous_Glow_Ring", "Agonising_Blast", "Potent_Robe", "Spellmight_Gloves", "Hex", "Phalar_Aluve_Shriek", "Gaping_Wounds",
 ];
 
 // Reviewed graph aliases, including merged and split versions across modes.
@@ -61,11 +65,19 @@ function mergeRanges(entries) {
   return result;
 }
 
-// Only honour's small trigger list seeds the shared defaults.
-export function defaultExampleKeys(honourGraph) {
+// Count merged display entries before filtering, then share all selected keys across modes.
+export function defaultExampleKeys(honourEntries, standardEntries) {
   const keys = new Set(preferred);
-  for (const [, items] of honourGraph.nodes.get("passive").groups)
-    for (const [key] of items) keys.add(key);
+  for (const entries of [honourEntries, standardEntries]) {
+    for (const [node, groups] of entries) {
+      for (const [formula, items] of groups) {
+        for (const row of exampleRows(node, formula, items)) {
+          if (row.examples.length <= 2 || (entries === honourEntries && node === "passive"))
+            for (const [key] of row.members) keys.add(key);
+        }
+      }
+    }
+  }
   for (const key of keys)
     for (const alias of familyByKey.get(key) ?? []) keys.add(alias);
   return keys;
@@ -123,6 +135,6 @@ export function exampleRows(id, formula, items, keys) {
   }
   return [...rows.values()].map(({ type, entries, contexts }) => ({
     type, contexts, members: [...entries.values()].flatMap(e => e.items),
-    examples: mergeRanges([...entries.values()].filter(e => keys.has(e.key))),
+    examples: mergeRanges([...entries.values()].filter(e => !keys || keys.has(e.key))),
   })).filter(row => row.examples.length);
 }

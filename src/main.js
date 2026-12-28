@@ -37,8 +37,11 @@ function badge(type, interactive) {
 let renderId = 0;
 let activeResizeObserver = null;
 import { explorer } from "../web/shared/display.ts";
-const honourGraph = getGraph(true);
-const defaults = defaultExampleKeys(honourGraph);
+const modes = [true, false].map(honour => {
+  const graph = getGraph(honour);
+  return { graph, focus: createGraphFocus(graph, statusRiders(honour)) };
+});
+const defaults = defaultExampleKeys(modes[0].focus.entries, modes[1].focus.entries);
 const query = new URLSearchParams(location.search);
 async function render(honour) {
   document.querySelector('#explorer-link').href = explorer(honour?'honour':'standard');
@@ -89,9 +92,7 @@ async function render(honour) {
     if (event.key === "Escape") pin(null);
   };
   const cards = new Map();
-  const graph = honour ? honourGraph : getGraph(false);
-  const riders = statusRiders(honour);
-  const focus = createGraphFocus(graph, riders);
+  const { graph, focus } = modes[honour ? 0 : 1];
   const focusKey = query.get("key");
   const sameMode = (query.get("mode") !== "standard") === honour;
   const target = focus.resolve(focusKey, query.get("destination"),
@@ -136,7 +137,7 @@ async function render(honour) {
       const bindings = new Map();
       sections.push({ id, formula, group, title, split, bindings });
       const scopedRows = id === "attack" || (id === "full" && !isSwap);
-      const all = id === "full" && formula === "DealDamage(n)" ? [...items, ...focus.statusItems] : items;
+      const all = focus.entries.get(id).get(formula);
       for (const { type, contexts, members, examples } of exampleRows(
         id, formula, all, examplesToShow,
       )) {

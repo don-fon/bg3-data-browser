@@ -335,8 +335,13 @@ test("honour overrides drop seeded helpers whose only link was cleared", () => {
   assert.deepEqual(damageSteps("honour"), ["GAPING_WOUND"]);
 });
 
+function sharedDefaults() {
+  const entries = honour => createGraphFocus(getGraph(honour), statusRiders(honour)).entries;
+  return defaultExampleKeys(entries(true), entries(false));
+}
+
 test("shared examples cover every placement across modes, including merged variants", () => {
-  const defaults = defaultExampleKeys(getGraph(true));
+  const defaults = sharedDefaults();
   const shown = new Set();
   const placements = [];
   for (const honour of [true, false]) {
@@ -347,6 +352,15 @@ test("shared examples cover every placement across modes, including merged varia
       for (const [formula, items] of groups) {
         const all = node === "full" && formula === "DealDamage(n)" ? [...items, ...statusItems] : items;
         const rows = exampleRows(node, formula, all, defaults);
+        // Include categories that filtering by the shared list would hide entirely.
+        const complete = exampleRows(node, formula, all, new Set(all.map(([key]) => key)));
+        for (const { type, examples, members } of complete) {
+          if (examples.length <= 2)
+            assert.deepEqual(rows.find(row => row.type === type)?.examples.flatMap(e => e.items),
+              examples.flatMap(e => e.items), [honour, node, formula, type, members.length].join(" / "));
+          assert.ok(rows.find(row => row.type === type)?.examples.length,
+            `Missing example: ${honour ? "honour" : "standard"} / ${node} / ${formula} / ${type}`);
+        }
         const visible = new Set(rows.flatMap(row => row.examples.flatMap(e => e.items)));
         for (const item of all) {
           placements.push({ honour, node, formula, key: item[0], visible: visible.has(item) });
@@ -551,7 +565,7 @@ test("real pointer and keyboard input across all views", async () => {
       await page.locator("button[value=" + rule + "]").click();
       await waitLayout();
       {
-        const defaults = defaultExampleKeys(getGraph(true));
+        const defaults = sharedDefaults();
         const graph = getGraph(rule === "honour");
         if (process.env.PREVIEW) await page.screenshot({ path: rule + ".png" });
         assert.equal(
@@ -593,7 +607,7 @@ test("real pointer and keyboard input across all views", async () => {
             [key, label.replace(/\s*·\s*(武器|徒手|投掷)$/u, ""), sources[key], honour]);
         }
         const taxblade = "Target_MAG_WeaponAction_Taxblade";
-        assert.equal(await page.locator('article [data-key="' + taxblade + '"]').count(), 0);
+        assert.equal(await page.locator('article [data-key="' + taxblade + '"]').count(), 1);
         const selected = await browser.newPage();
         try {
           await selected.goto(pageUrl + "?mode=" + rule + "&key=" + taxblade);
@@ -613,10 +627,16 @@ test("real pointer and keyboard input across all views", async () => {
         const barrage = page.locator('article a').filter({ hasText: "召唤箭雨" });
         assert.deepEqual(await barrage.allTextContents(), ["召唤箭雨"]);
         assert.deepEqual(await page.locator("article a").filter({ hasText: "副手攻击" }).allTextContents(), ["副手攻击"]);
+        await page.locator('article[data-node="full"] a[data-scope="武器"][data-key="Arrow_of_Lightning"]').waitFor();
         const shownKeys = new Set(groups.flatMap(g => g.keys.map(([key]) => key)));
         for (const key of ["ActiveSneak", "Sneak_Attack", "Hunters_Mark", "HuntersMarkThrow",
-          "BrawlerUnarmed", "BrawlerThrow", "LightningDischarge", "Lightning_Charges"])
+          "BrawlerUnarmed", "BrawlerThrow", "LightningDischarge", "Lightning_Charges",
+          "Target_Topple", "Target_PommelStrike", "batch:BURNING", "Elemental_Cleaver",
+          "batch:ELEMENTAL_CLEAVER_ACID", "batch:MAG_LIGHTNING_THROW", "batch:MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON",
+          "Titanstring_Bow", "batch:MAG_SPELLBLADE_ACID_ENERGY", "Agonising_Blast", "Potent_Robe", "Spellmight_Gloves"])
           assert.ok(shownKeys.has(key), rule + " " + key);
+        for (const key of ["Dwarven_Thrower", "batch:Projectile_ArrowOfSmokepowder"])
+          assert.ok(!shownKeys.has(key), rule + " " + key);
         const smites = groups.flatMap(g => g.keys.map(([key]) => key)).filter(k => k.startsWith("DivineSmite"));
         assert.deepEqual(smites, honour ?
           ["DivineSmiteHigh", "DivineSmiteLow", "DivineSmiteReaction"] : ["DivineSmite"]);
