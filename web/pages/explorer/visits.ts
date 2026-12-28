@@ -1,5 +1,5 @@
-export type Visit = { root: string; selected: string };
-export type Navigation = "open" | "reset" | "variant" | "restore";
+export type Visit = { root: string; selected: string; graph?: string; offset?: number };
+export type Navigation = "open" | "reset" | "variant" | "restore" | "restoreVisit";
 
 // A visit stores the page as well as the selected effect so a shared status
 // can reopen in the same item context. No recursive parent pointers.

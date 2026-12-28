@@ -118,9 +118,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.ok(await evidence.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       await origin.click();
       await evidence.waitFor({ state: "hidden" });
-      const allLinks = page.locator(".description .damage-list a");
+      const mechanisms = page.locator(".description h3 a[data-damage-link]");
+      const allLinks = page.locator(".description .damage-list .damage-amount");
       const conditions = page.locator(".description .damage-list .damage-condition");
-      const links = page.locator('.description .actions a:not([href*="key=node%3A"])');
+      const links = page.locator('.description .damage-amount:not([data-key^="node:"])');
       const currentCard = page.locator(".content > .code-card:not(.status-script)");
       for (const id of [
         "UND_SwordInStone",
@@ -140,15 +141,15 @@ test("each definition exposes only its own variants and direct grants", async ()
         assert.equal((await allLinks.count()) > 0, id !== "UND_SwordInStone", id);
         if (id === "ACID_ARROW")
           assert.equal(
-            new URL(
-              await links.first().getAttribute("href"),
+            new URLSearchParams(new URL(
+              await mechanisms.first().getAttribute("href"),
               page.url(),
-            ).searchParams.get("key"),
+            ).hash.slice(1)).get("key"),
             "batch:ACID_ARROW",
           );
       }
       const snapshot = () => allLinks.evaluateAll(nodes =>
-        nodes.map(a => [a.href, a.textContent, a.getAttribute("aria-label")]));
+        nodes.map(a => [a.closest("section").querySelector("h3 a").href, a.textContent, a.title]));
       for (const id of ["Zone_MAG_BloodOfLathander_Sunbeam", "MAG_INFERNAL_BURNING", "Projectile_IceKnife_2"]) {
         await open(id);
         await selected(id);
@@ -246,7 +247,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("CHILLED");
       await selected("CHILLED");
       await currentCard.waitFor();
-      assert.deepEqual(await page.locator(".forwarded-damage a .damage-value").allTextContents(),
+      assert.deepEqual(await page.locator(".forwarded-damage .damage-value").allTextContents(),
         ["4d4 + 徒手属性调整值 钝击", "4d4 寒冷", "4d4 + 徒手属性调整值 钝击", "4d4 寒冷"]);
       await open("Target_MainHandAttack");
       await selected("Target_MainHandAttack");
@@ -267,10 +268,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await allLinks.count(), 0);
       await open("Target_HeatMetal");
       await selected("Target_HeatMetal");
-      const heat = allLinks.first();
+      const heat = mechanisms.first();
       await heat.waitFor();
       assert.equal(await conditions.count(), 0);
-      assert.doesNotMatch(await heat.getAttribute("aria-label"), /是角色/);
+      assert.doesNotMatch(await heat.innerText(), /是角色/);
       const target = await browser.newPage();
       await target.goto(new URL(await heat.getAttribute("href"), page.url()).href);
       await target.locator('article[data-node="full"].pinned').waitFor({timeout:5000});
@@ -324,8 +325,8 @@ test("each definition exposes only its own variants and direct grants", async ()
         await currentCard.locator(".hit").first().innerText(),
         /^WeaponDamage\(/,
       );
-      assert.match(await links.first().getAttribute("href"), /key=Dip$/);
-      assert.equal(await links.first().locator("span").first().innerText(), "限定伤害加值");
+      assert.match(await mechanisms.first().getAttribute("href"), /key=Dip$/);
+      assert.equal(await mechanisms.first().innerText(), "限定伤害加值");
       assert.equal(await links.first().locator(".damage-value").innerText(), "1d4 火焰");
       const hammer = "template:596202a9-7d6b-4bcf-8748-dbf6aa55b002";
       const weaponCode = "MAG_PHB_DwarvenThrower_Warhammer";
@@ -410,17 +411,17 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.match(clauses, /2d8/i);
       assert.doesNotMatch(clauses, /HUNTERS_MARK|ELEMENTAL_CLEAVER/);
       assert.deepEqual(await snippet.locator("code strong").allTextContents(), [marker, marker]);
-      const forwarded = page.locator(".forwarded-damage .actions a");
+      const forwarded = page.locator(".forwarded-damage .damage-amount");
       assert.deepEqual(await page.locator(".forwarded-damage .damage-condition").allTextContents(),
         ["目标体型为<无>、<微型>、<小型>或<中型>", "目标体型为<大型>、<巨型>或<超巨型>"]
           .map(size => "来源具有<矮人>标签 且 投掷物具有矮人投手状态 且 " + size));
       assert.deepEqual(await forwarded.locator(".damage-value").allTextContents(), ["1d8 钝击", "2d8 钝击"]);
-      const positions = await forwarded.evaluateAll(nodes => nodes.map(a => {
-        const q = new URL(a.href).searchParams;
-        return ["source", "ref", "node", "formula", "channel"].map(k => q.get(k));
-      }));
-      assert.deepEqual(positions, [7, 8].map(i =>
-        ["Throw_Throw", "SpellSuccess#" + i, "restricted", "DealDamage(ExcludeDamageBonus)", "throw"]));
+      const jump = page.locator(".forwarded-damage h3 a[data-damage-link]");
+      assert.equal(await jump.innerText(), "三等伤害段");
+      const q = new URLSearchParams(new URL(await jump.getAttribute("href"), page.url()).hash.slice(1));
+      assert.deepEqual(["source", "ref", "node", "formula", "channel"].map(k => q.get(k)),
+        ["Throw_Throw", "SpellSuccess#7", "restricted", "DealDamage(ExcludeDamageBonus)", "throw"]);
+      assert.deepEqual(q.getAll("hit").map(x => JSON.parse(x)[1]), ["SpellSuccess#8"]);
       const peekWeapon = sources.getByRole("button", { name: "速览 " + weaponCode, exact: true });
       await peekWeapon.click();
       assert.match(await sources.locator(".citation-preview").innerText(), /StatusList.*MAG_DWARVEN_THROWER_TECHNICAL/s);
@@ -460,7 +461,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       }
       assert.ok(await links.evaluateAll(nodes => nodes.every(node => node.scrollWidth <= node.clientWidth + 1)));
       assert.deepEqual(
-        await page.locator('.description a[title="矮人投手·投掷"] .damage-value').allTextContents(),
+        await page.locator('.description .damage-amount[title="矮人投手·投掷"] .damage-value').allTextContents(),
         ["1d8 钝击", "2d8 钝击"],
       );
       const hits = (await currentCard.locator(".hit").allTextContents()).join(";");

@@ -16,7 +16,15 @@ export function explorer(mode: string, id = "") {
   return id ? "./bg3-explorer.html#" + new URLSearchParams({ mode, id }) : "./index.html#" + new URLSearchParams({ mode });
 }
 export type GraphTarget = { source: string; ref: string; node: string; formula: string; channel: string };
-export function graph(mode: string, key = "", destination = "", target?: GraphTarget) {
-  const params = destination ? { mode, destination, ...target, key } : { mode, key };
-  return "./bg3-damage-riders.html?" + new URLSearchParams(params);
+export const graphId = "damage-graph";
+export function graph(mode: string, from: string, key: string, destination: string, target: GraphTarget) {
+  return "#" + new URLSearchParams({ mode, id: graphId, from, destination, ...target, key });
+}
+
+export function graphGroup(mode: string, from: string, rows: { key: string; destination: string; target: GraphTarget }[]) {
+  const [first, ...rest] = rows;
+  const params = new URLSearchParams(graph(mode, from, first.key, first.destination, first.target).slice(1));
+  for (const { key, target } of rest)
+    params.append("hit", JSON.stringify([target.source, target.ref, key, target.node]));
+  return "#" + params;
 }

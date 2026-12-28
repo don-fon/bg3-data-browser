@@ -6,6 +6,8 @@ import { directRelations } from "./derivation";
 import { sourcePages } from "./source-pages";
 import { searchEntries } from "./search";
 import DamageGraph from "./DamageGraph.vue";
+import { graphId } from "../../shared/display";
+import { graphSelection, type GraphSelection } from "./graph-selection";
 import EntityIcon from "../../components/EntityIcon.vue";
 import StatusPairs from "./StatusPairs.vue";
 import SurfaceReactions from "./SurfaceReactions.vue";
@@ -25,7 +27,7 @@ import "../../../packages/damage/bugs.css";
 import CodeViewer from "../../components/CodeViewer.vue";
 const route = () => new URLSearchParams(location.hash.slice(1));
 const requestedMode = ref("honour");
-const graphId = "damage-graph";
+const selection = shallowRef<GraphSelection>();
 const overviewKey = ref(0);
 const mode = ref(""),
   selected = ref(""),
@@ -64,7 +66,31 @@ const cursor = computed(() =>
   visits.value.findIndex((x) => x.selected === selected.value),
 );
 let generation = 0;
+// Code blocks can arrive after the entry header. Wait for enough scrollable
+// content, without moving the user again after they start reading.
+let stopRestore: (() => void) | undefined;
+function restorePosition(el: HTMLElement, offset: number) {
+  const content = el.querySelector(".content");
+  if (!content) return;
+  const observer = new ResizeObserver(() => {
+    el.scrollTop = offset;
+    if (Math.abs(el.scrollTop - offset) < 1) stop();
+  });
+  const stop = () => {
+    observer.disconnect();
+    clearTimeout(timeout);
+    el.removeEventListener("wheel", stop);
+    el.removeEventListener("touchstart", stop);
+    stopRestore = undefined;
+  };
+  const timeout = setTimeout(stop, 3000);
+  stopRestore = stop;
+  el.addEventListener("wheel", stop);
+  el.addEventListener("touchstart", stop);
+  observer.observe(content);
+}
 async function sync(action: Navigation = "restore") {
+  stopRestore?.();
   const previous =
     action === "restore"
       ? ((history.state?.visits ?? []) as Visit[])
@@ -90,12 +116,24 @@ async function sync(action: Navigation = "restore") {
     // Legacy links can still specify an attached definition via ability.
     const samePage = selected.value === requested && action === "restore";
     selected.value = index.value.has(requested) ? requested : id;
-    const visit = { root: selected.value, selected: selected.value };
+    const isGraph = selected.value === graphId;
+    selection.value = isGraph ? graphSelection(index.value, rule, p) : undefined;
+    const visit: Visit = { root: selected.value, selected: selected.value };
+    if (isGraph && p.has("ref")) {
+      visit.graph = selection.value?.query ?? p.toString();
+      if (!selection.value) error.value = "当前规则下找不到这条伤害，点击目录中的伤害联动图查看总览。";
+    }
+    if (action === "restoreVisit") visit.offset = previous.find(v => v.selected === visit.selected)?.offset;
     const saved = navigate(previous, at, visit, action);
-    visits.value = saved.filter(
-      (x) => index.value.has(x.root) && index.value.has(x.selected),
-    );
-    const params = new URLSearchParams({mode: rule, id: selected.value, ability: ""});
+    const from = p.get("from");
+    if (visit.graph && saved.length === 1 && from && index.value.has(from))
+      saved.unshift({ root: from, selected: from });
+    visits.value = saved.filter(x => x.selected === graphId ||
+      (index.value.has(x.root) && index.value.has(x.selected)));
+    const params = visit.graph ? new URLSearchParams(visit.graph)
+      : new URLSearchParams({mode: rule, id: selected.value, ability: ""});
+    params.set("mode", rule);
+    params.delete("view");
     if (directory.value) {
       params.set("view", "directory");
       if (!canReturn.value) params.delete("id");
@@ -103,6 +141,11 @@ async function sync(action: Navigation = "restore") {
     history.replaceState({ ...history.state, visits: visits.value }, "", "#" + params);
     if (selected.value !== graphId && !index.value.has(selected.value)) error.value = "当前规则下没有此定义 · " + selected.value;
     if (panel.value && !samePage) panel.value.scrollTop = 0;
+    const offset = visits.value[cursor.value]?.offset;
+    if (!samePage && offset) {
+      await nextTick();
+      if (token === generation && panel.value) restorePosition(panel.value, offset);
+    }
   } catch (e) {
     error.value = String(e);
   }
@@ -115,7 +158,10 @@ function go(
   rule = mode.value,
   action: Navigation = "open",
 ) {
-  const params = new URLSearchParams({ mode: rule, id, ability });
+  const savedGraph = id === graphId && action !== "reset"
+    ? visits.value.find(v => v.selected === graphId)?.graph : undefined;
+  const params = savedGraph ? new URLSearchParams(savedGraph) : new URLSearchParams({ mode: rule, id, ability });
+  params.set("mode", rule);
   if (compact.matches && directory.value && action === "variant" && id === selected.value) {
     params.set("view", "directory");
     if (!canReturn.value) params.delete("id");
@@ -124,8 +170,21 @@ function go(
   if (hash !== location.hash) history.pushState(null, "", hash);
   void sync(action);
 }
+function openDamage(event: MouseEvent) {
+  if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-damage-link]");
+  if (!link || !panel.value) return;
+  event.preventDefault();
+  const params = new URLSearchParams(link.hash.slice(1));
+  params.set("from", selected.value);
+  const offset = panel.value.scrollTop;
+  visits.value = visits.value.map((v, i) => i === cursor.value ? { ...v, offset } : v);
+  history.replaceState({ ...history.state, visits: visits.value }, "");
+  history.pushState(null, "", "#" + params);
+  void sync("open");
+}
 function revisit(v: Visit) {
-  go(v.selected);
+  go(v.selected, "", mode.value, "restoreVisit");
 }
 const active = computed(() => index.value.get(selected.value));
 
@@ -224,7 +283,7 @@ const parents = computed(() =>
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
         :aria-pressed="mode === key"
-        @click="go(selected, '', key, 'variant')"
+        :value="key" @click="go(selected, '', key, 'variant')"
       >
         {{ name }}
       </button>
@@ -306,10 +365,10 @@ const parents = computed(() =>
                 />
                 <span class="crumb-text">
                   <span class="crumb-label">{{
-                    index.get(v.selected)?.n ?? v.selected
+                    v.selected === graphId ? "伤害联动图" : index.get(v.selected)?.n ?? v.selected
                   }}</span>
                   <small class="crumb-type">{{
-                    index.get(v.selected)?.t
+                    v.selected === graphId ? "联动" : index.get(v.selected)?.t
                   }}</small>
                 </span>
               </component>
@@ -324,9 +383,9 @@ const parents = computed(() =>
           >
         </div>
       </nav>
-      <article ref="panel">
+      <article ref="panel" @click="openDamage">
         <p v-if="error" role="alert">{{ error }}</p>
-        <DamageGraph v-else-if="selected === graphId" :mode="requestedMode" :key="overviewKey" />
+        <DamageGraph v-else-if="selected === graphId" :mode="mode" :selection="selection" :key="overviewKey" />
         <div class="content" v-else-if="active">
           <header class="hero">
             <EntityIcon :item="active" />

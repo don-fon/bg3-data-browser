@@ -18,7 +18,7 @@ function badge(type, interactive) {
   return el;
 }
 
-export async function renderGraph(root, honour, signal, query = new URLSearchParams(), sidebar) {
+export async function renderGraph(root, honour, signal, query = new URLSearchParams(), sidebar, selection) {
   const board = root.querySelector("#graph");
   const stage = root.querySelector("#stage");
   const viewport = root.querySelector("#viewport");
@@ -45,9 +45,10 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
   let pinned = null;
   let channel;
   let activeKey;
-  let activeFormula;
-  let activeItem;
-  function pin(id, selected, key, formula, item) {
+  let activeTargets;
+  function pin(id, selected, key, targets) {
+    board.querySelectorAll(".target-entry, .target-category").forEach(el =>
+      el.classList.remove("target-entry", "target-category"));
     const same =
       id === pinned &&
       selected === channel &&
@@ -55,16 +56,17 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
     pinned = same ? null : id;
     channel = pinned ? selected : undefined;
     activeKey = pinned ? key : undefined;
-    activeFormula = pinned ? formula : undefined;
-    activeItem = pinned ? item : undefined;
+    activeTargets = pinned ? targets : undefined;
     for (const [cardKey, node] of cards) {
-      node.box.classList.toggle("pinned", cardKey === pinned);
+      node.box.classList.toggle("pinned", activeTargets?.some(t => t.node === cardKey) ?? cardKey === pinned);
       for (const toggle of node.box.querySelectorAll(
         ".node-name, .toggle, .markers button",
       ))
         toggle.setAttribute(
           "aria-pressed",
-          String(cardKey === pinned && toggle.dataset.channel === channel),
+          String(activeTargets
+            ? activeTargets.some(t => t.node === cardKey && t.channel === toggle.dataset.channel)
+            : cardKey === pinned && toggle.dataset.channel === channel),
         );
     }
     highlight(pinned, channel);
@@ -80,9 +82,22 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
   const { graph, focus } = modes[honour ? 0 : 1];
   const focusKey = query.get("key");
   const sameMode = (query.get("mode") !== "standard") === honour;
-  const target = focus.resolve(focusKey, query.get("destination"),
-    sameMode ? Object.fromEntries(query) : undefined);
-  const examplesToShow = withFocusedExample(defaults, target?.item?.[0] ?? focusKey);
+  const targets = selection ? selection.hits.map(hit => ({
+    ...focus.resolve(hit.key, hit.destination, hit.target), hit,
+  })).filter(t => t.node) : [focus.resolve(focusKey, query.get("destination"),
+    sameMode ? Object.fromEntries(query) : undefined)].filter(Boolean);
+  // Automatic clauses without a curated graph key live only in this view.
+  const temporary = new Map();
+  let examplesToShow = defaults;
+  for (const t of targets) {
+    const key = t.hit?.key ?? focusKey;
+    if (t.hit && !t.item && key.startsWith("node:")) {
+      t.item = [key, t.hit.name, new Set((t.channel || "").split(" ").filter(Boolean))];
+      temporary.set(t.item, t.hit);
+    }
+    examplesToShow = withFocusedExample(examplesToShow, t.item?.[0] ?? key);
+  }
+  const byItem = new Map(targets.map(t => [t.item, t]));
   const sections = [];
   const anchors = new Map();
   function card(id, kind, groups) {
@@ -124,7 +139,9 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
       const bindings = new Map();
       sections.push({ id, formula, group, title, split, bindings });
       const scopedRows = id === "attack" || (id === "full" && !isSwap);
-      const all = focus.entries.get(id).get(formula);
+      const itemsInGroup = focus.entries.get(id).get(formula);
+      const all = [...itemsInGroup, ...targets.filter(t =>
+        temporary.has(t.item) && t.node === id && t.formula === formula).map(t => t.item)];
       for (const { type, contexts, members, examples } of exampleRows(
         id, formula, all, examplesToShow,
       )) {
@@ -150,11 +167,13 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
         bindings.set(markers, { members, shown });
         for (const entry of examples) {
           const { name, items: matching, variants } = entry;
+          const target = byItem.get(matching.find(item => byItem.has(item)));
           const chosen = variants?.find(v => v.items.includes(target?.item)) ?? entry;
           const { key } = chosen;
-          const data = visibleEntry(key, honour);
+          const transient = temporary.get(target?.item);
+          const data = transient ? { id: transient.id, visibleIds: [] } : visibleEntry(key, honour);
           const link = document.createElement("a");
-          const selected = matching.includes(target?.item);
+          const selected = !!target;
           const dest = selected && data.visibleIds.includes(target.source) ? target.source
             : selected && variants ? data.id : data.exampleId ?? data.id;
           link.href = explorer(honour ? "honour" : "standard", dest);
@@ -162,7 +181,12 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
           link.dataset.scope = types[type];
           link.dataset.contexts = [...entry.contexts].join(" ");
           link.title = variants ? name : dest;
-          link.append(entryIcon(key, honour, dest), name);
+          const icon = entryIcon(key, honour, dest);
+          if (transient && transient.icon.backgroundImage) {
+            icon.classList.remove("missing");
+            Object.assign(icon.style, transient.icon);
+          }
+          link.append(icon, name);
           links.append(link);
           shown.push({ link, items: matching });
           for (const item of matching) anchors.set(item, link);
@@ -266,7 +290,7 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
   }, { once: true });
 
   function highlight(id, selected) {
-    const active = id ? focus.trace(id, selected, activeFormula, activeItem) : null;
+    const active = activeTargets ? focus.traceMany(activeTargets) : id ? focus.trace(id, selected) : null;
     for (const { from, to, path } of edges)
       path.classList.toggle("fade", !!active && !active.edges.has(from + ":" + to));
     for (const [key, node] of cards)
@@ -288,16 +312,21 @@ export async function renderGraph(root, honour, signal, query = new URLSearchPar
     pin(target.node, target.channel, target.key),
   );
   board.style.visibility = "";
-  if (target) {
-    const { node, item, channel } = target;
-    pin(node, channel, focusKey, target.formula, item);
-    const link = anchors.get(item);
-    const element = link ?? cards.get(node).box;
-    if (link) {
+  function restore() {
+    if (!targets.length || signal.aborted) return;
+    pinned = null;
+    const { node, channel } = targets[0];
+    pin(node, channel, focusKey, targets);
+    const links = targets.map(t => anchors.get(t.item)).filter(Boolean);
+    for (const link of links) {
       link.classList.add("target-entry");
-      link.addEventListener("blur", () => link.classList.remove("target-entry"), { once: true });
-    } else element.tabIndex = -1;
+      link.closest("p")?.classList.add("target-category");
+    }
+    const element = links[0] ?? cards.get(node).box;
+    if (!links.length) element.tabIndex = -1;
     element.focus({ preventScroll: true });
     element.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
+  restore();
+  return restore;
 }

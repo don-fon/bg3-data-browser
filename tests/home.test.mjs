@@ -56,3 +56,83 @@ test("offline home opens code lookup and shows the graph inside the reader in bo
     await browser.close();
   }
 });
+
+test("damage links preserve exact hits, graph focus, and the reading position", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 620 } });
+    page.setDefaultTimeout(6000);
+    const home = new URL("../../bg3-explorer.html", import.meta.url);
+    const reader = page.locator(".reader > article");
+    const graph = page.locator('.damage-graph[data-status="ready"]');
+    const active = graph.locator(".target-category .target-entry");
+    const id = "MAG_DWARVEN_THROWER_TECHNICAL";
+    for (const mode of ["honour", "standard"]) {
+      await page.goto(home.href + "#mode=" + mode + "&id=" + id);
+      const links = reader.locator(".forwarded-damage a[data-damage-link]");
+      {
+        const link = links;
+        await link.waitFor();
+        assert.equal(await link.innerText(), "三等伤害段");
+        assert.equal(await reader.locator("a .damage-value").count(), 0);
+        await link.evaluate(el => el.scrollIntoView({ block: "center" }));
+        const offset = await reader.evaluate(el => el.scrollTop);
+        assert.ok(offset > 0);
+        await link.click();
+        await active.waitFor();
+        assert.equal(await active.innerText(), "矮人投手");
+        assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("ref"), "SpellSuccess#7");
+        assert.match(await graph.locator(".focus-bar").innerText(), /三等伤害段/);
+        assert.ok(await graph.locator("path.edge.fade").count());
+        await graph.locator('[data-node="attack"] .node-name').click();
+        assert.equal(await active.count(), 0);
+        await graph.locator(".focus-bar").getByRole("button", { name: "三等伤害段", exact: true }).click();
+        await active.waitFor();
+        assert.equal(await graph.locator('[data-node="restricted"].pinned').count(), 1);
+        await page.reload();
+        await active.waitFor();
+        await page.locator(`.crumb[data-id="${id}"]`).click();
+        await link.waitFor();
+        await page.waitForFunction(y => Math.abs(document.querySelector(".reader > article").scrollTop - y) < 1, offset);
+      }
+      await page.goto(home.href + "#mode=" + mode + "&id=Rage_Rage_Boosts");
+      await reader.locator("h3 a[data-damage-link]").click();
+      await active.first().waitFor();
+      const channels = () => active.evaluateAll(items =>
+        items.filter(el => !el.closest(".fade")).map(el => el.dataset.contexts).sort());
+      assert.deepEqual(await channels(), ["throw", "unarmed", "weapon"]);
+      await graph.locator('[data-node="attack"] .node-name').click();
+      assert.equal(await active.count(), 0);
+      const mechanism = graph.locator(".focus-bar").getByRole("button", { name: "限定伤害加值", exact: true });
+      await mechanism.click();
+      assert.deepEqual(await channels(), ["throw", "unarmed", "weapon"]);
+      await page.keyboard.press("Escape");
+      assert.equal(await active.count(), 0);
+      await mechanism.press("Enter");
+      assert.deepEqual(await channels(), ["throw", "unarmed", "weapon"]);
+      await page.goto(home.href + "#mode=" + mode + "&id=Projectile_Fireball");
+      await reader.locator("a[data-damage-link]").first().click();
+      await active.waitFor();
+      assert.equal(await active.innerText(), "火球术");
+      const url = page.url();
+      const other = mode === "honour" ? "standard" : "honour";
+      await page.locator(`.modes button[value="${other}"]`).click();
+      await page.locator(`.damage-graph[data-mode="${other}"][data-status="ready"] .target-entry`).waitFor();
+      assert.equal(await active.innerText(), "火球术");
+      await page.goBack();
+      await page.locator(`.damage-graph[data-mode="${mode}"][data-status="ready"] .target-entry`).waitFor();
+      await page.goBack();
+      await reader.locator(".hero code:text-is('Projectile_Fireball')").waitFor();
+      const shared = await browser.newPage();
+      await shared.goto(url);
+      await shared.locator(".target-entry").waitFor({ timeout: 6000 });
+      assert.equal(await shared.locator('.crumb[data-id="Projectile_Fireball"]').count(), 1);
+      await shared.locator("#directory .graph-link").click();
+      await shared.locator('.damage-graph[data-status="ready"]').waitFor();
+      assert.equal(await shared.locator(".target-entry, .pinned, .trail").count(), 0);
+      await shared.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

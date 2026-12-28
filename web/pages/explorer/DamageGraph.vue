@@ -1,6 +1,7 @@
 <script lang="ts">
+import type { GraphSelection } from "./graph-selection";
 type GraphView = {
-  mount(host: HTMLElement, honour: boolean, signal: AbortSignal): Promise<void>;
+  mount(host: HTMLElement, honour: boolean, signal: AbortSignal, selection?: GraphSelection): Promise<(() => void) | undefined>;
 };
 declare global {
   interface Window { BG3DamageView?: GraphView }
@@ -23,13 +24,15 @@ function loadGraph() {
 
 <script setup lang="ts">
 import { ref, watchEffect } from "vue";
-const props = defineProps<{ mode: string }>();
+const props = defineProps<{ mode: string; selection?: GraphSelection }>();
+const restore = ref<() => void>();
 const host = ref<HTMLElement>();
 const status = ref("loading");
 watchEffect(async onCleanup => {
   const el = host.value;
   if (!el) return;
   const honour = props.mode === "honour";
+  const selection = props.selection;
   const controller = new AbortController();
   const { signal } = controller;
   onCleanup(() => controller.abort());
@@ -37,8 +40,10 @@ watchEffect(async onCleanup => {
   try {
     const view = await loadGraph();
     if (signal.aborted) return;
-    await view.mount(el, honour, signal);
-    if (!signal.aborted) status.value = "ready";
+    const reset = await view.mount(el, honour, signal, selection);
+    if (signal.aborted) return;
+    restore.value = reset;
+    status.value = "ready";
   } catch (error) {
     if (signal.aborted) return;
     console.error(error);
@@ -49,6 +54,12 @@ watchEffect(async onCleanup => {
 
 <template>
   <section class="damage-graph" aria-label="伤害联动图" :data-status="status" :data-mode="mode">
+    <div v-if="selection" class="focus-bar">
+      <strong :title="selection.id">{{ selection.name }}</strong>
+      <button type="button" :disabled="status !== 'ready'" :title="'高亮' + selection.name + '的相关链路'"
+        @click="restore?.()">{{ selection.destination }}</button>
+      <span v-if="selection.damage" :title="selection.ref">· {{ selection.damage }}</span>
+    </div>
     <div ref="host" class="canvas" />
     <span v-if="status === 'loading'" role="status">正在加载伤害联动图…</span>
     <span v-if="status === 'error'" role="alert">伤害联动图加载失败，请检查 bg3-assets/graph.js 后刷新。</span>
@@ -58,10 +69,32 @@ watchEffect(async onCleanup => {
 <style scoped>
 .damage-graph {
   height: 100%;
+  display: flex;
+  flex-direction: column;
   position: relative;
   background: radial-gradient(#d7dbe4 0.85px, transparent 0.95px) 0 0 / 20px 20px;
 }
-.canvas { height: 100%; }
+.canvas { flex: 1; min-height: 0; }
+.focus-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: white;
+  border-bottom: 1px solid #dfe5ee;
+  color: #425f89;
+}
+.focus-bar strong { color: #203250; overflow-wrap: anywhere; }
+.focus-bar button {
+  padding: 3px 0; background: transparent; color: #2354ab; font: inherit;
+  font-weight: 600; text-decoration: underline; text-decoration-color: #b8cbed;
+  text-underline-offset: 4px; flex-shrink: 0;
+}
+.focus-bar button:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+@media (max-width: 760px) {
+  .focus-bar { font-size: 12px; padding: 6px; gap: 6px; }
+}
 .damage-graph > span {
   position: absolute;
   inset: 0;

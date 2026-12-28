@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { nodeRank, type Entry } from "../pages/explorer/catalog";
 import type { formatLink } from "../pages/explorer/damage-links";
 import EntityIcon from "./EntityIcon.vue";
-import { graph } from "../shared/display";
+import { graphGroup } from "../shared/display";
 
 const icons = window.bg3Icons || {};
 type Links = Array<ReturnType<typeof formatLink>[number] & { scope?: { names: string; codes: string; callers: Entry[][] } }>;
@@ -55,16 +55,18 @@ function tokens(condition: string, raw: string) {
 <template>
   <div v-if="links.length" class="actions damage-list" :class="{ compact }">
     <section v-for="{ name, rows, conditions } in groups" :key="name" class="damage-group">
-      <h3 v-if="!compact">{{ name }}</h3>
+      <h3>
+        <a data-damage-link :href="graphGroup(mode, entryId, rows)" :title="'查看' + name + '联动'">{{ name }}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 8h3V3h3M8 8v5h3"/><circle cx="3" cy="8" r="2"/><circle cx="13" cy="3" r="2"/><circle cx="13" cy="13" r="2"/>
+        </svg></a>
+      </h3>
       <div v-for="row in rows"
         :key="JSON.stringify([row.key, row.ref, row.scope?.codes])"
         class="damage-row" :class="{ conditional: conditions, scoped: row.scope }">
-        <a :href="graph(mode, row.key, name, row.target)" :title="row.name"
-          :aria-label="[name, row.name, row.timing, row.damage, showConditions && row.condition, row.scope?.names].filter(Boolean).join(' · ')">
-          <span v-if="compact">{{ name }}</span>
-          <span class="damage-value">{{ row.damage || row.name }}</span>
+        <div class="damage-amount" :data-key="row.key" :title="row.name">
+          <strong class="damage-value">{{ row.damage || row.name }}</strong>
           <span v-if="row.timing" class="damage-timing">{{ row.timing }}</span>
-        </a>
+        </div>
         <span v-if="showConditions && row.condition" class="damage-condition" :title="row.raw">
           <template v-for="(token, i) in tokens(row.condition, row.raw)" :key="i">
             <button v-if="token.id && token.item" type="button" class="condition-link"
@@ -125,11 +127,17 @@ function tokens(condition: string, raw: string) {
 }
 .damage-row + .damage-row { border-top: 1px solid #eaf0f7; }
 .damage-row:hover { background: #f9fbff; }
-.damage-list .damage-row a {
+.damage-list h3 a {
+  display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;
+  padding: 0; background: none; color: #2354ab; font: inherit;
+}
+.damage-list h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.damage-amount {
+  display: flex; flex-wrap: wrap;
   justify-self: start; align-items: center; padding: 0; background: none;
   gap: 4px 8px; min-width: 0; overflow-wrap: anywhere;
 }
-.damage-list .damage-value { color: #2354ab; }
+.damage-list .damage-value { color: #263e60; }
 .damage-list .damage-condition {
   font-size: inherit; line-height: 1.65; text-wrap: wrap; word-break: normal; color: #485d7a;
 }
@@ -143,8 +151,9 @@ function tokens(condition: string, raw: string) {
 .condition-link:not(:disabled):hover { color: #153f91; background: #dce9ff; }
 .condition-link:disabled { cursor: default; color: inherit; background: #eef2f7; }
 .damage-timing { background: #edf2f7; color: #536981; font-size: 12px; border-radius: 4px; padding: 0 5px; }
-.compact .damage-group { border: 0; overflow: visible; }
-.compact .damage-row { display: inline-flex; flex-wrap: wrap; background: #edf3ff; border-radius: 6px; padding: 5px 10px; }
+.compact .damage-group { display: inline-flex; align-items: baseline; gap: 10px; max-width: 100%; border: 0; background: #edf3ff; border-radius: 6px; padding: 5px 10px; }
+.compact h3 { padding: 0; background: transparent; flex: none; }
+.compact .damage-row { display: flex; flex-wrap: wrap; padding: 0; min-width: 0; }
 .compact .damage-condition { flex-basis: 100%; }
 @container (max-width: 500px) {
   .damage-row.conditional, .damage-row.scoped { grid-template-columns: minmax(0, 1fr); }

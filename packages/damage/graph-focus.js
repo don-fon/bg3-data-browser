@@ -118,5 +118,26 @@ export function createGraphFocus(graph, riders = []) {
     }
     return { nodes, edges, groups };
   }
-  return { resolve, trace, statusItems, entries };
+  // Trace independently so each formula keeps its own attack channels.
+  function traceMany(targets) {
+    const result = { nodes: new Map(), edges: new Map(), groups: new Map() };
+    function merge(dest, src) {
+      for (const [key, values] of src) {
+        if (!dest.has(key)) dest.set(key, new Set());
+        for (const value of values) dest.get(key).add(value);
+      }
+    }
+    for (const { node, channel, formula, item } of targets) {
+      const path = trace(node, channel, formula, item);
+      merge(result.nodes, path.nodes);
+      merge(result.edges, path.edges);
+      for (const [id, groups] of path.groups) {
+        if (!result.groups.has(id)) result.groups.set(id, new Map());
+        merge(result.groups.get(id), groups);
+      }
+      if (item) add(result.groups.get(node), formula, item);
+    }
+    return result;
+  }
+  return { resolve, trace, traceMany, statusItems, entries };
 }
