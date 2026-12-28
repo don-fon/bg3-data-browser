@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { nodeNames } from "../packages/damage/node-names.js";
 import { getGraph, visibleEntry, statusRiders } from "../src/rules.js";
-import { exampleKeys, exampleRows } from "../packages/damage/examples.js";
+import { createGraphFocus } from "../packages/damage/graph-focus.js";
+import { defaultExampleKeys, withFocusedExample, exampleRows } from "../packages/damage/examples.js";
 import { build } from "esbuild";
 import sources from "../src/sources.json" with { type: "json" };
 import { localizedGroups, localizedVariantGroups } from "../src/localized-groups.js";
@@ -334,6 +335,35 @@ test("honour overrides drop seeded helpers whose only link was cleared", () => {
   assert.deepEqual(damageSteps("honour"), ["GAPING_WOUND"]);
 });
 
+test("shared examples cover every placement across modes, including merged variants", () => {
+  const defaults = defaultExampleKeys(getGraph(true));
+  const shown = new Set();
+  const placements = [];
+  for (const honour of [true, false]) {
+    const graph = getGraph(honour);
+    const { statusItems } = createGraphFocus(graph, statusRiders(honour));
+    const triggers = new Set();
+    for (const [node, { groups }] of graph.nodes) {
+      for (const [formula, items] of groups) {
+        const all = node === "full" && formula === "DealDamage(n)" ? [...items, ...statusItems] : items;
+        const rows = exampleRows(node, formula, all, defaults);
+        const visible = new Set(rows.flatMap(row => row.examples.flatMap(e => e.items)));
+        for (const item of all) {
+          placements.push({ honour, node, formula, key: item[0], visible: visible.has(item) });
+          if (!visible.has(item)) continue;
+          shown.add(item[0]);
+          if (node === "passive") triggers.add(item[0]);
+        }
+      }
+    }
+    assert.equal(triggers.size, honour ? 5 : 9);
+    assert.ok(triggers.has("LightningDischarge"));
+    if (!honour) assert.ok(triggers.has("ForcefulSneak"));
+  }
+  for (const p of placements)
+    assert.equal(p.visible, shown.has(p.key), JSON.stringify(p));
+});
+
 test("only the honour terminal is isolated and every entry has a source", () => {
   for (const honour of [true, false]) {
     const { nodes, links } = getGraph(honour);
@@ -521,6 +551,7 @@ test("real pointer and keyboard input across all views", async () => {
       await page.locator("button[value=" + rule + "]").click();
       await waitLayout();
       {
+        const defaults = defaultExampleKeys(getGraph(true));
         const graph = getGraph(rule === "honour");
         if (process.env.PREVIEW) await page.screenshot({ path: rule + ".png" });
         assert.equal(
@@ -541,6 +572,16 @@ test("real pointer and keyboard input across all views", async () => {
           }),
         })));
         const honour = rule === "honour";
+        const marks = await page.locator("article .links").evaluateAll(rows =>
+          rows.map(row => row.querySelector(".example-ellipsis")?.textContent ?? ""));
+        const { statusItems } = createGraphFocus(graph, statusRiders(honour));
+        const expectedMarks = [...graph.nodes].flatMap(([node, { groups }]) =>
+          groups.flatMap(([formula, items]) => {
+            const all = node === "full" && formula === "DealDamage(n)" ? [...items, ...statusItems] : items;
+            return exampleRows(node, formula, all, defaults).map(row =>
+              row.members.some(([key]) => !defaults.has(key)) ? "…" : "");
+          }));
+        assert.deepEqual(marks, expectedMarks);
         const catalog = [...graph.nodes.values()].flatMap(v => v.groups.flatMap(g => g[1]));
         catalog.push(...statusRiders(honour).map(r => [r.key, r.label]));
         function show(slug, name) {
@@ -582,7 +623,7 @@ test("real pointer and keyboard input across all views", async () => {
         for (const { node, formula, keys } of groups) {
           assert.ok(keys.length >= 1, formula);
           const items = graph.nodes.get(node).groups.find(([f]) => f === formula)[1];
-          if (node === "passive")
+          if (node === "passive" && honour)
             assert.deepEqual(new Set(keys.map(([key]) => key)), new Set(items.map(([key]) => key)));
           for (const [key, id, icon] of keys) {
             assert.ok(items.some(i => i[0] === key) || statusRiders(honour).some(r => r.key === key));
@@ -591,7 +632,7 @@ test("real pointer and keyboard input across all views", async () => {
             assert.match(icon, /webp/);
           }
           for (const item of items) {
-            const rows = exampleRows(node, formula, items, exampleKeys(graph, item));
+            const rows = exampleRows(node, formula, items, withFocusedExample(defaults, item[0]));
             const shown = rows.flatMap(r => r.examples);
             assert.ok(shown.some(e => e.items.includes(item)), item[0]);
           }

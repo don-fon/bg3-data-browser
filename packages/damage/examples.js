@@ -4,7 +4,7 @@ const preferred = [
   "MainHandAttack", "Zone_ConjureBarrage_Melee", "Target_Topple", "Target_OffhandAttack",
   "Flurry_of_Blows", "Throw", "Magic_Missile", "Eldritch_Blast", "DivineSmiteLow",
   "batch:ArmorOfAgathys", "batch:Interrupt_TAD_PsionicBacklash",
-  "Dwarven_Thrower", "Sneak_Attack", "Colossus_Slayer",
+  "Dwarven_Thrower", "Sneak_Attack", "ForcefulSneak", "Colossus_Slayer",
   "Dip", "Caustic_Band", "Hunters_Mark", "BrawlerUnarmed", "Ring_of_Flinging",
   "Callous_Glow_Ring", "Agonising_Blast", "Hex", "Phalar_Aluve_Shriek", "Gaping_Wounds",
 ];
@@ -61,14 +61,19 @@ function mergeRanges(entries) {
   return result;
 }
 
-export function exampleKeys(graph, target) {
+// Only honour's small trigger list seeds the shared defaults.
+export function defaultExampleKeys(honourGraph) {
   const keys = new Set(preferred);
-  if (target) keys.add(target[0]);
-  for (const [, items] of graph.nodes.get("passive").groups)
+  for (const [, items] of honourGraph.nodes.get("passive").groups)
     for (const [key] of items) keys.add(key);
-  for (const family of families)
-    if (family.some(key => keys.has(key))) for (const key of family) keys.add(key);
+  for (const key of keys)
+    for (const alias of familyByKey.get(key) ?? []) keys.add(alias);
   return keys;
+}
+
+export function withFocusedExample(defaults, key) {
+  if (!key || defaults.has(key)) return defaults;
+  return new Set([...defaults, ...(familyByKey.get(key) ?? [key])]);
 }
 
 export const types = {

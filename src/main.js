@@ -1,7 +1,7 @@
 import { getGraph, statusRiders, visibleEntry } from "./rules.js";
 import { nodeNames } from "../packages/damage/node-names.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
-import { exampleKeys, exampleRows, types } from "../packages/damage/examples.js";
+import { defaultExampleKeys, withFocusedExample, exampleRows, types } from "../packages/damage/examples.js";
 import { entryIcon } from "../web/pages/damage-graph/links.ts";
 import { layoutGraph, drawEdges } from "./layout.js";
 import { createSidebar } from "./sidebar.js";
@@ -37,6 +37,8 @@ function badge(type, interactive) {
 let renderId = 0;
 let activeResizeObserver = null;
 import { explorer } from "../web/shared/display.ts";
+const honourGraph = getGraph(true);
+const defaults = defaultExampleKeys(honourGraph);
 const query = new URLSearchParams(location.search);
 async function render(honour) {
   document.querySelector('#explorer-link').href = explorer(honour?'honour':'standard');
@@ -87,14 +89,14 @@ async function render(honour) {
     if (event.key === "Escape") pin(null);
   };
   const cards = new Map();
-  const graph = getGraph(honour);
+  const graph = honour ? honourGraph : getGraph(false);
   const riders = statusRiders(honour);
   const focus = createGraphFocus(graph, riders);
   const focusKey = query.get("key");
   const sameMode = (query.get("mode") !== "standard") === honour;
   const target = focus.resolve(focusKey, query.get("destination"),
     sameMode ? Object.fromEntries(query) : undefined);
-  const examplesToShow = exampleKeys(graph, target?.item);
+  const examplesToShow = withFocusedExample(defaults, target?.item?.[0] ?? focusKey);
   const sections = [];
   const anchors = new Map();
   function card(id, kind, groups) {
@@ -176,6 +178,16 @@ async function render(honour) {
           links.append(link);
           shown.push({ link, items: matching });
           for (const item of matching) anchors.set(item, link);
+        }
+        if (members.some(item => !anchors.has(item))) {
+          const tail = document.createElement("span");
+          tail.className = "example-tail";
+          const more = document.createElement("span");
+          more.className = "example-ellipsis";
+          more.title = "仅展示部分示例";
+          more.textContent = "…";
+          tail.append(links.lastElementChild, more);
+          links.append(tail);
         }
       }
       box.append(group);

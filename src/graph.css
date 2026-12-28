@@ -584,6 +584,8 @@ article .links a {
   color: var(--ink);
 }
 article .links { gap: 6px 12px; padding: 6px 10px; }
+.example-tail { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.example-ellipsis { color: #64748b; }
 article .links .game-icon { width: 22px; height: 22px; }
 
 .subgroup {
