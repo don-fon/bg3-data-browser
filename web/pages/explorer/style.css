@@ -71,13 +71,24 @@ label,
   white-space: nowrap;
 }
 .graph-link {
-  margin-left: auto;
+  margin-right: auto;
+  border-radius: 7px;
+  padding: 5px 8px;
+  margin-left: -8px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   color: #425f89;
 }
+.graph-link:hover,
+.graph-link[aria-current="page"] {
+  background: #e6eeff;
+  color: #204fa6;
+  text-decoration: none;
+}
+.graph-link[aria-current="page"] { font-weight: 600; }
 .modes {
+  margin-left: auto;
   background: #f1f4f8;
   padding: 3px;
   border-radius: 10px;
@@ -606,7 +617,6 @@ td span {
   .topbar strong {
     font-size: inherit;
   }
-  .graph-link svg,
   .topbar strong span,
   .topbar .desktop-label,
   main.show-directory .reader,

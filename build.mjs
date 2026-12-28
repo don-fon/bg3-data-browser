@@ -5,6 +5,16 @@ import { createServer } from "node:http";
 import { compileExplorer } from "./web/pages/explorer/build.mjs";
 import "./packages/entities/export.mjs";
 await compileExplorer();
+// A classic script also loads from file:// without a module server.
+await build({
+  entryPoints: ["src/embedded.js"],
+  outfile: "../bg3-assets/graph.js",
+  bundle: true,
+  globalName: "BG3DamageView",
+  loader: { ".css": "text" },
+  charset: "utf8",
+  target: "es2022",
+});
 async function compile() {
   const [template, css, bugCss, bundle] = await Promise.all([
     readFile("src/graph.html", "utf8"),
@@ -35,7 +45,7 @@ if (process.argv.includes("--serve")) {
     }
     const url = home ? "/index.html" : pathname;
     if (
-      /^\/(index\.html|bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|icons|standard|honour|standard-items|honour-items)\.js|app\.css))$/.test(
+      /^\/(index\.html|bg3-explorer\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items)\.js|app\.css))$/.test(
         url,
       )
     ) {
