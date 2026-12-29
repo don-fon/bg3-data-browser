@@ -185,7 +185,8 @@ input[type="search"] {
 .search-mode { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
 .search-mode button { color: #526987; padding: 5px 12px; font-size: 14px; border-radius: 7px; }
 .search-mode button[aria-pressed=true] { background: #e9f0ff; color: #214fb5; font-weight: 650; }
-.search-mode .clear-query { margin-left: auto; }
+.search-mode button[aria-expanded] { display: inline-flex; align-items: center; gap: 5px; }
+.search-mode small, .search-mode .clear-query { margin-left: auto; }
 .search-mode button:hover { background: #f0f4fc; }
 .query-help { font-size: 13px; color: #526987; margin-bottom: 8px; max-height: 20dvh; overflow: auto; }
 .query-help div { margin-top: 5px; overflow-wrap: anywhere; }
@@ -715,6 +716,21 @@ td span {
   }
   .results {
     flex: 1;
+  }
+  /* Touch actions are fixed at gesture start. Reserve the first upward
+     swipe for folding, then let the next one scroll the list normally. */
+  .results.swipe-to-fold {
+    touch-action: pan-x pinch-zoom;
+    touch-action: pan-x pan-up pinch-zoom;
+  }
+  .query-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .query-panel > div { min-height: 0; overflow: clip; }
+  .query-panel.collapsed { grid-template-rows: 0fr; visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .query-panel { transition: grid-template-rows 220ms ease-out, visibility 220ms; }
   }
   .controls {
     padding: 12px 15px 5px;

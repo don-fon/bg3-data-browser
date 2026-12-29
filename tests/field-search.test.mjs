@@ -160,4 +160,41 @@ test("all graph ellipses open editable searches in both modes", async t => {
   await page.locator(".q-rule").first().waitFor();
   await count.waitFor();
   assert.equal(parseInt(await count.innerText()), 9);
+
+  const editor = page.locator("#expression-editor");
+  const toggle = page.getByRole("button", {name:"表达式", exact:true});
+  const list = page.locator(".results");
+  const height = await list.evaluate(el => el.clientHeight);
+  const session = await page.context().newCDPSession(page);
+  const swipe = async locator => {
+    const { x, y, width, height } = await locator.boundingBox();
+    const move = (type, offset) => session.send("Input.dispatchTouchEvent", {
+      type, touchPoints: type === "touchEnd" ? [] : [{ x:x + width/2, y:y + height - offset }],
+    });
+    await move("touchStart", 35);
+    await move("touchMove", 75);
+    await page.waitForTimeout(120); // End without a fling.
+    await move("touchEnd");
+  };
+  await swipe(editor);
+  assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await list.evaluate(el => el.scrollTop), 0);
+  await swipe(list);
+  await editor.waitFor({state:"hidden"});
+  assert.equal(await list.evaluate(el => el.scrollTop), 0, "first swipe only folds the editor");
+  assert.ok(await list.evaluate(el => el.clientHeight) > height);
+  assert.equal(await page.locator(".search-mode small").innerText(), "9 条结果");
+  await toggle.click();
+  await page.getByRole("button", {name:"纯文本",exact:true}).click();
+  assert.equal(await box.inputValue(), raw);
+  await list.dispatchEvent("wheel", {deltaY:60});
+  await editor.waitFor({state:"hidden"});
+  await toggle.click();
+  assert.equal(await box.inputValue(), raw);
+  await toggle.click();
+  await editor.waitFor({state:"hidden"});
+  await page.setViewportSize({width:1440,height:900});
+  await page.locator(".search-mode button[aria-expanded]").waitFor({state:"detached"});
+  await editor.waitFor();
+  assert.equal(await toggle.getAttribute("aria-expanded"), null);
 });

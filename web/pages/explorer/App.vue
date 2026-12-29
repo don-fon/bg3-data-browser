@@ -307,6 +307,25 @@ const results = computed(() => {
   if (initialRule !== requestedMode.value || normalize(query.value)) return [];
   return initialRows.value.map(row => ({ row, tier: 0 }));
 });
+const mobile = ref(compact.matches);
+compact.addEventListener("change", () => { mobile.value = compact.matches; });
+const canFoldQuery = computed(() => mobile.value && fieldQuery.value && results.value.length > 0);
+const queryFolded = ref(false);
+watch([canFoldQuery, editorVersion, advanced], () => { queryFolded.value = false; });
+function toggleExpression() {
+  if (canFoldQuery.value) queryFolded.value = !queryFolded.value;
+  advanced.value = true;
+}
+let swipeStart = 0;
+function browseResults(event: TouchEvent | WheelEvent) {
+  if (!canFoldQuery.value || queryFolded.value) return;
+  if ("touches" in event) {
+    if (event.touches.length !== 1) return;
+    const y = event.touches[0].clientY;
+    if (event.type === "touchstart") swipeStart = y;
+    else if (swipeStart - y > 12) queryFolded.value = true;
+  } else if (!event.ctrlKey && event.deltaY > 0) queryFolded.value = true;
+}
 function choose(id: string) {
   go(id, mode.value || requestedMode.value, "reset");
 }
@@ -376,47 +395,59 @@ const parents = computed(() =>
       <div class="controls">
         <div class="search-mode" role="group" aria-label="搜索方式">
           <button :aria-pressed="!advanced" @click="advanced = false">关键词</button>
-          <button :aria-pressed="advanced" @click="advanced = true">表达式</button>
-          <button v-if="advanced" class="clear-query" @click="expression = ''; editorVersion++">清空</button>
+          <button :aria-pressed="advanced" :aria-expanded="canFoldQuery ? !queryFolded : undefined"
+            :aria-controls="canFoldQuery ? 'expression-editor' : undefined" @click="toggleExpression">
+            表达式<svg v-if="canFoldQuery" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path :d="queryFolded ? 'm6 9 6 6 6-6' : 'm6 15 6-6 6 6'" />
+            </svg>
+          </button>
+          <small v-if="queryFolded">{{ results.length.toLocaleString() }} 条结果</small>
+          <button v-else-if="advanced" class="clear-query" @click="expression = ''; editorVersion++">清空</button>
         </div>
-        <QueryEditor v-if="advanced" :key="editorVersion" :mode="mode || requestedMode"
-          :text="expression" :count="results.length" :error="searchError" :pending="searching"
-          @change="expression = $event" />
-        <input v-else
-          type="search"
-          enterkeyhint="search"
-          @keydown.enter="compact.matches && !$event.isComposing && ($event.currentTarget as HTMLInputElement).blur()"
-          v-model="keywords"
-          placeholder="名称、代码名或描述，空格分词"
-          aria-label="搜索名称、代码名或描述"
-          :autofocus="!compact.matches"
-        />
-        <div class="filters">
-          <a class="graph-link" :href="'#mode=' + requestedMode + '&id=' + graphId"
-             :aria-current="selected === graphId ? 'page' : undefined"
-             @click.exact.prevent="overviewKey++; go(graphId, requestedMode, 'reset')">
-            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <path d="M6 9 13 5M6 11l7 4" />
-              <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
-            </svg>伤害联动图
-          </a>
-          <span v-if="searching || (!mode && !results.length && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
-          <small v-else>{{ results.length.toLocaleString() }} 条结果</small>
+        <div class="query-panel" :class="{ collapsed: queryFolded }" :inert="queryFolded">
+          <div>
+            <QueryEditor v-if="advanced" id="expression-editor" :key="editorVersion" :mode="mode || requestedMode"
+              :text="expression" :count="results.length" :error="searchError" :pending="searching"
+              @change="expression = $event" />
+            <input v-else
+              type="search"
+              enterkeyhint="search"
+              @keydown.enter="compact.matches && !$event.isComposing && ($event.currentTarget as HTMLInputElement).blur()"
+              v-model="keywords"
+              placeholder="名称、代码名或描述，空格分词"
+              aria-label="搜索名称、代码名或描述"
+              :autofocus="!compact.matches"
+            />
+            <div class="filters">
+              <a class="graph-link" :href="'#mode=' + requestedMode + '&id=' + graphId"
+                 :aria-current="selected === graphId ? 'page' : undefined"
+                 @click.exact.prevent="overviewKey++; go(graphId, requestedMode, 'reset')">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M6 9 13 5M6 11l7 4" />
+                  <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
+                </svg>伤害联动图
+              </a>
+              <span v-if="searching || (!mode && !results.length && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
+              <small v-else>{{ results.length.toLocaleString() }} 条结果</small>
+            </div>
+            <details v-if="advanced" class="query-help">
+              <summary>查询语法</summary>
+              <div>用 = 匹配正则，== 匹配完整值，!= 排除正则。区分大小写，Stats 字段包含继承值。</div>
+              <div>DisplayName 和 Description 查询译文，保留 [1] 等占位符。用 == 也能查完整原值（含版本号）。</div>
+              <div><code>DisplayName == 魔法飞弹</code></div>
+              <div><code>SpellSuccess = DealDamage\(.*ImprovisedWeapon</code> 查找成功时造成临时武器伤害的词条。</div>
+              <div><code>SpellType == Target && SpellSuccess = DealDamage</code></div>
+              <div><code>DealDamage[1,11] = MainMeleeWeapon</code> 查第 1 或第 11 个参数。同名函数的条件须在同一次调用中满足。</div>
+              <div><code>ApplyStatus[字段] == SpellSuccess</code> 限定所在字段，用 [语句] 检查整条分句。</div>
+              <div>用空格隔开 &&（且）和 ||（或），先算且。分组括号内外也留空格。</div>
+              <div><code>引用方.ApplyStatus[1,3=0].StatsFunctorContext == OnDamage</code> 查 OnDamage 时通过第 1 个参数施加、且第 3 个参数为 0 的状态。</div>
+            </details>
+          </div>
         </div>
-        <details v-if="advanced" class="query-help">
-          <summary>查询语法</summary>
-          <div>用 = 匹配正则，== 匹配完整值，!= 排除正则。区分大小写，Stats 字段包含继承值。</div>
-          <div>DisplayName 和 Description 查询译文，保留 [1] 等占位符。用 == 也能查完整原值（含版本号）。</div>
-          <div><code>DisplayName == 魔法飞弹</code></div>
-          <div><code>SpellSuccess = DealDamage\(.*ImprovisedWeapon</code> 查找成功时造成临时武器伤害的词条。</div>
-          <div><code>SpellType == Target && SpellSuccess = DealDamage</code></div>
-          <div><code>DealDamage[1,11] = MainMeleeWeapon</code> 查第 1 或第 11 个参数。同名函数的条件须在同一次调用中满足。</div>
-          <div><code>ApplyStatus[字段] == SpellSuccess</code> 限定所在字段，用 [语句] 检查整条分句。</div>
-          <div>用空格隔开 &&（且）和 ||（或），先算且。分组括号内外也留空格。</div>
-          <div><code>引用方.ApplyStatus[1,3=0].StatsFunctorContext == OnDamage</code> 查 OnDamage 时通过第 1 个参数施加、且第 3 个参数为 0 的状态。</div>
-        </details>
       </div>
-      <div class="results" ref="list">
+      <div class="results" ref="list" :class="{ 'swipe-to-fold': canFoldQuery && !queryFolded }" @wheel.passive="browseResults"
+        @touchstart.passive="browseResults" @touchmove.passive="browseResults">
         <CategoryList
           :directory="directory"
           :results="results"
