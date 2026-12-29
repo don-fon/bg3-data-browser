@@ -384,7 +384,7 @@ article .status-help {
     flex: 1;
     position: relative;
     display: grid;
-    grid-template-columns: min(35%, 164px) min(35%, 164px);
+    grid-template-columns: repeat(2, clamp(min(40%, 116px), 35%, 164px));
     grid-template-rows: repeat(4, minmax(0, 1fr));
     justify-content: space-between;
     align-items: center;

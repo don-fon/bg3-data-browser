@@ -107,6 +107,10 @@ test("mobile search, graph navigation and detail scroll restoration", async () =
     for (const [width, height, examples] of [[844, 390, 0], [844, 480, 7], [320, 640, 14]]) {
       await page.setViewportSize({ width, height });
       assert.equal(await page.locator(".overview .example:visible").count(), examples);
+      if (width === 320) {
+        assert.ok(await page.locator("[data-pick=restricted] .example").evaluateAll(rows =>
+          rows.length === 2 && rows.every(row => row.clientHeight <= 20)));
+      }
       assert.ok(await fits());
       for (const control of await controls.all()) {
         await control.tap();
@@ -164,6 +168,16 @@ test("graph folds the directory before hiding details, without horizontal scroll
         await page.locator(".directory-toggle").waitFor({ state: folded ? "visible" : "hidden" });
         assert.equal(await page.locator("#directory").isVisible(), !folded);
         assert.equal(await page.locator(".overview").isVisible(), width < 816);
+        if (width === 815) {
+          const examples = id => page.locator(".overview [data-pick=" + id + "] .example");
+          const honour = mode === "honour";
+          assert.deepEqual(await examples("full").allTextContents(), ["魔能爆·每段", "元素箭·爆炸段"]);
+          assert.deepEqual(await examples("restricted").allTextContents(), honour
+            ? ["至圣斩·反应", "闪电混语·投掷"] : ["闪电混语·投掷", "元素战刃·投掷"]);
+          assert.deepEqual(await examples("terminal").allTextContents(), honour ? ["偷袭·反应", "轰鸣剑·命中"] : []);
+          assert.deepEqual(await examples("bonus").allTextContents(), ["泰坦弦弓", "无情光芒之戒"]);
+          assert.deepEqual(await examples("passive").allTextContents(), ["剜肉手套", honour ? "闪电护符" : "生离死别"]);
+        }
         if (width >= 816) {
           await page.waitForFunction(() => {
             const root = document.querySelector(".canvas").shadowRoot;

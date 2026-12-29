@@ -1,14 +1,20 @@
 import { nodeNames } from "../../../packages/damage/node-names.js";
 
-// Prefer examples that move between nodes when switching rule sets.
+// Pick the first two examples present in this node under the active rules.
 const examples = {
   attack: ["MainHandAttack", "Target_Topple"],
   attackBonus: ["Dip", "Caustic_Band"],
-  full: ["DivineSmite", "batch:BURNING", "batch:MAG_Thunder_Reverberation"],
-  restricted: ["HuntersMarkThrow", "Elemental_Cleaver"],
-  terminal: ["Colossus_Slayer", "ForcefulSneak"],
-  passive: ["Colossus_Slayer", "Craterflesh_Gloves", "Lightning_Blast"],
-  bonus: ["Titanstring_Bow", "Agonising_Blast"],
+  full: ["Eldritch_Blast", "Arrow_of_Lightning"],
+  restricted: ["DivineSmiteReaction", "batch:MAG_LIGHTNING_THROW", "Elemental_Cleaver"],
+  terminal: ["Sneak_Attack", "batch:Target_BoomingBlade_ClassSpell"],
+  passive: ["Craterflesh_Gloves", "Phalar_Aluve_Shriek", "Lightning_Blast"],
+  bonus: ["Titanstring_Bow", "Callous_Glow_Ring"],
+};
+
+const overviewLabels = {
+  "batch:MAG_LIGHTNING_THROW": "闪电混语·投掷",
+  Elemental_Cleaver: "元素战刃·投掷",
+  "batch:Target_BoomingBlade_ClassSpell": "轰鸣剑·命中",
 };
 
 // Mobile uses the same edges and traces as the desktop graph. Only the
@@ -31,7 +37,8 @@ export function createOverview(nav, cards, links, signal) {
       if (!link) continue;
       const row = document.createElement("span");
       row.className = "example";
-      row.append(link.querySelector(".game-icon").cloneNode(true), link.textContent);
+      const label = overviewLabels[key] ?? link.textContent;
+      row.append(link.querySelector(".game-icon").cloneNode(true), label);
       button.append(row);
       if (button.childElementCount === 3) break;
     }
