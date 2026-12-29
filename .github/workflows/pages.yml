@@ -1,4 +1,4 @@
-name: Build and deploy Pages
+name: Build and deploy to Cloudflare Pages and GitHub Pages
 
 on:
   push:
@@ -40,6 +40,7 @@ jobs:
           path: dist
 
   deploy:
+    name: GitHub Pages
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -52,3 +53,38 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  cloudflare:
+    name: Cloudflare Pages
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    environment:
+      name: cloudflare-pages
+      url: https://bg3-data-browser.pages.dev/
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.1
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: artifact
+      - name: Prepare the same site as GitHub Pages
+        run: |
+          mkdir dist
+          tar -xf artifact/artifact.tar -C dist
+          test -s dist/index.html
+          npm install --no-save --no-audit --no-fund wrangler@4.177.0
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing Cloudflare Pages credentials"; exit 1; }
+          ./node_modules/.bin/wrangler pages deploy dist --project-name bg3-data-browser --branch main --commit-hash "$GITHUB_SHA"

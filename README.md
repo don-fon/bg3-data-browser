@@ -2,7 +2,7 @@
 
 查询物品、技能、被动、状态、召唤物与地表的游戏定义，在荣誉和非荣誉规则间切换。从词条打开伤害联动图，查看对应的加值与触发链路。
 
-[在线使用](https://don-fon.github.io/bg3-data-browser/) · [查询说明](docs/guides/explorer.md) · [游戏 Bug 记录](docs/reference/bugs.md) · [项目文档](docs/README.md)
+[主站](https://bg3-data-browser.pages.dev/) · [备用站](https://don-fon.github.io/bg3-data-browser/) · [查询说明](docs/guides/explorer.md) · [游戏 Bug 记录](docs/reference/bugs.md) · [项目文档](docs/README.md)
 
 ## 本地构建
 
@@ -27,4 +27,6 @@ npm run build
 
 ## 自动部署
 
-推送到 `main` 后，GitHub Actions 使用 Node.js 24 安装依赖、检查类型、构建并校验数据。通过后只将 `dist/` 部署到 GitHub Pages。也可以在 [Actions](https://github.com/don-fon/bg3-data-browser/actions/workflows/pages.yml) 手动运行。
+推送到 `main` 后，GitHub Actions 使用 Node.js 24 安装依赖、检查类型、构建并校验数据。检查通过后，Cloudflare Pages 主站与 GitHub Pages 备用站并行发布同一份 `dist/`。一个平台发布失败不会阻塞另一个平台。也可以在 [Actions](https://github.com/don-fon/bg3-data-browser/actions/workflows/pages.yml) 手动运行。
+
+Cloudflare Pages 只发布 `main`。仓库的 Actions 变量 `CLOUDFLARE_ACCOUNT_ID` 指定账户，密钥 `CLOUDFLARE_API_TOKEN` 需要该账户的 Cloudflare Pages 编辑权限。更新令牌后可在 Actions 中重新运行失败的发布任务。
