@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { build } from "esbuild";
 import { readFile, writeFile, cp } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -7,6 +8,13 @@ import { tileIcons } from "./packages/entities/tile-icons.mjs";
 import { chunks, icons } from "./packages/entities/export.mjs";
 import { pageBucket, writePages } from "./packages/entities/first-page.mjs";
 await compileExplorer();
+const [sheet, left, top] = icons.Action_AstralKnowledge;
+const favicon = sharp("data/icons/" + sheet + ".webp").extract({ left, top, width: 64, height: 64 });
+await Promise.all([
+  favicon.clone().resize(16).png().toFile("dist/favicon-16.png"),
+  favicon.clone().resize(32).png().toFile("dist/favicon.png"),
+  favicon.clone().resize(180).png().toFile("dist/apple-touch-icon.png"),
+]);
 const html = await readFile("index.html", "utf8");
 await writeFile("dist/index.html", html.replace("/* pageBucket */", pageBucket.toString()));
 // Build a compact first view without pulling in code, relationships or description searches.
@@ -44,7 +52,7 @@ if (process.argv.includes("--serve")) {
     const { pathname } = new URL(request.url, "http://localhost");
     const url = pathname === "/" ? "/index.html" : pathname;
     if (
-      /^\/(index\.html|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-\d+\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|standard-directory|honour-directory)\.js|app\.css))$/.test(
+      /^\/(index\.html|favicon(?:-16)?\.png|apple-touch-icon\.png|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-\d+\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|standard-directory|honour-directory)\.js|app\.css))$/.test(
         url,
       )
     ) {
@@ -56,6 +64,7 @@ if (process.argv.includes("--serve")) {
               js: "text/javascript",
               html: "text/html; charset=utf-8",
               css: "text/css",
+              png: "image/png",
               webp: "image/webp",
             }[url.split(".").pop()],
           })
