@@ -219,8 +219,8 @@ function tokens(condition: string, raw: string) {
   .damage-summary .damage-row.conditional { grid-template-columns: minmax(0, 1fr); }
 }
 @container (max-width: 380px) {
-  .damage-summary .damage-group { grid-template-columns: minmax(0, 1fr); }
-  .damage-summary .damage-row { grid-column: 1; }
-  .damage-summary .damage-group h3 { padding-bottom: 0; }
+  .damage-summary .damage-group { grid-template-columns: max-content minmax(0, 1fr); align-items: start; }
+  .damage-summary .damage-row.conditional { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .compact .damage-group:has(.damage-scope) { flex-direction: column; align-items: stretch; gap: 4px; }
 }
 </style>

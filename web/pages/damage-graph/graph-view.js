@@ -3,6 +3,7 @@ import { nodeNames, isStatusTrigger } from "../../../packages/damage/node-names.
 import { createGraphFocus } from "../../../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows, types } from "../../../packages/damage/examples.js";
 import { entryIcon } from "./links.ts";
+import { createOverview } from "./overview.js";
 import { layoutGraph, drawEdges } from "./layout.js";
 const modes = [true, false].map(honour => {
   const graph = getGraph(honour);
@@ -62,15 +63,11 @@ export async function renderGraph(root, honour, signal, query, selection) {
   const lines = root.querySelector("svg");
   let graphWidth = 1280;
   let graphHeight = 1100;
+  const mobile = matchMedia("(width < 816px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)");
   function fit() {
-    const scale = Math.max(
-      0.56,
-      Math.min(
-        stage.clientWidth / graphWidth,
-        stage.clientHeight / graphHeight,
-        1.35,
-      ),
-    );
+    if (mobile.matches || !stage.clientWidth || !stage.clientHeight) return;
+    // Scroll vertically on short screens, never clip the right-hand nodes.
+    const scale = Math.min(stage.clientWidth / graphWidth, Math.max(0.56, stage.clientHeight / graphHeight), 1.35);
     viewport.style.width = graphWidth * scale + "px";
     viewport.style.height = graphHeight * scale + "px";
     board.style.transform = "scale(" + scale + ")";
@@ -252,19 +249,48 @@ export async function renderGraph(root, honour, signal, query, selection) {
 
     box.onmouseleave = box.onfocusout = () => highlight(pinned, channel);
     box.onclick = (event) => {
+      if (mobile.matches) {
+        if (event.target.closest(".node-name")) pin(null);
+        return;
+      }
       const section = event.target.closest("section");
       if (!event.target.closest("a,.markers")) {
         const row = event.target.closest("p[data-channel]");
         if (id === "passive" && section) {
           const formula = section.dataset.formula;
           pin(id, section.dataset.channel, formula, [{ node: id, formula, channel: section.dataset.channel }]);
-        } else pin(id, row?.dataset.channel ?? section?.dataset.channel);
+        } else {
+          pin(id, row?.dataset.channel ?? section?.dataset.channel);
+        }
       }
     };
   }
   for (const [id, { kind, groups }] of graph.nodes)
     card(id, kind, groups);
-  const layout = await layoutGraph(cards, graph.links);
+  // Mobile shows only one card, so category filters have no visible peers.
+  const filters = board.querySelectorAll(".toggle, .markers button");
+  function syncFilters() {
+    for (const button of filters) button.disabled = mobile.matches;
+  }
+  syncFilters();
+  mobile.addEventListener("change", () => {
+    syncFilters();
+    if (mobile.matches && pinned && !activeTargets?.some(t => t.hit) && activeKey !== focusKey) pin(null);
+  }, { signal });
+  const nav = root.querySelector(".overview");
+  const overview = createOverview(nav, cards, graph.links, signal);
+  // Include the gutters outside the centered diagram, but leave the detail
+  // panel and its popovers to their own handlers.
+  root.host.addEventListener("click", event => {
+    if (!mobile.matches) return;
+    const path = event.composedPath();
+    if (!path.includes(nav) && path[0] !== root.host) return;
+    const id = path[0].closest("[data-pick]")?.dataset.pick;
+    if (pinned) pin(null);
+    else if (id) pin(id);
+    stage.scrollTop = 0;
+  }, { signal });
+  const layout = mobile.matches ? null : await layoutGraph(cards, graph.links);
   if (signal.aborted) return;
   let edges = [];
   function applyLayout(nextLayout) {
@@ -284,7 +310,7 @@ export async function renderGraph(root, honour, signal, query, selection) {
     edges = drawEdges(lines, cards, graph.links, nextLayout);
     if (pinned) highlight(pinned, channel);
   }
-  applyLayout(layout);
+  if (layout && !mobile.matches) applyLayout(layout);
 
   const sizes = new Map();
   for (const [id, node] of cards)
@@ -292,14 +318,14 @@ export async function renderGraph(root, honour, signal, query, selection) {
   let resizeFrame = 0;
   let resizeRunning = false;
   const relayout = () => {
-    if (resizeFrame) return;
+    if (mobile.matches || resizeFrame) return;
     resizeFrame = requestAnimationFrame(async () => {
       resizeFrame = 0;
       if (resizeRunning || signal.aborted) return;
       resizeRunning = true;
       const nextLayout = await layoutGraph(cards, graph.links);
       resizeRunning = false;
-      if (signal.aborted) return;
+      if (signal.aborted || mobile.matches) return;
       applyLayout(nextLayout);
     });
   };
@@ -309,6 +335,7 @@ export async function renderGraph(root, honour, signal, query, selection) {
       const id = entry.target.dataset.node;
       const width = entry.target.offsetWidth;
       const height = entry.target.offsetHeight;
+      if (!width || !height) continue; // Hidden while the directory is open.
       const previous = sizes.get(id);
       if (!previous || previous.width !== width || previous.height !== height) {
         sizes.set(id, { width, height });
@@ -319,6 +346,9 @@ export async function renderGraph(root, honour, signal, query, selection) {
   });
   for (const { box } of cards.values()) activeResizeObserver.observe(box);
   const stageObserver = new ResizeObserver(fit);
+  mobile.addEventListener("change", () => {
+    if (!mobile.matches) relayout();
+  }, { signal });
   stageObserver.observe(stage);
   signal.addEventListener("abort", () => {
     activeResizeObserver.disconnect();
@@ -328,6 +358,7 @@ export async function renderGraph(root, honour, signal, query, selection) {
 
   function highlight(id, selected, formula) {
     const active = activeTargets ? focus.traceMany(activeTargets) : id ? focus.trace(id, selected, formula) : null;
+    overview(active, pinned);
     for (const { from, to, path } of edges)
       path.classList.toggle("fade", !!active && !active.edges.has(from + ":" + to));
     for (const [key, node] of cards)

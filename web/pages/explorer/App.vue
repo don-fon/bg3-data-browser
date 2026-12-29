@@ -39,13 +39,25 @@ const mode = ref(""),
 const index = shallowRef(new Map<string, Entry>());
 const panel = ref<HTMLElement>(),
   list = ref<HTMLElement>();
-const compact = matchMedia("(max-width: 760px)");
+const compact = matchMedia("(max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)");
+// Reserve space for the graph before switching to the node-only overview.
+const narrowGraph = matchMedia("(width < 1152px)");
+const narrow = ref(narrowGraph.matches);
+narrowGraph.addEventListener("change", () => { narrow.value = narrowGraph.matches; });
+const foldGraph = computed(() => selected.value === graphId && narrow.value);
 const showDirectory = (p: URLSearchParams) =>
   p.get("view") === "directory" || (!p.get("id") && compact.matches);
 const directory = ref(showDirectory(route()));
 const canReturn = ref(false);
 let listOffset = 0;
+function rememberPosition() {
+  if (!panel.value || (compact.matches && directory.value) || selected.value === graphId || cursor.value < 0) return;
+  const offset = panel.value.scrollTop;
+  visits.value = visits.value.map((v, i) => i === cursor.value ? { ...v, offset } : v);
+  history.replaceState({ ...history.state, visits: visits.value }, "");
+}
 function openDirectory() {
+  rememberPosition();
   hint.value = undefined;
   const params = route();
   params.set("view", "directory");
@@ -182,12 +194,15 @@ function go(
     ? visits.value.find(v => v.selected === graphId)?.graph : undefined;
   const params = savedGraph ? new URLSearchParams(savedGraph) : new URLSearchParams({ mode: rule, id });
   params.set("mode", rule);
-  if (compact.matches && directory.value && action === "variant" && id === selected.value) {
+  if ((compact.matches || foldGraph.value) && directory.value && action === "variant" && id === selected.value) {
     params.set("view", "directory");
     if (!canReturn.value) params.delete("id");
   }
   const hash = "#" + params;
-  if (hash !== location.hash) history.pushState(null, "", hash);
+  if (hash !== location.hash) {
+    rememberPosition();
+    history.pushState(null, "", hash);
+  }
   void sync(action);
 }
 function openDamage(event: MouseEvent) {
@@ -205,9 +220,7 @@ function openDamage(event: MouseEvent) {
   event.preventDefault();
   const params = new URLSearchParams(link.hash.slice(1));
   params.set("from", selected.value);
-  const offset = panel.value.scrollTop;
-  visits.value = visits.value.map((v, i) => i === cursor.value ? { ...v, offset } : v);
-  history.replaceState({ ...history.state, visits: visits.value }, "");
+  rememberPosition();
   history.pushState(null, "", "#" + params);
   void sync("open");
 }
@@ -295,7 +308,7 @@ const parents = computed(() =>
 );
 </script>
 <template>
-  <nav class="topbar" aria-label="主导航">
+  <nav class="topbar" :class="{ folded: foldGraph }" aria-label="主导航">
     <strong :class="{ 'desktop-label': !directory || canReturn }"><span>博德之门 3 · </span>数据查询</strong>
     <button v-if="!directory" class="directory-toggle" aria-controls="directory" @click="openDirectory">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -318,11 +331,13 @@ const parents = computed(() =>
       </button>
     </div>
   </nav>
-  <main :class="{ 'show-directory': directory }">
+  <main :class="{ 'show-directory': directory, folded: foldGraph }">
     <aside id="directory">
       <div class="controls">
         <input
           type="search"
+          enterkeyhint="search"
+          @keydown.enter="compact.matches && !$event.isComposing && ($event.currentTarget as HTMLInputElement).blur()"
           v-model="query"
           placeholder="名称、代码名或描述，空格分词"
           aria-label="搜索名称、代码名或描述"

@@ -95,8 +95,10 @@ watchEffect(async onCleanup => {
   text-underline-offset: 4px; flex-shrink: 0;
 }
 .focus-bar button:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-@media (max-width: 760px) {
-  .focus-bar { font-size: 12px; padding: 6px; gap: 6px; }
+@media (width < 816px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse) {
+  .focus-bar { font-size: 13px; padding: 4px 12px 8px; gap: 0 8px; max-height: 32%; overflow: auto; overflow-wrap: anywhere; }
+  .focus-bar button { min-height: 36px; }
+  .scope-note { margin-left: 0; font-size: 12px; }
 }
 .damage-graph > span {
   position: absolute;

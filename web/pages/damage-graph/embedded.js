@@ -4,7 +4,7 @@ import css from "./graph.css";
 // Isolate graph card and SVG styles from the explorer's article and table rules.
 export function mount(host, honour, signal, selection, legacyQuery) {
   const root = host.shadowRoot ?? host.attachShadow({ mode: "open" });
-  root.innerHTML = `<div id="stage"><div id="viewport"><div id="graph">
+  root.innerHTML = `<nav class="overview" aria-label="伤害联动节点"></nav><div id="stage"><div id="viewport"><div id="graph">
     <svg aria-hidden="true"></svg><div id="nodes"></div>
   </div></div></div>`;
   const style = document.createElement("style");

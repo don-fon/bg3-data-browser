@@ -81,7 +81,26 @@ label,
 }
 .directory-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  min-height: 40px;
+  color: #2454a9;
+  background: #edf3ff;
+  font-weight: 600;
+  font-size: 14px;
 }
+.topbar.folded .directory-toggle { display: inline-flex; }
+main.folded {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+main.folded.show-directory .reader,
+main.folded:not(.show-directory) aside { display: none; }
+main.folded aside { border-right: 0; }
+main.folded .results { flex: 1; min-height: 0; }
+
 .topbar {
   padding: 0 28px;
   height: 66px;
@@ -391,7 +410,7 @@ h2 {
 .identity small {
   font-size: 13px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse) {
   .trail-inner {
     padding: 0 12px;
     gap: 6px;
@@ -631,7 +650,7 @@ td span {
   color: #164ea0;
   font-weight: bold;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse) {
   .topbar {
     height: 54px;
     padding: 0 12px;
@@ -647,18 +666,7 @@ td span {
   main:not(.show-directory) aside {
     display: none;
   }
-  .directory-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 0 10px;
-    min-height: 40px;
-    color: #2454a9;
-    background: #edf3ff;
-    font-weight: 600;
-    font-size: 14px;
-  }
+  .directory-toggle { display: inline-flex; }
   .topbar {
     white-space: nowrap;
     gap: clamp(6px, 2vw, 13px);
@@ -709,11 +717,20 @@ td span {
   .description {
     padding: 14px;
   }
-}
-
-@media (max-width: 760px) {
+  .modes button { min-height: 36px; }
+  .filters .graph-link { min-height: 40px; }
+  .results button { gap: 9px; padding-inline: 7px; }
+  .results button span:nth-child(2) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .reader article:has(.damage-graph) { padding-bottom: 0; overflow: hidden; }
+  .hero { gap: 12px; }
+  .hero .icon { width: 52px; height: 52px; border-radius: 11px; }
+  .hero .copy-id, .hero .copy-se { min-height: 40px; }
+  .hero .copy-se, .tabs .citation-pair .peek { min-width: 40px; }
   .relation-row {
-    grid-template-columns: 66px minmax(0, 1fr);
+    grid-template-columns: 54px minmax(0, 1fr);
   }
   .axis {
     font-size: 12px;
@@ -726,7 +743,7 @@ td span {
   .tabs button,
   .variants .tabs button {
     padding: 6px 8px;
-    min-height: 36px;
+    min-height: 40px;
   }
   .variants .steps button {
     min-width: 36px;

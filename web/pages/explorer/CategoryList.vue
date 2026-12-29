@@ -185,7 +185,7 @@ const displayed = computed(() => {
     :key="group.key"
     class="category"
     :class="{ nested: depth }"
-    :style="{ marginLeft: depth * 12 + 'px' }"
+    :style="{ marginLeft: 'calc(' + depth + ' * var(--indent, 12px))' }"
   >
     <div v-if="!depth && groups[0].tier !== groups[groups.length - 1].tier &&
       displayed[i - 1]?.group.tier !== group.tier" class="match-heading">{{ matchLabels[group.tier] }}</div>
@@ -354,5 +354,9 @@ const displayed = computed(() => {
   justify-content: center;
   color: #2859b8;
   font-size: 13px;
+}
+@media (max-width: 760px) {
+  .category { --indent: 6px; }
+  .results .nested button.group-heading { min-height: 42px; }
 }
 </style>

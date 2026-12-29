@@ -359,4 +359,9 @@ em {
   display: block;
   font: 11px/1.5 Consolas, monospace;
 }
+@media (max-width: 760px) {
+  .source-toggle span:not(.icon) { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .source-toggle small { flex: none; }
+  .source-filter input { font-size: 16px; }
+}
 </style>

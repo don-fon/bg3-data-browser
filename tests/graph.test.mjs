@@ -999,10 +999,12 @@ test("real pointer and keyboard input across all views", async () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator("button[value=honour]").click();
     await waitLayout("honour");
+    await page.locator("[data-pick=restricted]").click();
     const smite = page.locator("article[data-node=restricted] .toggle");
-    await smite.press("Enter");
+    assert.ok(await smite.isDisabled());
+    await smite.locator("..").click({ position: { x: 2, y: 2 } });
     assert.equal(await page.locator("article.pinned").count(), 1);
-    assert.equal(await page.locator("path.edge:not(.fade)").count(), 2);
+    assert.equal(await page.locator(".overview g:not(.dim)").count(), 2);
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("article.pinned").count(), 0);
     assert.deepEqual(errors, []);

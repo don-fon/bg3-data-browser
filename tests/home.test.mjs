@@ -44,7 +44,10 @@ test("offline home opens code lookup and shows the graph inside the reader in bo
     await p.setViewportSize({width: 390, height: 844});
     await p.locator(".directory-toggle:visible").click();
     await p.locator("#directory .graph-link").click();
-    await p.locator('.damage-graph[data-status="ready"] #nodes article').first().waitFor();
+    await p.locator('.damage-graph[data-status="ready"] .overview').waitFor();
+    assert.equal(await p.locator("#stage").isVisible(), false);
+    assert.equal(await p.locator(".overview button").count(), 6);
+    assert.equal(await p.locator(".overview .example:visible").count(), 12);
     assert.equal(await p.locator("#directory").isVisible(), false);
     await p.setViewportSize({width: 1280, height: 800});
     const hash = "#mode=standard&id=SurfaceWaterCloud";
@@ -196,7 +199,7 @@ test("mobile touch navigation restores a focused throw across entries and modes"
       await page.locator(".hero h1").filter({ hasText: "矮人投手" }).waitFor();
       await page.locator('.crumb[data-id="damage-graph"]').tap();
       await dwarf.waitFor();
-      await graph.locator('[data-node="attack"] .node-name').tap();
+      await graph.locator('[data-pick="attack"]').tap();
       assert.equal(await graph.locator(".target-entry").count(), 0);
       await graph.locator(".focus-bar button").first().tap();
       await dwarf.waitFor();
