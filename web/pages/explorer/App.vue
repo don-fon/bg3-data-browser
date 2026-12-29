@@ -8,6 +8,7 @@ import { sourcePages, variantChoices } from "./source-pages";
 import type { DirectoryRow } from "./directory";
 import { fieldSearch } from "./field-search";
 import { searchEntries } from "./search";
+import QueryEditor from "./QueryEditor.vue";
 import DamageGraph from "./DamageGraph.vue";
 import { graphId } from "../../shared/display";
 import { graphSelection, type GraphSelection } from "./graph-selection";
@@ -212,6 +213,7 @@ function openDamage(event: MouseEvent) {
   const more = event.composedPath().find((el): el is HTMLButtonElement =>
     el instanceof HTMLButtonElement && !!el.dataset.query);
   if (more) {
+    editorVersion.value++;
     expression.value = more.dataset.query!;
     advanced.value = true;
     listOffset = 0;
@@ -275,6 +277,7 @@ window.initialDirectory?.then(rows => {
 });
 watch(mode, () => { initialRows.value = []; });
 const advanced = ref(false);
+const editorVersion = ref(0);
 const query = computed(() => advanced.value ? expression.value : keywords.value);
 const hits = shallowRef<Awaited<ReturnType<typeof fieldSearch>>>();
 const searchError = ref("");
@@ -374,11 +377,11 @@ const parents = computed(() =>
         <div class="search-mode" role="group" aria-label="搜索方式">
           <button :aria-pressed="!advanced" @click="advanced = false">关键词</button>
           <button :aria-pressed="advanced" @click="advanced = true">表达式</button>
-          <button v-if="advanced && expression" class="clear-query" @click="expression = ''">清空</button>
+          <button v-if="advanced" class="clear-query" @click="expression = ''; editorVersion++">清空</button>
         </div>
-        <textarea v-if="advanced" class="expression" role="searchbox" aria-label="查询式"
-          rows="3" spellcheck="false" autocapitalize="off" v-model="expression"
-          placeholder="SpellSuccess = DealDamage" />
+        <QueryEditor v-if="advanced" :key="editorVersion" :mode="mode || requestedMode"
+          :text="expression" :count="results.length" :error="searchError" :pending="searching"
+          @change="expression = $event" />
         <input v-else
           type="search"
           enterkeyhint="search"

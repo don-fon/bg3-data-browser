@@ -12,6 +12,11 @@ async function fetchIndex<T>(mode: string, suffix: string | number): Promise<T> 
   return window.bg3Query[key] as T;
 }
 
+export async function fieldNames(mode: string) {
+  const names = await fetchIndex<Record<string, number>>(mode, "fields");
+  return Object.keys(names).filter(name => !name.endsWith("()")).sort();
+}
+
 export async function fieldSearch(mode: string, text: string, signal: AbortSignal) {
   const branches = parseQuery(text);
   const fields = new Set<string>();

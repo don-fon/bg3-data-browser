@@ -1,52 +1,77 @@
 const selector = /^(?:引用方\.(\w+)\[([1-9]\d*)(?:,([1-9]\d*)=([^\]]+))?\]\.)?(\w+)(?:\[(字段|语句|[1-9]\d*(?:,[1-9]\d*)*)\])?\s*(==|!=|=)\s*/u;
 
 
-// Standalone parentheses group conditions. Parentheses within a regex stay literal syntax.
-export function parseQuery(text) {
+// Keep grouping for the editor. Expand to search branches only at execution time.
+export function parseTree(text) {
   const tokens = text.trim().split(/\s+(&&|\|\|)\s+/);
-  const stack = [];
-  let or = [], and = [[]];
-  function combine(left, right) {
-    if (left.length * right.length > 64) throw Error("组合过多，请精简查询式");
-    return left.flatMap(a => right.map(b => a.concat(b)));
+  let i = 0;
+  function group(nested) {
+    const alternatives = [];
+    let terms = [];
+    const join = (logic, children) => children.length === 1 ? children[0] : {logic, children};
+    while (i < tokens.length) {
+      let term = tokens[i].trim();
+      if (term.startsWith("( ")) {
+        tokens[i] = term.slice(2).trimStart();
+        terms.push(group(true));
+      } else {
+        if (/\s+(?:&&|\|\|)$/.test(term)) throw Error("请补全组合条件");
+        const end = term.match(/(?:\s+\))+$/);
+        if (end) term = term.slice(0, end.index);
+        const match = selector.exec(term);
+        if (!match) throw Error("请填写字段名或函数名和匹配式");
+        const [prefix, via,,,, field, part, op] = match;
+        const value = term.slice(prefix.length);
+        if (via && part) throw Error("引用方请指定 Stats 字段");
+        if (!value) throw Error("请填写匹配式");
+        if (op !== "==") {
+          try { new RegExp(value); } catch { throw Error(field + " 的正则表达式无效"); }
+        }
+        terms.push({name: prefix.trimEnd().slice(0,-op.length).trimEnd(), op, value});
+        i++;
+        if (end) tokens.splice(i, 0, ...end[0].trim().split(/\s+/));
+      }
+      if (tokens[i] !== "&&") {
+        alternatives.push(join("&&", terms));
+        terms = [];
+      }
+      if (tokens[i] === ")" || i === tokens.length) break;
+      i++;
+    }
+    if (nested !== (tokens[i] === ")")) throw Error("请补全分组括号");
+    if (nested) i++;
+    const node = join("||", alternatives);
+    return node.logic ? node : {logic:"&&", children:[node]};
   }
-  for (let i = 0; i < tokens.length; i += 2) {
-    let term = tokens[i].trim();
-    if (/\s+(?:&&|\|\|)$/.test(term)) throw Error("请补全组合条件");
-    while (term.startsWith("( ")) {
-      stack.push([or, and]);
-      or = [];
-      and = [[]];
-      term = term.slice(2).trimStart();
-    }
-    let closing = 0;
-    while (stack.length > closing && term.endsWith(" )")) {
-      closing++;
-      term = term.slice(0,-2).trimEnd();
-    }
-    const match = selector.exec(term);
-    if (!match) throw Error("请填写字段名或函数名和匹配式");
-    const [prefix, via, slot, filter, literal, field, part, op] = match;
-    const value = term.slice(prefix.length);
-    if (via && part) throw Error("引用方请指定 Stats 字段");
-    if (!value) throw Error("请填写匹配式");
-    if (op !== "==") {
-      try { new RegExp(value); } catch { throw Error(field + " 的正则表达式无效"); }
-    }
-    and = combine(and, [[{ field, op, value, part, via, slot, filter, literal }]]);
-    while (closing--) {
-      const group = or.concat(and);
-      const parent = stack.pop();
-      or = parent[0];
-      and = combine(parent[1], group);
-    }
-    if (tokens[i + 1] === "||") {
-      or.push(...and);
-      and = [[]];
-    }
+  return group(false);
+}
+
+export function printTree(node) {
+  if (!node.children) {
+    if (!node.name.trim() && !node.value.trim()) return "";
+    return node.name.trim() + " " + node.op + " " + node.value.trim();
   }
-  if (stack.length) throw Error("请补全分组括号");
-  return or.concat(and);
+  return node.children.map(child => {
+    const text = printTree(child);
+    return text && child.children ? "( " + text + " )" : text;
+  }).filter(Boolean).join(" " + node.logic + "\n");
+}
+
+export function parseQuery(text) {
+  function expand(node) {
+    if (!node.children) {
+      const {name, op, value} = node;
+      const [_, via, slot, filter, literal, field, part] = selector.exec(name + " " + op);
+      return [[{field, op, value, part, via, slot, filter, literal}]];
+    }
+    if (node.logic === "||") return node.children.flatMap(expand);
+    return node.children.reduce((left, child) => {
+      const right = expand(child);
+      if (left.length * right.length > 64) throw Error("组合过多，请精简查询式");
+      return left.flatMap(a => right.map(b => a.concat(b)));
+    }, [[]]);
+  }
+  return expand(parseTree(text));
 }
 
 // Independent of the damage graph. Run the same predicates during build and in a worker.

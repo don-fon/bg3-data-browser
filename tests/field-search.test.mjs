@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
-import { evaluateQuery, parseQuery } from "../packages/entities/query.js";
+import { evaluateQuery, parseQuery, parseTree, printTree } from "../packages/entities/query.js";
 
 import { indexCalls } from "../packages/entities/search-index.mjs";
 
@@ -18,6 +18,19 @@ test("functions match a single occurrence, nested arguments, raw fields and inco
   assert.deepEqual(find("Level == 2 || ApplyStatus[1] == A && Level == 2"), ["A"]);
   assert.deepEqual(find("( Level == 2 || Level == 1 ) && ApplyStatus[字段] == SpellSuccess"), ["spell"]);
   for (const bad of ["Level = (", "Level ==", "Level == 1 &&", "( Level == 2"]) assert.throws(() => parseQuery(bad));
+});
+
+test("editable groups retain precedence, explicit nesting and regex syntax", () => {
+  for (const text of [
+    "A = a && ( B = b || C = c )", "( A = a && B = b ) || C = c",
+    "A = a || B = b && C = c", "A = a && ( B = b && ( C = c || D = d ) )",
+    "引用方.ApplyStatus[1,3=0].StatsFunctorContext != ^OnDamaged?$ && Level == 1",
+    "SpellSuccess = DealDamage\\((Main|Offhand)Weapon && DealDamage[1,11] != X",
+  ]) {
+    const tree = parseTree(text);
+    assert.deepEqual(parseTree(printTree(tree)), tree);
+  }
+  assert.equal(parseTree("A = a || B = b && C = c").children[1].logic, "&&");
 });
 
 test("all graph ellipses open editable searches in both modes", async t => {
@@ -37,7 +50,18 @@ test("all graph ellipses open editable searches in both modes", async t => {
     const queries = await more.evaluateAll(items => items.map(e => e.dataset.query));
     assert.ok(queries.some(q => q.includes("ImprovisedWeapon")));
     assert.ok(queries.includes(raw));
-    assert.ok(queries.some(q => q.includes("SpellSuccess = DealDamage") && q.includes("Main") && q.includes("SpellProperties =")));
+    const main = queries.find(q => q.includes("Main(Melee|Ranged)"));
+    const mainPattern = String.raw`(?<!GROUND:)DealDamage\([^;]*\bMain(Melee|Ranged)?Weapon\b`;
+    for (const field of ["SpellSuccess", "SpellProperties"])
+      assert.ok(main?.includes(field + " = " + mainPattern));
+    const re = new RegExp(mainPattern);
+    assert.equal(re.test("GROUND:DealDamage(MainMeleeWeapon,Bludgeoning)"), false);
+    assert.equal(re.test("TARGET:DealDamage(MainRangedWeapon,Piercing)"), true);
+    for (const query of queries) {
+      const predicates = parseQuery(query).flat();
+      const patterns = predicates.filter(p => p.op === "=" && p.value.includes("DealDamage\\("));
+      assert.ok(new Set(patterns.map(p => p.value)).size <= 1, query);
+    }
     assert.ok(queries.every(q => !/\w+\[(字段|语句|1,11|7|8)\]/.test(q)));
     assert.ok(queries.every(q => !q.includes("引用方.")));
     assert.ok(queries.every(q => !/节点|公式|渠道/.test(q)));
@@ -45,6 +69,9 @@ test("all graph ellipses open editable searches in both modes", async t => {
     t.diagnostic(mode + " " + queries.length);
     for (const [i, query] of queries.entries()) {
       await more.nth(i).click();
+      assert.ok(await page.locator(".q-rule").count());
+      assert.deepEqual(parseQuery(printTree(parseTree(query))), parseQuery(query));
+      await page.getByRole("button", {name:"纯文本", exact:true}).click();
       assert.equal(await box.inputValue(), query);
       await count.waitFor();
       assert.ok(parseInt(await count.innerText()) > 0, query);
@@ -61,7 +88,35 @@ test("all graph ellipses open editable searches in both modes", async t => {
     await box.fill(raw + " && SpellType == Target");
     await count.waitFor();
     assert.equal(parseInt(await count.innerText()), 8);
+    await page.getByRole("button", {name:"条件组", exact:true}).click();
+    assert.equal(await page.locator(".q-rule").count(), 2);
+    await page.locator(".q-rule .pattern").last().fill("Rush");
+    await count.waitFor();
+    assert.equal(parseInt(await count.innerText()), 1);
+    await page.getByRole("button", {name:"展开编辑"}).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", {name:"＋ 条件组"}).click();
+    const nested = dialog.locator(".nested");
+    assert.equal(await nested.getByRole("button", {name:"或",exact:true}).getAttribute("aria-pressed"), "true");
+    const field = nested.locator("input");
+    const suggestions = () => field.evaluate(input => Array.from(input.list.options, o => o.value));
+    const frequent = await suggestions();
+    assert.ok(frequent.length <= 10 && frequent.includes("SpellSuccess") && frequent.includes("Boosts"));
+    await field.fill("Lev");
+    assert.ok((await suggestions()).includes("Level"));
+    await field.clear();
+    assert.deepEqual(await suggestions(), frequent);
+    await field.fill("Level");
+    await nested.locator(".pattern").fill("1");
+    await nested.getByRole("button", {name:"＋ 条件", exact:true}).click();
+    await nested.locator("input").last().fill("Level");
+    await nested.locator(".pattern").last().fill("2");
+    await dialog.getByRole("button", {name:"纯文本",exact:true}).click();
+    assert.match(await box.inputValue(), /SpellType == Rush &&\s+\( Level = 1 \|\|\s+Level = 2 \)/);
+    await dialog.getByRole("button", {name:"完成"}).click();
     await box.fill("SpellSuccess = (");
+    await page.getByRole("button", {name:"条件组",exact:true}).click();
+    assert.equal(await box.inputValue(), "SpellSuccess = (");
     await page.getByRole("alert").waitFor();
     await page.getByRole("button", { name: "关键词", exact: true }).click();
     assert.equal(await box.inputValue(), "摔绊");
@@ -70,7 +125,7 @@ test("all graph ellipses open editable searches in both modes", async t => {
   await page.setViewportSize({width:360,height:740});
   await page.locator("[data-pick=attack]").first().click();
   await page.locator("button[data-query*=ImprovisedWeapon]").click();
-  await box.waitFor();
+  await page.locator(".q-rule").first().waitFor();
   await count.waitFor();
   assert.equal(parseInt(await count.innerText()), 9);
 });

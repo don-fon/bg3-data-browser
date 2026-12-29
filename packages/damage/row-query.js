@@ -4,12 +4,13 @@ export function rowQuery(node, formula, type) {
 }
 
 function preset(node, formula, type) {
-  const any = (fields, pattern) => "( " + fields.map(f => f + " = " + pattern).join(" || ") + " )";
+  const any = (fields, pattern, ...alternatives) =>
+    "( " + [...fields.map(f => f + " = " + pattern), ...alternatives].join(" || ") + " )";
   const spellFields = ["SpellSuccess", "SpellProperties"];
   const live = "(^|;)(?![^;]*(GROUND:|AI_ONLY:))[^;]*DealDamage\\(";
   if (node === "attack") {
     if (formula.includes("ImprovisedWeapon")) return "SpellSuccess = DealDamage\\(.*ImprovisedWeapon";
-    return "( SpellSuccess = DealDamage\\([^;]*\\bMain(Melee|Ranged)?Weapon\\b || SpellProperties = (^|;)DealDamage\\([^;]*\\bMain(Melee|Ranged)?Weapon\\b )" +
+    return any(spellFields, "(?<!GROUND:)DealDamage\\([^;]*\\bMain(Melee|Ranged)?Weapon\\b") +
       " && SpellRoll != SpellAttack && ( SpellFlags != IsSpell || SpellType != ^Zone$ )";
   }
   if (formula.endsWith("()")) {
@@ -25,17 +26,18 @@ function preset(node, formula, type) {
   }
   if (formula === "DealDamage(SWAP)") return "StatsFunctors = DealDamage\\(SWAP && StatsFunctorContext == OnAttacked && Conditions = IsAttack|IsMeleeAttack";
   if (node === "passive") return "StatsFunctors = DealDamage\\( && StatsFunctorContext = \\b" + formula + "\\b" +
-    (type === "weapon" ? " && ( Conditions = WeaponAttack|AttackedWithPassiveSourceWeapon || StatsFunctors = WeaponAttack )" : "");
+    (type === "weapon" ? " && " + any(["Conditions", "StatsFunctors"], "WeaponAttack|AttackedWithPassiveSourceWeapon") : "");
   if (node === "restricted") {
     const pattern = "DealDamage\\((?![^;]*,true,true)[^;]*,true(,false)?\\)";
-    return type === "throw" ? "SpellType == Throw && " + any(spellFields,pattern)
-      : "SpellSuccess = " + pattern + " && SpellFlags = IsSpell && SpellRoll = WeaponAttack";
+    return any(spellFields, pattern) + (type === "throw"
+      ? " && SpellType == Throw" : " && SpellFlags = IsSpell && SpellRoll = WeaponAttack");
   }
   if (node === "terminal") {
     const pattern = "DealDamage\\([^;]*,true,true\\)";
     return type === "weapon" ? any(["Properties","StatsFunctors","SpellSuccess"],pattern) +
       " && ( Conditions = WeaponAttack|IsMeleeAttack|IsRangedAttack|AttackedWithPassiveSourceWeapon || SpellRoll = WeaponAttack ) && SpellFlags != IsSpell && Conditions != IsUnarmedAttack|IsThrow"
-      : "( OnApplyFunctors = " + pattern + " || StatsFunctors = " + pattern + " || ( Properties = " + pattern + " && Conditions = IsUnarmedAttack ) ) && StatsFunctorContext != ^OnDamage$";
+      : any(["OnApplyFunctors", "StatsFunctors"], pattern,
+          "( Properties = " + pattern + " && Conditions = IsUnarmedAttack )") + " && StatsFunctorContext != ^OnDamage$";
   }
   const scalar = live + "(?![^;]*(\\b(Main|Offhand|Source|Improvised|Thrown)\\w*Weapon\\b|UnarmedDamage|SWAP|OBSERVER_SOURCE|,,true\\b)|0[,)])";
   if (type === "spell" || type === "weaponSpell") return any(spellFields,scalar) +
