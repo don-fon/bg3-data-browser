@@ -7,18 +7,8 @@ test("each definition exposes only its own variants and direct grants", async ()
     const page = await browser.newPage();
     page.setDefaultTimeout(3500);
     for (const mode of ["honour", "standard"]) {
-      const open = async (id, ability = "") =>
-        page.goto(
-          new URL(
-            "../dist/index.html#mode=" +
-              mode +
-              "&id=" +
-              id +
-              "&ability=" +
-              ability,
-            import.meta.url,
-          ).href,
-        );
+      const open = async (id) =>
+        page.goto(new URL("../dist/index.html#mode=" + mode + "&id=" + id, import.meta.url).href);
       const selected = async (id) =>
         page
           .locator(".hero code")
@@ -850,10 +840,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("CONS_Poison_Purple_Worm");
       await toggleFields.waitFor();
       assert.equal(await inherited.count(), 0);
-      await open(
-        "MAG_CHARGED_LIGHTNING",
-        "MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE",
-      );
+      await open("MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE");
       await selected("MAG_CHARGED_LIGHTNING_DISCHARGE_DAMAGE");
       await toggleFields.click();
       await inherited.first().waitFor();
@@ -952,7 +939,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await page.locator('.sources .variant-count').count(), 0);
       await open("Throw_Throw");
       await selected("Throw_Throw");
-      await open("Target_EnsnaringStrike", "ENSNARING_STRIKE");
+      await open("ENSNARING_STRIKE");
       await selected("ENSNARING_STRIKE");
       await source.click();
       await selected("Target_EnsnaringStrike");
@@ -996,7 +983,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["Target_EnsnaringStrike_2", "ENSNARING_STRIKE_2"],
         ["Projectile_EnsnaringStrike_3", "ENSNARING_STRIKE_3"],
       ]) {
-        await open(id, effect);
+        await open(effect);
         await selected(effect);
         assert.equal(await page.locator(".hero small").textContent(), "状态");
         assert.doesNotMatch(await page.locator(".hero").innerText(), /来自/);
@@ -1012,7 +999,7 @@ test("each definition exposes only its own variants and direct grants", async ()
         ["MAG_EndGameCaster_Cape_A", "ABSORB_ELEMENTS_ACTIVE",
           "Interrupt_AbsorbElements", "Absorb_Elements_Passive"],
       ]) {
-        await open(owner, effect);
+        await open(effect);
         await selected(effect);
         assert.deepEqual(await page.locator(".relations .axis").filter({hasText: /^(来源|派生)$/}).allTextContents(),
           effect === "ABSORB_ELEMENTS_ACTIVE" ? ["来源"] : ["来源", "派生"]);
@@ -1026,11 +1013,11 @@ test("each definition exposes only its own variants and direct grants", async ()
         }
         assert.equal(await rootLink.count(), 0);
       }
-      await open("Projectile_AcidArrow_4", "ACID_ARROW_4");
+      await open("ACID_ARROW_4");
       await selected("ACID_ARROW_4");
       await choose("5环");
       await selected("ACID_ARROW_5");
-      await open("Target_Moonbeam_4", "MOONBEAM_AURA_4");
+      await open("MOONBEAM_AURA_4");
       await selected("MOONBEAM_AURA_4");
       await choose("6环");
       await selected("MOONBEAM_AURA_6");
@@ -1331,7 +1318,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await page.setViewportSize({ width: 375, height: 780 });
     await page.goto(
       new URL(
-        "../dist/index.html#mode=honour&id=CRE_BloodOfLathander&ability=MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY",
+        "../dist/index.html#mode=honour&id=MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY",
         import.meta.url,
       ).href,
     );
@@ -1398,14 +1385,14 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     }
     await page.goto(
       new URL(
-        "../dist/index.html#mode=honour&id=Shout_MindFlayerForm&ability=Interrupt_TAD_Charm",
+        "../dist/index.html#mode=honour&id=Interrupt_TAD_Charm",
         import.meta.url,
       ).href,
     );
     await page
       .locator('.hero code:text-is("Interrupt_TAD_Charm")')
       .waitFor();
-    assert.match(page.url(), /id=Interrupt_TAD_Charm&ability=$/);
+    assert.match(page.url(), /id=Interrupt_TAD_Charm$/);
     await page.goto(
       new URL(
         "../dist/index.html#mode=honour&id=Target_PiercingThrust",
@@ -1415,7 +1402,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await page
       .locator('.hero code:text-is("Target_PiercingThrust")')
       .waitFor();
-    assert.match(page.url(), /id=Target_PiercingThrust&ability=$/);
+    assert.match(page.url(), /id=Target_PiercingThrust$/);
     assert.equal(
       await page
         .locator(".variants button")
@@ -1444,7 +1431,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .locator(".hero code")
       .filter({ hasText: "Target_PiercingThrust_SpiritualWeapon_Trident" })
       .waitFor();
-    assert.match(page.url(), /id=Target_PiercingThrust_SpiritualWeapon_Trident&ability=$/);
+    assert.match(page.url(), /id=Target_PiercingThrust_SpiritualWeapon_Trident$/);
     await search.fill("致命拳脚");
     await page.locator('.results [title="ARM_MartialArtsLethality_1_Passive"]').click();
     await page.locator('.hero code:text-is("ARM_MartialArtsLethality_1_Passive")').waitFor();
@@ -1474,7 +1461,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await result("Projectile_ArrowOfAcid").count(), 1);
     assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
     await result("Projectile_AcidArrow").waitFor();
-    await page.waitForURL(/id=Projectile_ArrowOfAcid&ability=$/);
+    await page.waitForURL(/id=Projectile_ArrowOfAcid$/);
     assert.equal(await page.locator(".hero .copy-id + .copy-se").count(), 1);
     assert.equal(await page.locator(".hero button:not(.copy-id, .copy-se)").count(), 0);
     assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
@@ -1516,14 +1503,14 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .waitFor();
     await page.goto(
       new URL(
-        "../dist/index.html#mode=honour&id=AURA_OF_HATE&ability=AURA_OF_HATE_BUFF",
+        "../dist/index.html#mode=honour&id=AURA_OF_HATE_BUFF",
         import.meta.url,
       ).href,
     );
     await page
       .locator('.hero code:text-is("AURA_OF_HATE_BUFF")')
       .waitFor();
-    assert.match(page.url(), /id=AURA_OF_HATE_BUFF&ability=$/);
+    assert.match(page.url(), /id=AURA_OF_HATE_BUFF$/);
     await search.fill("AURA_OF_HATE_BUFF");
     await result("AURA_OF_HATE_BUFF").click();
     await page
@@ -1562,7 +1549,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
         .locator(".hero code")
         .filter({ hasText: new RegExp("^" + id + "$") })
         .waitFor();
-      assert.ok(page.url().includes("id=" + id + "&ability="));
+      assert.ok(page.url().endsWith("id=" + id));
       await search.fill(id);
       await result(id).waitFor();
       // Zone_ColorSpray also matches COLOR_SPRAY by its own ID.
@@ -1666,7 +1653,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await result("ALCH_TOXIN_BASIC_CONDITION").count(), 1);
     await page.goto(
       new URL(
-        "../dist/index.html#mode=honour&id=BOOMING_BLADE_DAMAGE&ability=",
+        "../dist/index.html#mode=honour&id=BOOMING_BLADE_DAMAGE",
         import.meta.url,
       ).href,
     );

@@ -41,7 +41,7 @@ const panel = ref<HTMLElement>(),
   list = ref<HTMLElement>();
 const compact = matchMedia("(max-width: 760px)");
 const showDirectory = (p: URLSearchParams) =>
-  p.get("view") === "directory" || (!p.get("id") && !p.get("ability") && compact.matches);
+  p.get("view") === "directory" || (!p.get("id") && compact.matches);
 const directory = ref(showDirectory(route()));
 const canReturn = ref(false);
 let listOffset = 0;
@@ -104,7 +104,7 @@ async function sync(action: Navigation = "restore") {
   const sameRule = requestedMode.value === rule;
   requestedMode.value = rule;
   if (!mode.value) {
-    const id = p.get("ability") || p.get("id") || "";
+    const id = p.get("id") || "";
     // Only a shard root is a complete page. Never open one of its link summaries.
     if (!sameRule || selected.value !== id) index.value = new Map();
     selected.value = id;
@@ -130,10 +130,8 @@ async function sync(action: Navigation = "restore") {
     canReturn.value = directory.value && !!p.get("id");
     const key = p.get("id") || index.value.get(home)?.users?.[0] || home;
     const id = index.value.has(key) ? key : [...index.value.values()].find(x=>x.instance && x.code===key)?.id || key;
-    const requested = p.get("ability") || id;
-    // Legacy links can still specify an attached definition via ability.
-    const samePage = selected.value === requested && action === "restore";
-    selected.value = index.value.has(requested) ? requested : id;
+    const samePage = selected.value === id && action === "restore";
+    selected.value = id;
     const isGraph = selected.value === graphId;
     selection.value = isGraph ? graphSelection(index.value, rule, p) : undefined;
     const visit: Visit = { root: selected.value, selected: selected.value };
@@ -154,7 +152,7 @@ async function sync(action: Navigation = "restore") {
     visits.value = saved.filter(x => x.selected === graphId ||
       (index.value.has(x.root) && index.value.has(x.selected)));
     const params = visit.graph ? new URLSearchParams(visit.graph)
-      : new URLSearchParams({mode: rule, id: selected.value, ability: ""});
+      : new URLSearchParams({ mode: rule, id: selected.value });
     params.set("mode", rule);
     params.delete("view");
     if (directory.value) {
@@ -177,13 +175,12 @@ window.addEventListener("hashchange", () => sync());
 sync();
 function go(
   id: string,
-  ability = "",
   rule = mode.value || requestedMode.value,
   action: Navigation = "open",
 ) {
   const savedGraph = id === graphId && action !== "reset" && rule === mode.value
     ? visits.value.find(v => v.selected === graphId)?.graph : undefined;
-  const params = savedGraph ? new URLSearchParams(savedGraph) : new URLSearchParams({ mode: rule, id, ability });
+  const params = savedGraph ? new URLSearchParams(savedGraph) : new URLSearchParams({ mode: rule, id });
   params.set("mode", rule);
   if (compact.matches && directory.value && action === "variant" && id === selected.value) {
     params.set("view", "directory");
@@ -200,7 +197,7 @@ function openDamage(event: MouseEvent) {
     el instanceof HTMLAnchorElement && !!el.dataset.entry);
   if (entry?.dataset.entry) {
     event.preventDefault();
-    go(entry.dataset.entry, "", mode.value, "restoreVisit");
+    go(entry.dataset.entry, mode.value, "restoreVisit");
     return;
   }
   const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-damage-link]");
@@ -215,7 +212,7 @@ function openDamage(event: MouseEvent) {
   void sync("open");
 }
 function revisit(v: Visit) {
-  go(v.selected, "", mode.value, "restoreVisit");
+  go(v.selected, mode.value, "restoreVisit");
 }
 const active = computed(() => index.value.get(selected.value));
 
@@ -258,7 +255,7 @@ const results = computed(() => {
   return initialRows.value.map(row => ({ row, tier: 0 }));
 });
 function choose(id: string) {
-  go(id, "", mode.value || requestedMode.value, "reset");
+  go(id, mode.value || requestedMode.value, "reset");
 }
 watch(query, () => {
   listOffset = 0;
@@ -276,7 +273,7 @@ const related = computed(() =>
   direct.value.filter((entry) => !itemSkills.value.includes(entry)),
 );
 function openEntry(x: Entry, variant = false) {
-  go(x.id, "", mode.value || requestedMode.value, variant ? "variant" : "open");
+  go(x.id, mode.value || requestedMode.value, variant ? "variant" : "open");
 }
 const removals = computed(() => lookup(active.value?.removes ?? []).map(page => ({ page })));
 const citations = computed(() => {
@@ -315,7 +312,7 @@ const parents = computed(() =>
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
         :aria-pressed="(mode || requestedMode) === key"
-        :value="key" @click="go(selected, '', key, 'variant')"
+        :value="key" @click="go(selected, key, 'variant')"
       >
         {{ name }}
       </button>
@@ -334,7 +331,7 @@ const parents = computed(() =>
         <div class="filters">
           <a class="graph-link" :href="'#mode=' + requestedMode + '&id=' + graphId"
              :aria-current="selected === graphId ? 'page' : undefined"
-             @click.exact.prevent="overviewKey++; go(graphId, '', requestedMode, 'reset')">
+             @click.exact.prevent="overviewKey++; go(graphId, requestedMode, 'reset')">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M6 9 13 5M6 11l7 4" />
               <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />

@@ -8,8 +8,8 @@
       (() => {
         const query = new URLSearchParams(location.hash.slice(1));
         const mode = query.get("mode") === "standard" ? "standard" : "honour";
-        const home = !query.get("id") && !query.get("ability");
-        if (home) {
+        const id = query.get("id");
+        if (!id) {
           window.initialDirectory = new Promise(resolve => {
             const script = document.createElement("script");
             script.src = "./bg3-assets/" + mode + "-directory.js";
@@ -20,8 +20,7 @@
           });
         }
         // The local file reader already has fast access to both indexes.
-        if (home || location.protocol === "file:") return;
-        const id = query.get("ability") || query.get("id");
+        if (!id || location.protocol === "file:") return;
         if (id === "damage-graph") {
           for (const suffix of [".js", "-items.js"]) {
             const link = document.createElement("link");
