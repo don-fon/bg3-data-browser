@@ -5,7 +5,9 @@ import { createGraphFocus } from "../damage/graph-focus.js";
 import { exampleRows, defaultExampleKeys, labelFor } from "../damage/examples.js";
 import { linkable } from "../damage/graph-target.js";
 import { rowQuery } from "../damage/row-query.js";
-import { evaluateQuery, parseQuery } from "./query.js";
+import { codeTranslation } from "./item-templates.mjs";
+import { annotationText } from "./annotation.js";
+import { evaluateQuery, parseQuery, localizedFields, templateIds } from "./query.js";
 
 // Return the original argument text, including nested expressions and empty slots.
 function argsOf(s, start) {
@@ -101,7 +103,7 @@ function audit(index, honour, columns, calls, ids) {
   }
 }
 
-export function writeSearch(mode, index, rows) {
+export function writeSearch(mode, index, rows, itemHandles) {
   const honour = mode === "honour";
   const fields = new Map();
   for (const [i, [id]] of rows.entries()) {
@@ -118,6 +120,26 @@ export function writeSearch(mode, index, rows) {
   const columns = Object.fromEntries([...fields].map(([k,v]) => [k, [...v]]));
   const calls = indexCalls(columns);
   audit(index, honour, columns, calls, ids);
+  // Add user-facing text only after indexing code. Prose must never create function calls.
+  const layerTexts = new Map();
+  for (const [offset, id] of templateIds(index).entries()) {
+    const page = index.get(id);
+    const layers = (page.actor ?? page.surface)?.layers;
+    for (const name of localizedFields) {
+      const tree = layers?.find(l => Object.hasOwn(l.tree.fields, name))?.tree;
+      const value = tree?.fields[name]
+        ?? itemHandles.get(id)?.[name] ?? (page.statsId && stats.get(page.statsId, { honour })?.raw(name));
+      if (!value) continue;
+      if (tree?.translations?.[name]) layerTexts.set(value, tree.translations[name]);
+      const values = fields.get(name);
+      if (!values.has(value)) values.set(value, []);
+      values.get(value).push(ids.length + offset);
+    }
+  }
+  for (const name of localizedFields) {
+    columns[name] = Array.from(fields.get(name), ([raw, indexes]) =>
+      [raw, indexes, null, annotationText(layerTexts.get(raw) || codeTranslation(raw.split(";")[0]))]);
+  }
   // Keep the fields off the initial download. The manifest maps names to safe numeric filenames.
   const dir = "dist/bg3-assets/query";
   mkdirSync(dir, {recursive: true});

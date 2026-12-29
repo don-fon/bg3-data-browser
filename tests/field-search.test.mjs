@@ -20,6 +20,20 @@ test("functions match a single occurrence, nested arguments, raw fields and inco
   for (const bad of ["Level = (", "Level ==", "Level == 1 &&", "( Level == 2"]) assert.throws(() => parseQuery(bad));
 });
 
+test("localized predicates keep template labels separate from shared Stats", () => {
+  const columns = {
+    DisplayName: [["h1;2", [0,1], null, "甲"], ["h2;3", [2], null, "乙"], ["h3;4", [3], null, null]],
+    Level: [["1", [0]]],
+  };
+  const find = text => [...evaluateQuery(parseQuery(text), columns, {}, ["stats","a","b","c"],
+    false, [[1,0],[2,0]]).result];
+  assert.deepEqual(find("Level == 1 && DisplayName != 甲"), ["b"]);
+  assert.deepEqual(find("DisplayName == h2;3 && Level == 1"), ["b"]);
+  assert.deepEqual(find("DisplayName = ^h"), []);
+  assert.deepEqual(find("DisplayName == h3;4"), ["c"]);
+  assert.deepEqual(find("DisplayName == h3"), []);
+});
+
 test("editable groups retain precedence, explicit nesting and regex syntax", () => {
   for (const text of [
     "A = a && ( B = b || C = c )", "( A = a && B = b ) || C = c",
@@ -85,6 +99,22 @@ test("all graph ellipses open editable searches in both modes", async t => {
           assert.equal(await page.locator('.results button[title="' + id + '"]').count(), 1);
       }
     }
+    const check = async (text, id) => {
+      await box.fill(text);
+      await count.waitFor();
+      if (id) await page.locator('.results button[title="' + id + '"]').waitFor({timeout: 4000});
+      else assert.equal(parseInt(await count.innerText()), 0, text);
+    };
+    await check("DisplayName == 魔法飞弹 && Description = 发射\\[2\\]支", "Projectile_MagicMissile");
+    await check("DisplayName == 魔法飞弹 && Description = 发射3支");
+    await check("DisplayName == 轰鸣剑 && Description = 移动时受到\\[1\\]", "Target_BoomingBlade_ClassSpell");
+    await check("DisplayName == 白薄荷 && Description = 卡林沙漠", "CONS_GEN_Food_PaleMint_A");
+    await check("DisplayName == 水", "SurfaceWater");
+    await check("DisplayName == 菘蓝树人", "WoodWoad_Dryad_ConjureWoodlandBeings");
+    const handle = "hdce0f954gce7dg453cgb13bg84aad910f1ea;2";
+    await check("DisplayName == " + handle, "ORI_GALE_AVATAR_CONSUMEITEM");
+    await check("DisplayName = " + handle);
+    await check("DisplayName == %%% EMPTY && DisplayName == " + handle, "ORI_GALE_AVATAR_CONSUMEITEM");
     await box.fill(raw + " && SpellType == Target");
     await count.waitFor();
     assert.equal(parseInt(await count.innerText()), 8);
@@ -101,7 +131,9 @@ test("all graph ellipses open editable searches in both modes", async t => {
     const field = nested.locator("input");
     const suggestions = () => field.evaluate(input => Array.from(input.list.options, o => o.value));
     const frequent = await suggestions();
-    assert.ok(frequent.length <= 10 && frequent.includes("SpellSuccess") && frequent.includes("Boosts"));
+    assert.deepEqual(frequent.slice(0, 2), ["DisplayName", "Description"]);
+    assert.equal(frequent.length, 11);
+    assert.ok(frequent.includes("SpellSuccess") && frequent.includes("Boosts"));
     await field.fill("Lev");
     assert.ok((await suggestions()).includes("Level"));
     await field.clear();

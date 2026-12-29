@@ -87,6 +87,7 @@ function objectPaths(entry, uuid, rows) {
   return definitionPaths(entry, "物品", use, false, explosive, tags, templateNames);
 }
 export const chunks = new Map();
+export const itemHandles = new Map();
 const ids = stats.ids.slice().sort();
 for (let i = 0; i < ids.length; i++) {
   const slot = Math.floor(i / 120);
@@ -218,7 +219,7 @@ for (const honour of [false, true]) {
     )
       seeds.add(id);
   }
-  const items = exportItems({output, mode, templates, idx, rows, icons});
+  const items = exportItems({output, mode, templates, idx, rows, icons, itemHandles});
   const summons = summonPages(idx, rows, items);
   const terrain = surfacePages(idx, rows, items);
   const routes = applyVisibility(rows, idx, seeds, unavailable, types, items, summons, terrain);

@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 
 import { compileExplorer } from "./web/pages/explorer/build.mjs";
 import { tileIcons } from "./packages/entities/tile-icons.mjs";
-import { chunks, icons } from "./packages/entities/export.mjs";
+import { chunks, icons, itemHandles } from "./packages/entities/export.mjs";
 import { pageBucket, writePages } from "./packages/entities/first-page.mjs";
 await compileExplorer();
 const [sheet, left, top] = icons.Action_AstralKnowledge;
@@ -33,7 +33,7 @@ for (const mode of ["honour", "standard"]) {
   const index = makeCatalog(records, await readCatalog("-items"));
   // The graph modules read the rule-specific mappings generated during export.
   const { writeSearch } = await import("./packages/entities/search-index.mjs");
-  writeSearch(mode, index, records);
+  writeSearch(mode, index, records, itemHandles);
   await writePages(mode, index, chunks);
   const rows = directoryRows(index);
   await writeFile("dist/bg3-assets/" + mode + "-directory.js",

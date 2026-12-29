@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { annotationText } from "../../packages/entities/annotation.js";
 
 const props = defineProps<{ value: string; text?: string; title?: string; literal?: boolean; localized?: boolean }>();
-const annotation = computed(() => props.localized ? props.text?.replace(/<br\s*\/?>/gi, "\n")
-  .replace(/<\/?[a-z][^>]*>/gi, "").trim() : props.text);
+const annotation = computed(() => props.localized ? annotationText(props.text) : props.text);
 </script>
 
 <template>

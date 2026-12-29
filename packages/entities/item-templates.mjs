@@ -117,7 +117,7 @@ export function templateFacts(template, rows) {
   return { fields, groups, use, scripts, explosive, tags, effects };
 }
 
-export function exportItems({ output, mode, templates, idx, rows, icons }) {
+export function exportItems({ output, mode, templates, idx, rows, icons, itemHandles }) {
   const {categories, results} = JSON.parse(readFileSync("data/item-availability.json"));
   const byTemplate = new Map();
   for (const row of Object.values(rows)) {
@@ -139,6 +139,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
     const templateNames = new Set();
     const template = withInheritance(root, templates, templateNames);
     const { fields, groups, use, scripts, explosive, tags, effects } = templateFacts(template, rows);
+    itemHandles.set("template:" + uuid, { DisplayName: fields.DisplayName, Description: fields.Description });
     const code = fields.Name || uuid;
     const row = rows[fields.Stats];
     const stats = row && ["防具", "武器", "物品"].includes(row.t) ? row : null;

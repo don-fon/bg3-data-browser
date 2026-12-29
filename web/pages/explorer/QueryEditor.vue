@@ -9,8 +9,9 @@ const emit = defineEmits<{ change: [text: string] }>();
 const tree = ref<Group>(blankGroup());
 const raw = ref(false);
 const fields = ref<string[]>([]);
-// Most frequent fields across the honour and standard graph presets.
+// Localized text first, followed by common graph preset fields.
 const frequentFields = [
+  "DisplayName", "Description",
   "SpellSuccess", "Boosts", "SpellProperties", "SpellRoll", "SpellFlags",
   "StatsFunctors", "SpellType", "StatsFunctorContext", "Conditions",
 ];

@@ -291,7 +291,7 @@ watch([query, mode, advanced], ([text, rule], _, cleanup) => {
   const controller = new AbortController();
   const timer = setTimeout(async () => {
     try {
-      const matches = await fieldSearch(rule, text, controller.signal);
+      const matches = await fieldSearch(rule, text, controller.signal, index.value);
       if (!controller.signal.aborted) hits.value = matches;
     } catch (e) {
       if (!controller.signal.aborted) searchError.value = e instanceof Error ? e.message : String(e);
@@ -302,7 +302,7 @@ watch([query, mode, advanced], ([text, rule], _, cleanup) => {
   cleanup(() => { clearTimeout(timer); controller.abort(); });
 });
 const results = computed(() => {
-  if (fieldQuery.value) return hits.value ? searchEntries(index.value, query.value, hits.value.result) : [];
+  if (fieldQuery.value) return hits.value ? searchEntries(index.value, query.value, hits.value.result, hits.value.localized) : [];
   if (mode.value) return searchEntries(index.value, query.value);
   if (initialRule !== requestedMode.value || normalize(query.value)) return [];
   return initialRows.value.map(row => ({ row, tier: 0 }));
@@ -406,6 +406,8 @@ const parents = computed(() =>
         <details v-if="advanced" class="query-help">
           <summary>查询语法</summary>
           <div>用 = 匹配正则，== 匹配完整值，!= 排除正则。区分大小写，Stats 字段包含继承值。</div>
+          <div>DisplayName 和 Description 查询译文，保留 [1] 等占位符。用 == 也能查完整原值（含版本号）。</div>
+          <div><code>DisplayName == 魔法飞弹</code></div>
           <div><code>SpellSuccess = DealDamage\(.*ImprovisedWeapon</code> 查找成功时造成临时武器伤害的词条。</div>
           <div><code>SpellType == Target && SpellSuccess = DealDamage</code></div>
           <div><code>DealDamage[1,11] = MainMeleeWeapon</code> 查第 1 或第 11 个参数。同名函数的条件须在同一次调用中满足。</div>
