@@ -44,11 +44,10 @@ export function indexCalls(columns) {
 }
 
 // Verify the actual clause of each member, not just another hit on the same page.
-// Related links annotate matches only. They never participate in selection.
 function audit(index, honour, columns, calls, ids) {
   const modes = [true,false].map(h => createGraphFocus(getGraph(h), statusRiders(h)));
   const defaults = defaultExampleKeys(...modes.map(m => m.entries));
-  const evidence = new Map(), expected = new Map(), links = new Map();
+  const evidence = new Map(), expected = new Map();
   const keyOf = (...parts) => JSON.stringify(parts);
   for (const page of index.values()) {
     if (page.statsId) continue;
@@ -78,29 +77,10 @@ function audit(index, honour, columns, calls, ids) {
         const dest = source.exampleId ?? source.id;
         const refs = [...(evidence.get(keyOf(node,formula,type,key)) ?? [])];
         if (!index.has(dest) || !refs.length || !refs.every(ref => proofs.has(ref))) missing.push([node,type,key,refs.find(ref => !proofs.has(ref))]);
-        for (const ref of refs) {
-          if (ref.startsWith(dest + "/")) continue;
-          if (!links.has(ref)) links.set(ref,new Set());
-          links.get(ref).add(dest);
-        }
       }
     }
   }
   if (missing.length) throw Error("Missing query evidence " + JSON.stringify(missing));
-  for (const [field, values] of Object.entries(columns)) {
-    for (const row of values) for (const i of row[1]) {
-      for (const j of row[0].split(";").keys()) {
-        const targets = links.get(ids[i] + "/" + field + "#" + j);
-        if (targets) ((row[2] ??= {})[j] ??= {})[i] = [...targets];
-      }
-    }
-  }
-  for (const fn of ["DealDamage","WeaponDamage","CharacterWeaponDamage","CharacterUnarmedDamage","EntityThrowDamage","DamageBonus","DamageTakenBonus"]) {
-    for (const row of calls[fn] ?? []) for (const i of row[3]) {
-      const targets = links.get(ids[i] + "/" + row[0] + "#" + row[4]);
-      if (targets) (row[5] ??= {})[i] = [...targets];
-    }
-  }
 }
 
 export function writeSearch(mode, index, rows, itemHandles) {

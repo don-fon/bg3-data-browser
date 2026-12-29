@@ -52,7 +52,7 @@ export async function fieldSearch(mode: string, text: string, signal: AbortSigna
   let timer: number | undefined;
   try {
     const task = worker = new Worker(url);
-    const matches = await new Promise<{ result: Set<string>, related: Map<string, Set<string>> }>((resolve, reject) => {
+    const matches = await new Promise<{ result: Set<string> }>((resolve, reject) => {
       signal.addEventListener("abort", () => reject(signal.reason), { once: true });
       timer = window.setTimeout(() => reject(Error("匹配超时，请简化正则表达式")), 2000);
       task.onmessage = e => resolve(e.data);

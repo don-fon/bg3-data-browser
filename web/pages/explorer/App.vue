@@ -453,7 +453,6 @@ const parents = computed(() =>
           :results="results"
           :index="index"
           :current="active"
-          :related="hits?.related"
           :term="normalize(query) ? query : ''"
           @select="choose"
         />

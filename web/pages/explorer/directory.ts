@@ -4,7 +4,7 @@ import { searchEntries } from "./search";
 
 export type DirectoryRow = Pick<Entry, "id" | "n" | "t" | "icon" | "code" | "paths" | "v" | "family">
   & Partial<Pick<Entry, "directoryKey" | "variant" | "users" | "excluded">>
-  & { variantCount?: number; matchedIds?: string[] };
+  & { variantCount?: number; matchCount?: number };
 
 type InitialPages = { roots: Entry[]; links: Entry[]; blocks: Record<string, number[]> };
 

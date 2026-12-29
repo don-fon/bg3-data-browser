@@ -36,7 +36,7 @@ export function searchEntries(index: Map<string, Entry>, query: string, hits?: S
 
   // Pick the best matching variant before sorting by the displayed name.
   const grouped = new Map<string, Entry>();
-  const matches = new Map<Entry, { matchedIds: string[]; variantCount: number }>();
+  const matches = new Map<string, { matchCount: number; variantCount: number }>();
   for (const x of rank.keys()) {
     // Only collapse hits reachable from the same detail selector. Keep distinct
     // templates, classifications and non-selectable containers accessible.
@@ -48,9 +48,9 @@ export function searchEntries(index: Map<string, Entry>, query: string, hits?: S
       (x.id === x.family && priority(x, previous) === 0) ? x : previous;
     grouped.set(key, best);
     if (selectable) {
-      const group = (previous && matches.get(previous)) || { matchedIds: [], variantCount: choices.length };
-      group.matchedIds.push(x.id);
-      matches.set(best, group);
+      const group = matches.get(key) || { matchCount: 0, variantCount: choices.length };
+      group.matchCount++;
+      matches.set(key, group);
     }
   }
   return [...grouped.values()].sort((a, b) =>
@@ -60,7 +60,7 @@ export function searchEntries(index: Map<string, Entry>, query: string, hits?: S
     pinyin.compare(a.id, b.id),
   ).map(row => {
     const score = rank.get(row)!;
-    const match = matches.get(row);
+    const match = matches.get(row.directoryKey);
     return { row: match ? { ...row, ...match } : row, tier: score > 1 ? score - 1 : score };
   });
 }

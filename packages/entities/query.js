@@ -86,7 +86,7 @@ export function templateIds(index) {
 // A function's predicates must match one occurrence, even inside a multi-call field.
 export function evaluateQuery(branches, columns, calls, ids, audit = false, aliases = []) {
   const byId = new Map(ids.map((id,i) => [id,i]));
-  const result = new Set(), proofs = new Set(), related = new Map();
+  const result = new Set(), proofs = new Set();
   for (const branch of branches) {
     // Template rows own their localized fields but share the other Stats predicates.
     function includeTemplates(hits) {
@@ -103,7 +103,7 @@ export function evaluateQuery(branches, columns, calls, ids, audit = false, alia
       } else {
         const hits = new Set();
         const localized = field === "DisplayName" || field === "Description";
-        for (const [text, indexes, links, translation] of columns[field]) {
+        for (const [text, indexes, , translation] of columns[field]) {
           if (localized) {
             if ((translation && test(translation)) || (op === "==" && text === value))
               for (const i of indexes) hits.add(i);
@@ -111,12 +111,10 @@ export function evaluateQuery(branches, columns, calls, ids, audit = false, alia
           }
           if (!test(text)) continue;
           for (const i of indexes) hits.add(i);
-          // The whole field determines membership. Attribute a link only to a
-          // matching clause, so another effect in that field cannot claim it.
-          if ((audit || links) && !via && op !== "!=") {
+          if (audit && !via && op !== "!=") {
             for (const [j, clause] of text.split(";").entries())
-              if ((audit || links[j]) && test(clause))
-                matched.push([field, clause, null, indexes, j, links?.[j]]);
+              if (test(clause))
+                matched.push([field, clause, null, indexes, j]);
           }
         }
         if (via) {
@@ -140,22 +138,18 @@ export function evaluateQuery(branches, columns, calls, ids, audit = false, alia
           return match !== (op === "!=");
         })) continue;
         for (const i of indexes) hits.add(i);
-        matched.push(row);
+        if (audit) matched.push(row);
       }
       sets.push({hits: includeTemplates(hits), exclude:false});
     }
     const candidates = sets.find(s => !s.exclude)?.hits ?? ids.keys();
     const pass = i => sets.every(({hits, exclude}) => hits.has(i) !== exclude);
     for (const i of candidates) if (pass(i)) result.add(ids[i]);
-    for (const [name,,,indexes,ordinal,links] of matched) for (const i of indexes) {
+    for (const [name,,,indexes,ordinal] of matched) for (const i of indexes) {
       if (!pass(i)) continue;
       const ref = ids[i] + "/" + name + "#" + ordinal;
       proofs.add(ref);
-      if (links?.[i]) for (const dest of links[i]) {
-        if (!related.has(ids[i])) related.set(ids[i], new Set());
-        related.get(ids[i]).add(dest);
-      }
     }
   }
-  return { result, related, proofs };
+  return { result, proofs };
 }

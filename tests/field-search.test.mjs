@@ -96,7 +96,7 @@ test("all graph ellipses open editable searches in both modes", async t => {
           assert.equal(await rows.count(), 1);
           assert.equal(await rows.locator(".variant-count").innerText(), "6 变体");
         }
-        assert.ok(await page.locator(".related-result").count());
+        assert.equal(await page.locator(".results").getByText("关联", {exact:true}).count(), 0);
       }
       if (query === raw) {
         assert.equal(parseInt(await count.innerText()), 9);
