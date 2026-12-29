@@ -61,18 +61,20 @@ export function formatLink(
 }
 
 // Keep each caller in one row. Only merge variants with identical damage evidence.
-export function callerGroups(row: Entry, callers: Entry[]) {
+export function callerGroups(row: Entry, callers: Entry[], claimed?: Set<string>) {
   type Group = { pages: Entry[]; links: ReturnType<typeof formatLink> };
   const groups = new Map<string, Group>();
   for (const caller of callers) {
     const matched = new Map(caller.statements
-      .filter(statement => linkable(statement.ref) && statement.checks.includes(row.id))
+      .filter(statement => linkable(statement.ref) && statement.checks.includes(row.id)
+        && !claimed?.has(caller.id + "/" + statement.ref))
       .map(statement => [statement.ref, statement.text]));
     const evidence = caller.graph.flatMap(link => {
       const refs = link[2].filter(ref => matched.has(ref));
       return refs.length ? [{ link, refs }] : [];
     });
     if (!evidence.length) continue;
+    if (claimed) for (const ref of matched.keys()) claimed.add(caller.id + "/" + ref);
     const id = JSON.stringify(evidence.map(({ link, refs }) => [
       caller.tickType, link[3], refs.map(ref => {
         const { formula, channel } = link[5][link[2].indexOf(ref)];

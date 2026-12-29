@@ -335,6 +335,14 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("MAG_TheCrimson_Shortsword");
       await page.locator('.derived [title="' + crimson + '"]').waitFor();
       assert.equal(await cites.count(), 0);
+      await open("template:5dc55fa5-40df-4e67-ab78-d9320176e614");
+      await selected("MAG_Kuotoa_Lightning_Spear");
+      const thrown = page.locator(".derived-damage .damage-row.scoped");
+      await thrown.waitFor();
+      const conditionBox = await thrown.locator(".damage-condition").boundingBox();
+      const scopeBox = await thrown.locator(".damage-scope").boundingBox();
+      assert.ok(conditionBox.width > 130);
+      assert.ok(scopeBox.y >= conditionBox.y + conditionBox.height);
       const shoes = "MAG_PROJECTILE_SHOES_TECHNICAL";
       await open(shoes);
       await selected(shoes);

@@ -129,8 +129,25 @@ for (const mode of ["honour", "standard"]) {
           assert.match(vicious[0].links[0].raw, /HasAdvantage/);
         }
       }
-      if (entry.id === "Target_HuntersMark")
-        assert.deepEqual(effects.map(g => g.page.id), ["HuntersMark"]);
+      if (entry.id === "Target_HuntersMark") {
+        assert.deepEqual(effects.flatMap(g => g.links.map(l => l.target.source)).sort(),
+          ["HuntersMark", "HuntersMark_RangerCompanion", "Throw_Throw"]);
+      }
+      if (entry.statsId === "MAG_Kuotoa_Lightning_Spear") {
+        assert.deepEqual(effects.map(g => g.page.id), ["MAG_CHARGED_LIGHTNING_LIGHTNING_WEAPON", "MAG_LIGHTNING_THROW"]);
+        const [direct, thrown] = effects.flatMap(g => g.links);
+        assert.equal(direct.destination, "限定伤害加值");
+        assert.equal(thrown.destination, "三等伤害段");
+        assert.equal(thrown.damage, "1d4 闪电");
+        assert.equal(thrown.scope.callers.flat().length, 12);
+        assert.match(thrown.raw, /MAG_LIGHTNING_THROW/);
+      }
+      if (entry.id === "template:596202a9-7d6b-4bcf-8748-dbf6aa55b002") {
+        const hits = effects.flatMap(g => g.links);
+        assert.deepEqual(hits.map(l => l.damage), ["1d8 钝击", "2d8 钝击"]);
+        assert.notEqual(hits[0].condition, hits[1].condition);
+        assert.ok(hits.every(l => l.scope.callers.flat().some(c => c.id === "Throw_Throw")));
+      }
     }
     console.log(mode, { pages, groups, jumps });
   });
