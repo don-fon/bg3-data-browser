@@ -75,6 +75,10 @@ declare global {
     bg3Icons: Record<string, Sprite>;
   }
 }
+export function typeLabel(entry: Entry) {
+  return entry.t === "Stats" ? entry.paths[0][1] + "属性" : entry.t;
+}
+
 export interface Entry {
   excluded?: boolean;
   actor?: Actor;
@@ -117,6 +121,9 @@ export interface Entry {
   instance?: boolean;
   spawnUuid?: string;
   users?: string[];
+  statsFile?: string;
+  forwardTemplate?: string;
+  templateOrigin?: string;
   directoryKey: string;
   owners: string[][];
   origin: [string, string, string] | null;
@@ -220,8 +227,9 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
-  const { items, previews, excluded, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
+  const { items, previews, templateOrigins = {}, excluded, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
     items: (Entry & { group: string })[];
+    templateOrigins?: Record<string, string>;
     previews: Record<string, NonNullable<Entry['grants']>>;
     excluded: string[];
     summons: Summons;
@@ -233,6 +241,7 @@ export async function catalog(mode: string) {
   for (const x of entries.values()) {
     if (!["物品", "武器", "防具"].includes(x.t)) continue;
     x.users = [];
+    x.statsFile = ({ 武器: "Weapon", 防具: "Armor", 物品: "Object" } as Record<string, string>)[x.t] + ".txt · Stats";
     x.paths = [["Stats", x.t]];
     x.t = "Stats";
     x.n = x.id;
@@ -276,6 +285,19 @@ export async function catalog(mode: string) {
   }
   for (const x of entries.values()) {
     if (x.users) {
+      if (x.uuid) x.icon = entries.get("template:" + x.uuid)?.icon || "";
+      // A weapon or armour Stats record can inherit a template whose Stats
+      // points elsewhere. Keep this link separate from reverse references.
+      if (x.uuid && ["武器", "防具"].includes(x.paths[0][1])) {
+        const target = "template:" + x.uuid;
+        const template = entries.get(target);
+        if (template && !x.users.includes(target)) {
+          x.forwardTemplate = target;
+          x.templateOrigin = templateOrigins[x.id];
+          x.statements.push({ ref: "RootTemplate#0", text: x.uuid, targets: [target], checks: [] });
+          template.citedBy.push(x.id);
+        }
+      }
       x.users.sort(
         (a, b) => Number(entries.get(b)?.v) - Number(entries.get(a)?.v),
       );

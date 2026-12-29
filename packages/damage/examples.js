@@ -9,7 +9,7 @@ const preferred = [
   "Target_MAG_WeaponAction_Taxblade", // Only standard weapon example for the restricted segment.
   "batch:ArmorOfAgathys", "batch:Interrupt_TAD_PsionicBacklash",
   "Elemental_Cleaver", "batch:MAG_LIGHTNING_THROW", "Sneak_Attack", "ForcefulSneak", "Colossus_Slayer",
-  "Dip", "Caustic_Band", "Hunters_Mark", "BrawlerUnarmed", "Ring_of_Flinging",
+  "Dip", "Caustic_Band", "Hunters_Mark", "BrawlerUnarmed", "Ring_of_Flinging", "batch:Rage_Rage_Boosts",
   "Callous_Glow_Ring", "Agonising_Blast", "Potent_Robe", "Spellmight_Gloves", "Hex", "Phalar_Aluve_Shriek", "Gaping_Wounds",
 ];
 

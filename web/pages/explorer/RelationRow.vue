@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from "vue";
-import { normalize, type Entry } from "./catalog";
+import { normalize, typeLabel, type Entry } from "./catalog";
 import type { Source } from "./source-pages";
 import EntityIcon from "../../components/EntityIcon.vue";
 
 const props = defineProps<{
-  label: "来源" | "派生" | "引用模板" | "引用" | "被引用" | "移除";
+  label: "来源" | "派生" | "指定模板" | "引用模板" | "引用" | "被引用" | "移除";
   current?: Entry;
   caption?: string;
   origin?: Entry["origin"];
@@ -161,7 +161,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
             <EntityIcon :item="x" />
             <span>{{ name(x) }}<em v-if="showCode(x)">{{ x.code || x.id }}</em></span>
             <small v-if="summoned">施加给召唤物</small>
-            <small>{{ x.instance ? "关卡实例" : x.t }}{{ !x.v ? " · 非常规" : "" }}</small>
+            <small :title="x.statsFile">{{ x.instance ? "关卡实例" : typeLabel(x) }}{{ !x.v ? " · 非常规" : "" }}</small>
           </button>
           <button v-if="canPreview(x)" class="peek" :title="label === '派生' ? '速览派生语句' : '速览引用语句'"
             :aria-label="'速览 ' + (x.code || x.id)" :aria-expanded="preview === x.id"
@@ -185,6 +185,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
           <div v-for="[field, rows] in fields" :key="field" class="preview-field">
             <b>{{ field }}</b>
             <div>
+              <small v-if="field === 'RootTemplate' && caller.templateOrigin">继承自 {{ caller.templateOrigin }}</small>
               <code v-for="row in rows" :key="row.ref"><template v-for="(token, i) in row.tokens" :key="i"><strong v-if="token === highlight">{{ token }}</strong><template v-else>{{ token }}</template></template></code>
             </div>
           </div>

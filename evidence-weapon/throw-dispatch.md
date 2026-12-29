@@ -37,7 +37,7 @@ RAGE_GIANT 自身有 EntityThrowDamage(2)，且 Passives 包含另有 EntityThro
 
 ## 触发伤害与限定加值的范围
 
-[逐条清单](event-bonuses.md) 运行 node evidence-weapon/event-bonuses.mjs 生成。扫描本地有效定义，区分分句和词条。图谱目前只有 attack → attackBonus，缺少触发段直接通往投掷加值的条件连线。不能直接按整个投掷渠道连线。
+[逐条清单](event-bonuses.md) 运行 node evidence-weapon/event-bonuses.mjs 生成。扫描本地有效定义，区分分句和词条。图谱将 EntityThrowDamage() 单列在泛型伤害加值下，沿用触发伤害段到泛型伤害加值的连线。实际生效仍要求本段保留投掷上下文。
 
 | 路径 | 结论 |
 | --- | --- |

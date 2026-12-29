@@ -96,20 +96,25 @@ test("damage links preserve exact hits, graph focus, and the reading position", 
         await page.waitForFunction(y => Math.abs(document.querySelector(".reader > article").scrollTop - y) < 1, offset);
       }
       await page.goto(home.href + "#mode=" + mode + "&id=Rage_Rage_Boosts");
-      await reader.locator("h3 a[data-damage-link]").click();
+      const rageLinks = reader.locator("h3 a[data-damage-link]");
+      await rageLinks.filter({ hasText: "限定伤害加值" }).click();
       await active.first().waitFor();
       const channels = () => active.evaluateAll(items =>
         items.filter(el => !el.closest(".fade")).map(el => el.dataset.contexts).sort());
-      assert.deepEqual(await channels(), ["throw", "unarmed", "weapon"]);
+      assert.deepEqual(await channels(), ["unarmed", "weapon"]);
       await graph.locator('[data-node="attack"] .node-name').click();
       assert.equal(await active.count(), 0);
       const mechanism = graph.locator(".focus-bar").getByRole("button", { name: "限定伤害加值", exact: true });
       await mechanism.click();
-      assert.deepEqual(await channels(), ["throw", "unarmed", "weapon"]);
+      assert.deepEqual(await channels(), ["unarmed", "weapon"]);
       await page.keyboard.press("Escape");
       assert.equal(await active.count(), 0);
       await mechanism.press("Enter");
-      assert.deepEqual(await channels(), ["throw", "unarmed", "weapon"]);
+      assert.deepEqual(await channels(), ["unarmed", "weapon"]);
+      await page.goto(home.href + "#mode=" + mode + "&id=Rage_Rage_Boosts");
+      await rageLinks.filter({ hasText: "泛型伤害加值" }).click();
+      await active.first().waitFor();
+      assert.deepEqual(await channels(), ["throw"]);
       await page.goto(home.href + "#mode=" + mode + "&id=Projectile_Fireball");
       await reader.locator("a[data-damage-link]").first().click();
       await active.waitFor();

@@ -335,3 +335,34 @@ article .links .game-icon { width: 22px; height: 22px; }
   box-shadow: inset 0 0 0 1px currentColor;
   font-weight: 700;
 }
+
+article h2:has(.status-help) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+article h2:has(.status-help) .toggle { width: auto; }
+article .status-help {
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  padding: 0;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  font: bold 13px/15px Georgia, serif;
+}
+.status-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(320px, 100vw - 16px);
+  padding: 10px 14px;
+  border: 1px solid #d8e2f2;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 5px 20px #1d365526;
+  color: #263e60;
+  font: 14px/1.65 "Microsoft YaHei", sans-serif;
+}

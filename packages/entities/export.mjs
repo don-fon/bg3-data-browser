@@ -561,9 +561,17 @@ for (const honour of [false, true]) {
     ],
   );
 
+  const templateOrigins = {};
+  for (const { id, t, uuid } of Object.values(rows)) {
+    if (!uuid || !["武器", "防具"].includes(t)) continue;
+    const source = idx.get(id).origin("RootTemplate");
+    if (!source?.path) continue;
+    const owner = entryId(source.path);
+    if (owner !== id) templateOrigins[id] = owner;
+  }
   const previews = grantPreviews(idx, rows, items, summons, terrain);
   const excluded = [...unavailable].filter(id => rows[id]);
-  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,previews,unlocked:[],excluded,summons,...terrain})+";");
+  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,previews,templateOrigins,unlocked:[],excluded,summons,...terrain})+";");
   writeFileSync(
     output + "/" + mode + ".js",
     "window.bg3Catalog." + mode + "=" + JSON.stringify(compact) + ";",

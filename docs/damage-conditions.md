@@ -22,7 +22,7 @@
 | `standard` | `Projectile_Torchstalk_Explosion_Small` | `SpellFail#0` | `固定零伤害，归二等但不显示链接` | `Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Projectile.txt › Projectile_Torchstalk_Explosion_Small L4760` | `DealDamage(0)` |
 | `standard` | `Target_PLA_ZhentDungeon_Punch` | `SpellProperties#0` | `固定零伤害，归二等但不显示链接` | `Gustav.pak › Public/Gustav/Stats/Generated/Data/Spell_Target.txt › Target_PLA_ZhentDungeon_Punch L774` | `DealDamage(0, Bludgeoning, Nonmagical, Nonlethal)` |
 
-## 分区匹配式（18）
+## 分区匹配式（20）
 
 | 名称或调用 | 荣誉 | 非荣誉 |
 |---|---:|---:|
@@ -40,8 +40,10 @@
 | `DealDamage(UnarmedDamage)` | 50 | 50 |
 | `DealDamage(n)` | 2268 | 2379 |
 | `EntityThrowDamage()` | 19 | 19 |
-| `OnDamage` | 21 | 37 |
-| `OnDamaged` | 11 | 12 |
+| `OnDamage → ApplyStatus → DealDamage(n)` | 1 | 1 |
+| `OnDamage` | 20 | 36 |
+| `OnDamaged → ApplyStatus → DealDamage(n)` | 1 | 1 |
+| `OnDamaged` | 10 | 11 |
 | `WeaponDamage()` | 107 | 96 |
 | `status` | 341 | 329 |
 

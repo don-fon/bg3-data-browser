@@ -12,3 +12,10 @@ export const nodeNames = {
 export function displayNode(node) {
   return node === "status" ? "full" : node === "received" ? "passive" : node;
 }
+
+export const viaStatus = {
+  OnDamage: "OnDamage → ApplyStatus → DealDamage(n)",
+  OnDamaged: "OnDamaged → ApplyStatus → DealDamage(n)",
+};
+export const isStatusTrigger = formula =>
+  formula === viaStatus.OnDamage || formula === viaStatus.OnDamaged;

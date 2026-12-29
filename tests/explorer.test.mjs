@@ -297,12 +297,10 @@ test("each definition exposes only its own variants and direct grants", async ()
       await open("Projectile_HailOfThorns");
       await selected("Projectile_HailOfThorns");
       await currentCard.waitFor();
-      const resource = page.locator(".description .damage-row").filter({ hasText: "目标无法支付 1 点反应资源" });
-      assert.equal(await resource.count(), 1);
-      assert.deepEqual(await resource.locator(".damage-value").allTextContents(),
-        ["1d10 穿刺"]);
-      assert.ok((await links.locator(".damage-value").allTextContents()).includes("1d10 ÷ 2 穿刺"));
-      assert.doesNotMatch((await resource.allTextContents()).join(" "), /SpellSuccess|SpellFail/);
+      const thorns = allLinks.filter({ hasText: "穿刺" });
+      assert.deepEqual(await thorns.locator(".damage-value").allTextContents(), ["1d10 穿刺"]);
+      assert.equal(await page.locator(".damage-row").filter({ has: thorns }).locator(".damage-condition").count(), 0);
+      assert.match(await currentCard.innerText(), /SHIELD_MASTER/);
       await open("Target_PommelStrike");
       await selected("Target_PommelStrike");
       await currentCard.waitFor();
@@ -357,12 +355,22 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.deepEqual(await allLinks.locator(".damage-value").allTextContents(), ["2d4 心灵"]);
       assert.equal(await conditions.count(), 0);
       const scope = page.locator(".damage-scope");
-      assert.deepEqual(await scope.locator(":scope > button > span:last-child, summary > span:last-child").allTextContents(),
+      assert.deepEqual(await scope.locator(":scope > button > span:last-child, .scope-options > button > span:last-child").allTextContents(),
         ["临时近战武器", "心灵遥控", "伟力推动", "投掷"]);
-      const variants = scope.locator("details").filter({ hasText: "心灵遥控" });
-      await variants.locator("summary").click();
+      const variants = scope.locator(".scope-options").filter({ hasText: "心灵遥控" });
+      const trigger = variants.locator(":scope > button");
+      await trigger.scrollIntoViewIfNeeded();
+      const initial = await scope.boundingBox();
+      await trigger.click();
       await variants.getByRole("button", { name: "Throw_Telekinesis_6", exact: true }).waitFor();
-      await variants.locator("summary").click();
+      assert.deepEqual(await scope.boundingBox(), initial);
+      const popup = variants.locator(".scope-panel:popover-open");
+      await popup.waitFor();
+      await page.keyboard.press("Escape");
+      await popup.waitFor({ state: "hidden" });
+      await trigger.click();
+      await trigger.click();
+      await popup.waitFor({ state: "hidden" });
       const toggle = citedBy.locator(".source-toggle");
       const caption = await toggle.innerText();
       const box = await toggle.boundingBox();
@@ -556,7 +564,8 @@ test("each definition exposes only its own variants and direct grants", async ()
       await page.locator('.results [title="WPN_MagicStaff"]').click();
       await selected("WPN_MagicStaff");
       const refs = page.locator('[aria-label="引用模板"]');
-      assert.equal(await refs.locator("button[title]").count(),3);
+      assert.equal(await refs.locator("button[title]").count(), 4);
+      assert.match(await refs.innerText(), /指定模板/);
       for (const [code, label] of [
         ["WPN_HUM_Magicstaff_Lorroakan_A", "洛若坎的法杖"],
         ["WPN_HUM_Cazador_Staff_A", "卡扎多尔的法杖"],
@@ -567,6 +576,34 @@ test("each definition exposes only its own variants and direct grants", async ()
         await page.locator(".hero .unusual").waitFor();
         await page.locator(".code > header .code-id").filter({hasText:"WPN_MagicStaff"}).first().click();
         await selected("WPN_MagicStaff");
+      }
+      await open("template:9ed52ea6-0f17-4c94-b3b2-157ff1551dfc");
+      await selected("WoodWoad_Dryad_ConjureWoodlandBeings");
+      for (const [id, label, file] of [
+        ["WPN_Club_WoodWoad_Conjure", "武器属性", "Weapon"],
+        ["ARM_WoodWoad_Shield", "防具属性", "Armor"],
+      ]) {
+        const link = derived.locator('button[title="' + id + '"]');
+        assert.equal(await link.locator("small").innerText(), label);
+        assert.equal(await link.locator("small").getAttribute("title"), file + ".txt · Stats");
+        assert.equal(await link.locator(".icon").innerText(), "");
+      }
+      for (const stats of ["WPN_Club_WoodWoad_Conjure", "WPN_WoodWoad_Club"]) {
+        await open(stats);
+        await selected(stats);
+        assert.match(await refs.innerText(), /指定模板/);
+        const branch = refs.locator('button[title="WPN_Wood_Woad_Club"]');
+        assert.match(await branch.innerText(), /扭曲的树枝/);
+        await branch.click();
+        await selected("WPN_Wood_Woad_Club");
+        await page.locator(".code > header .code-id").filter({ hasText: /^WPN_Club$/ }).first().waitFor();
+        await citedBy.getByRole("button", { name: "速览 " + stats, exact: true }).click();
+        const rootPreview = citedBy.locator(".citation-preview");
+        assert.match(await rootPreview.innerText(), /RootTemplate/);
+        assert.equal(await rootPreview.locator("code strong").innerText(), "c71e2798-31ae-4f57-8073-c6195c2e9d02");
+        assert.equal((await rootPreview.innerText()).includes("继承自 WPN_WoodWoad_Club"), stats.endsWith("_Conjure"));
+        await citedBy.locator('[title="' + stats + '"]').click();
+        await selected(stats);
       }
       await open("OBJ_Wall_Of_Stone");
       await selected("OBJ_Wall_Of_Stone");
@@ -1438,7 +1475,8 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
     await result("Projectile_AcidArrow").waitFor();
     await page.waitForURL(/id=Projectile_ArrowOfAcid&ability=$/);
-    assert.equal(await page.locator(".hero button:not(.copy-id)").count(), 0);
+    assert.equal(await page.locator(".hero .copy-id + .copy-se").count(), 1);
+    assert.equal(await page.locator(".hero button:not(.copy-id, .copy-se)").count(), 0);
     assert.equal(await page.locator(".hero h1").textContent(), "强酸箭");
     await search.fill("Target_MAG_WeaponAction_SilencingBlade");
     await result("Target_MAG_WeaponAction_SilencingBlade").click();

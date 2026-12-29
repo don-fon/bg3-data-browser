@@ -1,3 +1,4 @@
+import { viaStatus } from "./node-names.js";
 import { damageSyntax } from "./functor.js";
 import { isDamageClause, functorFields } from "../references/index.js";
 
@@ -96,7 +97,7 @@ export function classifyDamage(field, part, entry, origins) {
   const [hit] = calls;
   if (hit[1] !== "DealDamage")
     return route(
-      /^Damage/.test(hit[1]) ? "bonus" : "attackBonus",
+      /^(?:Damage|EntityThrowDamage)/.test(hit[1]) ? "bonus" : "attackBonus",
       hit[1] + "()",
     );
   const args = argumentsOf(part.slice(hit.index + hit[0].length));
@@ -169,7 +170,8 @@ export function classifyDamage(field, part, entry, origins) {
   )
     return status();
   if (event === "OnDamage" || event === "OnDamaged")
-    return route(event === "OnDamage" ? "passive" : "received", event);
+    return route(event === "OnDamage" ? "passive" : "received",
+      field === "OnApplyFunctors" ? viaStatus[event] : event);
   if (target === "SWAP" || target === "OBSERVER_SOURCE")
     return route("full", "DealDamage(SWAP)");
   return route("full", "DealDamage(n)");
@@ -216,7 +218,9 @@ export function selectEffect(active, channels) {
   const damage = extras.filter(
     (p) => !["attackBonus", "bonus", "status"].includes(p.result.node),
   );
-  const boost = extras.filter((p) => p.result.node === "bonus");
+  const boost = extras.filter(
+    (p) => p.result.node === "bonus" && p.result.formula !== "EntityThrowDamage()",
+  );
   const unarmed = extras.filter(
     (p) => p.result.formula === "CharacterUnarmedDamage()",
   );

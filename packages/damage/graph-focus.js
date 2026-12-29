@@ -1,5 +1,5 @@
 import { baseChannel } from "./graph-target.js";
-import { displayNode, nodeNames } from "./node-names.js";
+import { displayNode, nodeNames, isStatusTrigger } from "./node-names.js";
 
 function add(map, key, value) {
   if (!map.has(key)) map.set(key, new Set());
@@ -85,6 +85,11 @@ export function createGraphFocus(graph, riders = []) {
         }
       }
     }
+    // A zero-turn status starts a new hit. Its incoming channels still
+    // identify the attacks that can trigger it, but no longer feed bonuses.
+    if (origin === "passive" && isStatusTrigger(formulaFilter) && nodes.has("bonus")) {
+      nodes.set("bonus", new Set(["other"]));
+    }
     // Limited bonuses follow the damage formula even on a save or spell attack.
     for (const scope of nodes.get("attack") ?? []) {
       if (origin !== "attack" || !["attack", "spellNormal", "weaponSave"].includes(scope)) continue;
@@ -107,6 +112,7 @@ export function createGraphFocus(graph, riders = []) {
       const active = new Map();
       groups.set(id, active);
       for (const [formula, items] of entries.get(id)) {
+        if (origin === "bonus" && isStatusTrigger(formula) && !scopes.has("other")) continue;
         if (id === origin && formulaFilter && formula !== formulaFilter) continue;
         if (id === origin && formula === formulaFilter) active.set(formula, new Set());
         for (const item of items) {

@@ -3,6 +3,26 @@ import { damageCondition } from "../../../packages/damage/conditions.js";
 
 import { linkable } from "../../../packages/damage/graph-target.js";
 
+// Shield Master mitigates one AoE. Collapse only matching full/half pairs.
+function shieldMasterPair(proof: string[], refs: Map<string, string>) {
+  const status = "HasStatus('SHIELD_MASTER')";
+  const reaction = "HasActionResource('ReactionActionPoint',1,0,false)";
+  const full = "TARGET:AOE:IF(not" + status + "ornot" + reaction + "):";
+  const half = "TARGET:AOE:IF(" + status + "and" + reaction + "):";
+  const clauses = new Map<string, string>();
+  for (const ref of proof) {
+    const part = refs.get(ref);
+    if (ref.startsWith("SpellSuccess#") && part?.includes("SHIELD_MASTER"))
+      clauses.set(part.replace(/\s/g, ""), ref);
+  }
+  for (const [part, base] of clauses) {
+    if (!part.startsWith(full)) continue;
+    const call = part.slice(full.length);
+    const reduced = clauses.get(half + call.replace(/^DealDamage\((\d+d\d+),/, "DealDamage($1/2,"));
+    if (reduced && /^DealDamage\(\d+d\d+,/.test(call)) return { base, reduced };
+  }
+}
+
 const tickLabels: Record<string, string> = {
   StartTurn: "回合开始", EndTurn: "回合结束", StartRound: "轮次开始", EndRound: "轮次结束",
 };
@@ -21,14 +41,15 @@ export function formatLink(
   if (!refs) return [];
   // Each proof position represents one hit, even when dice and guards repeat.
   const kinds = new Set<string>();
+  const shield = shieldMasterPair(proof, refs);
   return proof.flatMap((ref, i) => {
-    if (!linkable(ref)) return [];
+    if (!linkable(ref) || ref === shield?.reduced) return [];
     const part = refs.get(ref);
     if (!part) return [];
     const [value, type] = labels[i];
     kinds.add(JSON.stringify([destination, value, type, targets[i].growth?.map(g => g.expression)]));
     // Equal amounts or translated captions do not imply equal guards.
-    const guard = damageCondition(part);
+    const guard = ref === shield?.base ? { text: "", raw: "", scope: "" } : damageCondition(part);
     const condition = guard.text;
     const raw = guard.scope ? guard.scope + "IF(" + guard.raw + ")" : guard.raw;
     const field = ref.split("#")[0];

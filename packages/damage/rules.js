@@ -1,4 +1,4 @@
-import { displayNode } from "./node-names.js";
+import { displayNode, viaStatus } from "./node-names.js";
 import batchRiders from "../../src/batch-riders.json" with { type: "json" };
 
 // The catalogue supplies channel and display order. Actual owners come from
@@ -19,7 +19,7 @@ function project(nodes, context, lookup) {
   function insert(key, label) {
     for (const { node, formula } of lookup(key) ?? []) {
       if (node === "status") continue;
-      if (node === "attackBonus" && lookup(key).length > 1) {
+      if ((node === "attackBonus" || formula === "EntityThrowDamage()") && lookup(key).length > 1) {
         const channel =
           formula === "CharacterUnarmedDamage()"
             ? "unarmed"
@@ -253,9 +253,6 @@ function attackRules(honour, context, lookup) {
     add("attack", "source", [
       ["DealDamage(ThrownWeapon)", [["Throw", "投掷·武器段"]]],
     ]);
-    add("attackBonus", "bonus", [
-      ["EntityThrowDamage()", [["Ring_of_Flinging", "投掷之戒"]]],
-    ]);
     add("restricted", "limit", [
       [
         "DealDamage(ExcludeDamageBonus)",
@@ -312,17 +309,12 @@ function attackRules(honour, context, lookup) {
     );
   add("passive", "event", [
     ["OnDamage", eventRiders],
-    ["OnDamage", [["LightningDischarge", "闪电充能·满层放电"]]],
+    [viaStatus.OnDamage, [["LightningDischarge", "闪电充能·满层放电"]]],
   ]);
   if (!honour)
     add("received", "event", [
-      [
-        "OnDamage",
-        [
-          ["Phalar_Aluve_Shriek", "生离死别"],
-          ...(attackRoll ? [["Gaping_Wounds", "开放伤口"]] : []),
-        ],
-      ],
+      ["OnDamaged", [["Phalar_Aluve_Shriek", "生离死别"]]],
+      ...(attackRoll ? [[viaStatus.OnDamaged, [["Gaping_Wounds", "开放伤口"]]]] : []),
     ]);
   const bonus = [
     [
@@ -364,6 +356,8 @@ function attackRules(honour, context, lookup) {
       ["Poisoner%27s_Robe", "投毒者的长袍"],
     );
   }
+  if (context === "throw")
+    bonus.push(["EntityThrowDamage()", [["Ring_of_Flinging", "投掷之戒"]]]);
   add("bonus", "bonus", bonus);
 
   const mode = honour ? "honour" : "standard";
@@ -375,6 +369,11 @@ function attackRules(honour, context, lookup) {
       add(node, "terminal", [
         ["DealDamage(ExcludeDamageBonus, DisableOnDamage)", []],
       ]);
+    }
+    // Mixed passives such as Rage supply a different formula in each channel.
+    if (context === "throw" && boost?.includes("EntityThrowDamage")) {
+      bonus.find(([title]) => title === "EntityThrowDamage()")[1].push([key, label]);
+      continue;
     }
     const owner = node === "castHit" ? "full" : node;
     if (owner === "full" && !nodes.has(owner)) add(owner, "source", []);
@@ -492,8 +491,14 @@ export function getGraph(honour, lookup) {
       group[1].push([key, label, new Set(["other"])]);
     }
   }
-  graph.nodes.get("passive")?.groups.sort(([a], [b]) =>
-    Number(a === "OnDamaged") - Number(b === "OnDamaged"));
+  const eventOrder = ["OnDamage", "OnDamaged", viaStatus.OnDamage, viaStatus.OnDamaged];
+  // Honour retains the unused GAPING_WOUND_DAMAGE definition. Reserve
+  // its route for an explicit detail link without adding an overview example.
+  const events = graph.nodes.get("passive")?.groups;
+  if (honour && events && !events.some(([f]) => f === viaStatus.OnDamaged))
+    events.push([viaStatus.OnDamaged, []]);
+  events?.sort(([a], [b]) =>
+    eventOrder.indexOf(a) - eventOrder.indexOf(b));
   return graph;
 }
 

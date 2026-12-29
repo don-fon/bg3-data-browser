@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
-test("SE copies a single root item for the controlled character", async () => {
+test("SE copies item, summon, passive and spell commands for the controlled character", async () => {
   const {roots, overrides} = JSON.parse(readFileSync(".stats-cache/item-roots.json"));
   const browser = await chromium.launch({channel: "chrome", headless: true});
   try {
@@ -36,6 +36,18 @@ test("SE copies a single root item for the controlled character", async () => {
         assert.equal(await p.evaluate(()=>window.copied),
           `Osi.TemplateAddTo("${uuid}", Osi.GetCurrentCharacter(Osi.GetReservedUserID(Osi.GetHostCharacter())), 1, 1)`);
         assert.equal(await p.locator(".copy-se").innerText(),"已复制");
+      }
+      const c = "Osi.GetCurrentCharacter(Osi.GetReservedUserID(Osi.GetHostCharacter()))";
+      const wood = "9ed52ea6-0f17-4c94-b3b2-157ff1551dfc";
+      for (const [id, expected] of [
+        ["Target_HeatMetal", `Osi.AddSpell(${c}, "Target_HeatMetal", 1, 1)`],
+        ["Target_HeatMetal_4", `Osi.AddSpell(${c}, "Target_HeatMetal_4", 1, 1)`],
+        ["Rage_Rage_Boosts", `Osi.AddPassive(${c}, "Rage_Rage_Boosts")`],
+        ["template:" + wood, `do local c = assert(${c}); local f = assert(Osi.CreateAtObject("${wood}", c, 1, 1, "", 0)); Osi.AddPartyFollower(f, c) end`],
+      ]) {
+        await open(id);
+        await se.click();
+        await p.waitForFunction(value => window.copied === value, expected);
       }
       await open("SurfaceWater");
       await p.locator(".hero").waitFor();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, nextTick } from "vue";
 import { vGrowth } from "../../shared/growth";
-import { catalog, normalize, type Entry } from "./catalog";
+import { catalog, normalize, typeLabel, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
@@ -14,7 +14,7 @@ import StatusPairs from "./StatusPairs.vue";
 import SurfaceReactions from "./SurfaceReactions.vue";
 import RelationRow from "./RelationRow.vue";
 import CopyId from "./CopyId.vue";
-import CopyItemScript from "./CopyItemScript.vue";
+import CopySeScript from "./CopySeScript.vue";
 import ItemSkills from "./ItemSkills.vue";
 import Variants from "./Variants.vue";
 import CategoryList from "./CategoryList.vue";
@@ -371,7 +371,7 @@ const parents = computed(() =>
                     v.selected === graphId ? "伤害联动图" : index.get(v.selected)?.n ?? v.selected
                   }}</span>
                   <small class="crumb-type">{{
-                    v.selected === graphId ? "联动" : index.get(v.selected)?.t
+                    v.selected === graphId ? "联动" : index.has(v.selected) ? typeLabel(index.get(v.selected)!) : ""
                   }}</small>
                 </span>
               </component>
@@ -393,9 +393,9 @@ const parents = computed(() =>
           <header class="hero">
             <EntityIcon :item="active" />
             <div class="identity">
-              <small>{{
+              <small :title="active.statsFile">{{
                 [
-                  active.t,
+                  typeLabel(active),
                   ...(active.paths[0][1] === "法术" ? [] : active.classes),
                 ]
                   .filter(Boolean)
@@ -405,8 +405,7 @@ const parents = computed(() =>
               <h1 v-if="active.n !== (active.code || active.id)">{{ active.n }}</h1>
               <component :is="active.n === (active.code || active.id) ? 'h1' : 'div'" class="code-actions">
                 <CopyId :key="active.id" :id="active.code || active.id" />
-                <CopyItemScript v-if="active.spawnUuid" :key="'se:' + active.id"
-                  :uuid="active.spawnUuid" :instance="active.instance" />
+                <CopySeScript :key="'se:' + active.id" :entry="active" />
               </component>
             </div>
           </header>
@@ -422,8 +421,11 @@ const parents = computed(() =>
               @select="openEntry(index.get($event)!, true)"
             />
           </section>
-          <section v-if="active.users?.length" class="relations" aria-label="引用模板">
-            <RelationRow label="引用模板" :key="active.id" :entries="lookup(active.users).map(page=>({page}))" @select="openEntry($event)" />
+          <section v-if="active.forwardTemplate || active.users?.length" class="relations" aria-label="引用模板">
+            <RelationRow v-if="active.forwardTemplate" label="指定模板"
+              :entries="lookup([active.forwardTemplate]).map(page => ({ page }))" @select="openEntry($event)" />
+            <RelationRow v-if="active.users?.length" label="引用模板" :key="active.id"
+              :entries="lookup(active.users).map(page => ({ page }))" @select="openEntry($event)" />
           </section>
           <section v-if="!active.operation && (active.origin || parents.length || related.length || citations.length || removals.length)" class="relations" aria-label="来源与派生">
             <RelationRow

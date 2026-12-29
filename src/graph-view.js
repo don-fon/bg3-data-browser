@@ -1,5 +1,5 @@
 import { getGraph, statusRiders, visibleEntry } from "./rules.js";
-import { nodeNames } from "../packages/damage/node-names.js";
+import { nodeNames, isStatusTrigger } from "../packages/damage/node-names.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows, types } from "../packages/damage/examples.js";
 import { entryIcon } from "../web/pages/damage-graph/links.ts";
@@ -15,6 +15,43 @@ function badge(type, interactive) {
   el.dataset.type = type;
   el.textContent = types[type];
   return el;
+}
+
+function statusHelp(root, formula, signal) {
+  const button = document.createElement("button");
+  button.className = "status-help";
+  button.textContent = "i";
+  button.setAttribute("aria-label", "状态中转说明");
+
+  const tip = document.createElement("div");
+  tip.className = "status-tip";
+  tip.id = "status-tip-" + formula.split(" ")[0];
+  button.setAttribute("aria-describedby", tip.id);
+  tip.popover = "auto";
+  tip.setAttribute("role", "tooltip");
+  tip.textContent = "施加状态后立即结算伤害，重新创建命中记录。原攻击类型和投掷判定不会继承，仍可获得满足条件的泛型伤害加值。";
+  root.append(tip);
+  let locked = false;
+  const open = () => {
+    if (!tip.matches(":popover-open")) tip.showPopover();
+    const box = button.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8,
+      box.left + box.width / 2 - tip.offsetWidth / 2)) + "px";
+    tip.style.top = Math.max(8, box.bottom + 8 + tip.offsetHeight <= innerHeight
+      ? box.bottom + 8 : box.top - tip.offsetHeight - 8) + "px";
+  };
+  const close = () => { if (!locked) tip.hidePopover(); };
+  button.onpointerenter = e => { if (e.pointerType === "mouse") open(); };
+  button.onpointerleave = button.onblur = close;
+  button.onfocus = () => { if (button.matches(":focus-visible")) open(); };
+  button.onclick = e => {
+    e.stopPropagation();
+    locked = !locked;
+    if (locked) open(); else close();
+  };
+  tip.onbeforetoggle = e => { if (e.newState === "closed") locked = false; };
+  signal.addEventListener("abort", () => tip.remove(), { once: true });
+  return button;
 }
 
 export async function renderGraph(root, honour, signal, query, selection) {
@@ -64,7 +101,9 @@ export async function renderGraph(root, honour, signal, query, selection) {
         toggle.setAttribute(
           "aria-pressed",
           String(activeTargets
-            ? activeTargets.some(t => t.node === cardKey && t.channel === toggle.dataset.channel)
+            ? activeTargets.some(t => t.node === cardKey && (cardKey === "passive"
+              ? t.formula === toggle.closest("section")?.dataset.formula
+              : t.channel === toggle.dataset.channel))
             : cardKey === pinned && toggle.dataset.channel === channel),
         );
     }
@@ -74,7 +113,7 @@ export async function renderGraph(root, honour, signal, query, selection) {
     if (!event.target.closest("article,nav")) pin(null);
   }, { signal });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") pin(null);
+    if (event.key === "Escape" && !root.querySelector(".status-tip:popover-open")) pin(null);
   }, { signal });
   const cards = new Map();
   const { graph, focus } = modes[honour ? 0 : 1];
@@ -109,14 +148,19 @@ export async function renderGraph(root, honour, signal, query, selection) {
       if (!pinned) highlight(id);
     };
     box.append(heading);
-    for (const [formula, items] of groups) {
+    for (const [formula] of groups) {
+      const itemsInGroup = focus.entries.get(id).get(formula);
+      const all = [...itemsInGroup, ...targets.filter(t =>
+        temporary.has(t.item) && t.node === id && t.formula === formula).map(t => t.item)];
+      if (!all.length) continue;
       const isSwap = id === "full" && formula === "DealDamage(SWAP)";
       const group = document.createElement(isSwap ? "div" : "section");
       if (isSwap) group.className = "subgroup";
-      const channels = new Set(items.flatMap(([, , scopes]) => [...scopes]));
+      const channels = new Set(all.flatMap(([, , scopes]) => [...scopes]));
       const split =
-        kind === "source" || kind === "terminal" || id === "attackBonus";
-      if (split) group.dataset.channel = [...channels].join(" ");
+        kind === "source" || kind === "terminal" || id === "attackBonus" ||
+        formula === "EntityThrowDamage()";
+      if (split || isStatusTrigger(formula)) group.dataset.channel = [...channels].join(" ");
       const title = document.createElement(isSwap ? "h3" : "h2");
       if (isSwap) {
         title.className = "subgroup-title";
@@ -130,15 +174,13 @@ export async function renderGraph(root, honour, signal, query, selection) {
         if (split) toggle.dataset.channel = group.dataset.channel;
         toggle.setAttribute("aria-pressed", "false");
         title.append(toggle);
+        if (isStatusTrigger(formula)) title.append(statusHelp(root, formula, signal));
       }
       group.dataset.formula = formula;
       group.append(title);
       const bindings = new Map();
       sections.push({ id, formula, group, title, split, bindings });
       const scopedRows = id === "attack" || (id === "full" && !isSwap);
-      const itemsInGroup = focus.entries.get(id).get(formula);
-      const all = [...itemsInGroup, ...targets.filter(t =>
-        temporary.has(t.item) && t.node === id && t.formula === formula).map(t => t.item)];
       for (const { type, contexts, members, examples } of exampleRows(
         id, formula, all, examplesToShow,
       )) {
@@ -195,12 +237,13 @@ export async function renderGraph(root, honour, signal, query, selection) {
       }
       box.append(group);
       if (!isSwap) {
+        const preview = () => highlight(id, group.dataset.channel, id === "passive" ? formula : undefined);
         group.onmouseenter = () => {
-          if (!pinned) highlight(id, group.dataset.channel);
+          if (!pinned) preview();
         };
         group.onfocusin = (event) => {
           if (!pinned && !event.target.closest("p[data-channel]"))
-            highlight(id, group.dataset.channel);
+            preview();
         };
       }
     }
@@ -212,7 +255,10 @@ export async function renderGraph(root, honour, signal, query, selection) {
       const section = event.target.closest("section");
       if (!event.target.closest("a,.markers")) {
         const row = event.target.closest("p[data-channel]");
-        pin(id, row?.dataset.channel ?? section?.dataset.channel);
+        if (id === "passive" && section) {
+          const formula = section.dataset.formula;
+          pin(id, section.dataset.channel, formula, [{ node: id, formula, channel: section.dataset.channel }]);
+        } else pin(id, row?.dataset.channel ?? section?.dataset.channel);
       }
     };
   }
@@ -280,8 +326,8 @@ export async function renderGraph(root, honour, signal, query, selection) {
     cancelAnimationFrame(resizeFrame);
   }, { once: true });
 
-  function highlight(id, selected) {
-    const active = activeTargets ? focus.traceMany(activeTargets) : id ? focus.trace(id, selected) : null;
+  function highlight(id, selected, formula) {
+    const active = activeTargets ? focus.traceMany(activeTargets) : id ? focus.trace(id, selected, formula) : null;
     for (const { from, to, path } of edges)
       path.classList.toggle("fade", !!active && !active.edges.has(from + ":" + to));
     for (const [key, node] of cards)

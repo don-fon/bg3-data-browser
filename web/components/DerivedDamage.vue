@@ -38,7 +38,7 @@ watch(() => [props.entry, props.mode] as const, async ([entry, mode], _, cleanup
         <DamageLinks :links="links" :index="index" :entry-id="entry.id" :mode="mode"
           :compact="false" show-conditions @select="$emit('select', $event)" />
         <div class="origin">
-          <small>派生</small>
+          <small>来自</small>
           <button type="button" class="definition" :title="page.code || page.id" @click="$emit('select', page.id)">
             <EntityIcon v-if="icons[page.icon]" :item="page" />
             <span>{{ page.n || page.id }}</span>

@@ -459,7 +459,7 @@ test("batch entries follow their rule and damage mechanism", () => {
       );
     }
     assert.deepEqual(placement("MAG_Monk_Magic_Gloves_Passive"), [
-      ["attackBonus", "EntityThrowDamage()", ["throw"]],
+      ["bonus", "EntityThrowDamage()", ["throw"]],
     ]);
     assert.deepEqual(
       placement("Lifedrinker").map(([node]) => node),
@@ -501,7 +501,6 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
         "WeaponDamage()",
         "CharacterWeaponDamage()",
         "CharacterUnarmedDamage()",
-        "EntityThrowDamage()",
       ],
     );
     assert.deepEqual(
@@ -512,8 +511,14 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
             .groups.map(([, items]) => [...items[0][2]][0]),
         ),
       ],
-      contexts,
+      ["weapon", "unarmed"],
     );
+    const throws = nodes.get("bonus").groups.find(([title]) => title === "EntityThrowDamage()")[1];
+    for (const key of ["Ring_of_Flinging", "batch:Rage_Rage_Boosts", "batch:RAGE_GIANT"])
+      assert.deepEqual([...throws.find(([id]) => id === key)[2]], ["throw"]);
+    assert.ok(!edgeScopes.get("attack:attackBonus").has("throw"));
+    for (const node of ["attack", "full", "passive"])
+      assert.ok(edgeScopes.get(node + ":bonus").has("throw"));
     const signatures = [...nodes.keys()].map((id) =>
       JSON.stringify([
         links
@@ -533,18 +538,31 @@ test("merge only nodes with identical incoming and outgoing neighbours", () => {
     );
     if (!honour) {
       assert.ok(!nodes.has("received"));
-      assert.equal(nodes.get("passive").groups.length, 2);
+      assert.equal(nodes.get("passive").groups.length, 4);
       const target = nodes.get("passive");
       assert.ok(links.some(([a, b]) => a === "restricted" && b === "passive"));
       assert.ok(!links.some(([a, b]) => a === "restricted" && b === "bonus"));
       assert.deepEqual(
         target.groups.map(([title]) => title),
-        ["OnDamage", "OnDamaged"],
+        ["OnDamage", "OnDamaged", "OnDamage → ApplyStatus → DealDamage(n)", "OnDamaged → ApplyStatus → DealDamage(n)"],
       );
       assert.ok(
         target.groups[1][1].some(([key]) => key === "Phalar_Aluve_Shriek"),
       );
     }
+  }
+});
+test("status-mediated hits keep incoming throw triggers but only carry generic bonuses", () => {
+  for (const honour of [true, false]) {
+    const focus = createGraphFocus(getGraph(honour));
+    const via = "OnDamage → ApplyStatus → DealDamage(n)";
+    const path = focus.trace("passive", "throw", via);
+    assert.ok(path.nodes.get("attack").has("throw"));
+    assert.deepEqual([...path.nodes.get("bonus")], ["other"]);
+    assert.ok(!path.groups.get("bonus").has("EntityThrowDamage()"));
+    assert.ok(!focus.trace("bonus", "throw", "EntityThrowDamage()").groups.get("passive").has(via));
+    assert.ok(focus.trace("attack", "throw").groups.get("passive").has(via));
+    assert.ok(focus.trace("passive", "throw", "OnDamage").groups.get("bonus").has("EntityThrowDamage()"));
   }
 });
 test("real pointer and keyboard input across all views", async () => {
@@ -615,7 +633,7 @@ test("real pointer and keyboard input across all views", async () => {
         } finally {
           await selected.close();
         }
-        assert.equal(groups.length, [...graph.nodes.values()].reduce((n,v) => n + v.groups.length, 0));
+        assert.equal(groups.length, [...graph.nodes.values()].reduce((n,v) => n + v.groups.filter(([, items]) => items.length).length, 0));
         for (const name of ["印记斩", "放逐斩"]) {
           const names = await page.locator("article a").filter({ hasText: name }).allTextContents();
           assert.deepEqual(names.sort(), honour ? [name + "·近战", name + "·远程"].sort() : [name]);
@@ -633,6 +651,11 @@ test("real pointer and keyboard input across all views", async () => {
           assert.ok(shownKeys.has(key), rule + " " + key);
         for (const key of ["Dwarven_Thrower", "batch:Projectile_ArrowOfSmokepowder"])
           assert.ok(!shownKeys.has(key), rule + " " + key);
+        assert.deepEqual(
+          groups.filter(g => g.keys.some(([key]) => key === "batch:Rage_Rage_Boosts"))
+            .map(g => g.formula).sort(),
+          ["CharacterUnarmedDamage()", "CharacterWeaponDamage()", "EntityThrowDamage()"],
+        );
         const smites = groups.flatMap(g => g.keys.map(([key]) => key)).filter(k => k.startsWith("DivineSmite"));
         assert.deepEqual(smites, honour ?
           ["DivineSmiteHigh", "DivineSmiteLow", "DivineSmiteReaction"] : ["DivineSmite"]);
@@ -699,6 +722,30 @@ test("real pointer and keyboard input across all views", async () => {
           await sneakTerminal.click();
           assert.equal(await page.locator("path.edge:not(.fade)").count(), 0);
           await sneakTerminal.click();
+        }
+        const sections = page.locator('article[data-node=passive] section:has(.status-help)');
+        const expected = [["OnDamage", "LightningDischarge"]];
+        if (!honour) expected.push(["OnDamaged", "Gaping_Wounds"]);
+        assert.equal(await sections.count(), expected.length);
+        for (const [i, [event, key]] of expected.entries()) {
+          const via = sections.nth(i);
+          assert.equal(await via.locator(".toggle").textContent(), event + " → ApplyStatus → DealDamage(n)");
+          assert.deepEqual(await via.locator("a").evaluateAll(as => as.map(a => a.dataset.key)), [key]);
+          const info = via.locator(".status-help");
+          const tip = page.locator("#status-tip-" + event + ":popover-open");
+          await info.hover();
+          await tip.waitFor();
+          assert.match(await tip.innerText(), /不.*继承/);
+          await info.click();
+          await page.mouse.move(0, 0);
+          await tip.waitFor();
+          await page.keyboard.press("Escape");
+          await tip.waitFor({ state: "hidden" });
+          await via.locator(".toggle").click();
+          assert.equal(await page.locator('article[data-node=bonus] [data-formula="EntityThrowDamage()"].fade').count(), 1);
+          assert.equal(await page.locator('article[data-node=bonus] a[data-key="Callous_Glow_Ring"]:not(.fade)').count(), 1);
+          assert.equal(await page.locator('article[data-node=bonus] a[data-key="Titanstring_Bow"].fade').count(), 1);
+          await via.locator(".toggle").click();
         }
         const pendant = page.locator(
           'article[data-node=passive] a[data-key="Lightning_Blast"]',
@@ -934,7 +981,7 @@ test("real pointer and keyboard input across all views", async () => {
       for (const type of contexts) {
         await page
           .locator(
-            "article[data-node=attackBonus] button[data-channel=" + type + "]",
+            "article[data-node=" + (type === "throw" ? "bonus" : "attackBonus") + "] button[data-channel=" + type + "]",
           )
           .first()
           .click();

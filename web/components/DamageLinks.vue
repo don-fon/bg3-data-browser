@@ -1,11 +1,37 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useId } from "vue";
 import { nodeRank, type Entry } from "../pages/explorer/catalog";
 import type { formatLink } from "../pages/explorer/damage-links";
 import EntityIcon from "./EntityIcon.vue";
 import { vGrowth } from "../shared/growth";
 import { graphGroup } from "../shared/display";
 
+const scopeId = useId();
+function placeOptions(event: Event) {
+  const panel = event.currentTarget as HTMLElement;
+  if ((event as ToggleEvent).newState !== "open") return;
+  const trigger = panel.previousElementSibling!;
+  const place = () => {
+    const box = trigger.getBoundingClientRect();
+    const below = window.innerHeight - box.bottom - 14;
+    const above = box.top - 14;
+    const up = below < Math.min(panel.scrollHeight + 2, 320) && above > below;
+    panel.style.maxHeight = Math.min(320, Math.max(0, up ? above : below)) + "px";
+    panel.style.top = (up ? box.top - panel.offsetHeight - 6 : box.bottom + 6) + "px";
+    panel.style.left = Math.max(8, Math.min(box.left, document.documentElement.clientWidth - panel.offsetWidth - 8)) + "px";
+  };
+  requestAnimationFrame(() => {
+    if (!panel.matches(":popover-open")) return;
+    place();
+    const cleanup = new AbortController();
+    const options = { capture: true, signal: cleanup.signal };
+    window.addEventListener("resize", place, options);
+    window.addEventListener("scroll", e => {
+      if (e.target !== panel) panel.hidePopover();
+    }, options);
+    panel.addEventListener("beforetoggle", () => cleanup.abort(), { once: true });
+  });
+}
 const icons = window.bg3Icons || {};
 type Links = Array<ReturnType<typeof formatLink>[number] & { scope?: { names: string; codes: string; callers: Entry[][] } }>;
 const props = defineProps<{
@@ -21,11 +47,16 @@ const groups = computed(() => {
   const byNode = new Map<string, Links>();
   for (const link of props.links) {
     if (!byNode.has(link.destination)) byNode.set(link.destination, []);
-    byNode.get(link.destination)!.push(link);
+    const formula = link.target.formula;
+    const range = formula === "EntityThrowDamage()" ? "投掷"
+      : formula === "CharacterUnarmedDamage()" ? "徒手" : "";
+    const guard = props.showConditions ? link.condition : "";
+    const condition = range && guard ? range + " 且 （" + guard + "）" : range || guard;
+    byNode.get(link.destination)!.push({ ...link, condition });
   }
   return [...byNode].sort(([a], [b]) => nodeRank(a) - nodeRank(b)).map(([name, rows]) => ({
     name, rows: rows.sort((a, b) => a.phase - b.phase),
-    conditions: props.showConditions && rows.some(row => row.condition),
+    conditions: rows.some(row => row.condition),
   }));
 });
 // Borrow only the presentation of a unique direct equipment source.
@@ -55,20 +86,20 @@ function tokens(condition: string, raw: string) {
 
 <template>
   <div v-if="links.length" class="actions damage-list" :class="{ compact }">
-    <section v-for="{ name, rows, conditions } in groups" :key="name" class="damage-group">
+    <section v-for="({ name, rows, conditions }, g) in groups" :key="name" class="damage-group">
       <h3>
         <a data-damage-link :href="graphGroup(mode, entryId, rows)" :title="'查看' + name + '联动'">{{ name }}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M5 8h3V3h3M8 8v5h3"/><circle cx="3" cy="8" r="2"/><circle cx="13" cy="3" r="2"/><circle cx="13" cy="13" r="2"/>
         </svg></a>
       </h3>
-      <div v-for="row in rows"
+      <div v-for="(row, r) in rows"
         :key="JSON.stringify([row.key, row.ref, row.scope?.codes])"
         class="damage-row" :class="{ conditional: conditions, scoped: row.scope }">
         <div class="damage-amount" :data-key="row.key" :title="row.name">
           <strong class="damage-value" v-growth="[row.damage || row.name, row.target.growth]" />
           <span v-if="row.timing" class="damage-timing">{{ row.timing }}</span>
         </div>
-        <span v-if="showConditions && row.condition" class="damage-condition" :title="row.raw">
+        <span v-if="row.condition" class="damage-condition" :title="row.raw">
           <template v-for="(token, i) in tokens(row.condition, row.raw)" :key="i">
             <button v-if="token.id && token.item" type="button" class="condition-link"
               :title="token.id" :disabled="token.id === entryId"
@@ -80,20 +111,24 @@ function tokens(condition: string, raw: string) {
           </template>
         </span>
         <div v-if="row.scope" class="damage-scope">适用于 <template
-          v-for="pages in row.scope.callers" :key="pages[0].id">
+          v-for="(pages, i) in row.scope.callers" :key="pages[0].id">
           <button v-if="pages.length === 1" type="button" class="condition-link"
             :title="pages[0].code || pages[0].id" @click="$emit('select', pages[0].id)">
             <EntityIcon v-if="icons[pages[0].icon]" :item="pages[0]" />
             <span>{{ pages[0].n || pages[0].id }}</span>
           </button>
-          <details v-else class="scope-options">
-            <summary class="condition-link">
+          <span v-else class="scope-options">
+            <button type="button" class="condition-link" :popovertarget.attr="`${scopeId}-${g}-${r}-${i}`">
               <EntityIcon v-if="icons[pages[0].icon]" :item="pages[0]" />
               <span>{{ pages[0].n }}</span> ×{{ pages.length }}
-            </summary>
-            <button v-for="page in pages" :key="page.id" type="button" class="condition-link"
-              @click="$emit('select', page.id)">{{ page.code || page.id }}</button>
-          </details>
+            </button>
+            <span popover="auto" class="scope-panel" :id="`${scopeId}-${g}-${r}-${i}`"
+              role="group" :aria-label="pages[0].n + '变体'" @beforetoggle="placeOptions">
+              <button v-for="page in pages" :key="page.id" type="button"
+                :popovertarget.attr="`${scopeId}-${g}-${r}-${i}`" popovertargetaction="hide"
+                @click="$emit('select', page.id)">{{ page.code || page.id }}</button>
+            </span>
+          </span>
         </template></div>
       </div>
     </section>
@@ -117,11 +152,21 @@ function tokens(condition: string, raw: string) {
 .damage-scope { grid-column: 3; color: #526987; text-align: right; overflow-wrap: anywhere; }
 .compact .damage-scope { text-align: left; }
 .scope-options { display: inline-block; max-width: 100%; vertical-align: middle; }
-.scope-options summary { cursor: pointer; }
-.scope-options summary::after { content: "▾"; }
-.scope-options[open] summary::after { content: "▴"; }
-.scope-options[open] { display: block; }
-.scope-options button { display: block; margin-block: 4px; font-family: monospace; }
+.scope-options > button::after { content: "▾"; }
+.scope-options:has(:popover-open) > button { background: #dce9ff; }
+.scope-options:has(:popover-open) > button::after { transform: rotate(180deg); }
+.scope-panel {
+  position: fixed; inset: auto; margin: 0; padding: 4px; box-sizing: border-box;
+  width: max-content; max-width: min(440px, 100vw - 16px); overflow: auto;
+  overscroll-behavior: contain; border: 1px solid #d9e4f5; border-radius: 9px;
+  background: white; box-shadow: 0 5px 20px #1d365526;
+}
+.scope-panel button {
+  display: block; width: 100%; padding: 7px 10px; text-align: left;
+  background: transparent; color: #254f94; border-radius: 5px;
+  font: 13px/1.5 monospace; overflow-wrap: anywhere;
+}
+.scope-panel button:is(:hover, :focus-visible) { background: #edf3ff; }
 @container (max-width: 660px) {
   .damage-row.scoped { grid-template-columns: minmax(136px, 25%) minmax(0, 1fr); }
   .damage-scope { grid-column: 2; text-align: left; }

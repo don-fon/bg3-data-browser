@@ -6,7 +6,7 @@
 
 触发分句 32 条，涉及 30 个定义。另列四等分句 7 条。
 
-| 限定加值 | 分句 |
+| 加值函数 | 分句 |
 | --- | --- |
 | `CharacterUnarmedDamage()` | 45 |
 | `CharacterWeaponDamage()` | 103 |
@@ -85,7 +85,7 @@
 
 触发分句 49 条，涉及 44 个定义。另列四等分句 0 条。
 
-| 限定加值 | 分句 |
+| 加值函数 | 分句 |
 | --- | --- |
 | `CharacterUnarmedDamage()` | 45 |
 | `CharacterWeaponDamage()` | 102 |

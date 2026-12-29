@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { spriteStyle } from "../shared/display";
-import type { Entry } from "../pages/explorer/catalog";
+import { typeLabel, type Entry } from "../pages/explorer/catalog";
 defineProps<{ item: Entry }>();
 const icons = window.bg3Icons || {};
 </script>
@@ -9,6 +9,6 @@ const icons = window.bg3Icons || {};
     aria-hidden="true"
     class="icon"
     :style="spriteStyle(icons[item.icon])"
-    >{{ icons[item.icon] ? "" : item.t[0] }}</span
+    >{{ icons[item.icon] ? "" : typeLabel(item)[0] }}</span
   >
 </template>

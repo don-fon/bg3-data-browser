@@ -39,7 +39,7 @@
 
 ## 自动判定边界
 
-限定加值看 WeaponDamage、CharacterWeaponDamage、CharacterUnarmedDamage、EntityThrowDamage。技能先看 Throw 类型，再看有效 SpellRoll 的 AttackType 与 SpellFlags 的 IsSpell。法术分武器（weaponSpell）、攻击（spellAttack）、普通（spellNormal）。普通包括豁免和无攻击掷骰的法术。非法术且非攻击的独立伤害归其它（other）。缺少触发上下文时保留未知。仅在单一渠道与推断一致时计入吻合。不同标签共享同一键和分区时合并渠道集合，冰刃术的主次目标仍需分开看。
+限定加值看 WeaponDamage、CharacterWeaponDamage、CharacterUnarmedDamage。EntityThrowDamage 属于泛型加值的投掷分区。技能先看 Throw 类型，再看有效 SpellRoll 的 AttackType 与 SpellFlags 的 IsSpell。法术分武器（weaponSpell）、攻击（spellAttack）、普通（spellNormal）。普通包括豁免和无攻击掷骰的法术。非法术且非攻击的独立伤害归其它（other）。缺少触发上下文时保留未知。仅在单一渠道与推断一致时计入吻合。不同标签共享同一键和分区时合并渠道集合，冰刃术的主次目标仍需分开看。
 
 武器渠道与攻击掷骰分开。只做豁免的武器动作归 weaponSave，显示为武器。召唤箭雨显示为法术·武器。两者的限定加值按伤害公式判断，泛型加值分别按非法术、法术的无攻击分支判断。参见 CommonConditions.khn 的 HasAttackRoll 和 evidence-roll/data.txt 第 225 行。武器渠道中符合该条件的定义如下。
 

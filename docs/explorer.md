@@ -26,6 +26,8 @@
 
 物品、武器、防具模板页在代码名复制按钮旁显示终端图标，悬停可查看「复制 SE 脚本」说明。点击只写入剪贴板。在主机 SE 服务端控制台执行时，GetReservedUserID(GetHostCharacter()) 取得主机用户，GetCurrentCharacter 取该用户正在操控的角色，TemplateAddTo 将 1 件物品加入背包并显示通知。关卡实例标注「原模板」，使用 TemplateName，不携带实例覆盖或移动原物品。独立 Stats 页不猜测对应模板。
 
+召唤物、被动、技能页沿用同一复制按钮。执行时按主机当前操控角色结算。召唤物用模板 MapKey 调用 CreateAtObject，再用 AddPartyFollower 加为随从，不复现原法术的专注、时限和附加效果。被动使用 AddPassive，技能使用 AddSpell 并包含容器子技能，两者均使用当前选中变体的代码名。
+
 搜索物品 Stats ID 或打开旧 Stats 链接进入独立的 Stats 代码页。「引用模板」列出所有引用它的模板与实例，包含非常规项。Stats 内的 RootTemplate 只链接原始目标，不能据此推断名称或技能。模板页先展示 LSF 表，底部 Stats 行默认展开，点击代码表头的 ID 打开独立定义。TemplateName 和 ParentTemplateId 默认收起。引用关系不计入来源与派生。装备授予使用 Stats 的直接字段，模板授予使用当前有效动作和脚本。StatusList 是物体自身的状态，不据此给持有者添加技能。
 
 刷新时由 extract-details.py 生成 item-roots.json 和 templates.json。目录依据关卡内可拾取的实例、剧情脚本向玩家直接授予的 TemplateAddTo 和 ToInventory，或双向绑定的 Stats 在宝藏表中的 I_ 引用和关卡内允许搜刮的持有者装备组。排除已知不可用项和技术模板。没有此类证据的仅在搜索和代码跳转中可见，标为「非常规」。静态证据不能保证剧情可达，间接脚本和动态掉落可能漏收。关卡实例覆盖名称、说明、图标、Stats 或动作时保留独立记录。例如 Act1b_CRE_Lance.txt 将 S_CRE_BloodOfLathander 放入玩家背包，实例显示「洛山达之血」，父模板名称单独保留。
@@ -156,7 +158,7 @@ Stats 代码表在每个定义内依次排列机制和实际效果、名称图�
 
 [枚举集合规则](../packages/damage/condition-enums.js)仅改写展示树。相同实体、相同字段在同一逻辑层按 and 取交集、or 取并集。体型、命中记录攻击类型、法术学派可取补集。空集显示无满足条件的值，全集显示不限。能对应常用攻击类别时优先显示类别名。原始分句、链接分组和条件悬浮原文保持不变。[枚举依据及适用边界](../evidence-roll/condition-evidence/README.md#枚举集合)记录了不宜取补集的情况。
 
-核对依据为 Shared.pak 内 Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn。第 31–38 行体型比较排除 Size.None，故否定“大型及以上”包括 None。第 174–238 行区分攻击类型，第 492–535 行涉及伤害与生命值，第 565–578 行涉及戏法和法术。第 826–860 行按已造成的伤害量判断属性，区别于 SpellDamageTypeIs。第 1268 行检查回响持续值，第 1555 行合并不死生物与邪魔，第 1665 行 SpellAttackCheck 检查 SpellRoll 字串和标记。单独的 Tagged 只译对应标签。[九种条件的脚本与程序证据](../evidence-roll/condition-evidence/README.md)列出参数表、RVA 和复核步骤。未核实的新参数组合保留原调用。详情页及被引用转发的伤害链接忽略 SpellFail、OriginSpellFail、Failure、OnApplyFail 和 OnTickFail 字段。代码高亮和审计保留全部证据。只按字段过滤，保留成功分支内的豁免失败条件和半伤，例如荆雹术的盾牌大师分支。
+核对依据为 Shared.pak 内 Mods/Shared/Scripts/thoth/helpers/CommonConditions.khn。第 31–38 行体型比较排除 Size.None，故否定“大型及以上”包括 None。第 174–238 行区分攻击类型，第 492–535 行涉及伤害与生命值，第 565–578 行涉及戏法和法术。第 826–860 行按已造成的伤害量判断属性，区别于 SpellDamageTypeIs。第 1268 行检查回响持续值，第 1555 行合并不死生物与邪魔，第 1665 行 SpellAttackCheck 检查 SpellRoll 字串和标记。单独的 Tagged 只译对应标签。[九种条件的脚本与程序证据](../evidence-roll/condition-evidence/README.md)列出参数表、RVA 和复核步骤。未核实的新参数组合保留原调用。详情页及被引用转发的伤害链接忽略 SpellFail、OriginSpellFail、Failure、OnApplyFail 和 OnTickFail 字段。代码高亮和审计保留全部证据。保留成功分支内的豁免失败条件。荆雹术的 SpellSuccess 中，若 SHIELD_MASTER 和反应资源构成互补的全伤、半伤分支，伤害链接只显示无条件的全伤骰值。原始条件与减伤代码仍可查阅。
 
 代码查询详情的每个联动链接都展示对应伤害值和属性。`packages/damage/label.js` 解析有效字段中与该链接匹配的伤害分句。本页自身链接按当前规则下的有效定义生成，默认包含继承分句，排除已被覆盖或显式清空的父级字段。展开 using 可查看对应的加粗代码。分句条件由下述解析器处理。同一字段中重复执行的相同 DealDamage 逐次列出，包括 Cast2 等后续攻击。必杀箭的两段和疾风连击的两击各写两次。不同 IF 条件分开显示，命中与未命中分支中同一条件的同一伤害只保留一份。同一条件下相同数值的多种属性并列，同一链接的不同数值用间隔号分开，不表示伤害合计。等级变化取 LevelMap 的数值，动态武器类型显示「随武器」或具体武器来源。伤害参数没有指定属性时显示「类型未指定」。明确以 HasPassive 为条件且该被动有自身链接的分句只归入对应来源，例如[追猎手套与反应偷袭](../evidence-sneak/README.md)。
 
