@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from "vue";
 import { bodyOrder, categoryBasis, itemOrder } from "../../../packages/entities/definition-paths.mjs";
-import { matchLabels } from "./search";
 import type { DirectoryRow } from "./directory";
 import type { Entry } from "./catalog";
+import CategoryTree, { type Group } from "./CategoryTree.vue";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
   directory: boolean;
@@ -64,15 +64,6 @@ const order = new Map(
     "BOOST",
   ].map((name, i) => [name, i]),
 );
-type Group = {
-  tier: number;
-  basis: string;
-  label: string;
-  key: string;
-  items: DirectoryRow[];
-  ids: Set<string>;
-  children: Group[];
-};
 const sort = (a: Group, b: Group) =>
   a.tier - b.tier ||
   (order.get(a.label) ?? 999) - (order.get(b.label) ?? 999) ||
@@ -123,7 +114,16 @@ const expanded = ref(new Set<string>()),
 const filtered = computed(() => !!props.term);
 const open = (key: string) =>
   filtered.value ? !collapsed.value.has(key) : expanded.value.has(key);
-function toggle(key: string) {
+function toggle(key: string, event: MouseEvent) {
+  hideBasis();
+  // Restore the natural position of a pinned heading before removing its rows.
+  const heading = event.currentTarget as HTMLElement;
+  const category = heading.closest<HTMLElement>(".category");
+  const list = heading.closest<HTMLElement>(".results");
+  if (open(key) && category && list) {
+    const shift = heading.parentElement!.getBoundingClientRect().top - category.getBoundingClientRect().top;
+    if (shift > 0) list.scrollTop -= shift;
+  }
   const set = filtered.value ? collapsed.value : expanded.value;
   if (set.has(key)) set.delete(key);
   else set.add(key);
@@ -167,43 +167,26 @@ onUnmounted(() => {
   window.removeEventListener("resize", hideBasis);
 });
 const pageSize = 50;
-const displayed = computed(() => {
-  const list: { group: Group; depth: number }[] = [];
-  function visit(groups: Group[], depth: number) {
-    for (const group of groups) {
-      list.push({ group, depth });
-      if (open(group.key)) visit(group.children, depth + 1);
-    }
-  }
-  visit(groups.value, 0);
-  return list;
-});
 </script>
 <template>
-  <div
-    v-for="({ group, depth }, i) of displayed"
-    :key="group.key"
-    class="category"
-    :class="{ nested: depth }"
-    :style="{ marginLeft: 'calc(' + depth + ' * var(--indent, 12px))' }"
-  >
-    <div v-if="!depth && groups[0].tier !== groups[groups.length - 1].tier &&
-      displayed[i - 1]?.group.tier !== group.tier" class="match-heading">{{ matchLabels[group.tier] }}</div>
-    <button
-      class="group-heading"
-      :aria-expanded="open(group.key)"
-      :aria-describedby="
-        hint?.group.key === group.key ? 'category-basis' : undefined
-      "
-      @mouseenter="showBasis($event, group)"
-      @mouseleave="hideBasis"
-      @focus="showBasis($event, group)"
-      @blur="hideBasis"
-      @keydown.esc="hideBasis"
-      @click="toggle(group.key)"
-    >
-      <span>{{ group.label }}</span><em>{{ group.ids.size }}</em>
-    </button>
+  <CategoryTree :groups="groups" :open="open" :depth="0" v-slot="{ group }">
+    <div class="heading-slot">
+      <button
+        class="group-heading"
+        :aria-expanded="open(group.key)"
+        :aria-describedby="
+          hint?.group.key === group.key ? 'category-basis' : undefined
+        "
+        @mouseenter="showBasis($event, group)"
+        @mouseleave="hideBasis"
+        @focus="showBasis($event, group)"
+        @blur="hideBasis"
+        @keydown.esc="hideBasis"
+        @click="toggle(group.key, $event)"
+      >
+        <span>{{ group.label }}</span><em>{{ group.ids.size }}</em>
+      </button>
+    </div>
     <template v-if="open(group.key)">
       <button
         v-for="x of group.items.slice(0, limits[group.key] || pageSize)"
@@ -231,7 +214,7 @@ const displayed = computed(() => {
         显示更多
       </button>
     </template>
-  </div>
+  </CategoryTree>
   <Teleport to="body">
     <div
       v-if="hint"
@@ -248,7 +231,6 @@ const displayed = computed(() => {
   </Teleport>
 </template>
 <style scoped>
-.match-heading { padding: 12px 10px 6px; color: #526987; font-size: 13px; font-weight: 600; }
 #category-basis {
   position: fixed;
   z-index: 10;
@@ -293,14 +275,21 @@ const displayed = computed(() => {
 .matched {
   color: #2757ae;
 }
-.category {
-  padding: 3px 0;
-  border-bottom: 1px solid #edf0f6;
+.heading-slot {
+  position: sticky;
+  top: var(--pin-top);
+  z-index: calc(10 - var(--depth));
+  padding-block: 2px;
+  background: white;
+  scroll-margin-top: var(--pin-top);
+}
+button[title], .more {
+  scroll-margin-top: calc(var(--pin-top) + var(--row-height));
 }
 .results button.group-heading {
   font-weight: 600;
   gap: 9px;
-  min-height: 42px;
+  height: calc(var(--row-height) - 4px);
   margin: 0;
   color: #263d60;
 }
@@ -333,13 +322,12 @@ const displayed = computed(() => {
   background: #dce8fe;
   color: #30599f;
 }
-.nested {
-  border-left: 1px solid #dae3f2;
-  margin: 4px 0 4px 14px;
-  padding-left: 6px;
+.group-heading span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .results .nested button.group-heading {
-  min-height: 35px;
   padding: 6px 10px;
   color: #466183;
   font-weight: 500;
@@ -355,8 +343,7 @@ const displayed = computed(() => {
   color: #2859b8;
   font-size: 13px;
 }
-@media (max-width: 760px) {
-  .category { --indent: 6px; }
-  .results .nested button.group-heading { min-height: 42px; }
+@media (max-height: 450px) {
+  .results button.group-heading, .results .nested button.group-heading { padding-block: 2px; }
 }
 </style>

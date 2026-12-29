@@ -182,3 +182,52 @@ test("graph folds the directory before hiding details, without horizontal scroll
     await browser.close();
   }
 });
+
+test("directory pins the current path and keeps headings reachable when collapsing", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    for (const [width, height, mode] of [[360, 740, "honour"], [1280, 800, "standard"], [844, 390, "standard"]]) {
+      const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, isMobile: width < 1000 });
+      page.setDefaultTimeout(7000);
+      await page.goto(new URL("../dist/index.html#mode=" + mode, import.meta.url).href);
+      const list = page.locator(".results");
+      const heading = name => list.locator(".group-heading").filter({
+        has: page.locator("span", { hasText: new RegExp("^" + name + "$") }),
+      }).first();
+      const click = el => width < 1000 ? el.tap() : el.click();
+      async function check(names) {
+        let top = (await list.boundingBox()).y;
+        for (const name of names) {
+          const el = heading(name);
+          const box = await el.boundingBox();
+          assert.ok(Math.abs(box.y - top) <= 5, name + " " + box.y + " " + top);
+          assert.ok(await el.evaluate(button => {
+            const r = button.getBoundingClientRect();
+            return button.contains(document.elementFromPoint(r.x + 15, r.y + r.height / 2));
+          }));
+          top = box.y + box.height;
+        }
+      }
+      for (const name of ["动作", "法术", "1环"]) await click(heading(name));
+      await list.evaluate(el => el.scrollTop = 1150);
+      await check(["动作", "法术", "1环"]);
+      await click(heading("1环"));
+      await check(["动作", "法术", "1环"]);
+      assert.equal(await heading("1环").getAttribute("aria-expanded"), "false");
+      await click(heading("2环"));
+      await list.evaluate(el => el.scrollTop += 600);
+      await check(["动作", "法术", "2环"]);
+      await click(heading("法术"));
+      assert.equal(await heading("2环").count(), 0);
+      await page.getByRole("searchbox").fill("投掷");
+      await list.locator('[title="Throw_Throw"]').first().waitFor();
+      await list.evaluate(el => el.scrollTop = 300);
+      await check(["动作", "非法术", "投掷 Throw"]);
+      await click(heading("动作"));
+      assert.equal(await heading("动作").getAttribute("aria-expanded"), "false");
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});

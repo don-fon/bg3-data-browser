@@ -1440,7 +1440,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await search.fill("");
     for (const name of ["武器", "近战", "长剑"]) await heading(name).click();
     assert.equal(await heading("军用近战武器").count(), 0);
-    const swords = await heading("长剑").locator("..").locator(".result-name").allTextContents();
+    const swords = await heading("长剑").locator("xpath=ancestor::div[contains(@class,'category')][1]").locator(".result-name").allTextContents();
     assert.ok(swords.length > 10);
     const pinyin = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true });
     assert.deepEqual(swords, [...swords].sort(pinyin.compare));
