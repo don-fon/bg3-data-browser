@@ -12,6 +12,7 @@ import { directDamage, forwardedDamage } from "../pages/explorer/page-damage";
 import DamageLinks from "./DamageLinks.vue";
 const props = defineProps<{
   entry: Entry;
+  partial?: boolean;
   statusPreview?: { noTick: boolean };
   index: Map<string, Entry>;
   mode: string;
@@ -28,7 +29,7 @@ const openTemplates = ref(new Set<string>());
 function toggleTemplate(path: string) {
   if (!openTemplates.value.delete(path)) openTemplates.value.add(path);
 }
-const appliedStatuses = computed(() => props.entry.surface
+const appliedStatuses = computed(() => !props.partial && props.entry.surface
   ? props.entry.g.flatMap(id => {
       const page = props.index.get(id);
       const noTick = props.entry.surface!.layers[0].tree.children.some(group =>
@@ -43,7 +44,7 @@ const visibleBlocks = computed(() =>
       ) ?? []),
 );
 const effectiveLinks = computed(() => directDamage(props.entry, result.value?.blocks ?? []));
-const forwarded = computed(() => forwardedDamage(props.entry, props.index));
+const forwarded = computed(() => props.partial ? [] : forwardedDamage(props.entry, props.index));
 const compact = computed(() => effectiveLinks.value.length + forwarded.value.length === 1);
 const showConditions = computed(() => {
   const links = [...effectiveLinks.value, ...forwarded.value];
@@ -61,13 +62,15 @@ function follow(event: MouseEvent, id: string, position: number) {
 }
 watch(
   () => [props.entry, props.mode] as const,
-  async ([entry, mode], _, cleanup) => {
+  async ([entry, mode], previous, cleanup) => {
     let current = true;
     cleanup(() => (current = false));
-    result.value = undefined;
-    expanded.value = false;
-    statsOpen.value = true;
-    openTemplates.value.clear();
+    if (entry.id !== previous?.[0]?.id || mode !== previous?.[1]) {
+      result.value = undefined;
+      expanded.value = false;
+      statsOpen.value = true;
+      openTemplates.value.clear();
+    }
     error.value = "";
     try {
       const data = await definitions(entry, props.index, mode === "honour");
@@ -89,7 +92,7 @@ watch(
     <p v-if="statusPreview?.noTick" class="surface-note" title="DontTickWhileOnSurface = true">此地表设置了停留期间暂停该状态的周期结算。下方列出状态本身的伤害规则。</p>
     <slot />
     <h2 v-if="effectiveLinks.length && forwarded.length" class="damage-heading">自身效果</h2>
-    <DerivedDamage :entry="entry" :index="index" :mode="mode" :preview="!!statusPreview"
+    <DerivedDamage v-if="!partial" :entry="entry" :index="index" :mode="mode" :preview="!!statusPreview"
       :has-own="!!effectiveLinks.length" @select="emit('select', $event)">
       <DamageLinks :index="index" :entry-id="entry.id" @select="emit('select', $event)"
         :links="effectiveLinks" :compact="compact" :show-conditions="showConditions" :mode="mode" />
@@ -106,6 +109,7 @@ watch(
   <CodeViewer v-for="status in appliedStatuses" :key="status.page.id"
     :entry="status.page" :index="index" :mode="mode" :status-preview="status" @select="emit('select', $event)" />
   <p v-if="error" role="alert">{{ error }}</p>
+  <span v-else-if="!result && !statusPreview" class="loading-spinner" role="status" aria-label="正在加载代码和继承定义"></span>
   <template v-else-if="result && !statusPreview">
     <p v-if="result.missing">缺少继承定义 {{ result.missing }}</p>
     <div class="code-card">

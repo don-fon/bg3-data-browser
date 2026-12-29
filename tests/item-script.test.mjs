@@ -1,3 +1,4 @@
+import { unpackCatalog } from "../packages/entities/item-columns.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -14,7 +15,7 @@ test("SE copies item, summon, passive and spell commands for the controlled char
     }));
     for (const mode of ["honour", "standard"]) {
       const raw = readFileSync("dist/bg3-assets/" + mode + "-items.js", "utf8");
-      const {items} = JSON.parse(raw.slice(raw.indexOf("=")+1,-1));
+      const {items} = unpackCatalog(JSON.parse(raw.slice(raw.indexOf("=")+1,-1)));
       for (const item of items) {
         assert.ok(Object.hasOwn(roots, item.spawnUuid), item.code);
         if (item.instance) assert.ok(Object.hasOwn(overrides,item.uuid));

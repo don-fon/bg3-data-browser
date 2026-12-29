@@ -2,11 +2,12 @@
 import { computed, ref, watch, onMounted, onUnmounted } from "vue";
 import { bodyOrder, categoryBasis, itemOrder } from "../../../packages/entities/definition-paths.mjs";
 import { matchLabels } from "./search";
+import type { DirectoryRow } from "./directory";
 import type { Entry } from "./catalog";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
   directory: boolean;
-  results: { row: Entry; tier: number }[];
+  results: { row: DirectoryRow; tier: number }[];
   index: Map<string, Entry>;
   current?: Entry;
   term: string;
@@ -68,7 +69,7 @@ type Group = {
   basis: string;
   label: string;
   key: string;
-  items: Entry[];
+  items: DirectoryRow[];
   ids: Set<string>;
   children: Group[];
 };
@@ -215,8 +216,8 @@ const displayed = computed(() => {
           ><span class="result-heading">
             <span class="result-name">{{ x.variant?.[1] || x.n }}</span>
             <b v-if="!x.v" class="unusual" :title="x.excluded ? '已核实为正常游戏不可用' : '尚未确认常规来源'">非常规</b>
-            <b v-if="index.get(x.family)?.members.length" class="variant-count">
-              {{ index.get(x.family)?.members.length }} 变体
+            <b v-if="x.variantCount ?? index.get(x.family)?.members.length" class="variant-count">
+              {{ x.variantCount ?? index.get(x.family)?.members.length }} 变体
             </b> </span
           ><small v-if="!x.users" class="row-id">{{ x.code || x.id }}</small
           ></span

@@ -1,3 +1,5 @@
+import { packItems, unpackCatalog } from "./item-columns.mjs";
+import { deepStrictEqual } from "node:assert";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { grantPreviews } from "./grant-previews.mjs";
 import { stats } from "../stats/local-stats.mjs";
@@ -17,7 +19,7 @@ import { collectGroups } from "../graph/localized-groups.js";
 import riders from "../../data/graph/batch-riders.json" with { type: "json" };
 import cat from "../../data/graph/source-categories.json" with { type: "json" };
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const { icons, itemIcons, texts } = read("data/assets.json");
+export const { icons, itemIcons, texts } = read("data/assets.json");
 import { attachEffects } from "./status-relations.mjs";
 import { groupVariants, descriptionData } from "./variants.mjs";
 import { groupRelated } from "./related-sources.mjs";
@@ -84,7 +86,7 @@ function objectPaths(entry, uuid, rows) {
   }
   return definitionPaths(entry, "物品", use, false, explosive, tags, templateNames);
 }
-const chunks = new Map();
+export const chunks = new Map();
 const ids = stats.ids.slice().sort();
 for (let i = 0; i < ids.length; i++) {
   const slot = Math.floor(i / 120);
@@ -572,7 +574,9 @@ for (const honour of [false, true]) {
   }
   const previews = grantPreviews(idx, rows, items, summons, terrain);
   const excluded = [...unavailable].filter(id => rows[id]);
-  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({items,previews,templateOrigins,unlocked:[],excluded,summons,...terrain})+";");
+  const itemColumns = packItems(items);
+  deepStrictEqual(unpackCatalog(JSON.parse(JSON.stringify({itemColumns}))).items, JSON.parse(JSON.stringify(items)));
+  writeFileSync(output+"/"+mode+"-items.js","window.bg3Catalog."+mode+"Items="+JSON.stringify({itemColumns,previews,templateOrigins,unlocked:[],excluded,summons,...terrain})+";");
   writeFileSync(
     output + "/" + mode + ".js",
     "window.bg3Catalog." + mode + "=" + JSON.stringify(compact) + ";",
@@ -633,7 +637,3 @@ if (process.argv.includes("--audit")) {
 }
 save(".stats-cache/graph-icons.json", graphData);
 save(".stats-cache/graph-channels.json", graphChannels);
-writeFileSync(
-  output + "/icons.js",
-  "window.bg3Icons=" + JSON.stringify(icons) + ";",
-);

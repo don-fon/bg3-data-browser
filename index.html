@@ -4,10 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>博德之门 3 · 数据查询</title>
+    <script>
+      (() => {
+        const query = new URLSearchParams(location.hash.slice(1));
+        const mode = query.get("mode") === "standard" ? "standard" : "honour";
+        const home = !query.get("id") && !query.get("ability");
+        if (home) {
+          window.initialDirectory = new Promise(resolve => {
+            const script = document.createElement("script");
+            script.src = "./bg3-assets/" + mode + "-directory.js";
+            script.fetchPriority = "high";
+            script.onload = () => resolve(window.directoryRows || []);
+            script.onerror = () => resolve([]);
+            document.head.append(script);
+          });
+        }
+        // The local file reader already has fast access to both indexes.
+        if (home || location.protocol === "file:") return;
+        const id = query.get("ability") || query.get("id");
+        if (id === "damage-graph") {
+          for (const suffix of [".js", "-items.js"]) {
+            const link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "script";
+            link.href = "./bg3-assets/" + mode + suffix;
+            document.head.append(link);
+          }
+          return;
+        }
+        /* pageBucket */
+        window.firstPage = new Promise(resolve => {
+          const script = document.createElement("script");
+          script.src = "./bg3-assets/pages/" + mode + "-" + pageBucket(id) + ".js";
+          script.fetchPriority = "high";
+          script.onload = () => resolve(window.initialPages);
+          script.onerror = () => resolve(null);
+          document.head.append(script);
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="./bg3-assets/app.css" />
   </head>
   <body>
-    <div id="app">正在加载代码索引…</div>
+    <div id="app"><span class="loading-spinner" role="status" aria-label="正在加载代码索引"></span></div>
     <script>window.bg3Catalog = {}; window.bg3Records = {};</script>
     <script src="./bg3-assets/icons.js"></script>
     <script src="./bg3-assets/app.js"></script>

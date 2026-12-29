@@ -1,6 +1,6 @@
 import { build } from "vite";
 import vue from "@vitejs/plugin-vue";
-import { copyFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 export async function compileExplorer() {
   const result = await build({
     configFile: false,
@@ -26,5 +26,4 @@ export async function compileExplorer() {
     "dist/bg3-assets/app.css",
     files.find((f) => f.fileName.endsWith(".css")).source,
   );
-  await copyFile("index.html", "dist/index.html");
 }

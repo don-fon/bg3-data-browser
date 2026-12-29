@@ -63,7 +63,7 @@ watchEffect(async onCleanup => {
       <small class="scope-note">高亮表示可能联动，实际触发取决于各词条的条件。</small>
     </div>
     <div ref="host" class="canvas" />
-    <span v-if="status === 'loading'" role="status">正在加载伤害联动图…</span>
+    <span v-if="status === 'loading'" class="loading-spinner" role="status" aria-label="正在加载伤害联动图"></span>
     <span v-if="status === 'error'" role="alert">伤害联动图加载失败，请检查 bg3-assets/graph.js 后刷新。</span>
   </section>
 </template>

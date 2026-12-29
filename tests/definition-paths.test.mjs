@@ -1,3 +1,4 @@
+import { unpackCatalog } from "../packages/entities/item-columns.mjs";
 import { stats } from "../packages/stats/local-stats.mjs";
 import { entryId } from "../packages/stats/store.js";
 import { categoryBasis, definitionPaths, itemOrder } from "../packages/entities/definition-paths.mjs";
@@ -48,7 +49,7 @@ for (const mode of ["honour", "standard"]) {
       }
     }
     const source = readFileSync(new URL("../dist/bg3-assets/"+mode+"-items.js",import.meta.url),"utf8");
-    const {items, unlocked} = JSON.parse(source.slice(source.indexOf("=")+1,-1));
+    const {items, unlocked} = unpackCatalog(JSON.parse(source.slice(source.indexOf("=")+1,-1)));
     for (const item of items.filter(x => x.t === "物品")) {
       const chain = stats.get(item.statsId, { honour: mode === "honour" })?.inheritanceChain().map(entryId) || [];
       for (const [label, parent] of [["魔杖", "_Wand"], ["卷轴", "_MagicScroll"]]) {

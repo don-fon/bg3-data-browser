@@ -1,3 +1,4 @@
+import { unpackCatalog } from "../../packages/entities/item-columns.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { infer } from "../../packages/damage/graph-target.js";
 import { stats } from "../../packages/stats/local-stats.mjs";
@@ -24,7 +25,7 @@ function scan(mode) {
   const honour = mode === "honour",
     origins = damageContext(stats, honour);
   const data = load(mode),
-    { items, unlocked } = load(mode + "-items");
+    { items, unlocked } = unpackCatalog(load(mode + "-items"));
   const visible = new Set([
     ...unlocked,
     ...items.filter((x) => x.v).map((x) => x.statsId),

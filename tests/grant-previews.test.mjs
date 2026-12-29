@@ -1,3 +1,4 @@
+import { unpackCatalog } from "../packages/entities/item-columns.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -14,7 +15,7 @@ for (const mode of ["honour", "standard"]) {
       previews,
       surfaces,
       refs,
-    } = window.bg3Catalog[mode + "Items"];
+    } = unpackCatalog(window.bg3Catalog[mode + "Items"]);
     const rows = window.bg3Catalog[mode];
     const status = new Set(
       rows.filter((r) => r[3] === "状态").map((r) => r[0]),

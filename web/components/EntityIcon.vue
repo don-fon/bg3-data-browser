@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { spriteStyle } from "../shared/display";
 import { typeLabel, type Entry } from "../pages/explorer/catalog";
-defineProps<{ item: Entry }>();
+defineProps<{ item: Pick<Entry, "t" | "paths" | "icon"> }>();
 const icons = window.bg3Icons || {};
 </script>
 <template>

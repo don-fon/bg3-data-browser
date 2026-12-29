@@ -1,3 +1,4 @@
+import { unpackCatalog } from "../packages/entities/item-columns.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -14,7 +15,7 @@ test("all reading actions resolve in effective item templates in both modes", ()
   const chunks = new Map();
   for (const mode of ["honour", "standard"]) {
     const ids = new Set();
-    for (const item of asset(mode + "-items").items) {
+    for (const item of unpackCatalog(asset(mode + "-items")).items) {
       if (!chunks.has(item.b)) chunks.set(item.b, asset("data/" + item.b));
       const [root] = chunks.get(item.b)[item.uuid].templates;
       const group = [root, ...root.parents].flatMap(t => t.tree.children)

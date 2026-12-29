@@ -1,3 +1,4 @@
+import { unpackCatalog } from "../../../packages/entities/item-columns.mjs";
 import {
   createStats,
   effectiveTemplates,
@@ -75,7 +76,7 @@ declare global {
     bg3Icons: Record<string, Sprite>;
   }
 }
-export function typeLabel(entry: Entry) {
+export function typeLabel(entry: Pick<Entry, "t" | "paths">) {
   return entry.t === "Stats" ? entry.paths[0][1] + "属性" : entry.t;
 }
 
@@ -155,10 +156,24 @@ function load(name: string) {
     );
   return pending.get(name)!;
 }
+export function preloadBlocks(ids: number[]) {
+  // definitions() reuses these requests and retries any that failed.
+  for (const id of ids) void load("data/" + id).catch(() => {});
+}
 export const normalize = (s: string) =>
   s.toLowerCase().replace(/[\s_·：:'’!-]/gu, "");
-export async function catalog(mode: string) {
-  await Promise.all([load(mode), load(mode + "-items")]);
+// A click in the early directory may request the same index while it is still loading.
+const loading = new Map<string, Promise<Map<string, Entry>>>();
+export function catalog(mode: string) {
+  if (!loading.has(mode)) {
+    loading.set(mode, Promise.all([load(mode), load(mode + "-items")])
+      .then(() => makeCatalog(window.bg3Catalog[mode], window.bg3Catalog[mode + "Items"]))
+      .finally(() => loading.delete(mode)));
+  }
+  return loading.get(mode)!;
+}
+
+export function makeCatalog(rows: Raw[], extra: unknown) {
   const entries = new Map<string, Entry>();
   for (const [
     id,
@@ -189,7 +204,7 @@ export async function catalog(mode: string) {
     nodeLinks,
     tickType,
     descGrowth,
-  ] of window.bg3Catalog[mode])
+  ] of rows)
     entries.set(id, {
       id,
       n,
@@ -227,7 +242,7 @@ export async function catalog(mode: string) {
       family: variant?.[0] || id,
       search: normalize([n, en, id, ...(desc || [])].join("|")),
     });
-  const { items, previews, templateOrigins = {}, excluded, surfaces, refs, summons } = window.bg3Catalog[mode + "Items"] as unknown as {
+  const { items, previews, templateOrigins = {}, excluded, surfaces, refs, summons } = unpackCatalog(extra) as {
     items: (Entry & { group: string })[];
     templateOrigins?: Record<string, string>;
     previews: Record<string, NonNullable<Entry['grants']>>;

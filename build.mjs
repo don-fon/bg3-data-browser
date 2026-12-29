@@ -1,10 +1,32 @@
 import { build } from "esbuild";
-import { readFile, cp } from "node:fs/promises";
+import { readFile, writeFile, cp } from "node:fs/promises";
 import { createServer } from "node:http";
 
 import { compileExplorer } from "./web/pages/explorer/build.mjs";
-import "./packages/entities/export.mjs";
+import { tileIcons } from "./packages/entities/tile-icons.mjs";
+import { chunks, icons } from "./packages/entities/export.mjs";
+import { pageBucket, writePages } from "./packages/entities/first-page.mjs";
 await compileExplorer();
+const html = await readFile("index.html", "utf8");
+await writeFile("dist/index.html", html.replace("/* pageBucket */", pageBucket.toString()));
+// Build a compact first view without pulling in code, relationships or description searches.
+const directory = await build({
+  entryPoints: ["web/pages/explorer/directory.ts"],
+  platform: "node", format: "esm", bundle: true, write: false,
+});
+const { directoryRows, makeCatalog } = await import("data:text/javascript;base64," +
+  Buffer.from(directory.outputFiles[0].contents).toString("base64"));
+for (const mode of ["honour", "standard"]) {
+  const readCatalog = async suffix => {
+    const script = await readFile("dist/bg3-assets/" + mode + suffix + ".js", "utf8");
+    return JSON.parse(script.slice(script.indexOf("=") + 1, -1));
+  };
+  const index = makeCatalog(await readCatalog(""), await readCatalog("-items"));
+  await writePages(mode, index, chunks);
+  const rows = directoryRows(index);
+  await writeFile("dist/bg3-assets/" + mode + "-directory.js",
+    "window.directoryRows=" + JSON.stringify(rows) + ";");
+}
 // A classic script also loads from file:// without a module server.
 await build({
   entryPoints: ["web/pages/damage-graph/embedded.js"],
@@ -16,12 +38,13 @@ await build({
   target: "es2022",
 });
 await cp("data/icons", "dist/bg3-assets/icons", {recursive: true});
+await tileIcons(icons);
 if (process.argv.includes("--serve")) {
   createServer(async (request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");
     const url = pathname === "/" ? "/index.html" : pathname;
     if (
-      /^\/(index\.html|bg3-assets\/(?:data\/\d+\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items)\.js|app\.css))$/.test(
+      /^\/(index\.html|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-\d+\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|standard-directory|honour-directory)\.js|app\.css))$/.test(
         url,
       )
     ) {

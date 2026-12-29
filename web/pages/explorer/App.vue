@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, nextTick } from "vue";
 import { vGrowth } from "../../shared/growth";
-import { catalog, normalize, typeLabel, type Entry } from "./catalog";
+import { catalog, preloadBlocks, normalize, typeLabel, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
+import type { DirectoryRow } from "./directory";
 import { searchEntries } from "./search";
 import DamageGraph from "./DamageGraph.vue";
 import { graphId } from "../../shared/display";
@@ -100,7 +101,22 @@ async function sync(action: Navigation = "restore") {
   const token = ++generation,
     p = route(),
     rule = p.get("mode") === "standard" ? "standard" : "honour";
+  const sameRule = requestedMode.value === rule;
   requestedMode.value = rule;
+  if (!mode.value) {
+    const id = p.get("ability") || p.get("id") || "";
+    // Only a shard root is a complete page. Never open one of its link summaries.
+    if (!sameRule || selected.value !== id) index.value = new Map();
+    selected.value = id;
+    const first = window.firstPage;
+    delete window.firstPage;
+    if (first) void first.then(data => {
+      delete window.initialPages;
+      if (token !== generation || mode.value || !data?.roots.some(row => row.id === selected.value)) return;
+      preloadBlocks(data.blocks[selected.value] ?? []);
+      index.value = new Map([...data.links, ...data.roots].map(row => [row.id, row]));
+    });
+  }
   try {
     error.value = "";
     const switching = mode.value !== rule && action === "variant";
@@ -154,7 +170,7 @@ async function sync(action: Navigation = "restore") {
       if (token === generation && panel.value) restorePosition(panel.value, offset);
     }
   } catch (e) {
-    error.value = String(e);
+    if (token === generation) error.value = String(e);
   }
 }
 window.addEventListener("hashchange", () => sync());
@@ -162,7 +178,7 @@ sync();
 function go(
   id: string,
   ability = "",
-  rule = mode.value,
+  rule = mode.value || requestedMode.value,
   action: Navigation = "open",
 ) {
   const savedGraph = id === graphId && action !== "reset" && rule === mode.value
@@ -228,9 +244,21 @@ watch(trail, () => {
 });
 const lookup = (ids: string[]) =>
   ids.map((id) => index.value.get(id)).filter((x): x is Entry => !!x);
-const results = computed(() => searchEntries(index.value, query.value));
+const initialRule = requestedMode.value;
+const initialRows = shallowRef<DirectoryRow[]>([]);
+window.initialDirectory?.then(rows => {
+  if (!mode.value) initialRows.value = rows;
+  delete window.directoryRows;
+  delete window.initialDirectory;
+});
+watch(mode, () => { initialRows.value = []; });
+const results = computed(() => {
+  if (mode.value) return searchEntries(index.value, query.value);
+  if (initialRule !== requestedMode.value || normalize(query.value)) return [];
+  return initialRows.value.map(row => ({ row, tier: 0 }));
+});
 function choose(id: string) {
-  go(id, "", mode.value, "reset");
+  go(id, "", mode.value || requestedMode.value, "reset");
 }
 watch(query, () => {
   listOffset = 0;
@@ -248,7 +276,7 @@ const related = computed(() =>
   direct.value.filter((entry) => !itemSkills.value.includes(entry)),
 );
 function openEntry(x: Entry, variant = false) {
-  go(x.id, "", mode.value, variant ? "variant" : "open");
+  go(x.id, "", mode.value || requestedMode.value, variant ? "variant" : "open");
 }
 const removals = computed(() => lookup(active.value?.removes ?? []).map(page => ({ page })));
 const citations = computed(() => {
@@ -283,9 +311,10 @@ const parents = computed(() =>
       </svg>返回
     </button>
     <div class="modes">
+      <span v-if="mode && requestedMode !== mode && !error" class="loading-spinner" role="status" aria-label="正在切换规则"></span>
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
-        :aria-pressed="mode === key"
+        :aria-pressed="(mode || requestedMode) === key"
         :value="key" @click="go(selected, '', key, 'variant')"
       >
         {{ name }}
@@ -311,7 +340,8 @@ const parents = computed(() =>
               <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
             </svg>伤害联动图
           </a>
-          <small>{{ results.length.toLocaleString() }} 条结果</small>
+          <span v-if="!mode && !results.length && !error" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
+          <small v-else>{{ results.length.toLocaleString() }} 条结果</small>
         </div>
       </div>
       <div class="results" ref="list">
@@ -387,7 +417,8 @@ const parents = computed(() =>
         </div>
       </nav>
       <article ref="panel" @click="openDamage">
-        <p v-if="error" role="alert">{{ error }}</p>
+        <p v-if="error && (mode || !active)" role="alert">{{ error }}</p>
+        <span v-else-if="!mode && !active" class="loading-spinner" role="status" aria-label="正在加载词条"></span>
         <DamageGraph v-else-if="selected === graphId" :mode="mode" :selection="selection" :legacy-query="visits[cursor]?.graph" :key="overviewKey" />
         <div class="content" v-else-if="active">
           <header class="hero">
@@ -460,6 +491,8 @@ const parents = computed(() =>
               @select="openEntry($event)"
             />
           </section>
+          <p v-if="!mode && error" role="alert">完整索引加载失败，搜索和伤害联动暂不可用。<button @click="sync()">重试</button></p>
+          <span v-else-if="!mode" class="loading-spinner" role="status" aria-label="正在加载完整索引"></span>
           <SurfaceReactions v-if="active.operation" :key="active.id" :entry="active" :index="index" @select="go($event)">
             <template #operationSources>
               <RelationRow
@@ -476,14 +509,15 @@ const parents = computed(() =>
               <div v-bug-notes="active.id" role="note" class="entry-notes" aria-label="词条说明" />
             </template>
           </SurfaceReactions>
-          <CodeViewer v-else
+          <CodeViewer v-else-if="!active.operation"
+            :partial="!mode"
             :entry="active"
             :index="index"
-            :mode="mode"
+            :mode="mode || requestedMode"
             @select="go($event)"
           >
             <template #after-description>
-              <StatusPairs v-if="active.t === '状态'" :key="active.id" :entry="active" :index="index" @select="go($event)" />
+              <StatusPairs v-if="mode && active.t === '状态'" :key="active.id" :entry="active" :index="index" @select="go($event)" />
               <SurfaceReactions v-if="active.surface" :key="active.id" :entry="active" :index="index" @select="go($event)" />
             </template>
             <template #notes>
