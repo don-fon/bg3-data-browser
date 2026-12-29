@@ -5,11 +5,15 @@ const displayName = (x: Entry) => x.variant?.[1] || x.n;
 
 export const matchLabels = ["完全匹配", "名称匹配", "代码名匹配", "描述及组合匹配"];
 
-export function searchEntries(index: Map<string, Entry>, query: string) {
+export function searchEntries(index: Map<string, Entry>, query: string, hits?: Set<string>) {
   const term = normalize(query);
   const words = [...new Set(query.split(/\s+/u).map(normalize).filter(Boolean))];
   const rank = new Map<Entry, number>();
   for (const x of index.values()) {
+    if (hits) {
+      if (hits.has(x.id) || (x.statsId && hits.has(x.statsId))) rank.set(x, 0);
+      continue;
+    }
     if (!term) {
       if (!x.v || x.users) continue;
       rank.set(x, 0);
@@ -32,7 +36,7 @@ export function searchEntries(index: Map<string, Entry>, query: string) {
   // Pick the best matching variant before sorting by the displayed name.
   const grouped = new Map<string, Entry>();
   for (const x of rank.keys()) {
-    const key = x.directoryKey;
+    const key = hits ? x.id : x.directoryKey;
     const previous = grouped.get(key);
     if (!previous || priority(x, previous) < 0 ||
         (x.id === x.family && priority(x, previous) === 0))

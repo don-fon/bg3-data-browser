@@ -1,0 +1,76 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import { evaluateQuery, parseQuery } from "../packages/entities/query.js";
+
+import { indexCalls } from "../packages/entities/search-index.mjs";
+
+test("functions match a single occurrence, nested arguments, raw fields and incoming references", () => {
+  const columns = {
+    SpellSuccess: [["ApplyStatus(A, max(2,3), 0);ApplyStatus(B,100,2)", [0]]],
+    Level: [["1", [0]], ["2", [1]]]
+  };
+  const calls = indexCalls(columns);
+  const find = text => [...evaluateQuery(parseQuery(text), columns, calls, ["spell","A","B"]).result];
+  assert.deepEqual(find("ApplyStatus[1] == A && ApplyStatus[3] == 2"), []);
+  assert.deepEqual(find("ApplyStatus[2] == max(2,3) && max[2] == 3"), ["spell"]);
+  assert.deepEqual(find("引用方.ApplyStatus[1,3=0].Level == 1"), ["A"]);
+  assert.deepEqual(find("Level == 2 || ApplyStatus[1] == A && Level == 2"), ["A"]);
+  assert.deepEqual(find("( Level == 2 || Level == 1 ) && ApplyStatus[字段] == SpellSuccess"), ["spell"]);
+  for (const bad of ["Level = (", "Level ==", "Level == 1 &&", "( Level == 2"]) assert.throws(() => parseQuery(bad));
+});
+
+test("all graph ellipses open editable searches in both modes", async t => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  t.after(() => browser.close());
+  const url = new URL("../dist/index.html", import.meta.url).href;
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const box = page.getByRole("searchbox");
+  const count = page.locator(".filters small");
+  const raw = "SpellSuccess = DealDamage\\(.*ImprovisedWeapon";
+  for (const mode of ["honour", "standard"]) {
+    await page.goto("about:blank");
+    await page.goto(url + "#mode=" + mode + "&id=damage-graph");
+    const more = page.locator(".example-ellipsis");
+    await more.first().waitFor();
+    assert.equal(await page.evaluate(() => !!window.bg3Query), false);
+    const queries = await more.evaluateAll(items => items.map(e => e.dataset.query));
+    assert.ok(queries.some(q => q.includes("ImprovisedWeapon")));
+    assert.ok(queries.includes(raw));
+    assert.ok(queries.some(q => q.includes("SpellSuccess = DealDamage") && q.includes("Main") && q.includes("SpellProperties =")));
+    assert.ok(queries.every(q => !/\w+\[(字段|语句|1,11|7|8)\]/.test(q)));
+    assert.ok(queries.every(q => !q.includes("引用方.")));
+    assert.ok(queries.every(q => !/节点|公式|渠道/.test(q)));
+    await box.fill("摔绊");
+    t.diagnostic(mode + " " + queries.length);
+    for (const [i, query] of queries.entries()) {
+      await more.nth(i).click();
+      assert.equal(await box.inputValue(), query);
+      await count.waitFor();
+      assert.ok(parseInt(await count.innerText()) > 0, query);
+      if (query.includes("Main(Melee|Ranged)")) {
+        assert.ok(parseInt(await count.innerText()) >= (mode === "honour" ? 390 : 389));
+        assert.ok(await page.locator(".related-result").count());
+      }
+      if (query === raw) {
+        assert.equal(parseInt(await count.innerText()), 9);
+        for (const id of ["Target_Topple", "Target_PommelStrike", "Rush_SpringAttack"])
+          assert.equal(await page.locator('.results button[title="' + id + '"]').count(), 1);
+      }
+    }
+    await box.fill(raw + " && SpellType == Target");
+    await count.waitFor();
+    assert.equal(parseInt(await count.innerText()), 8);
+    await box.fill("SpellSuccess = (");
+    await page.getByRole("alert").waitFor();
+    await page.getByRole("button", { name: "关键词", exact: true }).click();
+    assert.equal(await box.inputValue(), "摔绊");
+    await page.locator('.results button[title="Target_Topple"]').waitFor();
+  }
+  await page.setViewportSize({width:360,height:740});
+  await page.locator("[data-pick=attack]").first().click();
+  await page.locator("button[data-query*=ImprovisedWeapon]").click();
+  await box.waitFor();
+  await count.waitFor();
+  assert.equal(parseInt(await count.innerText()), 9);
+});

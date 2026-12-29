@@ -106,7 +106,7 @@ export const types = {
   weaponThrow: "武器／投掷",
 };
 // Keep precise channels on each link even when the display row is shared.
-function labelFor(scopes, id, isSwap) {
+export function labelFor(scopes, id, isSwap) {
   if (isSwap) return scopes.has("spellNormal") ? "incomingSpell" : "incomingAttack";
   const rider = ["passive", "bonus", "attackBonus"].includes(id);
   const fallback = rider ? "any" : "other";

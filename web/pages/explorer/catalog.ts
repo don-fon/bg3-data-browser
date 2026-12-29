@@ -135,7 +135,7 @@ export interface Entry {
   search: string;
 }
 const pending = new Map<string, Promise<void>>();
-function load(name: string) {
+export function load(name: string) {
   if (!pending.has(name))
     pending.set(
       name,

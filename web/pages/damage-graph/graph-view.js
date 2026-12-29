@@ -2,6 +2,7 @@ import { getGraph, statusRiders, visibleEntry } from "../../../packages/graph/ru
 import { nodeNames, isStatusTrigger } from "../../../packages/damage/node-names.js";
 import { createGraphFocus } from "../../../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows, types } from "../../../packages/damage/examples.js";
+import { rowQuery } from "../../../packages/damage/row-query.js";
 import { entryIcon } from "./links.ts";
 import { createOverview } from "./overview.js";
 import { layoutGraph, drawEdges } from "./layout.js";
@@ -224,9 +225,12 @@ export async function renderGraph(root, honour, signal, query, selection) {
         if (members.some(item => !anchors.has(item))) {
           const tail = document.createElement("span");
           tail.className = "example-tail";
-          const more = document.createElement("span");
+          const more = document.createElement("button");
+          more.type = "button";
           more.className = "example-ellipsis";
-          more.title = "仅展示部分示例";
+          more.dataset.query = rowQuery(id, formula, type);
+          more.title = "查询全部匹配词条";
+          more.setAttribute("aria-label", more.title);
           more.textContent = "…";
           tail.append(links.lastElementChild, more);
           links.append(tail);
@@ -254,7 +258,7 @@ export async function renderGraph(root, honour, signal, query, selection) {
         return;
       }
       const section = event.target.closest("section");
-      if (!event.target.closest("a,.markers")) {
+      if (!event.target.closest("a,.markers,.example-ellipsis")) {
         const row = event.target.closest("p[data-channel]");
         if (id === "passive" && section) {
           const formula = section.dataset.formula;

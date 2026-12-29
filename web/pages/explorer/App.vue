@@ -6,6 +6,7 @@ import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
 import type { DirectoryRow } from "./directory";
+import { fieldSearch } from "./field-search";
 import { searchEntries } from "./search";
 import DamageGraph from "./DamageGraph.vue";
 import { graphId } from "../../shared/display";
@@ -33,7 +34,8 @@ const selection = shallowRef<GraphSelection>();
 const overviewKey = ref(0);
 const mode = ref(""),
   selected = ref(""),
-  query = ref(""),
+  keywords = ref(""),
+  expression = ref(""),
   sourcesOpen = ref(false),
   error = ref("");
 const index = shallowRef(new Map<string, Entry>());
@@ -207,6 +209,16 @@ function go(
 }
 function openDamage(event: MouseEvent) {
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const more = event.composedPath().find((el): el is HTMLButtonElement =>
+    el instanceof HTMLButtonElement && !!el.dataset.query);
+  if (more) {
+    expression.value = more.dataset.query!;
+    advanced.value = true;
+    listOffset = 0;
+    if (list.value) list.value.scrollTop = 0;
+    if (foldGraph.value) openDirectory();
+    return;
+  }
   // The graph lives in an open shadow root, so event.target is its host.
   const entry = event.composedPath().find((el): el is HTMLAnchorElement =>
     el instanceof HTMLAnchorElement && !!el.dataset.entry);
@@ -262,7 +274,32 @@ window.initialDirectory?.then(rows => {
   delete window.initialDirectory;
 });
 watch(mode, () => { initialRows.value = []; });
+const advanced = ref(false);
+const query = computed(() => advanced.value ? expression.value : keywords.value);
+const hits = shallowRef<Awaited<ReturnType<typeof fieldSearch>>>();
+const searchError = ref("");
+const searching = ref(false);
+const fieldQuery = computed(() => advanced.value && !!expression.value.trim());
+watch([query, mode, advanced], ([text, rule], _, cleanup) => {
+  hits.value = undefined;
+  searchError.value = "";
+  searching.value = !!rule && fieldQuery.value;
+  if (!searching.value) return;
+  const controller = new AbortController();
+  const timer = setTimeout(async () => {
+    try {
+      const matches = await fieldSearch(rule, text, controller.signal);
+      if (!controller.signal.aborted) hits.value = matches;
+    } catch (e) {
+      if (!controller.signal.aborted) searchError.value = e instanceof Error ? e.message : String(e);
+    } finally {
+      if (!controller.signal.aborted) searching.value = false;
+    }
+  }, 160);
+  cleanup(() => { clearTimeout(timer); controller.abort(); });
+});
 const results = computed(() => {
+  if (fieldQuery.value) return hits.value ? searchEntries(index.value, query.value, hits.value.result) : [];
   if (mode.value) return searchEntries(index.value, query.value);
   if (initialRule !== requestedMode.value || normalize(query.value)) return [];
   return initialRows.value.map(row => ({ row, tier: 0 }));
@@ -334,11 +371,19 @@ const parents = computed(() =>
   <main :class="{ 'show-directory': directory, folded: foldGraph }">
     <aside id="directory">
       <div class="controls">
-        <input
+        <div class="search-mode" role="group" aria-label="搜索方式">
+          <button :aria-pressed="!advanced" @click="advanced = false">关键词</button>
+          <button :aria-pressed="advanced" @click="advanced = true">表达式</button>
+          <button v-if="advanced && expression" class="clear-query" @click="expression = ''">清空</button>
+        </div>
+        <textarea v-if="advanced" class="expression" role="searchbox" aria-label="查询式"
+          rows="3" spellcheck="false" autocapitalize="off" v-model="expression"
+          placeholder="SpellSuccess = DealDamage" />
+        <input v-else
           type="search"
           enterkeyhint="search"
           @keydown.enter="compact.matches && !$event.isComposing && ($event.currentTarget as HTMLInputElement).blur()"
-          v-model="query"
+          v-model="keywords"
           placeholder="名称、代码名或描述，空格分词"
           aria-label="搜索名称、代码名或描述"
           :autofocus="!compact.matches"
@@ -352,9 +397,19 @@ const parents = computed(() =>
               <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
             </svg>伤害联动图
           </a>
-          <span v-if="!mode && !results.length && !error" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
+          <span v-if="searching || (!mode && !results.length && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
           <small v-else>{{ results.length.toLocaleString() }} 条结果</small>
         </div>
+        <details v-if="advanced" class="query-help">
+          <summary>查询语法</summary>
+          <div>用 = 匹配正则，== 匹配完整值，!= 排除正则。区分大小写，Stats 字段包含继承值。</div>
+          <div><code>SpellSuccess = DealDamage\(.*ImprovisedWeapon</code> 查找成功时造成临时武器伤害的词条。</div>
+          <div><code>SpellType == Target && SpellSuccess = DealDamage</code></div>
+          <div><code>DealDamage[1,11] = MainMeleeWeapon</code> 查第 1 或第 11 个参数。同名函数的条件须在同一次调用中满足。</div>
+          <div><code>ApplyStatus[字段] == SpellSuccess</code> 限定所在字段，用 [语句] 检查整条分句。</div>
+          <div>用空格隔开 &&（且）和 ||（或），先算且。分组括号内外也留空格。</div>
+          <div><code>引用方.ApplyStatus[1,3=0].StatsFunctorContext == OnDamage</code> 查 OnDamage 时通过第 1 个参数施加、且第 3 个参数为 0 的状态。</div>
+        </details>
       </div>
       <div class="results" ref="list">
         <CategoryList
@@ -362,10 +417,12 @@ const parents = computed(() =>
           :results="results"
           :index="index"
           :current="active"
+          :related="hits?.related"
           :term="normalize(query) ? query : ''"
           @select="choose"
         />
-        <p v-if="!results.length && mode">没有匹配的条目</p>
+        <p v-if="searchError" role="alert">{{ searchError }}</p>
+        <p v-else-if="!results.length && mode && !searching">没有匹配的条目</p>
       </div>
     </aside>
     <div class="reader">

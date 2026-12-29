@@ -29,7 +29,11 @@ for (const mode of ["honour", "standard"]) {
     const script = await readFile("dist/bg3-assets/" + mode + suffix + ".js", "utf8");
     return JSON.parse(script.slice(script.indexOf("=") + 1, -1));
   };
-  const index = makeCatalog(await readCatalog(""), await readCatalog("-items"));
+  const records = await readCatalog("");
+  const index = makeCatalog(records, await readCatalog("-items"));
+  // The graph modules read the rule-specific mappings generated during export.
+  const { writeSearch } = await import("./packages/entities/search-index.mjs");
+  writeSearch(mode, index, records);
   await writePages(mode, index, chunks);
   const rows = directoryRows(index);
   await writeFile("dist/bg3-assets/" + mode + "-directory.js",

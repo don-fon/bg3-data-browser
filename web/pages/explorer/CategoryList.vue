@@ -11,6 +11,7 @@ const props = defineProps<{
   index: Map<string, Entry>;
   current?: Entry;
   term: string;
+  related?: Map<string, Set<string>>;
 }>();
 defineEmits<{ select: [id: string] }>();
 const order = new Map(
@@ -188,9 +189,11 @@ const pageSize = 50;
       </button>
     </div>
     <template v-if="open(group.key)">
-      <button
+      <template
         v-for="x of group.items.slice(0, limits[group.key] || pageSize)"
         :key="x.id"
+      >
+      <button
         :aria-pressed="x.directoryKey === current?.directoryKey"
         @click="$emit('select', x.id)"
         :title="x.code || x.id"
@@ -206,6 +209,11 @@ const pageSize = 50;
           ></span
         >
       </button>
+      <button v-for="id in related?.get(x.id)" :key="id" class="related-result"
+        :title="id" @click="$emit('select', id)">
+        <small>关联</small>{{ index.get(id)?.n || id }}
+      </button>
+      </template>
       <button
         class="more"
         v-if="group.items.length > (limits[group.key] || pageSize)"
@@ -283,6 +291,7 @@ const pageSize = 50;
   background: white;
   scroll-margin-top: var(--pin-top);
 }
+.results button.related-result { padding: 3px 8px 6px 42px; font-size: 13px; color: #385e9a; }
 button[title], .more {
   scroll-margin-top: calc(var(--pin-top) + var(--row-height));
 }
