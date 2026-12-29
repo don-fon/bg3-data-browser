@@ -90,7 +90,12 @@ test("all graph ellipses open editable searches in both modes", async t => {
       await count.waitFor();
       assert.ok(parseInt(await count.innerText()) > 0, query);
       if (query.includes("Main(Melee|Ranged)")) {
-        assert.ok(parseInt(await count.innerText()) >= (mode === "honour" ? 390 : 389));
+        assert.equal(parseInt(await count.innerText()), 320);
+        for (const id of ["Target_Smite_Wrathful", "Projectile_HailOfThorns"]) {
+          const rows = page.locator('.results button[title^="' + id + '"]');
+          assert.equal(await rows.count(), 1);
+          assert.equal(await rows.locator(".variant-count").innerText(), "6 变体");
+        }
         assert.ok(await page.locator(".related-result").count());
       }
       if (query === raw) {
@@ -107,6 +112,12 @@ test("all graph ellipses open editable searches in both modes", async t => {
     };
     await check("DisplayName == 魔法飞弹 && Description = 发射\\[2\\]支", "Projectile_MagicMissile");
     await check("DisplayName == 魔法飞弹 && Description = 发射3支");
+    for (const [pattern, matched] of [["[234]", 3], ["4", 1]]) {
+      await check("DisplayName == 荆雹术 && SpellSuccess = " + pattern + "d10",
+        matched === 1 ? "Projectile_HailOfThorns_4" : "Projectile_HailOfThorns_2");
+      assert.equal(parseInt(await count.innerText()), 1);
+      assert.equal(await page.locator(".results .variant-count").innerText(), "命中 " + matched + "/6");
+    }
     await check("DisplayName == 轰鸣剑 && Description = 移动时受到\\[1\\]", "Target_BoomingBlade_ClassSpell");
     await check("DisplayName == 白薄荷 && Description = 卡林沙漠", "CONS_GEN_Food_PaleMint_A");
     await check("DisplayName == 水", "SurfaceWater");

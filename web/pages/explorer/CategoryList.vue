@@ -69,6 +69,11 @@ const sort = (a: Group, b: Group) =>
   a.tier - b.tier ||
   (order.get(a.label) ?? 999) - (order.get(b.label) ?? 999) ||
   a.label.localeCompare(b.label, "zh-CN");
+function relatedEntries(row: DirectoryRow) {
+  const related = props.related;
+  if (!related || !row.matchedIds) return related?.get(row.id);
+  return new Set(row.matchedIds.flatMap(id => [...(related.get(id) ?? [])]));
+}
 const groups = computed(() => {
   const roots: Group[] = [],
     byPath = new Map<string, Group>();
@@ -203,13 +208,14 @@ const pageSize = 50;
             <span class="result-name">{{ x.variant?.[1] || x.n }}</span>
             <b v-if="!x.v" class="unusual" :title="x.excluded ? '已核实为正常游戏不可用' : '尚未确认常规来源'">非常规</b>
             <b v-if="x.variantCount ?? index.get(x.family)?.members.length" class="variant-count">
-              {{ x.variantCount ?? index.get(x.family)?.members.length }} 变体
+              <template v-if="x.matchedIds && x.variantCount && x.matchedIds.length < x.variantCount">命中 {{ x.matchedIds.length }}/{{ x.variantCount }}</template>
+              <template v-else>{{ x.variantCount ?? index.get(x.family)?.members.length }} 变体</template>
             </b> </span
           ><small v-if="!x.users" class="row-id">{{ x.code || x.id }}</small
           ></span
         >
       </button>
-      <button v-for="id in related?.get(x.id)" :key="id" class="related-result"
+      <button v-for="id in relatedEntries(x)" :key="id" class="related-result"
         :title="id" @click="$emit('select', id)">
         <small>关联</small>{{ index.get(id)?.n || id }}
       </button>

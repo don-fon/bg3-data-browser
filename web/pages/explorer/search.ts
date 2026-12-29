@@ -1,4 +1,5 @@
 import { normalize, type Entry } from "./catalog";
+import { variantChoices } from "./source-pages";
 
 const pinyin = new Intl.Collator("zh-CN-u-co-pinyin", { numeric: true });
 const displayName = (x: Entry) => x.variant?.[1] || x.n;
@@ -35,12 +36,22 @@ export function searchEntries(index: Map<string, Entry>, query: string, hits?: S
 
   // Pick the best matching variant before sorting by the displayed name.
   const grouped = new Map<string, Entry>();
+  const matches = new Map<Entry, { matchedIds: string[]; variantCount: number }>();
   for (const x of rank.keys()) {
-    const key = hits ? x.id : x.directoryKey;
+    // Only collapse hits reachable from the same detail selector. Keep distinct
+    // templates, classifications and non-selectable containers accessible.
+    const choices = hits && index.get(x.family)?.members.length ? variantChoices(index, x) : [];
+    const selectable = choices.includes(x);
+    const key = !hits || selectable ? x.directoryKey : x.id;
     const previous = grouped.get(key);
-    if (!previous || priority(x, previous) < 0 ||
-        (x.id === x.family && priority(x, previous) === 0))
-      grouped.set(key, x);
+    const best = !previous || priority(x, previous) < 0 ||
+      (x.id === x.family && priority(x, previous) === 0) ? x : previous;
+    grouped.set(key, best);
+    if (selectable) {
+      const group = (previous && matches.get(previous)) || { matchedIds: [], variantCount: choices.length };
+      group.matchedIds.push(x.id);
+      matches.set(best, group);
+    }
   }
   return [...grouped.values()].sort((a, b) =>
     priority(a, b) ||
@@ -49,6 +60,7 @@ export function searchEntries(index: Map<string, Entry>, query: string, hits?: S
     pinyin.compare(a.id, b.id),
   ).map(row => {
     const score = rank.get(row)!;
-    return { row, tier: score > 1 ? score - 1 : score };
+    const match = matches.get(row);
+    return { row: match ? { ...row, ...match } : row, tier: score > 1 ? score - 1 : score };
   });
 }
