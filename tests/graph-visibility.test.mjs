@@ -6,9 +6,9 @@ import {
   statusRiders,
   visibleEntry,
   visibleGraphEntries,
-} from "../src/rules.js";
-import { entryId } from "../src/stats-store.js";
-import { localizedGroups } from "../src/localized-groups.js";
+} from "../packages/graph/rules.js";
+import { entryId } from "../packages/stats/store.js";
+import { localizedGroups } from "../packages/graph/localized-groups.js";
 
 for (const mode of ["honour", "standard"]) {
   test(
@@ -16,7 +16,7 @@ for (const mode of ["honour", "standard"]) {
     () => {
       const honour = mode === "honour";
       const file = readFileSync(
-        new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+        new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
         "utf8",
       );
       const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));

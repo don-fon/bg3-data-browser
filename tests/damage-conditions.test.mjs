@@ -318,7 +318,7 @@ test("all matched definitions include cast and AI scopes, ambiguous guards stay 
 
 test("all effective damage guards and separate condition fields match the reviewed inventory", () => {
   execFileSync(process.execPath, [
-    "evidence-roll/audit-conditions.mjs",
+    "scripts/audit/audit-conditions.mjs",
     "--check",
   ]);
 });

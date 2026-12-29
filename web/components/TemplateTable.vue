@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { Entry, TemplateNode } from "../pages/explorer/catalog";
-import actionTypes from "../pages/explorer/action-types.json";
+import actionTypes from "../../data/rules/action-types.json";
 
 const actions: Record<string, string> = actionTypes;
 const props = defineProps<{

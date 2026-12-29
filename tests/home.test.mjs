@@ -7,10 +7,10 @@ test("offline home opens code lookup and shows the graph inside the reader in bo
   try {
     const p = await browser.newPage();
     p.setDefaultTimeout(8000);
-    const home = new URL("../../index.html", import.meta.url);
+    const home = new URL("../dist/index.html", import.meta.url);
     await p.goto(home.href);
     await p.locator(".group-heading").first().waitFor();
-    assert.equal(await p.title(), "博德之门 3 · 代码查询");
+    assert.equal(await p.title(), "博德之门 3 · 数据查询");
     assert.equal(await p.locator(".topbar strong").innerText(), await p.title());
     for (const mode of ["honour", "standard"]) {
       const name = mode === "honour" ? "荣誉" : "非荣誉";
@@ -48,10 +48,8 @@ test("offline home opens code lookup and shows the graph inside the reader in bo
     assert.equal(await p.locator("#directory").isVisible(), false);
     await p.setViewportSize({width: 1280, height: 800});
     const hash = "#mode=standard&id=SurfaceWaterCloud";
-    for (const file of ["index.html", "bg3-explorer.html"]) {
-      await p.goto(new URL(file + hash, home).href);
-      await p.locator('.hero code:text-is("SurfaceWaterCloud")').waitFor();
-    }
+    await p.goto(home.href + hash);
+    await p.locator('.hero code:text-is("SurfaceWaterCloud")').waitFor();
   } finally {
     await browser.close();
   }
@@ -62,7 +60,7 @@ test("damage links preserve exact hits, graph focus, and the reading position", 
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 620 } });
     page.setDefaultTimeout(6000);
-    const home = new URL("../../bg3-explorer.html", import.meta.url);
+    const home = new URL("../dist/index.html", import.meta.url);
     const reader = page.locator(".reader > article");
     const graph = page.locator('.damage-graph[data-status="ready"]');
     const active = graph.locator(".target-category .target-entry");
@@ -148,7 +146,7 @@ test("level map tooltips follow each damage expression and its graph link", asyn
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(5000);
-    const home = new URL("../../index.html", import.meta.url);
+    const home = new URL("../dist/index.html", import.meta.url);
     const terms = page.locator(".damage-value .growth-term");
     const tip = page.locator(".growth-tip:popover-open");
     for (const mode of ["honour", "standard"]) {
@@ -186,7 +184,7 @@ test("mobile touch navigation restores a focused throw across entries and modes"
       const other = mode === "honour" ? "standard" : "honour";
       const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
       page.setDefaultTimeout(6000);
-      const home = new URL("../../index.html", import.meta.url);
+      const home = new URL("../dist/index.html", import.meta.url);
       await page.goto(home.href + "#mode=" + mode + "&id=Throw_Throw");
       const jump = page.locator(".damage-group h3 a").filter({ hasText: "三等伤害段" });
       await jump.tap();
@@ -219,7 +217,7 @@ test("Changing rules recalculates item damage and clears a saved graph breadcrum
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(6000);
-    const home = new URL("../../index.html", import.meta.url);
+    const home = new URL("../dist/index.html", import.meta.url);
     const sword = "template:5961d027-75fd-4ad7-964c-8b786b5839fb";
     await page.goto(home.href + "#mode=standard&id=" + sword);
     const passive = page.locator('.derived-damage button[title="MAG_TheCrimson_Vicious_Passive"]');

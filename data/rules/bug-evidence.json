@@ -1,0 +1,184 @@
+{
+  "steamMerge": {
+    "path": "bg3_dx11.exe › RVA 0x3029C57–0x3029C73",
+    "sourceFile": "tests/fixtures/steam/surface-propagation.asm",
+    "code": "03029c57 movss xmm0, dword ptr [rdx + 0x38]\n03029c5c comiss xmm0, xmm6\n03029c5f jbe 0x3029c66\n03029c61 comiss xmm7, xmm6\n03029c64 ja 0x3029c70\n03029c66 comiss xmm6, xmm0\n03029c69 jbe 0x3029c78\n03029c6b comiss xmm6, xmm7\n03029c6e jbe 0x3029c78\n03029c70 mov rcx, rdi\n03029c73 call 0x30296e0"
+  },
+  "steamFlags": {
+    "path": "bg3_dx11.exe › RVA 0x552C3D0、0x2CD42C4–0x2CD42D3",
+    "sourceFile": "tests/fixtures/steam/surface-propagation.asm",
+    "code": "; 0x552c3d0 000001020001020000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000\n02cd42c4 movzx eax, byte ptr [r10]\n02cd42c8 shr rcx, 0x20\n02cd42cc add cl, 0x26\n02cd42cf movsx rcx, cl\n02cd42d3 cmp byte ptr [rcx + r14 + 0x552c3d0], al"
+  },
+  "steamAction": {
+    "path": "bg3_dx11.exe › RVA 0x3028DA5–0x3028DAC",
+    "sourceFile": "tests/fixtures/steam/surface-propagation.asm",
+    "code": "; category 13 Electrify [(1, 1, 1)]\n; category 14 Electrify [(13, 2, 2)]\n03028da5 movzx edx, byte ptr [r15]\n03028da9 mov rcx, rdi\n03028dac call 0x2fb19e0"
+  },
+  "steamOutside": {
+    "path": "bg3_dx11.exe › 实测追踪",
+    "sourceFile": "tests/fixtures/steam/waukeen-electrify.jsonl",
+    "code": "[1798372060.5111501,\"merge-check\",84492,[373,39,12.0,65535,\"0x200000200000397\"],[226,39,-1.0,65535,\"0xffc0000000000000\"],\"0x30283be\"]\n[1798372060.514029,\"adjacent-action\",84492,3,[373,39,12.0,65535,\"0x200000200000397\"],[\"0x3028db1\",\"0x30283f7\"],\"action-A\"]\n[1798372060.5142093,\"result\",84492,39,40,[90,40,3924437103],\"0x2fb15f1\",\"action-A\"]"
+  },
+  "steamInside": {
+    "path": "bg3_dx11.exe › 实测追踪",
+    "sourceFile": "tests/fixtures/steam/waukeen-upstairs-electrify.jsonl",
+    "code": "[1798372963.230117,\"merge-check\",84492,[529,39,-1.0,65535,\"0xffc0000000000000\"],[535,39,4.077946186065674,65535,\"0xffc0000000000000\"],\"0x30283be\"]\n[1798372963.2309492,\"adjacent-action\",84492,3,[529,39,-1.0,65535,\"0xffc0000000000000\"],[\"0x3028db1\",\"0x30283f7\"],\"action-1\"]\n[1798372963.2310832,\"result\",84492,39,40,[29,83,2995699255],\"0x2fb15f1\",\"action-1\"]"
+  },
+  "steamBarrel": {
+    "path": "bg3_dx11.exe › 实测追踪",
+    "sourceFile": "tests/fixtures/steam/barrel-electrify.jsonl",
+    "code": "[1798373643.2816474,\"merge-check\",84492,[373,39,-1.0,65535,\"0x20000040000d21d\"],[509,39,17.966665267944336,65535,\"0x20000040000d21d\"],\"0x30283be\"]\n[1798373643.2844994,\"adjacent-action\",84492,3,[373,39,-1.0,65535,\"0x20000040000d21d\"],[\"0x3028db1\",\"0x30283f7\"],\"0x218ce3b6600\"]\n[1798373643.284677,\"result\",84492,39,40,[83,40,3924371560],\"0x2fb15f1\",\"0x218ce3b6600\"]"
+  },
+  "heat3": {
+    "id": "Target_HeatMetal_3",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_3",
+    "code": "IF(IsMetalItem()):ApplyStatus(HEAT_METAL_3,100,10);IF(not IsMetalItem() and HasMetalWeapon(context.Target, true)):ApplyEquipmentStatus(MainHand,HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and HasMetalWeapon(context.Target, false)):ApplyEquipmentStatus(OffHand,HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor() and Player()):ApplyEquipmentStatus(Breast,HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor() and not Player()):ApplyStatus(HEAT_METAL_3,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor() and not Player()):ApplyStatus(HEAT_METAL_DISADVANTAGE,100,10);IF(IsMetalCharacter()):ApplyStatus(HEAT_METAL_3,100,10);IF(IsMetalCharacter()):ApplyStatus(HEAT_METAL_DISADVANTAGE,100,10);IF(Character()):DealDamage(3d8,Fire);ApplyStatus(SELF,HEAT_METAL_TECHNICAL_3,100,10)"
+  },
+  "heat4tip": {
+    "id": "Target_HeatMetal_4",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_4",
+    "code": "DealDamage(4d8,Fire)"
+  },
+  "heat4": {
+    "id": "Target_HeatMetal_4",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_4",
+    "code": "IF(IsMetalItem()):ApplyStatus(HEAT_METAL_4,100,10);IF(not IsMetalItem() and HasMetalWeapon(context.Target, true)):ApplyEquipmentStatus(MainHand,HEAT_METAL_4,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and HasMetalWeapon(context.Target, false)):ApplyEquipmentStatus(OffHand,HEAT_METAL_4,100,10);IF(not IsMetalItem() and not HasMetalWeapon(context.Target, true) and not HasMetalWeapon(context.Target, false) and HasMetalArmor()):ApplyEquipmentStatus(Breast,HEAT_METAL_4,100,10);IF(IsMetalCharacter()):ApplyStatus(HEAT_METAL_4,100,10);IF(Character()):DealDamage(2d8,Fire);ApplyStatus(SELF,HEAT_METAL_TECHNICAL_4,100,10)"
+  },
+  "repeat4": {
+    "id": "Target_HeatMetal_Reapply_4",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_4",
+    "code": "DealDamage(4d8,Fire)"
+  },
+  "repeat5tip": {
+    "id": "Target_HeatMetal_Reapply_5",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_5",
+    "code": "DealDamage(3d8,Fire)"
+  },
+  "repeat5": {
+    "id": "Target_HeatMetal_Reapply_5",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_5",
+    "code": "DealDamage(5d8,Fire)"
+  },
+  "repeat6tip": {
+    "id": "Target_HeatMetal_Reapply_6",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_6",
+    "code": "DealDamage(3d8,Fire)"
+  },
+  "repeat6": {
+    "id": "Target_HeatMetal_Reapply_6",
+    "key": "SpellProperties",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_HeatMetal_Reapply_6",
+    "code": "DealDamage(6d8,Fire)"
+  },
+  "club": {
+    "id": "TWN_RatCatcher",
+    "key": "WeaponFunctors",
+    "honour": false,
+    "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › TWN_RatCatcher",
+    "code": "DealDamage(1d6,Piercing)"
+  },
+  "rats": {
+    "id": "TWN_RatCatcher_Passive",
+    "key": "Boosts",
+    "honour": false,
+    "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Passive.txt › TWN_RatCatcher_Passive",
+    "code": "IF(Tagged('BEAST', context.Target)):Advantage(AttackRoll)"
+  },
+  "normal": {
+    "id": "MAG_TheCrimson_Shortsword",
+    "key": "DefaultBoosts",
+    "honour": false,
+    "path": "Gustav.pak › Public/GustavDev/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+    "code": "WeaponEnchantment(2);WeaponProperty(Magical);IF(HasHPPercentageEqualOrLessThan(50, context.Target)):WeaponDamage(1d4, Piercing)"
+  },
+  "honour": {
+    "id": "MAG_TheCrimson_Shortsword",
+    "key": "DefaultBoosts",
+    "honour": true,
+    "path": "Gustav.pak › Public/Honour/Stats/Generated/Data/Weapon.txt › MAG_TheCrimson_Shortsword",
+    "code": "WeaponEnchantment(2);WeaponProperty(Magical);IF(HasStatus('MAG_THE_CRIMSON_VICIOUS', GetItemInEquipmentSlot(EquipmentSlot.MeleeMainHand, context.Source)) and HasAdvantage() and not HasDisadvantage()):WeaponDamage(7, Piercing)"
+  },
+  "tooltip": {
+    "id": "Target_Multiattack_Elemental_Earth",
+    "key": "TooltipDamageList",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth",
+    "code": "DealDamage(2d4+UnarmedMeleeAbilityModifier,Bludgeoning);DealDamage(2d4+UnarmedMeleeAbilityModifier,Bludgeoning)"
+  },
+  "hits": {
+    "id": "Target_Multiattack_Elemental_Earth",
+    "key": "SpellSuccess",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_Elemental_Earth",
+    "code": "IF(not HasStatus('PRONE',context.Target)):DealDamage(max(1,2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(max(1,4d4+UnarmedMeleeAbilityModifier),Bludgeoning);Cast2[IF(not HasStatus('PRONE',context.Target)):DealDamage(2d4+UnarmedMeleeAbilityModifier),Bludgeoning);IF(HasStatus('PRONE',context.Target)):DealDamage(4d4+UnarmedMeleeAbilityModifier),Bludgeoning)]"
+  },
+  "prone": {
+    "id": "PRONE_ICE",
+    "key": "StatusGroups",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_KNOCKED_DOWN.txt › PRONE",
+    "code": "SG_Prone;SG_Condition;SG_Unconscious"
+  },
+  "jugular": {
+    "id": "Target_JugularStrike_Panther",
+    "key": "SpellSuccess",
+    "honour": false,
+    "path": "Shared.pak › Public/SharedDev/Stats/Generated/Data/Spell_Target.txt › Target_JugularStrike_Panther",
+    "code": "IF(not HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,1d4+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier),Piercing);IF(HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,1d4+LevelMapValue(WildShapeDamageMedium)+UnarmedMeleeAbilityModifier),Piercing,Magical);IF(HasStatus('SG_Prone',context.Target) and not HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,2d6+UnarmedMeleeAbilityModifier),Piercing);IF(HasStatus('SG_Prone',context.Target) and HasPassive('PrimalStrike',context.Source)):DealDamage(max(1,2d6+UnarmedMeleeAbilityModifier),Piercing,Magical);"
+  },
+  "hook": {
+    "id": "Target_Multiattack_HookHorror",
+    "key": "TargetConditions",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_Multiattack_HookHorror",
+    "code": "not Self() and not Dead() and HasStatus('SG_Prone')"
+  },
+  "mockery": {
+    "id": "Target_ViciousMockery",
+    "key": "SpellFail",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Spell_Target.txt › Target_ViciousMockery",
+    "code": "IF(HasPassive('PotentCantrip',context.Source)):DealDamage((LevelMapValue(D4Cantrip))/2,Psychic,Magical), IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL,100,0)"
+  },
+  "toll": {
+    "id": "Target_TollTheDead",
+    "key": "SpellFail",
+    "honour": false,
+    "path": "GustavX.pak › Public/GustavX/Stats/Generated/Data/Spell_Target.txt › Target_TollTheDead",
+    "code": "IF(not HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)):DealDamage(LevelMapValue(D8Cantrip)/2,Necrotic,Magical);IF(HasHPPercentageEqualOrLessThan(99,context.Target) and HasPassive('PotentCantrip',context.Source)):DealDamage(LevelMapValue(D12Cantrip)/2,Necrotic,Magical);IF(not HasPassive('PotentCantrip',context.Source)):ApplyStatus(SAVED_AGAINST_HOSTILE_SPELL, 100, 0);"
+  },
+  "flags": {
+    "id": "SAVED_AGAINST_HOSTILE_SPELL",
+    "key": "StatusPropertyFlags",
+    "honour": false,
+    "path": "Shared.pak › Public/Shared/Stats/Generated/Data/Status_BOOST.txt › SAVED_AGAINST_HOSTILE_SPELL",
+    "code": "DisableOverhead;DisableCombatlog;DisablePortraitIndicator"
+  },
+  "assault": {
+    "path": "Shared.pak › Mods/Shared/Story/RawFiles/Goals/GLO_Spells.txt",
+    "code": "DB_CRIME_SavedAgainstHostileSpellStatuses(\"SAVED_AGAINST_HOSTILE_SPELL\",\"Assault\");"
+  },
+  "event": {
+    "path": "Shared.pak › Mods/Shared/Story/RawFiles/Goals/GLO_Spells.txt",
+    "code": "IF\nStatusApplied((CHARACTER)_Character,_Status,(CHARACTER)_Caster,_StoryID)\nAND\nDB_PartyMembers(_Caster)\nAND\nNOT DB_PartyMembers(_Character)\nAND\nDB_CRIME_SavedAgainstHostileSpellStatuses(_Status,\"Assault\")\nAND\nIsCharacter(_Character,1)\nTHEN\nPROC_CRIME_TryRegisterAssaultLikeCrime(_Caster,_Character,_StoryID,\"\");"
+  },
+  "crime": {
+    "path": "Shared.pak › Mods/Shared/Story/RawFiles/Goals/_CRIME_CrimeTriggers.txt",
+    "code": "PROC\nPROC_CRIME_TryRegisterAssaultLikeCrime((CHARACTER)_Assailant,(GUIDSTRING)_NPC,(INTEGER)_StoryActionID,(STRING)_AssaultCrimeSuffix)\nAND\nNOT DB_Is_InCombat(_NPC,_)\nAND\nNOT DB_IgnoreAssaultFor(_Assailant,(CHARACTER)_NPC)\nAND\nIsCharacter(_NPC,1)\nAND\nIsDead(_Assailant,0)\nAND\nIsDead(_NPC,0)\nAND\nIsPartyMember((CHARACTER)_NPC,1,0)\nTHEN\nPROC_CrimeRegisterAssault(_Assailant,_NPC,_AssaultCrimeSuffix,_StoryActionID);"
+  }
+}

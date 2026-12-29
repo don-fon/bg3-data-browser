@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { stats } from "../evidence-roll/local-stats.mjs";
+import { stats } from "../packages/stats/local-stats.mjs";
 import { referenceIndex } from "../packages/references/index.js";
 import { reachableDefinitions } from "../packages/entities/visibility.mjs";
 
@@ -46,7 +46,7 @@ for (const honour of [true, false])
     const index = referenceIndex(stats, honour);
     const mode = honour ? "honour" : "standard";
     const file = readFileSync(
-      new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+      new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
       "utf8",
     );
     const byId = new Map(

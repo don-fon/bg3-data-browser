@@ -2,14 +2,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { effectiveTemplates } from "../stats/store.js";
 import { withInheritance } from "./template-inheritance.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
-import { unavailable } from "../../evidence-roll/unavailable.mjs";
-import actions from "../../web/pages/explorer/action-types.json" with { type: "json" };
+import { unavailable } from "./unavailable.mjs";
+import actions from "../../data/rules/action-types.json" with { type: "json" };
 
 import { scriptBindings } from "./item-scripts.mjs";
-const books = JSON.parse(readFileSync(".stats-cache/books.json"));
-const library = JSON.parse(readFileSync(".stats-cache/item-scripts.json"));
+const books = JSON.parse(readFileSync("data/books.json"));
+const library = JSON.parse(readFileSync("data/item-scripts.json"));
 const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
-  readFileSync(".stats-cache/item-roots.json"),
+  readFileSync("data/item-roots.json"),
 );
 const clean = (s) => s?.replace(/<[^>]+>/g, "").trim();
 const technical =
@@ -80,7 +80,7 @@ export function templateFacts(template, rows) {
 }
 
 export function exportItems({ output, mode, templates, idx, rows, icons }) {
-  const {categories, results} = JSON.parse(readFileSync(".stats-cache/item-availability.json"));
+  const {categories, results} = JSON.parse(readFileSync("data/item-availability.json"));
   const byTemplate = new Map();
   for (const row of Object.values(rows)) {
     if (!row.uuid || !["物品","武器","防具"].includes(row.t) || unavailable.has(row.id)) continue;

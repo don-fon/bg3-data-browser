@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 test("SE copies item, summon, passive and spell commands for the controlled character", async () => {
-  const {roots, overrides} = JSON.parse(readFileSync(".stats-cache/item-roots.json"));
+  const {roots, overrides} = JSON.parse(readFileSync("data/item-roots.json"));
   const browser = await chromium.launch({channel: "chrome", headless: true});
   try {
     const p = await browser.newPage();
@@ -13,14 +13,14 @@ test("SE copies item, summon, passive and spell commands for the controlled char
       value: {writeText: async text => {window.copied = text;}},
     }));
     for (const mode of ["honour", "standard"]) {
-      const raw = readFileSync("../bg3-assets/" + mode + "-items.js", "utf8");
+      const raw = readFileSync("dist/bg3-assets/" + mode + "-items.js", "utf8");
       const {items} = JSON.parse(raw.slice(raw.indexOf("=")+1,-1));
       for (const item of items) {
         assert.ok(Object.hasOwn(roots, item.spawnUuid), item.code);
         if (item.instance) assert.ok(Object.hasOwn(overrides,item.uuid));
         else assert.equal(item.spawnUuid, item.uuid);
       }
-      const open = id => p.goto(new URL("../../bg3-explorer.html#mode="+mode+"&id="+id,import.meta.url).href);
+      const open = id => p.goto(new URL("../dist/index.html#mode="+mode+"&id="+id,import.meta.url).href);
       await open("template:f35fb09a-696a-41f6-ac04-f9447332d56e");
       const empty = p.locator("tr").filter({has:p.getByRole("rowheader",{name:"OnUsePeaceActions",exact:true})}).locator("td > .empty-list").first();
       await empty.waitFor();

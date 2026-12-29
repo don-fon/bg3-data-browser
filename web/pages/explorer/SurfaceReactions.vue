@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from "vue";
-import { contact } from "../../../evidence-roll/surface-propagation.json";
+import { contact } from "../../../docs/research/surfaces/surface-propagation.json";
 import { actionId } from "../../../packages/entities/surface-calls.js";
 import type { Entry } from "./catalog";
 import { groupSources } from "./source-pages";

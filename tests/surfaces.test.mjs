@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import surfaces from "../.stats-cache/surfaces.json" with { type: "json" };
+import surfaces from "../data/surfaces.json" with { type: "json" };
 
 test("all nonempty SurfaceType fields resolve by name and every StatusId is navigable", () => {
-  const templates = JSON.parse(readFileSync(new URL("../.stats-cache/templates.json", import.meta.url), "utf8"));
+  const templates = JSON.parse(readFileSync(new URL("../data/templates.json", import.meta.url), "utf8"));
   const names = new Set();
   function visit(node) {
     if (node.fields.SurfaceType) names.add(node.fields.SurfaceType);
@@ -31,9 +31,9 @@ test("all nonempty SurfaceType fields resolve by name and every StatusId is navi
     ["PRONE_ICE", "DIFFICULT_TERRAIN"]);
   assert.deepEqual(surfaces.SurfaceWater.layers[0].tree.children[0].children, []);
   for (const mode of ["honour", "standard"]) {
-    const file = readFileSync(new URL("../../bg3-assets/" + mode + ".js", import.meta.url), "utf8");
+    const file = readFileSync(new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url), "utf8");
     const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));
-    const extra = readFileSync(new URL("../../bg3-assets/" + mode + "-items.js", import.meta.url), "utf8");
+    const extra = readFileSync(new URL("../dist/bg3-assets/" + mode + "-items.js", import.meta.url), "utf8");
     const { refs, surfaces: pages } = JSON.parse(extra.slice(extra.indexOf("=") + 1, -1));
     assert.deepEqual(Object.keys(pages), Object.keys(surfaces));
     assert.ok(refs.Target_Dip.checks.includes("SurfaceFire"));

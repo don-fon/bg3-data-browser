@@ -1,5 +1,5 @@
 import { displayNode, viaStatus } from "./node-names.js";
-import batchRiders from "../../src/batch-riders.json" with { type: "json" };
+import batchRiders from "../../data/graph/batch-riders.json" with { type: "json" };
 
 // The catalogue supplies channel and display order. Actual owners come from
 // the classified effective clauses. Rebuild before computing edges/merges.

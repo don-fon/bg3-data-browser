@@ -16,7 +16,7 @@ test("summons resolve to exact templates with navigable skills, sets and equipme
     const open = (id) =>
       page.goto(
         new URL(
-          "../../bg3-explorer.html#mode=" + mode + "&id=" + id,
+          "../dist/index.html#mode=" + mode + "&id=" + id,
           import.meta.url,
         ).href,
       );

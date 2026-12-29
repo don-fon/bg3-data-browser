@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import details from "../src/entry-details.json" with { type: "json" };
-import sources from "../src/sources.json" with { type: "json" };
-import { entryId, isHonour, createStats } from "../src/stats-store.js";
-import { referenceIndex } from "../src/stat-references.js";
-import { discoverTexts, trace } from "../evidence-roll/trace-stats.mjs";
+import details from "../data/graph/entry-details.json" with { type: "json" };
+import sources from "../data/graph/sources.json" with { type: "json" };
+import { entryId, isHonour, createStats } from "../packages/stats/store.js";
+import { referenceIndex } from "../packages/references/index.js";
+import { discoverTexts, trace } from "../packages/references/trace-stats.mjs";
 
 for (const [mode, views] of Object.entries(details.traces)) {
   test(
@@ -373,7 +373,7 @@ test("bidirectional PAK links reach the Dwarven Thrower item from Throw_Throw wi
   }
 });
 
-const fullRecords = new URL("../.stats-cache/records.json", import.meta.url);
+const fullRecords = new URL("../data/records.json", import.meta.url);
 test(
   "extended functor fields expose weapon and throwable grants",
   { skip: !existsSync(fullRecords) },

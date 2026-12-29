@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-const books = JSON.parse(read("../.stats-cache/books.json"));
+const books = JSON.parse(read("../data/books.json"));
 const asset = name => {
-  const file = read("../../bg3-assets/" + name + ".js");
+  const file = read("../dist/bg3-assets/" + name + ".js");
   return JSON.parse(file.slice(file.indexOf("=") + 1, file.lastIndexOf(";")));
 };
 
@@ -46,7 +46,7 @@ test("book details preserve paragraphs, collapse, and reset on navigation", asyn
         ["5279460a-2021-408f-b82d-593478ce3cde", "SCL_GeneralSCL_GreyScoutsJournal"],
         ["02f7446a-8150-4401-aab3-384b7c95a0e0", "GEN_Unreadable"],
       ]) {
-        await p.goto(new URL("../../bg3-explorer.html#mode=" + mode + "&id=template%3A" + uuid, import.meta.url).href);
+        await p.goto(new URL("../dist/index.html#mode=" + mode + "&id=template%3A" + uuid, import.meta.url).href);
         await body.waitFor();
         assert.equal(await body.textContent(), books[key].replace(/<br>/gi, "\n").replace(/<\/?[bi]>/gi, ""));
         assert.equal(await body.evaluate(el => getComputedStyle(el).whiteSpace), "pre-wrap");

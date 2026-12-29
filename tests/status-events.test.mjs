@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
-import events from "../packages/entities/status-events.json" with { type: "json" };
+import events from "../data/rules/status-events.json" with { type: "json" };
 
 test("status application handlers retain order, scope and return values", () => {
   assert.equal(events.length, 27);
@@ -65,7 +65,7 @@ test("only incoming status handlers appear after Stats code", async (t) => {
     ]) {
       await p.goto(
         new URL(
-          "../../bg3-explorer.html#mode=" + mode + "&id=" + id,
+          "../dist/index.html#mode=" + mode + "&id=" + id,
           import.meta.url,
         ).href,
       );
@@ -107,7 +107,7 @@ test("only incoming status handlers appear after Stats code", async (t) => {
     }
     await p.goto(
       new URL(
-        "../../bg3-explorer.html#mode=" + mode + "&id=WET",
+        "../dist/index.html#mode=" + mode + "&id=WET",
         import.meta.url,
       ).href,
     );

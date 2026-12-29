@@ -7,7 +7,7 @@ test("graph entries share the explorer directory, history and breadcrumb cycle h
   try {
     const page = await browser.newPage();
     page.setDefaultTimeout(6000);
-    const home = new URL("../../index.html", import.meta.url);
+    const home = new URL("../dist/index.html", import.meta.url);
     const graph = page.locator('.damage-graph[data-status="ready"]');
     const trail = () => page.locator(".crumb").evaluateAll(els => els.map(el => el.dataset.id));
     for (const mode of ["honour", "standard"]) {

@@ -1,6 +1,6 @@
 import { bracketParts } from "./brackets.js";
 import { bugNotes } from "./bugs.js";
-import excerpts from "./bug-evidence.json" with { type: "json" };
+import excerpts from "../../data/rules/bug-evidence.json" with { type: "json" };
 
 const crime = [
   ["assault", "状态对应袭击事件"],

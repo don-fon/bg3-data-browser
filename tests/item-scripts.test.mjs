@@ -71,7 +71,7 @@ test("script list replacement and instance UUID/MapKey merge are separate", () =
 
 test("all exported item scripts resolve and empty OilBarrel parameters take parent values", () => {
   const read = (key) =>
-    JSON.parse(readFileSync(".stats-cache/" + key + ".json"));
+    JSON.parse(readFileSync("data/" + key + ".json"));
   const index = read("templates"),
     lib = read("item-scripts");
   const { roots, overrides } = read("item-roots");

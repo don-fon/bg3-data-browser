@@ -1,7 +1,7 @@
 import { translateGrowth } from "./growth.js";
 import { argumentsOf } from "./match.js";
-import { damageTypes } from "../../src/localized-groups.js";
-import { levelMaps } from "../../src/stats.js";
+import { damageTypes } from "../graph/localized-groups.js";
+import { levelMaps } from "../graph/stats.js";
 
 const terms = {
   MainMeleeWeapon: "近战主手",

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
-import { getGraph, statusRiders } from "../src/rules.js";
+import { getGraph, statusRiders } from "../packages/graph/rules.js";
 
 for (const honour of [true, false]) {
   test("throw paths survive a reduced display, honour=" + honour, () => {

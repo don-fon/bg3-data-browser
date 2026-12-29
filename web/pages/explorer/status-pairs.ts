@@ -1,4 +1,4 @@
-import events from "../../../packages/entities/status-events.json";
+import events from "../../../data/rules/status-events.json";
 
 type Handler = (typeof events)[number];
 

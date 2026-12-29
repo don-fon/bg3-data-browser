@@ -1,13 +1,12 @@
 {
-  "name": "bg3-damage-graph",
+  "name": "bg3-data-browser",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "stats:refresh": "python -X utf8 evidence-roll/scan-riders.py",
-    "sources:classify": "node evidence-roll/classify-sources.mjs",
-    "playtest:list": "node evidence-roll/playtest.mjs",
-    "audit:graph": "node evidence-roll/audit-graph.mjs",
+    "stats:refresh": "python -X utf8 scripts/extract/scan-riders.py",
+    "sources:classify": "node scripts/export/classify-sources.mjs",
+    "audit:graph": "node scripts/audit/audit-graph.mjs",
     "audit:visibility": "node packages/entities/export.mjs --audit",
     "typecheck": "vue-tsc --noEmit",
     "dev": "node build.mjs --serve",

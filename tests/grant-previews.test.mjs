@@ -6,8 +6,8 @@ const require = createRequire(import.meta.url);
 for (const mode of ["honour", "standard"]) {
   test(mode + " direct derived targets have matching preview evidence", () => {
     global.window = { bg3Catalog: {} };
-    require("../../bg3-assets/" + mode + "-items.js");
-    require("../../bg3-assets/" + mode + ".js");
+    require("../dist/bg3-assets/" + mode + "-items.js");
+    require("../dist/bg3-assets/" + mode + ".js");
     const {
       items,
       summons: { pages, calls },

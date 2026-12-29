@@ -178,7 +178,7 @@ export function classifyDamage(field, part, entry, origins) {
 }
 
 // Only suppress position-only clauses in explorer links. Keep raw classification
-// available for the full syntax audit. See evidence-roll/ground.md.
+// available for the full syntax audit. See docs/research/damage/ground.md.
 export function isGroundOnlyDamage(part) {
   if (part.includes("GROUND")) {
     const prefix = part.match(

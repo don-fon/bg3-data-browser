@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { reader } from "./reader-fixture.mjs";
-import { getGraph, statusRiders } from "../src/rules.js";
+import { getGraph, statusRiders } from "../packages/graph/rules.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { exampleRows, defaultExampleKeys, withFocusedExample } from "../packages/damage/examples.js";
 import { baseChannel, linkable } from "../packages/damage/graph-target.js";

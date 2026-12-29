@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { bugs, bugNotes } from "../packages/damage/bugs.js";
 import { bracketParts } from "../packages/damage/brackets.js";
 import { proofs } from "../packages/damage/bug-view.js";
-import excerpts from "../packages/damage/bug-evidence.json" with { type: "json" };
-import { stats } from "../evidence-roll/local-stats.mjs";
+import excerpts from "../data/rules/bug-evidence.json" with { type: "json" };
+import { stats } from "../packages/stats/local-stats.mjs";
 
 test("code evidence matches the PAK field and source including Honour overrides", () => {
   for (const rows of Object.values(proofs)) {
@@ -34,7 +34,7 @@ test("Earth Cast2 leaves one extra closing parenthesis in each branch", () => {
 });
 
 test("steam contact bug belongs to Electrify adjacency only", () => {
-  const surfaces = JSON.parse(readFileSync(new URL("../.stats-cache/surfaces.json", import.meta.url)));
+  const surfaces = JSON.parse(readFileSync(new URL("../data/surfaces.json", import.meta.url)));
   assert.deepEqual(Object.keys(surfaces).filter(id => bugNotes(id).some(b => b.id === "BG3-008")), []);
   assert.deepEqual(bugNotes("SurfaceChange_Electrify").map(b => b.id), ["BG3-008"]);
   const flags = Buffer.from(excerpts.steamFlags.code.split("\n")[0].split(" ").at(-1), "hex");
@@ -48,8 +48,8 @@ test("steam contact bug belongs to Electrify adjacency only", () => {
 });
 
 test("bug entries have stable documentation, graph aliases and valid Stats targets", () => {
-  const doc = readFileSync(new URL("../docs/bugs.md", import.meta.url), "utf8");
-  const sources = JSON.parse(readFileSync(new URL("../src/sources.json", import.meta.url)));
+  const doc = readFileSync(new URL("../docs/reference/bugs.md", import.meta.url), "utf8");
+  const sources = JSON.parse(readFileSync(new URL("../data/graph/sources.json", import.meta.url)));
   assert.deepEqual([...doc.matchAll(/^## (BG3-\d+) ·/gm)].map(m => m[1]), bugs.map(b => b.id));
   assert.equal(new Set(bugs.map(b => b.id)).size, bugs.length);
   for (const bug of bugs) {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { withInheritance } from "../packages/entities/template-inheritance.mjs";
 
-const index = JSON.parse(readFileSync(".stats-cache/templates.json", "utf8"));
+const index = JSON.parse(readFileSync("data/templates.json", "utf8"));
 const roots = Object.values(index).flat();
 const resolve = (name) =>
   withInheritance(

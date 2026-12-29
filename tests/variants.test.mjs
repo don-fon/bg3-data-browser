@@ -20,7 +20,7 @@ for (const mode of ["honour", "standard"])
     mode + " variant groups preserve source boundaries and selection",
     () => {
       const file = readFileSync(
-        new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+        new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
         "utf8",
       );
       const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));
@@ -64,7 +64,7 @@ for (const mode of ["honour", "standard"])
       }
       for (const x of rows.filter((x) => x[16]))
         assert.ok(!x[16][3].includes(x[0]), x[0]);
-      const grants = JSON.parse(readFileSync(".stats-cache/class-grants.json", "utf8"));
+      const grants = JSON.parse(readFileSync("data/class-grants.json", "utf8"));
       for (const main of rows.filter(x => x[17]?.some(id => grants[id]))) {
         assert.ok(grants[main[0]] || main[13], main[0]);
       }

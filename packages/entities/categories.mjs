@@ -1,4 +1,4 @@
-import catalog from "../../src/source-categories.json" with { type: "json" };
+import catalog from "../../data/graph/source-categories.json" with { type: "json" };
 import { entryId } from "../stats/store.js";
 
 const labels = new Map(

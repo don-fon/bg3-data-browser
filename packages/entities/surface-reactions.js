@@ -1,4 +1,4 @@
-import data from "../../evidence-roll/surface-transforms.json" with { type: "json" };
+import data from "../../data/rules/surface-transforms.json" with { type: "json" };
 
 export const { ids, actions } = data;
 const layers = (id) => (id <= 38 ? [id, 0] : [0, id]);

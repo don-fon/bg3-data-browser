@@ -15,5 +15,5 @@ export const reader = await import("data:text/javascript;base64," + Buffer.from(
 globalThis.window = { bg3Catalog: {}, bg3Records: {} };
 globalThis.document = {
   createElement: () => ({}),
-  head: { append: script => import(new URL("../../" + script.src, import.meta.url)).then(script.onload, script.onerror) },
+  head: { append: script => import(new URL("../dist/" + script.src, import.meta.url)).then(script.onload, script.onerror) },
 };

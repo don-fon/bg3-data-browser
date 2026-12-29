@@ -10,7 +10,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       const open = async (id, ability = "") =>
         page.goto(
           new URL(
-            "../../bg3-explorer.html#mode=" +
+            "../dist/index.html#mode=" +
               mode +
               "&id=" +
               id +
@@ -1239,7 +1239,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       errors.push(String(e));
     });
     page.setDefaultTimeout(5500);
-    await page.goto(new URL("../../bg3-explorer.html", import.meta.url).href);
+    await page.goto(new URL("../dist/index.html", import.meta.url).href);
     await page.locator(".hero").waitFor();
     assert.equal(await page.locator('select[aria-label="类型"]').count(), 0);
     for (const mode of ["standard", "honour"]) {
@@ -1247,7 +1247,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       const effect = root + "_DISCHARGE_DAMAGE";
       await page.goto(
         new URL(
-          "../../bg3-explorer.html#mode=" + mode + "&id=" + root,
+          "../dist/index.html#mode=" + mode + "&id=" + root,
           import.meta.url,
         ).href,
       );
@@ -1318,7 +1318,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       await page.getByRole("searchbox").fill("");
       await page.goto(
         new URL(
-          "../../bg3-explorer.html#mode=" + mode + "&id=Projectile_AcidArrow_4",
+          "../dist/index.html#mode=" + mode + "&id=Projectile_AcidArrow_4",
           import.meta.url,
         ).href,
       );
@@ -1331,7 +1331,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     await page.setViewportSize({ width: 375, height: 780 });
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=CRE_BloodOfLathander&ability=MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY",
+        "../dist/index.html#mode=honour&id=CRE_BloodOfLathander&ability=MAG_LATHANDERS_LIGHT_BLIND_AURA_TARGET_FIRST_APPLY",
         import.meta.url,
       ).href,
     );
@@ -1344,7 +1344,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.locator(".hero button:not(.copy-id)").count(), 0);
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=template:e26f0c19-6185-43a7-b7f7-7155b936c59c",
+        "../dist/index.html#mode=honour&id=template:e26f0c19-6185-43a7-b7f7-7155b936c59c",
         import.meta.url,
       ).href,
     );
@@ -1398,7 +1398,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     }
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=Shout_MindFlayerForm&ability=Interrupt_TAD_Charm",
+        "../dist/index.html#mode=honour&id=Shout_MindFlayerForm&ability=Interrupt_TAD_Charm",
         import.meta.url,
       ).href,
     );
@@ -1408,7 +1408,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.match(page.url(), /id=Interrupt_TAD_Charm&ability=$/);
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=Target_PiercingThrust",
+        "../dist/index.html#mode=honour&id=Target_PiercingThrust",
         import.meta.url,
       ).href,
     );
@@ -1436,7 +1436,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await page.locator(".sources button[title]").count(), 1);
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=Target_PiercingThrust_SpiritualWeapon_Trident",
+        "../dist/index.html#mode=honour&id=Target_PiercingThrust_SpiritualWeapon_Trident",
         import.meta.url,
       ).href,
     );
@@ -1516,7 +1516,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       .waitFor();
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=AURA_OF_HATE&ability=AURA_OF_HATE_BUFF",
+        "../dist/index.html#mode=honour&id=AURA_OF_HATE&ability=AURA_OF_HATE_BUFF",
         import.meta.url,
       ).href,
     );
@@ -1555,7 +1555,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
       ["Interrupt_AbsorbElements", "MAG_EndGameCaster_Cape_A"],
     ]) {
       await page.goto(
-        new URL("../../bg3-explorer.html#mode=honour&id=" + id, import.meta.url)
+        new URL("../dist/index.html#mode=honour&id=" + id, import.meta.url)
           .href,
       );
       await page
@@ -1570,7 +1570,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     }
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=COSMICOMEN_WOE",
+        "../dist/index.html#mode=honour&id=COSMICOMEN_WOE",
         import.meta.url,
       ).href,
     );
@@ -1592,7 +1592,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     for (const rule of ["standard", "honour"]) {
       await page.goto(
         new URL(
-          "../../bg3-explorer.html#mode=" + rule + "&id=DISARM",
+          "../dist/index.html#mode=" + rule + "&id=DISARM",
           import.meta.url,
         ).href,
       );
@@ -1630,7 +1630,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     }
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=EXTRA_ATTACK_THIRSTING_BLADE",
+        "../dist/index.html#mode=honour&id=EXTRA_ATTACK_THIRSTING_BLADE",
         import.meta.url,
       ).href,
     );
@@ -1666,7 +1666,7 @@ test("offline explorer, hidden definitions, skill selection and graph links", as
     assert.equal(await result("ALCH_TOXIN_BASIC_CONDITION").count(), 1);
     await page.goto(
       new URL(
-        "../../bg3-explorer.html#mode=honour&id=BOOMING_BLADE_DAMAGE&ability=",
+        "../dist/index.html#mode=honour&id=BOOMING_BLADE_DAMAGE&ability=",
         import.meta.url,
       ).href,
     );

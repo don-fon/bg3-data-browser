@@ -6,11 +6,11 @@ import {
   damageAmounts,
   WEAPON_SKILL_EXCEPTIONS,
   WEAPON_SKILL_EXCLUSIONS,
-} from "../evidence-roll/weapon-skill-filter.mjs";
+} from "../packages/damage/weapon-skill-filter.mjs";
 
 test("weapon skills have damage values beyond strict or proportional main-hand damage", () => {
   const manifest = JSON.parse(
-    fs.readFileSync(new URL("../evidence-roll/weapon-skills.json", import.meta.url)),
+    fs.readFileSync(new URL("../data/rules/weapon-skills.json", import.meta.url)),
   );
   for (const id of manifest.ids) {
     assert.ok(

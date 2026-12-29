@@ -1,6 +1,6 @@
 import { damageSyntax } from "../damage/functor.js";
-import generalOrigins from "../../evidence-roll/general-origins.json" with {type:"json"};
-import extraSources from "../../evidence-roll/status-origins.json" with {type:"json"};
+import generalOrigins from "../../data/rules/general-origins.json" with {type:"json"};
+import extraSources from "../../data/rules/status-origins.json" with {type:"json"};
 import { effectiveTemplates, entryId, recordLines } from "../stats/store.js";
 
 export const isItem = (entry) =>

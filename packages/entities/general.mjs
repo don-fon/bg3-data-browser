@@ -1,4 +1,4 @@
-import sources from "../../evidence-roll/general-origins.json" with { type: "json" };
+import sources from "../../data/rules/general-origins.json" with { type: "json" };
 // Do not rely on a damage-trace mention alone for these entries. A real
 // playable grant may still make them reachable in another ruleset.
 export const reviewOnly = new Map();

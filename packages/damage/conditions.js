@@ -161,7 +161,7 @@ const types = new Map(
   }),
 );
 
-// See evidence-roll/condition-evidence. Do not broaden a verified overload
+// See docs/research/damage/condition-evidence/README.md. Do not broaden a verified overload
 // to similarly named calls or discard extra arguments.
 function statusLists(args, subject) {
   if (!subject || args.length !== 4) return null;

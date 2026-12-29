@@ -1,5 +1,5 @@
 node_modules/
-
+dist/
 .stats-cache/
-
 __pycache__/
+*.pyc

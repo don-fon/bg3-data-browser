@@ -1,4 +1,4 @@
-import baseline from "../../evidence-roll/general-baseline.json" with { type: "json" };
+import baseline from "../../data/rules/general-baseline.json" with { type: "json" };
 import { reviewOnly } from "./general.mjs";
 const family = (x) => x.variant?.[0] || x.id;
 const basic = new Set([

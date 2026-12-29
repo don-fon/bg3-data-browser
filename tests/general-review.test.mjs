@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 for (const mode of ["standard", "honour"])
   test(mode + " general pages have no verified granting page", () => {
     const file = readFileSync(
-      new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+      new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
       "utf8",
     );
     const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));

@@ -25,7 +25,7 @@ test("surface operation pages show effective calls, previews and both directions
       const open = (id) =>
         p.goto(
           new URL(
-            "../../bg3-explorer.html#mode=" + mode + "&id=" + id,
+            "../dist/index.html#mode=" + mode + "&id=" + id,
             import.meta.url,
           ).href,
         );

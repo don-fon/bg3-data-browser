@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import events from "../../../packages/entities/status-events.json";
+import events from "../../../data/rules/status-events.json";
 import type { Entry } from "./catalog";
 const props = defineProps<{ entry: Entry; index: Map<string, Entry> }>();
 defineEmits<{ select: [id: string] }>();

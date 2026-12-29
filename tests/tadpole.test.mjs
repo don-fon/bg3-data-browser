@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import sources from "../evidence-roll/general-origins.json" with { type: "json" };
+import sources from "../data/rules/general-origins.json" with { type: "json" };
 for (const mode of ["honour", "standard"])
   test(mode + " independent tadpole powers and form-only variants", () => {
     const file = readFileSync(
-      new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+      new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
       "utf8",
     );
     const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));

@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import surfaces from "../.stats-cache/surfaces.json" with { type: "json" };
-import data from "../evidence-roll/surface-transforms.json" with { type: "json" };
+import surfaces from "../data/surfaces.json" with { type: "json" };
+import data from "../data/rules/surface-transforms.json" with { type: "json" };
 import {
   ids,
   category,

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { grantPreviews } from "./grant-previews.mjs";
-import { stats } from "../../evidence-roll/local-stats.mjs";
-import { unavailable } from "../../evidence-roll/unavailable.mjs";
+import { stats } from "../stats/local-stats.mjs";
+import { unavailable } from "./unavailable.mjs";
 import { entryId, effectiveTemplates } from "../stats/store.js";
 import { referenceIndex } from "../references/index.js";
 import { displayNode, nodeNames } from "../damage/node-names.js";
@@ -12,12 +12,12 @@ import { linkable, targetFor } from "../damage/graph-target.js";
 import { scopedParts } from "../damage/functor.js";
 import { damageLabel } from "../damage/label.js";
 import { classifyLink,damageContext,damageProof,selectEffect } from "../damage/match.js";
-import details from "../../src/entry-details.json" with { type: "json" };
-import { collectGroups } from "../../src/localized-groups.js";
-import riders from "../../src/batch-riders.json" with { type: "json" };
-import cat from "../../src/source-categories.json" with { type: "json" };
+import details from "../../data/graph/entry-details.json" with { type: "json" };
+import { collectGroups } from "../graph/localized-groups.js";
+import riders from "../../data/graph/batch-riders.json" with { type: "json" };
+import cat from "../../data/graph/source-categories.json" with { type: "json" };
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const { icons, itemIcons, texts } = read(".stats-cache/assets.json");
+const { icons, itemIcons, texts } = read("data/assets.json");
 import { attachEffects } from "./status-relations.mjs";
 import { groupVariants, descriptionData } from "./variants.mjs";
 import { groupRelated } from "./related-sources.mjs";
@@ -32,8 +32,8 @@ import { exportItems, templateFacts } from "./item-templates.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
 import { category } from "./categories.mjs";
 import { applyVisibility } from "./visibility.mjs";
-const damageMaps = read(".stats-cache/level-maps.json");
-const { origins } = read("evidence-roll/status-origins.json");
+const damageMaps = read("data/level-maps.json");
+const { origins } = read("data/rules/status-origins.json");
 // Review traces are not sufficient player grants for these legacy / NPC effects.
 const unconfirmed = new Set([
 
@@ -47,9 +47,10 @@ const unconfirmed = new Set([
   "POISON_SERPENT_VENOM_DIPPED",
   "MAG_CQC_ARCANE_CHARGE",
 ]);
-const feats = new Set(read(".stats-cache/feat-passives.json"));
-const classes = read(".stats-cache/class-grants.json");
-const output = "../bg3-assets";
+const feats = new Set(read("data/feat-passives.json"));
+const classes = read("data/class-grants.json");
+mkdirSync(".stats-cache", { recursive: true });
+const output = "dist/bg3-assets";
 mkdirSync(output + "/data", { recursive: true });
 const save = (path, x) => writeFileSync(path, JSON.stringify(x));
 const tags = {
@@ -69,7 +70,7 @@ const technical =
 const graphData = {};
 const graphChannels = {};
 import { withInheritance } from "./template-inheritance.mjs";
-const templates = read(".stats-cache/templates.json");
+const templates = read("data/templates.json");
 function objectPaths(entry, uuid, rows) {
   const use = new Set();
   const tags = new Set();
@@ -600,7 +601,7 @@ if (process.argv.includes("--audit")) {
     }
     audit.push("");
   }
-  writeFileSync("docs/status-relations.md",audit.join("\n"));
+  writeFileSync("docs/audits/status-relations.md",audit.join("\n"));
   const csv = [
     ["规则", "词条", "Stats ID", "处理结果", "列出的来源数", "来源或授予记录"],
   ];
@@ -618,7 +619,7 @@ if (process.argv.includes("--audit")) {
       ]);
   }
   writeFileSync(
-    "docs/general-review.csv",
+    "docs/audits/general-review.csv",
     "\uFEFF" +
       csv
         .map((row) =>

@@ -1,17 +1,17 @@
 import test from "node:test";
-import { unavailable } from "../evidence-roll/unavailable.mjs";
-import catalog from "../src/source-categories.json" with { type: "json" };
+import { unavailable } from "../packages/entities/unavailable.mjs";
+import catalog from "../data/graph/source-categories.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { linkable } from "../packages/damage/graph-target.js";
 import { nodeNames } from "../packages/damage/node-names.js";
-import { getGraph, visibleEntry, statusRiders } from "../src/rules.js";
+import { getGraph, visibleEntry, statusRiders } from "../packages/graph/rules.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows } from "../packages/damage/examples.js";
-import sources from "../src/sources.json" with { type: "json" };
-import { localizedGroups, localizedVariantGroups } from "../src/localized-groups.js";
-import { splitVariantTabs } from "../src/variants.js";
-import details from "../src/entry-details.json" with { type: "json" };
+import sources from "../data/graph/sources.json" with { type: "json" };
+import { localizedGroups, localizedVariantGroups } from "../packages/graph/localized-groups.js";
+import { splitVariantTabs } from "../packages/graph/variants.js";
+import details from "../data/graph/entry-details.json" with { type: "json" };
 
 test("localized entries keep variants together and show only additional attack damage", () => {
   for (const honour of [false, true]) {
@@ -193,7 +193,7 @@ test("extended functor fields feed trace provider steps", () => {
   }
 });
 
-const pageUrl = new URL("../../bg3-damage-riders.html", import.meta.url).href;
+const pageUrl = new URL("../dist/index.html#id=damage-graph", import.meta.url).href;
 const contexts = ["weapon", "unarmed", "throw"];
 test("variant localized groups use their own TooltipDamageList and DescriptionParams", () => {
   const bonus = (id, honour) => localizedVariantGroups(id, honour)[0].bonus[0];
@@ -617,12 +617,12 @@ test("real pointer and keyboard input across all views", async () => {
         assert.equal(await page.locator('article [data-key="' + taxblade + '"]').count(), 1);
         const selected = await browser.newPage();
         try {
-          await selected.goto(pageUrl + "?mode=" + rule + "&key=" + taxblade);
+          await selected.goto(pageUrl + "&mode=" + rule + "&key=" + taxblade);
           const link = selected.locator('article[data-node="restricted"] .target-entry');
           assert.match(await link.getAttribute("href", {timeout: 5000}), /id=Target_MAG_WeaponAction_Taxblade$/);
           assert.equal(await link.innerText(), "血钱");
           for (const [key, name] of [["Zone_ConjureBarrage_Ranged", "召唤箭雨"], ["Projectile_OffhandAttack", "副手攻击"]]) {
-            await selected.goto(pageUrl + "?mode=" + rule + "&key=" + key);
+            await selected.goto(pageUrl + "&mode=" + rule + "&key=" + key);
             const active = selected.locator("article .target-entry");
             assert.equal(await active.innerText(), name);
             const overview = page.locator("#nodes a").filter({ hasText: name }).first();
@@ -1028,7 +1028,7 @@ test("Hunter's Mark exposes both directly applied statuses and the throw referen
     for (const mode of ["honour", "standard"]) {
       const page = await browser.newPage();
       page.setDefaultTimeout(5000);
-      await page.goto(new URL("../../bg3-explorer.html#mode=" + mode + "&id=Target_HuntersMark", import.meta.url).href);
+      await page.goto(new URL("../dist/index.html#mode=" + mode + "&id=Target_HuntersMark", import.meta.url).href);
       await page.locator('.derived button[title="HUNTERS_MARK_OWNER"]').waitFor();
       await page.locator('.derived button[title="HUNTERS_MARK"]').click();
       const refs = page.locator('.citation[aria-label="被引用"]');
@@ -1051,7 +1051,7 @@ test("highlighting keeps the graph example identity across all indexed proofs", 
     for (const mode of ["honour", "standard"]) {
       const page = await browser.newPage();
       page.setDefaultTimeout(8000);
-      const home = new URL("../../index.html", import.meta.url);
+      const home = new URL("../dist/index.html", import.meta.url);
       await page.goto(home.href + "#mode=" + mode + "&id=Throw_Throw");
       await page.locator("h3 a[data-damage-link]").filter({ hasText: "三等伤害段" }).click();
       const ready = page.locator('.damage-graph[data-status="ready"]');

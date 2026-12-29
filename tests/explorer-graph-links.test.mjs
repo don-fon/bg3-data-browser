@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import details from "../src/entry-details.json" with { type: "json" };
+import details from "../data/graph/entry-details.json" with { type: "json" };
 import { triggerChannels } from "../packages/damage/trigger-channels.js";
 import { linkable } from "../packages/damage/graph-target.js";
 import { nodeNames } from "../packages/damage/node-names.js";
-import { getGraph, statusRiders } from "../src/rules.js";
+import { getGraph, statusRiders } from "../packages/graph/rules.js";
 import { createGraphFocus } from "../packages/damage/graph-focus.js";
 import { classifyLink, matchesFormula, damageContext, classifyDamage } from "../packages/damage/match.js";
-import { stats } from "../evidence-roll/local-stats.mjs";
+import { stats } from "../packages/stats/local-stats.mjs";
 import { isDamageClause } from "../packages/references/index.js";
 import { entryId } from "../packages/stats/store.js";
 
@@ -212,7 +212,7 @@ for (const honour of [false, true])
 for (const mode of ["honour", "standard"])
   test(mode + " graph links require more than inherited descriptions", () => {
     const file = readFileSync(
-      new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+      new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
       "utf8",
     );
     const rows = JSON.parse(file.slice(file.indexOf("=") + 1, -1));

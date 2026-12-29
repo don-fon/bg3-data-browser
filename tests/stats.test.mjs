@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { createStats } from "../src/stats-store.js";
-import { stats } from "../src/stats.js";
+import { createStats } from "../packages/stats/store.js";
+import { stats } from "../packages/graph/stats.js";
 
 test("real PAK fields retain the defining file, line, localized value and raw handle", () => {
   const id = "Interrupt_Smite_Divine";
@@ -61,10 +61,10 @@ test("superseded files, self overrides, missing parents, cycles and multiline fi
 test(
   "offline graph and full PAK index resolve identical fields and origins",
   {
-    skip: !existsSync(new URL("../.stats-cache/records.json", import.meta.url)),
+    skip: !existsSync(new URL("../data/records.json", import.meta.url)),
   },
   async () => {
-    const { stats: all } = await import("../evidence-roll/local-stats.mjs");
+    const { stats: all } = await import("../packages/stats/local-stats.mjs");
     for (const honour of [false, true]) {
       for (const id of all.ids)
         assert.equal(all.get(id, { honour })?.missingParent, undefined, id);

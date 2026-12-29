@@ -1,4 +1,4 @@
-import { stats } from "../evidence-roll/local-stats.mjs";
+import { stats } from "../packages/stats/local-stats.mjs";
 import { entryId } from "../packages/stats/store.js";
 import { categoryBasis, definitionPaths, itemOrder } from "../packages/entities/definition-paths.mjs";
 import { test } from "node:test";
@@ -35,7 +35,7 @@ test("item conflicts follow sidebar order and tooltips only describe conditions"
 for (const mode of ["honour", "standard"]) {
   test(mode + " independent definition directory uses effective fields", () => {
     const raw = readFileSync(
-      new URL("../../bg3-assets/" + mode + ".js", import.meta.url),
+      new URL("../dist/bg3-assets/" + mode + ".js", import.meta.url),
       "utf8",
     );
     const rows = JSON.parse(raw.slice(raw.indexOf("=") + 1, -1));
@@ -47,7 +47,7 @@ for (const mode of ["honour", "standard"]) {
         assert.ok(path.length <= 3 && path.every(Boolean), row[0]);
       }
     }
-    const source = readFileSync(new URL("../../bg3-assets/"+mode+"-items.js",import.meta.url),"utf8");
+    const source = readFileSync(new URL("../dist/bg3-assets/"+mode+"-items.js",import.meta.url),"utf8");
     const {items, unlocked} = JSON.parse(source.slice(source.indexOf("=")+1,-1));
     for (const item of items.filter(x => x.t === "物品")) {
       const chain = stats.get(item.statsId, { honour: mode === "honour" })?.inheritanceChain().map(entryId) || [];

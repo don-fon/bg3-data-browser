@@ -271,7 +271,7 @@ const parents = computed(() =>
 </script>
 <template>
   <nav class="topbar" aria-label="主导航">
-    <strong :class="{ 'desktop-label': !directory || canReturn }"><span>博德之门 3 · </span>代码查询</strong>
+    <strong :class="{ 'desktop-label': !directory || canReturn }"><span>博德之门 3 · </span>数据查询</strong>
     <button v-if="!directory" class="directory-toggle" aria-controls="directory" @click="openDirectory">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11" />

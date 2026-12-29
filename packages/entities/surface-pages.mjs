@@ -1,4 +1,4 @@
-import surfaces from "../../.stats-cache/surfaces.json" with { type: "json" };
+import surfaces from "../../data/surfaces.json" with { type: "json" };
 import { surfaceCalls, surfaceResolver } from "./surface-calls.js";
 
 export function surfacePages(idx, rows, items) {

@@ -7,7 +7,7 @@ test("mobile explorer preserves the directory and supports history", async () =>
   try {
     const page = await browser.newPage({ viewport: { width: 375, height: 740 }, isMobile: true, hasTouch: true });
     page.setDefaultTimeout(4500);
-    await page.goto(new URL("../../bg3-explorer.html", import.meta.url).href);
+    await page.goto(new URL("../dist/index.html", import.meta.url).href);
     const search = page.getByRole("searchbox");
     const list = page.locator(".results");
     const directory = page.getByRole("button", { name: "目录", exact: true });

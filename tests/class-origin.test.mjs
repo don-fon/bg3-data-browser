@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classOrigin } from "../src/class-origin.js";
-import { graphEntries } from "../src/stats.js";
-import { splitVariantTabs } from "../src/variants.js";
-import catalog from "../src/source-categories.json" with { type: "json" };
+import { classOrigin } from "../packages/graph/class-origin.js";
+import { graphEntries } from "../packages/graph/stats.js";
+import { splitVariantTabs } from "../packages/graph/variants.js";
+import catalog from "../data/graph/source-categories.json" with { type: "json" };
 
 for (const honour of [false, true]) {
   test("class grants and selected variants, honour=" + honour, () => {

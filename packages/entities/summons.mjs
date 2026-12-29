@@ -1,5 +1,5 @@
-import actors from "../../.stats-cache/summons.json" with { type: "json" };
-import sets from "../../.stats-cache/summon-sets.json" with { type: "json" };
+import actors from "../../data/summons.json" with { type: "json" };
+import sets from "../../data/summon-sets.json" with { type: "json" };
 import { functorFields } from "../references/index.js";
 
 function character(uuid, rows) {

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { stats } from "../evidence-roll/local-stats.mjs";
-import cases from "../evidence-roll/functor-syntax/cases.json" with { type: "json" };
+import { stats } from "../packages/stats/local-stats.mjs";
+import cases from "./fixtures/functor-syntax.json" with { type: "json" };
 import { damageSyntax, scopedParts } from "../packages/damage/functor.js";
 import { damageCondition } from "../packages/damage/conditions.js";
 import { classifyDamage, argumentsOf } from "../packages/damage/match.js";

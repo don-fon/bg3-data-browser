@@ -1,6 +1,6 @@
 import { splitStatuses } from "./status-relations.mjs";
 import { linkActions, linkEffects, linkRecipients } from "./variant-links.mjs";
-import { damageTypes } from "../../src/localized-groups.js";
+import { damageTypes } from "../graph/localized-groups.js";
 const slot = (e) =>
   Number(
     [e.Cost, e.UseCosts, e.HitCosts]
