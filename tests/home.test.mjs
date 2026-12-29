@@ -250,3 +250,37 @@ test("Changing rules recalculates item damage and clears a saved graph breadcrum
     await browser.close();
   }
 });
+
+test("description placeholders follow their own text after variant summaries and preserve growth tables", async t => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 }, hasTouch: true });
+  const home = new URL("../dist/index.html", import.meta.url).href;
+  for (const mode of ["honour", "standard"]) {
+    await page.goto(home + "#mode=" + mode + "&id=Projectile_MagicMissile");
+    const param = page.locator('.description-param[data-placeholder="[1]"]').first();
+    await param.waitFor();
+    const raw = page.locator("td .annotated-value > .value-annotation.field-translation");
+    await raw.filter({ hasText: "魔法飞弹" }).first().waitFor();
+    const cell = raw.filter({ hasText: "发射[2]支" }).first().locator("..");
+    assert.match(await cell.innerText(), /h2c2809afg17f9g4dc1g9424g75bc6cf60c69[\s\S]*每一支造成\[1\]/);
+    assert.equal(await page.locator('.description-param[data-placeholder="[2]"]').first().innerText(), "3");
+    assert.match(await param.innerText(), /1d4/);
+    assert.ok(await cell.evaluate(row => {
+      const [value, note] = Array.from(row.children, el => el.getBoundingClientRect());
+      return note.top >= value.bottom && Math.abs(note.left - value.left) < 1;
+    }));
+    await param.tap();
+    assert.match(await page.getByRole("tooltip").first().innerText(), /动态参数 .*DealDamage/);
+    await page.goto(home + "#mode=" + mode + "&id=Target_BoomingBlade_ClassSpell");
+    const growth = page.locator(".description-param.growth-term").first();
+    await growth.tap();
+    assert.match(await growth.locator("table").innerText(), /1d8/);
+    await page.goto(home + "#mode=" + mode + "&id=ORI_GALE_AVATAR_CONSUMEITEM");
+    const empty = raw.filter({ hasText: "%%% EMPTY" }).first();
+    await empty.waitFor();
+    assert.equal(await empty.textContent(), "%%% EMPTY");
+    assert.match(await empty.locator("..").innerText(), /hdce0f954gce7dg453cgb13bg84aad910f1ea;2/);
+    assert.doesNotMatch(await page.locator(".hero").first().innerText(), /%%% EMPTY/);
+  }
+});

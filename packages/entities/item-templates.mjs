@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { effectiveTemplates } from "../stats/store.js";
+import { records } from "../stats/local-stats.mjs";
+import extra from "../../data/template-annotations.json" with { type: "json" };
+import { recordLines, effectiveTemplates } from "../stats/store.js";
 import { withInheritance } from "./template-inheritance.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
 import { unavailable } from "./unavailable.mjs";
@@ -11,6 +13,42 @@ const library = JSON.parse(readFileSync("data/item-scripts.json"));
 const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
   readFileSync("data/item-roots.json"),
 );
+// Resolve each layer independently, without shipping a global dictionary.
+const localized = new Map(Object.entries(texts));
+for (const record of Object.values(records))
+  for (const { handle, text } of record.texts ?? [])
+    if (handle && text) localized.set(handle, text);
+
+export function codeTranslation(handle) {
+  return handle && (localized.get(handle) || extra[handle] || english[handle]);
+}
+
+// Keep fallback text out of Stats resolution, titles and the search index.
+export function codeFallbacks(record, path) {
+  const fallbacks = {};
+  for (const { field, value } of recordLines(record, path)) {
+    if (field !== "DisplayName" && field !== "Description") continue;
+    const handle = value.split(";")[0];
+    if (!handle || record.texts?.some(t => t.field === field && t.handle === handle && t.text)) continue;
+    const text = codeTranslation(handle);
+    if (text) fallbacks[handle] = text;
+  }
+  return Object.keys(fallbacks).length ? fallbacks : undefined;
+}
+
+export function translateTemplate(template) {
+  function layer(part) {
+    const { tree } = part;
+    const translations = {};
+    for (const key of ["DisplayName", "Description"]) {
+      const text = codeTranslation(tree.fields[key]?.split(";")[0]);
+      if (text) translations[key] = text;
+    }
+    return Object.keys(translations).length ? { ...part, tree: { ...tree, translations } } : part;
+  }
+  return { ...layer(template), parents: template.parents.map(layer) };
+}
+
 const clean = (s) => s?.replace(/<[^>]+>/g, "").trim();
 const technical =
   /^(CINE|CIN|TEST|DEBUG|VFX|NPC|AI)_|_(NPC|Dummy|Cutscene|DEBUG|TEST)(_|$)/i;
@@ -151,7 +189,7 @@ export function exportItems({ output, mode, templates, idx, rows, icons }) {
       .filter(id => id && Object.hasOwn(books, id))
       .map(id => books[id]));
     if (bookTexts.size) template.books = [...bookTexts];
-    chunks.get(slot)[uuid] = { templates: [template] };
+    chunks.get(slot)[uuid] = { templates: [translateTemplate(template)] };
     const desc = clean(texts[fields.Description]);
     const icon = icons[fields.Icon]
       ? fields.Icon

@@ -38,11 +38,15 @@ const effects = computed(() =>
 );
 const paragraphs = (x: Entry) =>
   x.desc.flatMap((line, i) => {
-    let offset = 0;
+    let offset = 0, cursor = 0;
     return line.trim().split(/\n\s*\n/).filter(Boolean).map(text => {
       const start = offset;
       offset += text.split(growthLabel).length - 1;
-      return { text, growth: x.descGrowth?.[i]?.slice(start, offset) };
+      const pos = line.indexOf(text, cursor);
+      cursor = pos + text.length;
+      const params = x.descParams?.[i]?.filter(([a,b]) => a >= pos && b <= cursor)
+        .map(([a,b,token,raw]): [number,number,string,string] => [a-pos,b-pos,token,raw]);
+      return { text, growth: x.descGrowth?.[i]?.slice(start, offset), params };
     });
   });
 </script>
@@ -64,7 +68,7 @@ const paragraphs = (x: Entry) =>
           </small>
         </div>
         <div v-if="x.t === '状态' && x.desc.length" class="effect-text">
-          <p v-for="(paragraph, i) in paragraphs(x)" :key="i" v-growth="[paragraph.text, paragraph.growth]" />
+          <p v-for="(paragraph, i) in paragraphs(x)" :key="i" v-growth="[paragraph.text, paragraph.growth, paragraph.params]" />
         </div>
       </div>
     </div>
@@ -72,7 +76,7 @@ const paragraphs = (x: Entry) =>
       <button :title="x.id" @click="$emit('open', x)">
         {{ x.n }}
       </button>
-      <span v-for="(line, i) in x.desc" :key="i" v-growth="[line, x.descGrowth?.[i] ?? undefined]" />
+      <span v-for="(line, i) in x.desc" :key="i" v-growth="[line, x.descGrowth?.[i] ?? undefined, x.descParams?.[i]]" />
     </div>
     <div v-if="actions.length" class="actions">
       <button

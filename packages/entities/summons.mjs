@@ -1,3 +1,4 @@
+import { codeTranslation } from "./item-templates.mjs";
 import actors from "../../data/summons.json" with { type: "json" };
 import sets from "../../data/summon-sets.json" with { type: "json" };
 import { functorFields } from "../references/index.js";
@@ -30,7 +31,9 @@ function character(uuid, rows) {
           },
         ]
       : [];
-    return { path: a.path, tree: { name: "GameObjects", fields, children } };
+    const label = a.label || codeTranslation(a.handle);
+    const translations = a.handle && label ? { DisplayName: label } : undefined;
+    return { path: a.path, tree: { name: "GameObjects", fields, children, translations } };
   });
   const statsId = chain.find((a) => a.stats)?.stats;
   const grants = new Set(

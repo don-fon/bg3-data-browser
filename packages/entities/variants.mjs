@@ -315,9 +315,13 @@ export function groupVariants(rows, idx, report = [], classes = {}) {
             " " +
             damageTypes[type];
           if (!r.desc?.some((s) => s.includes(damage))) {
-            const lines = (r.desc || []).filter(
-              (s) => s !== "+" + amount + " " + damageTypes[type],
-            );
+            const original = r.desc || [];
+            const keep = (s) => s !== "+" + amount + " " + damageTypes[type];
+            const lines = original.filter(keep);
+            for (const key of ["descParams", "descGrowth"]) {
+              if (r[key]) r[key] = [null, ...original.map((_, i) => r[key][i] ?? null)
+                .filter((_, i) => keep(original[i]))];
+            }
             r.desc = [
               (e.TooltipDamageList.includes("MainMeleeWeapon") ||
               e.TooltipDamageList.includes("MainRangedWeapon")

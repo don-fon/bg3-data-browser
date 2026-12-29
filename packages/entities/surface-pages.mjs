@@ -1,3 +1,4 @@
+import { codeTranslation } from "./item-templates.mjs";
 import surfaces from "../../data/surfaces.json" with { type: "json" };
 import { surfaceCalls, surfaceResolver } from "./surface-calls.js";
 
@@ -59,5 +60,14 @@ export function surfacePages(idx, rows, items) {
     }
     if (stats?.evidence.length) refs[item.id].evidence = stats.evidence;
   }
-  return { surfaces: structuredClone(surfaces), refs };
+  const pages = structuredClone(surfaces);
+  for (const { layers } of Object.values(pages)) {
+    for (const { tree } of layers) {
+      for (const field of ["DisplayName", "Description"]) {
+        const text = codeTranslation(tree.fields[field]);
+        if (text) (tree.translations ??= {})[field] = text;
+      }
+    }
+  }
+  return { surfaces: pages, refs };
 }

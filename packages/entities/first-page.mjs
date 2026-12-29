@@ -64,10 +64,10 @@ export async function writePages(mode, index, chunks) {
         code: page.code, uuid: page.uuid, surfaceActions: page.surfaceActions };
       const { id, code, n, t, paths, icon, uuid, b, v, family, members, variant,
         container, summonEquipment, operation, objectStatuses, g, surfacePath, desc,
-        descGrowth, statements, search, excluded, surfaceActions } = page;
+        descGrowth, descParams, statements, search, excluded, surfaceActions } = page;
       return { id, code, n, t, paths, icon, uuid, b, v, family, members, variant,
         container, summonEquipment, operation, objectStatuses, g, surfacePath, desc,
-        descGrowth, statements, search, excluded, surfaceActions };
+        descGrowth, descParams, statements, search, excluded, surfaceActions };
     });
     await writeFile(dir + "/" + mode + "-" + bucket + ".js",
       "window.initialPages=" + JSON.stringify({ roots, links, blocks }) + ";");

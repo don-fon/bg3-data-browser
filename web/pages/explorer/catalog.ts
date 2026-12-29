@@ -49,8 +49,10 @@ type Raw = [
   Entry["graph"],
   string | null,
   Entry["descGrowth"]?,
+  Entry["descParams"]?,
 ];
 export type TemplateNode = {
+  translations?: Record<string, string>;
   tagName?: string;
   name: string;
   fields: Record<string, string>;
@@ -67,7 +69,9 @@ type RootTemplate = {
 };
 type Records = Record<
   string,
-  { code: string; line: number; templates?: RootTemplate[] }
+  { code: string; line: number; templates?: RootTemplate[];
+    fallbacks?: Record<string, string>;
+    texts?: { field: string; handle: string; text: string }[] }
 >;
 declare global {
   interface Window {
@@ -115,6 +119,7 @@ export interface Entry {
   uuid: string;
   desc: string[];
   descGrowth?: (Growth[] | null)[];
+  descParams?: ([number, number, string, string][] | null)[];
   container: boolean;
   paths: string[][];
   code?: string;
@@ -203,7 +208,7 @@ export function makeCatalog(rows: Raw[], extra: unknown) {
     statements,
     nodeLinks,
     tickType,
-    descGrowth,
+    descGrowth, descParams,
   ] of rows)
     entries.set(id, {
       id,
@@ -224,7 +229,7 @@ export function makeCatalog(rows: Raw[], extra: unknown) {
       classes: classes || [],
       uuid,
       desc: desc || [],
-      descGrowth,
+      descGrowth, descParams,
       container,
       paths,
       // Upcasts share an entry. Other distinct classifications need their own
@@ -555,6 +560,7 @@ export async function definitions(
     const fields: {
       name: string;
       effective: boolean;
+      translation?: string;
       parts: { text: string; hit: boolean; keys: string[] }[];
     }[] = [];
     const seen = new Set<string>();
@@ -586,9 +592,15 @@ export async function definitions(
         const name = r.field;
         const origin = data.origin(name);
         const effective = origin?.path === path && origin.line === r.line;
+        const localized = name === "DisplayName" || name === "Description";
+        const value = r.value!;
+        const handle = localized ? value.split(";")[0] : undefined;
         fields.push({
           name, effective,
-          parts: r.value!.split(";").map((text: string, i: number) => {
+          translation: handle
+            ? records[path].texts?.find(t => t.field === name && t.handle === handle)?.text || records[path].fallbacks?.[handle]
+            : undefined,
+          parts: (localized ? [value] : value.split(";")).map((text: string, i: number) => {
             const keys = effective
               ? entry.graph
                   .filter(([, , proof]) => proof.includes(name + "#" + i))

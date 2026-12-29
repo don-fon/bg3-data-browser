@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AnnotatedValue from "./AnnotatedValue.vue";
 import { bracketParts } from "../../packages/damage/brackets.js";
 import { summonTokens } from "../pages/explorer/summons";
 import { surfaceTokens } from "../pages/explorer/surfaces";
@@ -223,6 +224,8 @@ watch(
                   >
                     {{ field.parts[0].text }}
                   </button>
+                  <AnnotatedValue v-else-if="field.translation"
+                    :value="field.parts[0].text" :text="field.translation" localized />
                   <span
                     v-else
                     v-for="(part, i) of field.parts"

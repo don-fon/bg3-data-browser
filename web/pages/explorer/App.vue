@@ -608,7 +608,7 @@ const parents = computed(() =>
               :item="active"
               @open="openEntry"
             />
-            <p v-for="(line, i) of active.desc" :class="{ lore: itemSkills.length }" v-growth="[line, active.descGrowth?.[i] ?? undefined]" />
+            <p v-for="(line, i) of active.desc" :class="{ lore: itemSkills.length }" v-growth="[line, active.descGrowth?.[i] ?? undefined, active.descParams?.[i]]" />
           </CodeViewer>
         </div>
       </article>

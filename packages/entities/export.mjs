@@ -30,7 +30,7 @@ import { groupStatuses } from "./status-sources.mjs";
 import { groupItemSkills } from "./item-skills.mjs";
 import { summonPages } from "./summons.mjs";
 import { surfacePages } from "./surface-pages.mjs";
-import { exportItems, templateFacts } from "./item-templates.mjs";
+import { exportItems, templateFacts, translateTemplate, codeFallbacks } from "./item-templates.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
 import { category } from "./categories.mjs";
 import { applyVisibility } from "./visibility.mjs";
@@ -93,9 +93,11 @@ for (let i = 0; i < ids.length; i++) {
   if (!chunks.has(slot)) chunks.set(slot, {});
   for (const p of stats.versions(ids[i])) {
     const record = stats.record(p);
-    chunks.get(slot)[p] = record.templates
-      ? { ...record, templates: record.templates.map((t) => withInheritance(t, templates)) }
-      : record;
+    chunks.get(slot)[p] = {
+      ...record,
+      fallbacks: codeFallbacks(record, p),
+      templates: record.templates?.map(t => translateTemplate(withInheritance(t, templates))),
+    };
   }
 }
 for (const [index, chunk] of chunks)
@@ -166,9 +168,11 @@ for (const honour of [false, true]) {
       stats,
       true,
       damageMaps,
+      true, // Retain dynamic spans for the explorer.
     )[0];
     if (group) {
       row.desc = [...group.bonus, ...group.descriptions];
+      if (group.params) row.descParams = [...group.bonus.map(() => null), ...group.params];
       if (group.growth) row.descGrowth = [...group.bonus.map(() => null), ...group.growth];
     }
     if (e.ContainerSpells) row.container = true;
@@ -560,7 +564,8 @@ for (const honour of [false, true]) {
       [...(idx.statements.get(id)?.values() ?? [])],
       rows[id].nodeLinks,
       t === "状态" ? idx.get(id)?.raw("TickType") : undefined,
-      ...(rows[id].descGrowth ? [rows[id].descGrowth] : []),
+      ...(rows[id].descParams ? [rows[id].descGrowth, rows[id].descParams] :
+        rows[id].descGrowth ? [rows[id].descGrowth] : []),
     ],
   );
 

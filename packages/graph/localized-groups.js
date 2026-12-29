@@ -134,8 +134,11 @@ export function localizedGroups(
   return collectGroups(descriptionEntries(textEntries, ids), primary, honour);
 }
 
-export function collectGroups(entries, primary, honour, store = stats, includeItems = false, maps = levelMaps) {
+export function collectGroups(entries, primary, honour, store = stats, includeItems = false, maps = levelMaps, includeParams = false) {
   const groups = new Map();
+  // Keep text plain for searching and deduplication. Associate spans only with
+  // the retained description, not with another line that contains the same digits.
+  const spans = new WeakMap();
   for (const data of entries) {
     const id = data.id;
     const texts = new Map();
@@ -146,23 +149,36 @@ export function collectGroups(entries, primary, honour, store = stats, includeIt
     if (!texts.size) continue;
     const name = localizationText(texts.get("DisplayName") ?? "").trim();
     const descriptions = [];
+    const substitutions = new Map();
     for (const field of ["Description", "ExtraDescription"]) {
       if (!texts.has(field)) continue;
       const values = data[field + "Params"]?.split(";") ?? [];
       const text = localizationText(texts.get(field));
+      const ranges = [];
+      let delta = 0;
       const resolved = text.replace(/\[(\d+)\]/g, (token, index, offset) => {
         const after = text.slice(offset + token.length);
-        let param = formatParam(values[Number(index) - 1]);
-        if (!param && after.startsWith("回合"))
+        let raw = values[Number(index) - 1]?.trim();
+        let param = formatParam(raw);
+        if (!param && after.startsWith("回合")) {
           param = statusDuration(data, honour, store);
-        if (!param && Number(index) > values.length && values.length)
-          param = formatParam(values[values.length - 1]);
-        if (!param) return "（参数 " + index + " 未在本条目定义）";
-        return /^(?:额外)?伤害/.test(after)
-          ? param.replace(/伤害$/, "")
-          : param;
+          if (param) raw = "关联被动的持续回合";
+        }
+        if (!param && Number(index) > values.length && values.length) {
+          raw = values[values.length - 1].trim();
+          param = formatParam(raw);
+        }
+        if (param && /^(?:额外)?伤害/.test(after)) param = param.replace(/伤害$/, "");
+        const replacement = param || "（参数 " + index + " 未在本条目定义）";
+        const start = offset + delta;
+        if (includeParams && param) ranges.push([start, start + param.length, token, raw]);
+        delta += replacement.length - token.length;
+        return replacement;
       });
-      if (resolved.trim()) descriptions.push(resolved);
+      if (resolved.trim()) {
+        descriptions.push(resolved);
+        if (ranges.length) substitutions.set(resolved, ranges);
+      }
     }
     const bonus = primary.has(id)
       ? [
@@ -184,6 +200,10 @@ export function collectGroups(entries, primary, honour, store = stats, includeIt
           (previous) => !text.includes(previous),
         );
         group.descriptions.push(text);
+        if (substitutions.has(text)) {
+          if (!spans.has(group)) spans.set(group, new Map());
+          spans.get(group).set(text, substitutions.get(text));
+        }
       }
   }
   const seen = new Set();
@@ -196,6 +216,12 @@ export function collectGroups(entries, primary, honour, store = stats, includeIt
       const growth = [];
       const label = translateGrowth(text, maps, growth);
       if (growth.length) (group.growth ??= [])[i] = growth;
+      const ranges = spans.get(group)?.get(text);
+      if (ranges) {
+        const position = n => growth.length ? translateGrowth(text.slice(0,n), maps, []).length : n;
+        (group.params ??= [])[i] = ranges.map(([a,b,token,raw]) =>
+          [position(a), position(b), token, raw]);
+      }
       return label;
     });
     return true;

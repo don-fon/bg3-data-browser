@@ -610,7 +610,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       await selected("ALCH_Ingredient_Part_BehirScales");
       assert.ok(await page.locator(".group-heading").filter({ hasText: "原材料" }).count());
       await page.locator(".root-template button.parent-row").click();
-      await page.locator('.parent-template [data-node="Tag"] .action-info').filter({ hasText: "ALCH_INGREDIENT" }).waitFor();
+      await page.locator('.parent-template [data-node="Tag"] .value-annotation').filter({ hasText: "ALCH_INGREDIENT" }).waitFor();
       await directory();
       await search.fill("毛绒熊");
       await page.locator('.results [title="S_HAG_TeddyBear"]').click();
@@ -618,7 +618,7 @@ test("each definition exposes only its own variants and direct grants", async ()
       assert.equal(await page.locator('[aria-label="来源与派生"]').count(), 0);
       await page.locator("section.root-template > table").waitFor();
       assert.equal(await page.locator(".root-template > summary").count(), 0);
-      await page.locator(".root-template .action-info").filter({hasText: "OpenClose"}).waitFor();
+      await page.locator(".root-template .value-annotation").filter({hasText: "OpenClose"}).waitFor();
       await page.locator(".root-template button.parent-row").click();
       await page.locator(".code > header .code-id").filter({hasText: "Toy_TeddyBear_Clean"}).click();
       await selected("Toy_TeddyBear_Clean");
@@ -755,9 +755,9 @@ test("each definition exposes only its own variants and direct grants", async ()
         '[data-node="OnDestroyActions"] [data-node="Action"]',
       );
       assert.equal(await actions.count(), 3);
-      assert.equal(await actions.first().locator(".action-info").textContent(), "PlaySound");
+      assert.equal(await actions.first().locator(".value-annotation").textContent(), "PlaySound");
       assert.match(await actions.first().innerText(), /26\s*PlaySound/);
-      assert.ok(await actions.first().locator(".action-value").evaluate((row) => {
+      assert.ok(await actions.first().locator(".annotated-value").evaluate((row) => {
         const [number, name] = Array.from(row.children, (el) => el.getBoundingClientRect());
         const middle = (rect) => rect.top + rect.height / 2;
         return Math.abs(middle(number) - middle(name)) < 1 && number.right < name.left;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AnnotatedValue from "./AnnotatedValue.vue";
 import { computed } from "vue";
 import type { Entry, TemplateNode } from "../pages/explorer/catalog";
 import actionTypes from "../../data/rules/action-types.json";
@@ -80,21 +81,14 @@ function ordinal(child: TemplateNode) {
         <template v-if="'value' in row">
           <th scope="row">{{ row.name }}</th>
           <td>
-            <span
-              v-if="
-                row.name === 'ActionType' && Object.hasOwn(actions, row.value)
-              "
-              class="action-value"
-            >
-              <span class="literal">{{ row.value }}</span>
-              <span class="action-info" title="页面注释">{{
-                actions[row.value]
-              }}</span>
-            </span>
-            <span v-else-if="node.tagName && row.name === 'Object'" class="action-value">
-              <span>{{ row.value }}</span>
-              <span class="action-info" title="标签名">{{ node.tagName }}</span>
-            </span>
+            <AnnotatedValue
+              v-if="row.name === 'ActionType' && Object.hasOwn(actions, row.value)"
+              :value="row.value" :text="actions[row.value]" literal
+            />
+            <AnnotatedValue v-else-if="node.tagName && row.name === 'Object'"
+              :value="row.value" :text="node.tagName" title="标签名" />
+            <AnnotatedValue v-else-if="node.translations?.[row.name]"
+              :value="row.value" :text="node.translations[row.name]" localized />
             <button
               v-else-if="(row.name === 'SurfaceType' && index.get(row.value)?.surface) || links.includes(row.value) || (row.name === 'StatusId' && index.get(row.value)?.t === '状态')"
               class="code-id"
@@ -207,25 +201,6 @@ small {
   font:
     11px/17px Consolas,
     monospace;
-}
-.action-value {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.action-value .literal {
-  flex: none;
-}
-.action-info {
-  min-width: 0;
-  padding: 1px 7px;
-  border-radius: 5px;
-  background: #eef3f9;
-  color: #506682;
-  font-size: 12px;
-  line-height: 1.5;
-  user-select: none;
-  white-space: normal;
 }
 .literal {
   color: #7352a2;
