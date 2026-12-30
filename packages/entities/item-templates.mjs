@@ -4,10 +4,12 @@ import extra from "../../data/template-annotations.json" with { type: "json" };
 import { recordLines, effectiveTemplates } from "../stats/store.js";
 import { withInheritance } from "./template-inheritance.mjs";
 import { definitionPaths } from "./definition-paths.mjs";
-import { unavailable } from "./unavailable.mjs";
+import { unavailable, itemUnavailable } from "./unavailable.mjs";
 import actions from "../../data/rules/action-types.json" with { type: "json" };
 
 import { scriptBindings } from "./item-scripts.mjs";
+const questRewards = JSON.parse(readFileSync("data/quest-rewards.json"));
+const locations = JSON.parse(readFileSync("data/item-locations.json"));
 const books = JSON.parse(readFileSync("data/books.json"));
 const library = JSON.parse(readFileSync("data/item-scripts.json"));
 const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
@@ -117,8 +119,21 @@ export function templateFacts(template, rows) {
   return { fields, groups, use, scripts, explosive, tags, effects };
 }
 
+// A separately named instance proves only its own availability, not that
+// of the generic template whose detail page also lists its coordinates.
+function acquisitionProof(uuid, mode) {
+  const matches = row => !row.mode || row.mode === mode;
+  const reward = questRewards[uuid]?.find(matches);
+  if (reward) return [reward.story ? "剧情获取" : "任务奖励", reward.table, uuid].join(" › ");
+  const source = locations[uuid]?.find(row => matches(row) && !row.instance &&
+    !row.holders?.some(([, , code]) => technical.test(code) || /DONOTUSE/i.test(code)));
+  if (!source) return;
+  return [source.level, source.holders?.at(-1)?.[2], source.trade || source.equipment || source.treasure, uuid]
+    .filter(Boolean).join(" › ");
+}
+
 export function exportItems({ output, mode, templates, idx, rows, icons, itemHandles }) {
-  const {categories, results} = JSON.parse(readFileSync("data/item-availability.json"));
+  const {categories, results, recipes} = JSON.parse(readFileSync("data/item-availability.json"));
   const byTemplate = new Map();
   for (const row of Object.values(rows)) {
     if (!row.uuid || !["物品","武器","防具"].includes(row.t) || unavailable.has(row.id)) continue;
@@ -157,12 +172,13 @@ export function exportItems({ output, mode, templates, idx, rows, icons, itemHan
         roots[uuid].placement ||
         (canonical && treasure[stats.id]) || byTemplate.get(uuid) ||
         (canonical && type === "物品" && (idx.get(stats.id).ObjectCategory || "")
-          .split(";").map(k => categories[k.trim()]).find(Boolean));
+          .split(";").map(k => categories[k.trim()]).find(Boolean)) ||
+        acquisitionProof(uuid, mode);
     const visible = !!(
       proof &&
       name &&
       !technical.test(code) && !/DONOTUSE/i.test(code) &&
-      !unavailable.has(fields.Stats)
+      !itemUnavailable(uuid, fields.Stats)
     );
     const { useEffects, throwEffects, explosionEffects, projectileDefault } = effects;
     const direct = [...new Set([...useEffects, ...throwEffects, ...explosionEffects])];
@@ -189,6 +205,8 @@ export function exportItems({ output, mode, templates, idx, rows, icons, itemHan
       .flatMap(a => a.children.map(child => child.fields.BookId))
       .filter(id => id && Object.hasOwn(books, id))
       .map(id => books[id]));
+    if (questRewards[uuid]) template.questRewards = questRewards[uuid];
+    if (locations[uuid]) template.locations = locations[uuid];
     if (bookTexts.size) template.books = [...bookTexts];
     chunks.get(slot)[uuid] = { templates: [translateTemplate(template)] };
     const desc = clean(texts[fields.Description]);
@@ -258,6 +276,37 @@ export function exportItems({ output, mode, templates, idx, rows, icons, itemHan
       group,
       proof: proof || undefined,
     });
+  }
+  // Some ingredients (including the broken spear head) have no Stats RootTemplate.
+  // Resolve only unambiguous reverse links, excluding placed instances.
+  const byStats = new Map();
+  for (const item of items) {
+    if (item.instance || !item.statsId) continue;
+    if (!byStats.has(item.statsId)) byStats.set(item.statsId, []);
+    byStats.get(item.statsId).push(item);
+  }
+  function itemFor(id) {
+    const matches = byStats.get(id) || [];
+    return matches.length === 1 ? matches[0] : matches.find(x => x.uuid === rows[id]?.uuid);
+  }
+  const templateIds = new Set(items.map(item => item.id));
+  function ingredientId(part) {
+    const item = itemFor(part);
+    if (item) return item.id;
+    const root = "template:" + rows[part]?.uuid;
+    return templateIds.has(root) ? root : part;
+  }
+  for (const [id, formulas] of Object.entries(recipes)) {
+    const product = itemFor(id);
+    if (!product) continue;
+    const template = chunks.get(product.b)[product.uuid].templates[0];
+    for (const {name, parts} of formulas) {
+      const ids = parts.map(ingredientId);
+      if (ids.some(part => !rows[part] && !templateIds.has(part))) continue;
+      const counts = new Map();
+      for (const part of ids) counts.set(part, (counts.get(part) ?? 0) + 1);
+      (template.recipes ??= []).push({name, parts: [...counts]});
+    }
   }
   const groups = new Map();
   for (const x of items) {

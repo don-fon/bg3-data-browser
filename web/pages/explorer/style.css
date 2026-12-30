@@ -545,11 +545,11 @@ h2 {
   font-size: 16px;
   margin: 24px 0 10px;
 }
-.relations button:focus-visible {
+:is(.relations, .item-locations) button:focus-visible {
   outline: 2px solid #345db5;
   outline-offset: 1px;
 }
-.content > :is(.relations, .description, .reactions, .status-events, .code-card) {
+.content > :is(.relations, .item-locations, .description, .reactions, .status-events, .code-card) {
   border: 1px solid #dce4ef;
   border-radius: 12px;
   background: white;

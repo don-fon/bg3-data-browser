@@ -58,7 +58,27 @@ export type TemplateNode = {
   fields: Record<string, string>;
   children: TemplateNode[];
 };
+export type ItemLocation = {
+  mapName?: string;
+  region?: string;
+  regionName?: string;
+  level: string;
+  pos: [number, number, number];
+  holders?: ["character" | "item", string, string, string][];
+  instance?: string;
+  equipment?: string;
+  trade?: string;
+  tradeUnlock?: string;
+  initialPosition?: boolean;
+  treasure?: string;
+  mode?: "standard" | "honour";
+};
+export type QuestReward = { story?: boolean; choice?: string; title: string; table: string; npc?: string; location?: ItemLocation; area?: string; mode?: "standard" | "honour" };
+export type Recipe = { name: string; parts: [string, number][] };
 type RootTemplate = {
+  recipes?: Recipe[];
+  questRewards?: QuestReward[];
+  locations?: ItemLocation[];
   books?: string[];
   uuid: string;
   path: string;
@@ -510,6 +530,8 @@ export async function definitions(
       );
     return {
       ...template,
+      questRewards: template.questRewards?.filter(row => !row.mode || row.mode === (honour ? "honour" : "standard")),
+      locations: template.locations?.filter(row => !row.mode || row.mode === (honour ? "honour" : "standard")),
       parents,
       parentId: TemplateName || ParentTemplateId,
       tree: { ...template.tree, fields },

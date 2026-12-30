@@ -1,4 +1,15 @@
-// Use exact Stats IDs. A matching translated name alone does not identify an item.
+// Exclude individual templates when obtainable variants share their Stats.
+const unavailableTemplates = new Set([
+  "529fe100-de0b-4a34-a669-4861ee4538a2", // Goblinbane Dagger, not Worgfang
+  "85f60e49-d868-4897-afc5-b22e965a0471", // Undead Slayer, not The Long Arm of the Gur
+  "f7d87a7a-e5aa-4bc9-ba51-4e2df3e0bae0", // Netherstone-Studded Gauntlet, before extraction
+]);
+
+export function itemUnavailable(uuid, statsId, blockedStats = unavailable) {
+  return unavailableTemplates.has(uuid) || blockedStats.has(statsId);
+}
+
+// Reserve Stats exclusions for definitions unavailable across all templates.
 // Patch 8 availability cross-checks:
 // https://bg3.wiki/wiki/Category:Unobtainable
 // https://bg3.wiki/wiki/Category:Inaccessible
@@ -9,7 +20,6 @@ export const unavailable = new Set([
   "DEN_Apprentice_DaggerOfShar",
   "DEN_Apprentice_DaggerOfShar_Passive",
   "FOR_DeathOfATrueSoul_TrueSoul_Ring",
-  "GOB_Pens_Dagger",
   "HAV_MAG_ShadowRending_Dagger",
   "MAG_ArcaneAbsorption_Dagger",
   "MAG_BG_OfSpeed_LightCrossbow",
@@ -28,14 +38,12 @@ export const unavailable = new Set([
   "MAG_Fire_IncreasedDamage_Ring",
   "MAG_FlamingFist_FlamingBlade",
   "MAG_FreeCast_Shortsword",
-  "MAG_Gortash_Gloves",
   "MAG_ImpalerDamageBonus_Passive",
   "MAG_Infernal_Longsword",
   "MAG_Infernal_Warhammer",
   "MAG_LC_ChainDevil_Flail",
   "MAG_LC_Fleshred_Longsword",
   "MAG_LC_Frigid_Trident",
-  "MAG_LC_UndeadSlayer_Crossbow",
   "MAG_Lightning_UnarmedAttack_Passive",
   "MAG_LowHP_CounterOnDamage_ChainShirt",
   "MAG_LowHP_CounterOnDamage_Passive",
@@ -47,7 +55,6 @@ export const unavailable = new Set([
   "MAG_Psychic_MentalSundering_Dagger",
   "MAG_SHADOW_RENDING",
   "MAG_TheImpaler_Pike",
-  "MAG_UNDEAD_SLAYER_BLESS",
   "MAG_Zhentarim_BloodfeederBlade_Rapier",
   "OBJ_Oil_Of_Sharpness",
   "OIL_OF_SHARPNESS",

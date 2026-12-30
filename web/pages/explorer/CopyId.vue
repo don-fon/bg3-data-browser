@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onUnmounted } from "vue";
-const props = defineProps<{ id: string }>();
+const props = defineProps<{ id: string; label?: string }>();
 const message = ref("");
 let timer: number | undefined;
 onUnmounted(() => clearTimeout(timer));
@@ -16,7 +16,7 @@ async function copy() {
 }
 </script>
 <template>
-  <button class="copy-id" :title="id" :aria-label="'复制代码名 ' + id" @click="copy">
+  <button class="copy-text" :class="{ 'copy-id': !label }" :title="id" :aria-label="(label || '复制代码名') + ' ' + id" @click="copy">
     <code>{{ id }}</code>
     <svg v-if="!message" width="15" height="15" viewBox="0 0 20 20" fill="none"
       stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -27,7 +27,7 @@ async function copy() {
   </button>
 </template>
 <style scoped>
-.copy-id {
+.copy-text {
   display: flex;
   align-items: center;
   min-width: 0;
@@ -38,7 +38,7 @@ async function copy() {
   color: #62728a;
   white-space: nowrap;
 }
-.copy-id:hover, .copy-id:focus-visible {
+.copy-text:hover, .copy-text:focus-visible {
   color: #244e98;
   background: #e6eefb;
 }

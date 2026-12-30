@@ -4,6 +4,7 @@ import { bracketParts } from "../../packages/damage/brackets.js";
 import { summonTokens } from "../pages/explorer/summons";
 import { surfaceTokens } from "../pages/explorer/surfaces";
 import StatusEvents from "../pages/explorer/StatusEvents.vue";
+import ItemLocations from "../pages/explorer/ItemLocations.vue";
 import BookText from "./BookText.vue";
 import TemplateTable from "./TemplateTable.vue";
 import { computed, shallowRef, ref, watch } from "vue";
@@ -104,6 +105,10 @@ watch(
         :links="forwarded" :compact="compact" :show-conditions="showConditions" :mode="mode" />
     </div>
   </section>
+  <ItemLocations v-if="result?.templates[0]?.locations?.length || result?.templates[0]?.questRewards?.length || result?.templates[0]?.recipes?.length" :key="entry.id"
+    :rows="result.templates[0].locations ?? []" :rewards="result.templates[0].questRewards"
+    :recipes="result.templates[0].recipes"
+    :index="index" @select="emit('select', $event)" />
   <BookText v-for="(text, i) in result?.templates[0]?.books" :key="entry.id + i" :text="text" />
   <slot name="notes" />
   <slot name="after-description" />

@@ -1,4 +1,5 @@
 import { ids, actions, category, contactSources, changed } from "./surface-reactions.js";
+import { itemUnavailable } from "./unavailable.mjs";
 import { actionId } from "./surface-calls.js";
 
 // An invisible helper can grant a player action. Only hard exclusions stop traversal.
@@ -90,7 +91,8 @@ export function applyVisibility(rows, index, seeds, unavailable, types, items, s
   const equipped = new Set(Object.values(actors).flatMap(x => x.grants).filter(id => types.has(rows[id]?.t)));
   const blocked = (id) => {
     if (actors[id] || surfaces[id]) return false;
-    if (templates.has(id)) return unavailable.has(templates.get(id).statsId);
+    const item = templates.get(id);
+    if (item) return itemUnavailable(item.uuid, item.statsId, unavailable);
     const row = rows[id];
     if (!row || (unavailable.has(id) && !equipped.has(id)) || row.t === "角色" || row.t === "其他")
       return true;

@@ -1,0 +1,975 @@
+{
+  "0abb9873-a07e-486b-bf50-60ccd5f8a0a3": [
+    {
+      "location": {
+        "level": "CTY_Main_A",
+        "pos": [
+          72.41,
+          45.89,
+          -16.01
+        ],
+        "region": "LOW_Elfsong_PrivateRoom_SUB",
+        "regionName": "斯特梅的私人房间"
+      },
+      "npc": "铁手戴维拉·古源",
+      "story": true,
+      "table": "48a73e3a-7001-7065-c78c-c0eb117d17fa",
+      "title": ""
+    }
+  ],
+  "11f7c9b6-6210-44f2-ae59-2f61f6ad7563": [
+    {
+      "area": "幽影诅咒之地",
+      "table": "WYR_UnfortunateGnome_Reward",
+      "title": "解救乌尔布伦"
+    }
+  ],
+  "1352a999-76cc-46c5-a67a-26edc2011911": [
+    {
+      "area": "德鲁伊林地",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          84.92,
+          9.21,
+          73.52
+        ],
+        "region": "DEN_Hideout_SUB",
+        "regionName": "提夫林避难所"
+      },
+      "npc": "摩尔",
+      "table": "DEN_IdolTheft_ReturnForReward",
+      "title": "偷走神像"
+    }
+  ],
+  "1865323f-b428-4791-a0a9-578841e57463": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -634.31,
+          0.18,
+          -182.04
+        ],
+        "region": "CAMP_SUB",
+        "regionName": "营地"
+      },
+      "npc": "地精斗士",
+      "story": true,
+      "table": "d8035ce3-eca0-baf1-6da3-9b904ebaf229",
+      "title": ""
+    }
+  ],
+  "1e64badf-4898-4169-9b02-3910518dc73d": [
+    {
+      "area": "幽影诅咒之地",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          283.1,
+          21.72,
+          494.39
+        ],
+        "region": "DEN_DruidGrove_SUB",
+        "regionName": "翠绿林地"
+      },
+      "npc": "阿尔菲拉等",
+      "table": "HAV_SavingPrisoners_AlfirasReward",
+      "title": "解救提夫林"
+    }
+  ],
+  "22bf3680-a37f-4a04-b036-2865805f3d60": [
+    {
+      "area": "鹦鹉螺坠毁区域",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          277.12,
+          3.94,
+          -247.74
+        ],
+        "region": "PLA_ZhentDungeon_SUB",
+        "regionName": "散塔林会地下室"
+      },
+      "npc": "扎瑞斯",
+      "table": "PLA_ZhentarimShipment_ExtraReward",
+      "title": "寻找丢失的货物"
+    }
+  ],
+  "25fea821-5ec1-4052-bd6c-60c249e72a79": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -436.23,
+          1.43,
+          -5.69
+        ],
+        "region": "DEN_DruidChamber_SUB",
+        "regionName": "德鲁伊内殿"
+      },
+      "npc": "内蒂",
+      "story": true,
+      "table": "e60bf645-9b5f-45a2-adf5-5e1fc5dae9b7",
+      "title": ""
+    }
+  ],
+  "38b80bf8-9cf8-4495-8267-eb84c7779d0c": [
+    {
+      "area": "鹦鹉螺坠毁区域",
+      "choice": "3 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -52.05,
+          42.77,
+          620.44
+        ],
+        "region": "PLA_Caravanserai_SUB",
+        "regionName": "渥金的休眠地"
+      },
+      "npc": "顾问弗洛瑞克等",
+      "table": "PLA_Tavern_SaveFlorrick_QuestReward",
+      "title": "营救高公爵"
+    }
+  ],
+  "3e088120-9a4f-4e94-9d1e-23fae8616cd4": [
+    {
+      "area": "幽暗地域",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          55.27,
+          42.46,
+          -93.9
+        ],
+        "region": "UND_MyconidCircle_SUB",
+        "regionName": "黑檀湖洞穴"
+      },
+      "npc": "德里丝·骨篷",
+      "table": "UND_MushroomHunter_QuestReward",
+      "title": "寻找蘑菇猎人"
+    }
+  ],
+  "432ab95d-e594-47b4-923f-9e15a9f4ccf3": [
+    {
+      "location": {
+        "level": "CTY_Main_A",
+        "pos": [
+          -38.74,
+          37.79,
+          17.93
+        ],
+        "region": "LOW_City_SUB / LOW_DevilsFee_CurioShop_SUB",
+        "regionName": "下城区 · 魔鬼的小费"
+      },
+      "npc": "赫尔希克等",
+      "story": true,
+      "table": "d393fe51-7232-483c-baa0-95e9bd5a7267",
+      "title": ""
+    }
+  ],
+  "520d3f36-af72-4385-89af-f585c8edc9cf": [
+    {
+      "area": "德鲁伊林地",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          187.8,
+          21.78,
+          599.34
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB / DEN_Prison_SUB",
+        "regionName": "翠绿林地 · 空谷 · 临时监狱"
+      },
+      "npc": "萨扎等",
+      "table": "DEN_CapturedGoblin",
+      "title": "解救地精萨扎"
+    }
+  ],
+  "53d6be1b-eac1-4b88-83ab-ba17956eca57": [
+    {
+      "area": "鹦鹉螺坠毁区域",
+      "choice": "3 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -52.05,
+          42.77,
+          620.44
+        ],
+        "region": "PLA_Caravanserai_SUB",
+        "regionName": "渥金的休眠地"
+      },
+      "npc": "顾问弗洛瑞克等",
+      "table": "PLA_Tavern_SaveFlorrick_QuestReward",
+      "title": "营救高公爵"
+    }
+  ],
+  "5556b0c1-5b0a-47f9-8bc6-91c8f293f83e": [
+    {
+      "area": "幽暗地域",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          79.66,
+          51.96,
+          -106.6
+        ],
+        "region": "UND_MyconidCircle_SUB",
+        "regionName": "黑檀湖洞穴"
+      },
+      "npc": "蕈人王斯伯等",
+      "table": "UND_MyconidRevenge_QuestReward_Good",
+      "title": "交送尼讷的头"
+    }
+  ],
+  "569b0f3d-abcd-4b01-aaf0-979091288163": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "mapName": "荒野",
+        "pos": [
+          241.92,
+          28.2,
+          371.68
+        ],
+        "region": "Stats_CHA_ChapelForest"
+      },
+      "npc": "莱埃泽尔",
+      "story": true,
+      "table": "ae9342da-d8d7-ad16-65d5-adb2c48be026",
+      "title": ""
+    }
+  ],
+  "56a26829-5103-49e7-8f5a-b88381a86903": [
+    {
+      "area": "博德之门",
+      "location": {
+        "level": "CTY_Main_A",
+        "pos": [
+          -228.3,
+          7.02,
+          -259.98
+        ],
+        "region": "LOW_City_SUB / LOW_WaterQueensHouse_SUB",
+        "regionName": "下城区 · 水女王之家"
+      },
+      "npc": "潮涌阿兰德拉·格雷等",
+      "table": "LOW_AvengeWaveservant_WaveservantReward",
+      "title": "为溺死鬼复仇"
+    }
+  ],
+  "6008231b-9f5a-44f6-8050-14586b7626fd": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          79.66,
+          51.96,
+          -106.6
+        ],
+        "region": "UND_MyconidCircle_SUB",
+        "regionName": "黑檀湖洞穴"
+      },
+      "npc": "蕈人王斯伯等",
+      "story": true,
+      "table": "593897e0-3322-4dd3-d70d-2f92e1e6db3d",
+      "title": ""
+    }
+  ],
+  "77cd8eaa-2cde-4a53-bc76-71fb48624406": [
+    {
+      "location": {
+        "level": "BGO_Main_A",
+        "pos": [
+          13.51,
+          49.92,
+          -92.83
+        ],
+        "region": "WYR_Rivington_SUB",
+        "regionName": "利文顿"
+      },
+      "npc": "阿尔弗·格雷戈里奥",
+      "story": true,
+      "table": "578361b0-57da-d41e-1bd4-8eebb5222440",
+      "title": ""
+    }
+  ],
+  "7e3afbf6-4e1a-444e-826d-f8e0e0a8308f": [
+    {
+      "choice": "6 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          193.35,
+          19.73,
+          546.11
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶等",
+      "table": "HAG_Reward_Hair",
+      "title": ""
+    }
+  ],
+  "8cc165d7-0372-4f4b-b4ac-f424f4069af1": [
+    {
+      "area": "幽影诅咒之地",
+      "table": "SHA_FindArabellasParents_Reward",
+      "title": "寻找阿拉贝尔的父母"
+    }
+  ],
+  "8f6b0c08-d1b1-4ae7-ade2-da3c679ce323": [
+    {
+      "choice": "6 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          193.35,
+          19.73,
+          546.11
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶等",
+      "table": "HAG_Reward_Hair",
+      "title": ""
+    }
+  ],
+  "947dbbe3-19e3-4b96-ba5a-14750f0acc29": [
+    {
+      "area": "德鲁伊林地",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          260.85,
+          14.45,
+          510.44
+        ],
+        "region": "DEN_SacredPond_SUB",
+        "regionName": "圣池"
+      },
+      "npc": "瓦罗",
+      "table": "DEN_Volo_Adventure",
+      "title": "解救瓦罗"
+    }
+  ],
+  "9a711e91-04d0-4300-8ca8-b4cc07529a56": [
+    {
+      "location": {
+        "level": "SCL_Main_A",
+        "pos": [
+          569.85,
+          23.27,
+          -623.67
+        ],
+        "region": "MOO_Prison_SUB",
+        "regionName": "月出之塔监狱"
+      },
+      "npc": "乌尔布伦·邦格力等",
+      "story": true,
+      "table": "0dae7572-9ff4-4991-900b-dadfe153d306",
+      "title": ""
+    }
+  ],
+  "9abbab89-d29f-47c0-9ffe-f12018dd83d9": [
+    {
+      "choice": "6 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          193.35,
+          19.73,
+          546.11
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶等",
+      "table": "HAG_Reward_Hair",
+      "title": ""
+    }
+  ],
+  "9ff968d4-08ff-4da1-a288-959ac8d7abe1": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "mapName": "剧情暂存区",
+        "pos": [
+          -298.43,
+          24.1,
+          120.93
+        ],
+        "region": "CameraLock_Asylum"
+      },
+      "npc": "拉斐尔",
+      "story": true,
+      "table": "2d25bebd-6165-7a13-96b3-fabe32d2a627",
+      "title": ""
+    }
+  ],
+  "ab7f13b8-3b3f-49be-8708-4d52b9690e45": [
+    {
+      "area": "幽暗地域",
+      "choice": "2 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -628.35,
+          14.65,
+          320.3
+        ],
+        "region": "UND_DuergarCamp_SUB / UND_KethericCity_SUB",
+        "regionName": "废弃避难所 · 复仇之炉"
+      },
+      "npc": "军士长斯林",
+      "table": "UND_LoneDuergar_QuestReward",
+      "title": "寻找丢失的靴子"
+    }
+  ],
+  "b1b872db-43f0-45f7-b34f-d814ef9cb64c": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -68.18,
+          4.25,
+          258.42
+        ],
+        "region": "HAG_HagHouse_SUB",
+        "regionName": "河边茶室"
+      },
+      "npc": "梅丽娜等",
+      "story": true,
+      "table": "dcb4aadc-ab53-4641-b5d9-7c61da0b6dbc",
+      "title": ""
+    }
+  ],
+  "b2de6dee-50c1-45b9-b35d-7d5e8d53135f": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "mapName": "剧情暂存区",
+        "pos": [
+          -296.76,
+          24.1,
+          119.0
+        ],
+        "region": "CameraLock_Asylum"
+      },
+      "npc": "米佐拉等",
+      "table": "ORI_Wyll_Infernal_Robe",
+      "title": "边境之刃"
+    }
+  ],
+  "b7658c26-68c5-4715-8637-6812c3e178be": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          163.67,
+          23.14,
+          553.75
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "贝克斯等",
+      "story": true,
+      "table": "c5065617-08c1-a514-c509-2d00f3038b42",
+      "title": ""
+    }
+  ],
+  "c1342b19-c898-451c-b2e8-6eb6666fe1c2": [
+    {
+      "area": "博德之门",
+      "location": {
+        "level": "CTY_Main_A",
+        "pos": [
+          -6481.99,
+          -51.09,
+          2919.1
+        ],
+        "region": "LOW_HouseOfHope_Prison_SUB",
+        "regionName": "希望的监狱"
+      },
+      "npc": "希望",
+      "table": "LOW_SaveHope_QuestReward",
+      "title": "解救希望"
+    }
+  ],
+  "c714fc94-eeaf-4622-9375-545261867514": [
+    {
+      "area": "幽暗地域",
+      "choice": "2 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -628.35,
+          14.65,
+          320.3
+        ],
+        "region": "UND_DuergarCamp_SUB / UND_KethericCity_SUB",
+        "regionName": "废弃避难所 · 复仇之炉"
+      },
+      "npc": "军士长斯林",
+      "table": "UND_LoneDuergar_QuestReward",
+      "title": "寻找丢失的靴子"
+    }
+  ],
+  "cc426fc4-a82e-4375-8a77-31f2344b71b4": [
+    {
+      "location": {
+        "level": "SCL_Main_A",
+        "pos": [
+          -124.86,
+          22.03,
+          -191.12
+        ],
+        "region": "MOO_MainFloorInterior_SUB",
+        "regionName": "月出之塔，底层"
+      },
+      "npc": "阿拉吉·欧布罗扎等",
+      "story": true,
+      "table": "690b3c89-709f-4b04-8921-f8587f2efc9b",
+      "title": ""
+    }
+  ],
+  "ce6d496d-f5f3-4e21-8ca6-1255824078de": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -634.31,
+          0.18,
+          -182.04
+        ],
+        "region": "CAMP_SUB",
+        "regionName": "营地"
+      },
+      "npc": "地精斗士",
+      "story": true,
+      "table": "a48a0d58-a9e1-c1e1-0ee1-2991eaac342e",
+      "title": ""
+    }
+  ],
+  "ce92a056-0754-4e8a-b3b7-5d6cbb844c65": [
+    {
+      "area": "幽影诅咒之地",
+      "location": {
+        "level": "SCL_Main_A",
+        "pos": [
+          129.24,
+          54.93,
+          106.49
+        ],
+        "region": "SCL_RuinedBattlefield_SUB",
+        "regionName": "废弃战场"
+      },
+      "npc": "往日身影等",
+      "table": "SCL_ServantOfTheRaven_Reward",
+      "title": "惩罚邪恶"
+    }
+  ],
+  "cfdc8fdc-9f59-415f-8098-70035585eadb": [
+    {
+      "area": "鹦鹉螺坠毁区域",
+      "choice": "3 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -52.05,
+          42.77,
+          620.44
+        ],
+        "region": "PLA_Caravanserai_SUB",
+        "regionName": "渥金的休眠地"
+      },
+      "npc": "顾问弗洛瑞克等",
+      "table": "PLA_Tavern_SaveFlorrick_QuestReward",
+      "title": "营救高公爵"
+    }
+  ],
+  "d16922ba-a36b-4015-8072-27610821fb53": [
+    {
+      "choice": "6 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          193.35,
+          19.73,
+          546.11
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶等",
+      "table": "HAG_Reward_Hair",
+      "title": ""
+    }
+  ],
+  "d1f2b294-fdf8-43df-8d11-19743077cb68": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          336.0,
+          41.35,
+          43.6
+        ],
+        "region": "GOB_ThroneRoom_SUB",
+        "regionName": "破碎圣所"
+      },
+      "npc": "夜影守望者明萨拉",
+      "table": "GEN_TadpoleReward",
+      "title": "前往月出之塔"
+    },
+    {
+      "table": "GEN_TadpoleReward",
+      "title": "寻找凯瑟里克·索姆的遗物"
+    },
+    {
+      "table": "GEN_TadpoleReward",
+      "title": "抓住塞伦涅牧师伊索贝尔"
+    },
+    {
+      "area": "幽暗地域",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -645.61,
+          14.56,
+          298.58
+        ],
+        "region": "UND_DuergarCamp_SUB / UND_KethericCity_SUB",
+        "regionName": "废弃避难所 · 复仇之炉"
+      },
+      "npc": "尼讷",
+      "table": "GEN_TadpoleReward",
+      "title": "救出真魂者尼讷"
+    },
+    {
+      "area": "德鲁伊林地",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          336.0,
+          41.35,
+          43.6
+        ],
+        "region": "GOB_ThroneRoom_SUB",
+        "regionName": "破碎圣所"
+      },
+      "npc": "夜影守望者明萨拉",
+      "table": "GEN_TadpoleReward",
+      "title": "洗劫翠绿林地"
+    },
+    {
+      "location": {
+        "level": "SCL_Main_A",
+        "pos": [
+          -150.93,
+          24.51,
+          -202.93
+        ],
+        "region": "MOO_MainFloorInterior_SUB",
+        "regionName": "月出之塔，底层"
+      },
+      "npc": "门徒泽'瑞尔等",
+      "table": "GEN_TadpoleReward",
+      "title": "潜入月出之塔"
+    },
+    {
+      "table": "GEN_TadpoleReward",
+      "title": "解决绑架问题"
+    }
+  ],
+  "d49bf05e-4f94-4860-bd8c-ae63dae811be": [
+    {
+      "area": "博德之门",
+      "location": {
+        "level": "CTY_Main_A",
+        "pos": [
+          158.98,
+          51.44,
+          -15.13
+        ],
+        "region": "LOW_City_SUB",
+        "regionName": "下城区"
+      },
+      "npc": "罗拉等",
+      "table": "LOW_SaveHaggedChild_LoraQuestReward",
+      "title": "解救万娜"
+    }
+  ],
+  "d897788f-6bed-498a-a87d-c205c7195525": [
+    {
+      "location": {
+        "level": "BGO_Main_A",
+        "pos": [
+          -232.61,
+          0.0,
+          -798.34
+        ],
+        "region": "WYR_Windmill_SUB_Basement",
+        "regionName": "磨坊地下室"
+      },
+      "npc": "夺心魔等",
+      "story": true,
+      "table": "1770aca5-d684-55fd-6e3b-75483b32475e",
+      "title": ""
+    }
+  ],
+  "de2c9582-fab5-4d5e-9a81-44d67af6a681": [
+    {
+      "choice": "6 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          193.35,
+          19.73,
+          546.11
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶等",
+      "table": "HAG_Reward_Hair",
+      "title": ""
+    }
+  ],
+  "dedf021f-478c-4a06-9150-f442e1cd2ecd": [
+    {
+      "location": {
+        "level": "BGO_Main_A",
+        "pos": [
+          -93.23,
+          45.72,
+          -54.37
+        ],
+        "region": "WYR_Circus_SUB",
+        "regionName": "末日马戏团"
+      },
+      "npc": "波珀",
+      "story": true,
+      "table": "376d9749-78cb-20de-817e-ed880990bea0",
+      "title": ""
+    }
+  ],
+  "e32a200c-5b63-414d-ae57-00e7b38f125b": [
+    {
+      "location": {
+        "level": "BGO_Main_A",
+        "pos": [
+          -20.58,
+          44.02,
+          232.21
+        ],
+        "region": "WYR_Fortress_SUB",
+        "regionName": "飞龙岩要塞"
+      },
+      "npc": "焰拳雷纳什",
+      "story": true,
+      "table": "385f07d9-bca8-4a98-9937-211845a65fd0",
+      "title": ""
+    }
+  ],
+  "e3b95c96-dc26-40fe-bfc0-baa05e1abd20": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          195.64,
+          19.37,
+          549.48
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶",
+      "story": true,
+      "table": "506156a3-c7fa-4e4b-3419-ad5c388d4606",
+      "title": ""
+    }
+  ],
+  "e4d2562d-2789-4598-befe-d46b255f551a": [
+    {
+      "area": "博德之门",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -68.18,
+          4.25,
+          258.42
+        ],
+        "region": "HAG_HagHouse_SUB",
+        "regionName": "河边茶室"
+      },
+      "npc": "梅丽娜等",
+      "table": "LOW_AvengeHagSurvivors_QuestReward",
+      "title": "为鬼婆幸存者复仇"
+    },
+    {
+      "area": "博德之门",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -68.18,
+          4.25,
+          258.42
+        ],
+        "region": "HAG_HagHouse_SUB",
+        "regionName": "河边茶室"
+      },
+      "npc": "梅丽娜等",
+      "table": "LOW_AvengeHagSurvivors_QuestReward",
+      "title": "帮助鬼婆幸存者"
+    }
+  ],
+  "e6bb26ab-2987-4061-9c5c-764b377f91b8": [
+    {
+      "area": "幽暗地域",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          58.46,
+          40.26,
+          -110.18
+        ],
+        "region": "UND_MyconidCircle_SUB",
+        "regionName": "黑檀湖洞穴"
+      },
+      "npc": "蕈人王格拉特",
+      "table": "UND_MycoVillage_BroodingSovereign_QuestReward",
+      "title": "为格拉特的族人报仇"
+    }
+  ],
+  "e925fb75-96a5-4634-9e0b-a239e48da115": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "mapName": "剧情暂存区",
+        "pos": [
+          -303.01,
+          24.1,
+          116.44
+        ],
+        "region": "CameraLock_Asylum"
+      },
+      "npc": "威尔等",
+      "table": "ORI_Wyll_Infernal_Rapier",
+      "title": "边境之刃"
+    }
+  ],
+  "eb4e9410-3d33-4986-a5c2-8642ca5bbfc4": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          246.54,
+          23.95,
+          553.53
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "马蒂斯",
+      "story": true,
+      "table": "5e3646ca-a0d8-299d-5908-eb2d0ae7b043",
+      "title": ""
+    }
+  ],
+  "ec81c059-7d71-42ba-8970-cc77b9864967": [
+    {
+      "location": {
+        "level": "BGO_Main_A",
+        "pos": [
+          -44.47,
+          60.52,
+          -4.59
+        ],
+        "region": "WYR_OpenHandTemple_SUB",
+        "regionName": "慈爱神殿"
+      },
+      "npc": "翼猫塔拉等",
+      "story": true,
+      "table": "c04c0b37-87ec-1466-9d19-0b0ebe0a21bb",
+      "title": ""
+    }
+  ],
+  "eec5de82-c988-40e6-8f10-474d5675c550": [
+    {
+      "choice": "6 选 1",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          193.35,
+          19.73,
+          546.11
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "埃赛尔婶婶等",
+      "table": "HAG_Reward_Hair",
+      "title": ""
+    }
+  ],
+  "f6963e1e-b95a-496d-9d57-d4ad79a4394c": [
+    {
+      "area": "幽暗地域",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          58.46,
+          40.26,
+          -110.18
+        ],
+        "region": "UND_MyconidCircle_SUB",
+        "regionName": "黑檀湖洞穴"
+      },
+      "npc": "蕈人王格拉特",
+      "table": "UND_MyconidRevenge_QuestReward_Evil",
+      "title": "交送尼讷的头"
+    }
+  ],
+  "f91f8f13-44d0-4fd0-8cc1-1ec08356f98a": [
+    {
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          195.96,
+          19.37,
+          551.93
+        ],
+        "region": "DEN_DruidGrove_SUB / DEN_Cave_SUB",
+        "regionName": "翠绿林地 · 空谷"
+      },
+      "npc": "奥克塔",
+      "story": true,
+      "table": "cbf45767-7dac-0bdc-1f0f-8203b44798d9 / e9166e18-05a7-16da-0b43-dd1ff8674e0a",
+      "title": ""
+    }
+  ],
+  "fcbb2c63-ac59-42e0-ad0b-d91cf9a47b60": [
+    {
+      "area": "博德之门",
+      "location": {
+        "level": "WLD_Main_A",
+        "pos": [
+          -68.18,
+          4.25,
+          258.42
+        ],
+        "region": "HAG_HagHouse_SUB",
+        "regionName": "河边茶室"
+      },
+      "npc": "梅丽娜等",
+      "table": "LOW_BreakHagHex_QuestReward",
+      "title": "帮助鬼婆幸存者"
+    }
+  ]
+}
