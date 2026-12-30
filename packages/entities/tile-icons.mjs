@@ -12,17 +12,25 @@ export async function tileIcons(icons) {
     const left = x - x % 128, top = y - y % 128;
     const width = Math.min(128, w - left), height = Math.min(128, h - top);
     const name = file + "-" + left + "-" + top;
-    if (!sheets.has(file)) sheets.set(file, new Map());
-    sheets.get(file).set(name, { left, top, width, height });
+    if (!sheets.has(file)) sheets.set(file, { w, h, tiles: new Map() });
+    const sheet = sheets.get(file);
+    if (w !== sheet.w || h !== sheet.h) throw Error("Inconsistent sprite dimensions " + file);
+    sheet.tiles.set(name, { left, top, width, height });
     sprites[id] = [name, x - left, y - top, width, height];
   }
-  for (const [file, tiles] of sheets) {
+  for (const [file, { w, h, tiles }] of sheets) {
     const { data, info } = await sharp("data/icons/" + file + ".webp")
       .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    // CSS uses logical 64px cells. Only the crop uses the source pixel density.
+    const scale = info.width / w;
+    if (!Number.isInteger(scale) || scale < 1 || info.height !== h * scale)
+      throw Error("Invalid sprite density " + file);
     const entries = [...tiles];
     for (let offset = 0; offset < entries.length; offset += 8) {
-      await Promise.all(entries.slice(offset, offset + 8).map(([name, region]) =>
-        sharp(data, { raw: info }).extract(region).webp({ lossless: true, effort: 1 })
+      await Promise.all(entries.slice(offset, offset + 8).map(([name, { left, top, width, height }]) =>
+        sharp(data, { raw: info }).extract({
+          left: left * scale, top: top * scale, width: width * scale, height: height * scale,
+        }).webp({ lossless: true, effort: 1 })
           .toFile(output + "/icons/" + name + ".webp")));
     }
   }

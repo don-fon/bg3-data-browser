@@ -12,7 +12,7 @@ npm run sources:classify
 npm test
 ```
 
-刷新会重建本机全量索引 `data/records.json`、图表精简数据 `data/graph/entry-details.json`、批量词条和 [按有效字段扫描的结果](../audits/effective-riders.tsv)。提交数据快照和图集后，常规构建无需读取游戏文件。手工分类保存在 `data/rules/rider-groups.txt` 和 `packages/damage/rules.js`，扫描只校验机制字段，不执行游戏条件。
+刷新会重建本机全量索引 `data/records.json`、图表精简数据 `data/graph/entry-details.json`、批量词条和 [按有效字段扫描的结果](../audits/effective-riders.tsv)。图标索引统一使用每格 64 像素的逻辑坐标。构建切片时按原图尺寸换算实际像素，召唤物头像每格保留 128 像素，页面仍沿用逻辑坐标。提交数据快照和图集后，常规构建无需读取游戏文件。手工分类保存在 `data/rules/rider-groups.txt` 和 `packages/damage/rules.js`，扫描只校验机制字段，不执行游戏条件。
 
 ## 从项目根目录的 ES 模块查询
 
