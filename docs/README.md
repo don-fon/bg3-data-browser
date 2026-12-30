@@ -15,7 +15,7 @@
 ## 功能参考
 
 - **物品**　[使用动作与 ActionType](reference/action-types.md) · [书信正文](reference/books.md)
-- **角色与技能**　[召唤物](reference/summons.md) · [主动与反应变体](reference/reaction-variants.md)
+- **角色与技能**　[关卡角色、出场位置与物品](reference/level-characters.md) · [召唤物](reference/summons.md) · [主动与反应变体](reference/reaction-variants.md)
 - **地表**　[地面、云雾与转化规则](reference/surfaces.md)
 
 ## 数据审计

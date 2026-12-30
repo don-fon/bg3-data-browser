@@ -28,7 +28,7 @@ def tag_uuid(raw):
     return str(guid.UUID(bytes_le=raw[:8] + b"".join(raw[i:i+2][::-1] for i in range(8,16,2))))
 
 
-def parse(content, resources=False, tag=False):
+def parse(content, resources=False, tag=False, speakers=False):
     """Read v7 templates and script resources or v6/v7 tag definitions."""
     versions = (6, 7) if tag else (7,)
     if len(content) < 64 or content[:4] != b"LSOF" or struct.unpack_from("<I", content, 4)[0] not in versions:
@@ -55,6 +55,21 @@ def parse(content, resources=False, tag=False):
             bucket.append(content[start:start + length].decode("utf8"))
             start += length
         names.append(bucket)
+    if speakers:
+        # Extended LSF nodes link to their first attribute, then chain by index.
+        aliases = {}
+        if metadata != 1:
+            return aliases
+        for _, _, _, index in struct.iter_unpack("<Iiii", content[nodes:attrs]):
+            fields = {}
+            while index >= 0:
+                attr, packed, index, pos = struct.unpack_from("<IIiI", content, attrs + 16 * index)
+                key = names[attr >> 16][attr & 65535]
+                if key in ("UUID", "OverwriteSpeakerUuid"):
+                    fields[key] = _text(content[values + pos:values + pos + (packed >> 6)])
+            if fields.get("UUID") and fields.get("OverwriteSpeakerUuid"):
+                aliases[fields["UUID"]] = fields["OverwriteSpeakerUuid"]
+        return aliases
     if tag:
         # Tag definitions have one root. Its Name precedes any category names.
         record = {}
@@ -87,6 +102,10 @@ def parse(content, resources=False, tag=False):
     skills = {}
     parameters = {}
     surface_statuses = {}
+    positions, inventory, polygons, rotations, scales = {}, {}, {}, {}, {}
+    inventory_tables = {owner: [] for kind, owner in nodes_by_index if kind == "InventoryList"}
+    drop_tables = {owner: [] for kind, owner in nodes_by_index if kind == "Treasures"}
+    trade_tables = {owner: [] for kind, owner in nodes_by_index if kind == "TradeTreasures"}
     actor_skills = {}
     # Preserve node boundaries so parameters from different actions never mix.
     details = {}
@@ -133,6 +152,31 @@ def parse(content, resources=False, tag=False):
                 details.setdefault(owner, {}).setdefault(index, {})[field] = text
         if index in gameobjects:
             fields.setdefault(index, {})[field] = value
+        elif kind == "Transform" and field == "Position" and length == 12:
+            positions[nodes_by_index[index][1]] = struct.unpack("<fff", value)
+        elif kind == "Points" and field == "Object" and length == 8:
+            polygons.setdefault(nodes_by_index[index][1], []).append(struct.unpack("<ff", value))
+        elif kind == "Transform" and field == "Scale" and length == 4:
+            scales[nodes_by_index[index][1]] = struct.unpack("<f", value)[0]
+        elif kind == "Transform" and field == "RotationQuat" and length == 16:
+            rotations[nodes_by_index[index][1]] = struct.unpack("<ffff", value)
+        elif kind == "InventoryItem" and field == "Object":
+            parent = nodes_by_index[index][1]
+            if parent >= 0 and nodes_by_index[parent][0] == "InventoryList":
+                inventory_tables[nodes_by_index[parent][1]].append(_text(value))
+        elif kind == "TreasureItem" and field == "Object":
+            parent = nodes_by_index[index][1]
+            if parent >= 0 and nodes_by_index[parent][0] == "Treasures":
+                drop_tables[nodes_by_index[parent][1]].append(_text(value))
+            elif parent >= 0 and nodes_by_index[parent][0] == "TradeTreasures":
+                trade_tables.setdefault(nodes_by_index[parent][1], []).append(_text(value))
+        elif kind == "Item" and field in ("Type", "UUID", "TemplateID", "Amount"):
+            parent = nodes_by_index[index][1]
+            if parent >= 0 and nodes_by_index[parent][0] == "ItemList":
+                owner = nodes_by_index[parent][1]
+                if owner in gameobjects:
+                    row = inventory.setdefault(owner, {}).setdefault(index, {})
+                    row[field] = int.from_bytes(value, "little") if field in ("Type", "Amount") else _text(value)
         elif field == "Skill":
             owner = nodes_by_index[index][1]
             while owner > 0 and owner not in gameobjects:
@@ -236,6 +280,20 @@ def parse(content, resources=False, tag=False):
                     k: _text(node[k]) for k in ("MapKey", "Name", "Stats", "ParentTemplateId", "TemplateName", "ConstellationConfigName", "RollConditions") if k in node
                 }),
                 "name": _text(node.get("Name",b"")),
+                "position": positions.get(index),
+                "sublevel": _text(node.get("SubLevelName", b"")),
+                "scale": scales.get(index, 1),
+                "rotation": rotations.get(index, (0, 0, 0, 1)),
+                **({"polygon": polygons.get(index, []),
+                    "radius": struct.unpack("<f", node.get("Radius", bytes(4)))[0],
+                    "height": struct.unpack("<f", node.get("Height", bytes(4)))[0],
+                    "extents": struct.unpack("<fff", node.get("Extents", bytes(12)))}
+                   if _text(node.get("Type", b"")) == "trigger" else {}),
+                "level": _text(node.get("LevelName", b"")),
+                "inventory": list(inventory.get(index, {}).values()),
+                "inventoryTables": inventory_tables.get(index),
+                "dropTables": drop_tables.get(index),
+                "tradeTables": trade_tables.get(index),
                 "actorSkills": actor_skills.get(index, []),
                 "surface": _text(node.get("Name", b"")) if _text(node.get("Type", b"")) == "surface" else "",
                 "surfaceStatuses": surface_statuses.get(index, []),

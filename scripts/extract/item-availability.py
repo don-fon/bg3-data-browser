@@ -25,4 +25,23 @@ for path, (pak, text) in files.items():
         match = re.match(r'\s*data "Result \d+" "([^"]+)"',line)
         if match:
             results[match[1]] = f"{pak} › {path} › {n}"
-Path("data/item-availability.json").write_text(json.dumps(dict(categories=categories,results=results)),encoding="utf8")
+# Keep explicit slots in game order. Category slots need a choice of items.
+recipes = {}
+for path, (pak, text) in files.items():
+    if not path.endswith("/ItemCombos.txt"):
+        continue
+    for block in re.split(r'(?m)^\s*new ItemCombination "', text)[1:]:
+        header, *outputs = re.split(r'(?m)^\s*new ItemCombinationResult "', block)
+        name = header.split('"', 1)[0]
+        fields = dict(re.findall(r'(?m)^\s*data "([^"]+)" "([^"]*)"', header))
+        slots = sorted(int(k[5:]) for k in fields if re.fullmatch(r'Type \d+', k))
+        parts = [fields.get(f"Object {i}") for i in slots]
+        if not parts or not all(parts) or any(fields[f"Type {i}"] != "Object" for i in slots):
+            continue
+        for output in outputs:
+            for target in re.findall(r'(?m)^\s*data "Result \d+" "([^"]+)"', output):
+                if target in parts:
+                    continue
+                recipes.setdefault(target, []).append(dict(name=name, parts=parts))
+
+Path("data/item-availability.json").write_text(json.dumps(dict(categories=categories, results=results, recipes=recipes)),encoding="utf8")
