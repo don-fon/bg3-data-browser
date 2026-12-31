@@ -26,7 +26,7 @@ console.log(spell.raw("Description"), spell.origin("Description"));
 console.log(spell.inheritanceChain());
 ```
 
-网页使用 `packages/graph/stats.js` 中同名接口，只含图中条目及依赖。未指定 honour 时取非荣誉。ID 不存在时返回 undefined。文本属性返回中文模板，raw 保留游戏字段值，浮窗负责代入参数。origin 返回字段所在路径、行号及原值。二进制物品模板提供文件路径和文本句柄，无文本行号。inheritanceChain 按当前定义到祖先排列，missingParent 表示未找到的父 ID。
+联动图的数据校验使用 `packages/graph/stats.js` 中同名接口，只含图中条目及依赖。浏览器端通过 `packages/graph/overview.js` 加载联动规则，无需携带离线校验记录。未指定 honour 时取非荣誉。ID 不存在时返回 undefined。文本属性返回中文模板，raw 保留游戏字段值，浮窗负责代入参数。origin 返回字段所在路径、行号及原值。二进制物品模板提供文件路径和文本句柄，无文本行号。inheritanceChain 按当前定义到祖先排列，missingParent 表示未找到的父 ID。
 
 ## 解析范围
 

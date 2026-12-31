@@ -1,4 +1,4 @@
-import { getGraph, statusRiders, visibleEntry } from "../../../packages/graph/rules.js";
+import { getGraph, statusRiders, visibleEntry } from "../../../packages/graph/overview.js";
 import { nodeNames, isStatusTrigger } from "../../../packages/damage/node-names.js";
 import { createGraphFocus } from "../../../packages/damage/graph-focus.js";
 import { defaultExampleKeys, withFocusedExample, exampleRows, types } from "../../../packages/damage/examples.js";

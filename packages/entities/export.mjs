@@ -314,20 +314,19 @@ for (const honour of [false, true]) {
       candidates.includes(item.statsId));
     const example = exampleItems.length === 1 ? exampleItems[0] : undefined;
     const namedEntries = candidates.filter(k => rows[k]?.n === exampleName);
+    const representative = rows[id]?.v ? id : candidates[0];
+    const exampleId = example?.id ?? (namedEntries.length === 1 ? namedEntries[0] : undefined);
+    const primary = exampleId ? example && icons[example.icon] : icons[rows[representative].icon];
     graphIcons[key] = {
-      exampleId: example?.id ?? (namedEntries.length === 1 ? namedEntries[0] : undefined),
-      exampleIcon: example && icons[example.icon],
+      exampleId,
       saveOnly: saveOnly || undefined,
       placements,
-      id: rows[id]?.v ? id : candidates[0],
+      id: representative,
       excluded,
       names: names && names.length !== cat.names[key].length
         ? (names.length ? names : [rows[candidates[0]].n]) : undefined,
       visibleIds: [...new Set(candidates)],
-      icon: candidates.map((k) => icons[rows[k].icon]).find(Boolean),
-      variants: Object.fromEntries(
-        candidates.filter((k) => rows[k].icon).map((k) => [k, icons[rows[k].icon]]),
-      ),
+      icon: primary ?? candidates.map((k) => icons[rows[k].icon]).find(Boolean),
     };
   }
   // An optional passive can inject its own damage into a broader action.
@@ -641,5 +640,12 @@ if (process.argv.includes("--audit")) {
       "\r\n",
   );
 }
+// Graph examples have one display icon even when several variants share a link.
+const examples = Object.values(graphData).flatMap(Object.values).filter(row => row.icon);
+export const graphSprites = [...new Set(examples.map(row => row.icon))];
+const columns = Math.ceil(Math.sqrt(graphSprites.length));
+const offsets = new Map(graphSprites.map((sprite, i) => [sprite,
+  ["graph", i % columns * 64, Math.floor(i / columns) * 64, columns * 64, columns * 64]]));
+for (const row of examples) row.icon = offsets.get(row.icon);
 save(".stats-cache/graph-icons.json", graphData);
 save(".stats-cache/graph-channels.json", graphChannels);

@@ -1103,7 +1103,7 @@ test("highlighting keeps the graph example identity across all indexed proofs", 
         assert.equal(name, names.get(key), key);
         const entry = visibleEntry(key, honour);
         assert.equal(id, entry.exampleId ?? entry.id, name);
-        const sprite = (entry.exampleId ? entry.exampleIcon : entry.variants[entry.id]) ?? entry.icon;
+        const sprite = entry.icon;
         if (!sprite) {
           assert.equal(icon, "", name);
           continue;

@@ -1,12 +1,12 @@
 import { assetUrl, loadScript } from "./web/shared/asset-url.mjs";
 import sharp from "sharp";
 import { build } from "esbuild";
-import { readFile, writeFile, cp } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { createServer } from "node:http";
 
 import { compileExplorer } from "./web/pages/explorer/build.mjs";
 import { tileIcons } from "./packages/entities/tile-icons.mjs";
-import { chunks, icons, itemHandles } from "./packages/entities/export.mjs";
+import { chunks, icons, itemHandles, graphSprites } from "./packages/entities/export.mjs";
 import { pageBucket, writePages } from "./packages/entities/first-page.mjs";
 await compileExplorer();
 const [sheet, left, top] = icons.Action_AstralKnowledge;
@@ -52,12 +52,15 @@ await build({
   outfile: "dist/bg3-assets/graph.js",
   bundle: true,
   globalName: "BG3DamageView",
+  minify: true,
   loader: { ".css": "text" },
   charset: "utf8",
   target: "es2022",
 });
-await cp("data/icons", "dist/bg3-assets/icons", {recursive: true});
-await tileIcons(icons);
+// Discard obsolete generated sheets from earlier builds before publishing tiles.
+await rm("dist/bg3-assets/icons", { recursive: true, force: true });
+await mkdir("dist/bg3-assets/icons", { recursive: true });
+await tileIcons(icons, graphSprites);
 await writeFile("dist/bg3-assets/constellations.js",
   "window.bg3Constellations=" + JSON.stringify(JSON.parse(await readFile("data/constellations.json", "utf8"))) + ";");
 if (process.argv.includes("--serve")) {

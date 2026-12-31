@@ -1,9 +1,12 @@
 import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 
-// Keep the original sheets for the graph. The reader only needs a handful
-// of 64px icons at first paint, so serve lossless 2x2 tiles there.
-export async function tileIcons(icons) {
+// The reader uses lossless 2x2 tiles. Pack the graph's 24px examples at 2x
+// density in a single sheet while each source atlas is already decoded.
+export async function tileIcons(icons, graphSprites) {
+  const columns = Math.ceil(Math.sqrt(graphSprites.length));
+  const cell = 48, side = columns * cell;
+  const graph = [];
   const output = "dist/bg3-assets";
   const sprites = {};
   const sheets = new Map();
@@ -25,6 +28,14 @@ export async function tileIcons(icons) {
     const scale = info.width / w;
     if (!Number.isInteger(scale) || scale < 1 || info.height !== h * scale)
       throw Error("Invalid sprite density " + file);
+    for (const [i, [source, x, y]] of graphSprites.entries()) {
+      if (source !== file) continue;
+      const input = await sharp(data, { raw: info })
+        .extract({ left: x * scale, top: y * scale, width: 64 * scale, height: 64 * scale })
+        .resize(cell, cell).raw().toBuffer();
+      graph.push({ input, raw: { width: cell, height: cell, channels: 4 },
+        left: i % columns * cell, top: Math.floor(i / columns) * cell });
+    }
     const entries = [...tiles];
     for (let offset = 0; offset < entries.length; offset += 8) {
       await Promise.all(entries.slice(offset, offset + 8).map(([name, { left, top, width, height }]) =>
@@ -34,5 +45,8 @@ export async function tileIcons(icons) {
           .toFile(output + "/icons/" + name + ".webp")));
     }
   }
+  if (graph.length !== graphSprites.length) throw Error("Missing graph sprite");
+  await sharp({ create: { width: side, height: side, channels: 4, background: "#0000" } })
+    .composite(graph).webp({ quality: 90 }).toFile(output + "/icons/graph.webp");
   await writeFile(output + "/icons.js", "window.bg3Icons=" + JSON.stringify(sprites) + ";");
 }

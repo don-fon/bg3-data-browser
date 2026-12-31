@@ -184,6 +184,8 @@ test("online landing views defer both catalogs until search or detailed navigati
           await page.locator('.damage-graph[data-status="ready"]').waitFor();
           assert.deepEqual(catalogs(), []);
           if (view === "graph") {
+            await page.waitForFunction(() => performance.getEntriesByType("resource").some(r => r.name.endsWith("/graph.webp")));
+            assert.deepEqual(files.filter(path => path.endsWith(".webp")), ["/bg3-assets/icons/graph.webp"]);
             await page.locator(".damage-graph a[data-entry]").first().click();
             await page.locator(".hero").waitFor();
           } else {
