@@ -5,6 +5,7 @@ import { catalog, normalize, typeLabel, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
+import { loadIcons } from "../../shared/icons";
 import { loadScript } from "../../shared/asset-url.mjs";
 import { unpackDirectory, type DirectoryRow } from "./directory";
 import { fieldSearch } from "./field-search";
@@ -164,6 +165,10 @@ async function sync(action: Navigation = "restore") {
     const samePage = selected.value === id && action === "restore";
     selected.value = id;
     const isGraph = selected.value === graphId;
+    if (isGraph && (p.has("ref") || p.has("hit"))) {
+      await loadIcons();
+      if (token !== generation) return;
+    }
     selection.value = isGraph ? graphSelection(index.value, rule, p) : undefined;
     const visit: Visit = { root: selected.value, selected: selected.value };
     if (isGraph && p.has("key") && !p.has("ref")) visit.graph = p.toString();

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useIcons } from "../shared/icons";
 import { computed, useId } from "vue";
 import { nodeRank, type Entry } from "../pages/explorer/catalog";
 import type { formatLink } from "../pages/explorer/damage-links";
@@ -32,7 +33,7 @@ function placeOptions(event: Event) {
     panel.addEventListener("beforetoggle", () => cleanup.abort(), { once: true });
   });
 }
-const icons = window.bg3Icons || {};
+const icons = useIcons();
 type Links = Array<ReturnType<typeof formatLink>[number] & { scope?: { names: string; codes: string; callers: Entry[][] } }>;
 const props = defineProps<{
   links: Links;

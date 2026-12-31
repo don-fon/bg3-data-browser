@@ -26,7 +26,7 @@ async function packagePages() {
   // Load the sprite map with icons.js, outside the critical HTML path.
   for (const name of files) {
     if (name === "icons.js") continue;
-    const map = name.startsWith("icons/") ? icons : hashes;
+    const map = name.startsWith("icons/") && name !== "icons/graph.webp" ? icons : hashes;
     map[name] = await emit(name, await readFile(source + "/" + name));
   }
   const sprites = await readFile(source + "/icons.js", "utf8");

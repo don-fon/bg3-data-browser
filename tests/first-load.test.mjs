@@ -51,7 +51,7 @@ test("early directory, queued selection and delayed search", async () => {
   }
 });
 
-test("mobile directory works before app.js and preserves early interactions", async () => {
+test("mobile directory works before app.js and fetches icons only for visible rows", async () => {
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
     for (const action of ["category", "search", "mode"]) {
@@ -77,6 +77,8 @@ test("mobile directory works before app.js and preserves early interactions", as
         const top = (await headings.first().boundingBox()).y;
         assert.equal(counts.length, 9);
         assert.equal(await page.locator("#app[data-v-app]").count(), 0);
+        const icons = () => files.filter(f => f.endsWith("/icons.js"));
+        assert.deepEqual(icons(), []);
         if (action === "category") {
           const request = page.waitForRequest(/standard-directory-\d+\.js$/);
           const actions = headings.filter({ hasText: /^动作/ });
@@ -104,8 +106,10 @@ test("mobile directory works before app.js and preserves early interactions", as
           await page.getByRole("status", { name: "正在加载分类" }).waitFor();
           assert.deepEqual(await page.locator(".results > .category > .heading-slot button").allTextContents(), counts);
           assert.equal((await headings.first().boundingBox()).y, top);
+          assert.deepEqual(icons(), []);
           releaseRows();
           await page.locator('.category .icon[style*="background-image"]').first().waitFor();
+          assert.equal(icons().length, 1);
           assert.deepEqual(await headings.allTextContents(), before);
         } else if (action === "search") {
           await page.locator('.category [title="Throw_Throw"]').first().waitFor();
@@ -321,6 +325,7 @@ test("online landing views defer both catalogs until search or detailed navigati
           assert.deepEqual(catalogs(), []);
           if (view === "graph") {
             await page.waitForFunction(() => performance.getEntriesByType("resource").some(r => r.name.endsWith("/graph.webp")));
+            assert.ok(!files.some(path => path.endsWith("/icons.js")));
             assert.deepEqual(files.filter(path => path.endsWith(".webp")), ["/bg3-assets/icons/graph.webp"]);
             await page.locator(".damage-graph a[data-entry]").first().click();
             await page.locator(".hero").waitFor();

@@ -12,7 +12,7 @@ test("Pages fingerprints lazy resources and invalidates only changed files", asy
   t.after(() => rm(cwd, { recursive: true, force: true }));
   const dist = join(cwd, "dist");
   const out = join(cwd, ".stats-cache/pages");
-  const files = ["app.css", "app.js", "icons.js", "icons/test.webp", "graph.js",
+  const files = ["app.css", "app.js", "icons.js", "icons/test.webp", "icons/graph.webp", "graph.js",
     "honour.js", "standard.js", "pages/standard-1.js", "query/honour-1.js", "data/1.js"];
   for (const dir of ["icons", "pages", "query", "data"])
     await mkdir(join(dist, "bg3-assets", dir), { recursive: true });
@@ -25,6 +25,8 @@ test("Pages fingerprints lazy resources and invalidates only changed files", asy
     execFileSync(process.execPath, [resolve("scripts/package-pages.mjs")], { cwd });
     const html = await readFile(join(out, "index.html"), "utf8");
     const hashes = JSON.parse(html.match(/window\.bg3Hashes = (.*);/)[1]);
+    assert.ok(hashes["icons/graph.webp"]);
+    assert.ok(hashes["icons.js"]);
     runInNewContext(await readFile(join(out, assetUrl("icons.js", hashes)), "utf8"),
       { window: { bg3Hashes: hashes } });
     for (const name of files) {
@@ -32,7 +34,7 @@ test("Pages fingerprints lazy resources and invalidates only changed files", asy
       assert.match(path, /^\.\/assets\/.+\.[a-f0-9]{20}\.\w+$/);
       await readFile(join(out, path));
     }
-    for (const name of ["app.js", "app.css", "icons.js", "favicon.png"])
+    for (const name of ["app.js", "app.css", "favicon.png"])
       assert.ok(html.includes(assetUrl(name, hashes)));
     return hashes;
   }

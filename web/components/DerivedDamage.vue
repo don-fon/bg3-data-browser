@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useIcons } from "../shared/icons";
 import { ref, shallowRef, watch } from "vue";
 import type { Entry } from "../pages/explorer/catalog";
 import { derivedDamage } from "../pages/explorer/page-damage";
@@ -11,7 +12,7 @@ const groups = shallowRef<Awaited<ReturnType<typeof derivedDamage>>>([]);
 const limit = 5;
 const expanded = ref(false);
 const error = ref("");
-const icons = window.bg3Icons || {};
+const icons = useIcons();
 
 watch(() => [props.entry, props.mode] as const, async ([entry, mode], _, cleanup) => {
   let current = true;

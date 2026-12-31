@@ -26,6 +26,8 @@
           window.directoryChunks = {};
           window.initialDirectory.mode = mode;
         }
+        // Direct links need artwork immediately. The directory and graph overview do not.
+        if (!online || (!home && !overview)) loadScript("icons").catch(() => {});
         if (!online) return;
         if (id === "damage-graph") {
           if (overview) window.landing = "graph";
@@ -141,7 +143,6 @@
         bind(app.querySelector(".results"), summary.groups);
       })();
     </script>
-    <script defer src="./bg3-assets/icons.js"></script>
     <script defer src="./bg3-assets/app.js"></script>
   </body>
 </html>

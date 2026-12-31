@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { useIcons } from "../shared/icons";
 import { spriteStyle } from "../shared/display";
 import { typeLabel, type Entry } from "../pages/explorer/catalog";
 defineProps<{ item: Pick<Entry, "t" | "paths" | "icon"> }>();
-const icons = window.bg3Icons || {};
+const icons = useIcons();
 </script>
 <template>
   <span
