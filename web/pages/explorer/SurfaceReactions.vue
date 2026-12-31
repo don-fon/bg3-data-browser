@@ -360,9 +360,9 @@ function duplicate(id: number) {
 <style scoped>
 .adjacency { --result-width: 1.9fr; }
 .result-note {
-  font-size: 13px;
+  font-size: var(--font-compact);
   text-wrap: balance;
-  border-inline-start: 1px solid #d8e2f1;
+  border-inline-start: 1px solid var(--card-border);
   padding-inline-start: var(--term-gap);
 }
 .terms { display: contents; }
@@ -376,43 +376,43 @@ function duplicate(id: number) {
 .spread {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-xs);
   color: #315e99;
   cursor: help;
 }
 .dup {
   display: block;
-  font-size: 11px;
+  font-size: var(--font-badge);
 }
 .reactions :deep(.sources) {
-  border-bottom: 1px solid #e0e8f4;
+  border-bottom: 1px solid var(--row-border);
 }
 .reactions {
-  color: #263e62;
-  font-size: 14px;
+  color: var(--text-heading);
+  font-size: var(--font-body);
 }
 h3 {
   margin: 0;
   padding: 10px 16px;
-  font-size: 14px;
+  font-size: var(--font-body);
   color: #385982;
-  background: #f2f6fc;
-  border-bottom: 1px solid #e0e8f4;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--row-border);
 }
 .hint,
 .evidence,
 code {
-  color: #627796;
-  font-size: 13px;
+  color: var(--text-secondary);
+  font-size: var(--font-compact);
 }
 .hint,
 .evidence {
   padding: 10px 16px;
-  background: #f8faff;
+  background: var(--subtle-bg);
 }
 .merge-term {
   font: inherit;
-  color: #2155b2;
+  color: var(--text-link);
   border: 0;
   background: none;
   padding: 0;
@@ -425,10 +425,10 @@ code {
   box-sizing: border-box;
   width: min(330px, 100vw - 24px);
   padding: 14px 16px;
-  color: #263e62;
-  font-size: 14px;
+  color: var(--text-heading);
+  font-size: var(--font-body);
   line-height: 1.65;
-  border: 1px solid #d8e2f1;
+  border: 1px solid var(--card-border);
   border-radius: 10px;
   box-shadow: 0 6px 24px #19325924;
 }
@@ -445,11 +445,11 @@ code {
 }
 .layer-rules {
   line-height: 1.65;
-  border-bottom: 1px solid #e0e8f4;
+  border-bottom: 1px solid var(--row-border);
 }
 .layer-rules > :first-child {
-  color: #263e62;
-  font-size: 14px;
+  color: var(--text-heading);
+  font-size: var(--font-body);
 }
 .reactions header .evidence-toggle {
   margin-left: auto;
@@ -464,11 +464,11 @@ code {
 .reactions
   header
   .evidence-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
-  background: #edf3fc;
-  color: #27539a;
+  background: var(--hover-bg);
+  color: var(--text-active);
 }
 .evidence {
-  border-bottom: 1px solid #e0e8f4;
+  border-bottom: 1px solid var(--row-border);
 }
 .evidence p:first-child {
   margin: 0;
@@ -478,7 +478,7 @@ p {
   line-height: 1.6;
 }
 @media (max-width: 600px) {
-  header { padding: 9px 10px; gap: 3px; }
+  header { padding: 9px 10px; gap: var(--space-xs); }
   header button { padding-inline: 6px; }
 }
 </style>

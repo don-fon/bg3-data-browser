@@ -91,31 +91,31 @@ const paragraphs = (x: Entry) =>
 <style scoped>
 .item-skills {
   display: grid;
-  gap: 12px;
+  gap: var(--space-lg);
   margin-top: 12px;
   overflow-wrap: anywhere;
 }
 .effect {
   display: grid;
-  gap: 10px;
+  gap: var(--space-md);
 }
 .effect-heading {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-md);
 }
 .effect-heading small {
   border-radius: 4px;
   background: #f0f4fa;
-  color: #526985;
-  font-size: 12px;
+  color: var(--text-secondary);
+  font-size: var(--font-caption);
   padding: 1px 6px;
   flex-shrink: 0;
 }
 .effect-heading button {
   padding: 0;
   background: transparent;
-  font-size: 15px;
+  font-size: var(--font-emphasis);
   text-align: left;
 }
 .effect-heading button:hover {
@@ -136,14 +136,14 @@ const paragraphs = (x: Entry) =>
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-md);
 }
 button {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-md);
   vertical-align: middle;
-  color: #2859b8;
+  color: var(--text-link);
   font-weight: 600;
   background: var(--action-bg);
 }

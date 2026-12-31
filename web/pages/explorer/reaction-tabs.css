@@ -2,30 +2,28 @@
   flex-wrap: wrap;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 11px 16px;
-  font-size: 14px;
-  border-bottom: 1px solid #e1e9f5;
+  gap: var(--space-sm);
+  padding: var(--row-padding);
+  font-size: var(--font-body);
+  border-bottom: 1px solid var(--row-border);
 }
 .reaction-tabs strong {
   margin-right: auto;
-  font-size: 15px;
+  font-size: var(--font-emphasis);
 }
 .reaction-tabs button {
   display: inline-flex;
   align-items: center;
-  padding: 5px 9px;
+  min-height: var(--control-height);
   border: 0;
   background: transparent;
-  color: #455f86;
-  cursor: pointer;
-  border-radius: 6px;
+  color: var(--text-label);
   font: inherit;
 }
 .reaction-tabs button:hover,
 .reaction-tabs button[aria-pressed="true"] {
-  background: #eaf1ff;
-  color: #2054b7;
+  background: var(--selected-bg);
+  color: var(--text-link);
 }
 .reaction-tabs button[aria-pressed="true"] {
   font-weight: 600;

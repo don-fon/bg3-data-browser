@@ -238,7 +238,7 @@ const pageSize = 50;
   padding: 9px 13px;
   border-radius: 7px;
   font:
-    13px/1.65 Consolas,
+    var(--font-compact)/1.65 Consolas,
     "Microsoft YaHei",
     monospace;
 }
@@ -258,15 +258,15 @@ const pageSize = 50;
   display: inline-block;
   min-width: 19px;
   padding: 0 5px;
-  font-size: 11px;
+  font-size: var(--font-badge);
   text-align: center;
   border-radius: 8px;
   color: #345da2;
-  background: #e9f0ff;
+  background: var(--selected-bg);
 }
 
 .matched {
-  color: #2757ae;
+  color: var(--text-link);
 }
 .heading-slot {
   position: sticky;
@@ -282,10 +282,10 @@ button[title], .more {
 }
 .results button.group-heading {
   font-weight: 600;
-  gap: 9px;
+  gap: var(--space-md);
   height: calc(var(--row-height) - 4px);
   margin: 0;
-  color: #263d60;
+  color: var(--text-heading);
 }
 .group-heading::before {
   content: "";
@@ -301,19 +301,19 @@ button[title], .more {
   border-color: #3864b7;
 }
 .group-heading[aria-expanded="true"] {
-  background: #eef4ff;
+  background: var(--action-bg);
   color: #254f9d;
 }
 .group-heading em {
   margin-left: auto;
   background: #eef2f8;
-  color: #536b8c;
+  color: var(--text-secondary);
   border-radius: 12px;
   padding: 1px 9px;
   font-variant-numeric: tabular-nums;
 }
 .group-heading[aria-expanded="true"] em {
-  background: #dce8fe;
+  background: var(--action-hover);
   color: #30599f;
 }
 .group-heading span {
@@ -323,19 +323,19 @@ button[title], .more {
 }
 .results .nested button.group-heading {
   padding: 6px 10px;
-  color: #466183;
+  color: var(--text-label);
   font-weight: 500;
-  font-size: 13px;
+  font-size: var(--font-compact);
 }
 .results .nested button.group-heading[aria-expanded="true"] {
   background: #f6f8fc;
-  color: #244e98;
+  color: var(--text-active);
   font-weight: 600;
 }
 .results .more {
   justify-content: center;
-  color: #2859b8;
-  font-size: 13px;
+  color: var(--text-link);
+  font-size: var(--font-compact);
 }
 @media (max-height: 450px) {
   .results button.group-heading, .results .nested button.group-heading { padding-block: 2px; }

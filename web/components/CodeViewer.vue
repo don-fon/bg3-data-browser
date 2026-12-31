@@ -279,7 +279,7 @@ watch(
   </template>
 </template>
 <style scoped>
-.surface-note { font-size: 13px; color: var(--text-secondary); }
+.surface-note { font-size: var(--font-compact); color: var(--text-secondary); }
 .root-template {
   container: template / inline-size;
   margin: 0;
@@ -288,7 +288,7 @@ watch(
 .root-template header { border-top: 1px solid var(--card-border); }
 .code header b {
   margin-left: auto;
-  color: var(--code-muted);
+  color: var(--text-secondary);
   white-space: nowrap;
   font-weight: 500;
 }
@@ -305,8 +305,8 @@ watch(
   text-align: left;
   text-decoration: none;
   font: inherit;
-  color: #2857aa;
-  background: #f4f8fe;
+  color: var(--text-link);
+  background: var(--panel-bg);
   border-radius: 0;
   border-top: 1px solid var(--card-border);
   overflow-wrap: anywhere;
@@ -341,7 +341,7 @@ details[open] > summary.reference-row > span:first-child::before {
   transform: rotate(45deg);
 }
 .code-card .reference-row:hover {
-  background: #e9f1ff;
+  background: var(--selected-bg);
 }
 .code + .code {
   border-top: 1px solid var(--card-border);
@@ -351,17 +351,17 @@ details[open] > summary.reference-row > span:first-child::before {
 }
 .code-card .parent-row.static {
   cursor: default;
-  background: #f9fbfe;
+  background: var(--subtle-bg);
   color: #42536b;
 }
 .script-info {
   overflow-wrap: anywhere;
-  font: 13px/1.6 monospace;
+  font: var(--font-compact)/1.6 monospace;
 }
 .script-info p {
   margin: 0;
   padding: 8px 16px;
-  border-top: 1px solid #e5ebf5;
-  color: #526886;
+  border-top: 1px solid var(--row-border);
+  color: var(--text-secondary);
 }
 </style>

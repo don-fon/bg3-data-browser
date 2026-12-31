@@ -1076,6 +1076,18 @@ test("each definition exposes only its own variants and direct grants", async ()
       };
       await open("template:278271f9-3fbc-4cf7-a5dc-b36527f521b2");
       await selected("GRN_Bomb_A");
+      const controlsViewport = page.viewportSize();
+      await page.setViewportSize({ width: 1440, height: 850 });
+      const controls = page.locator(".modes button, .search-mode button[aria-pressed]");
+      const heights = await controls.evaluateAll(nodes => nodes.map(n => n.offsetHeight));
+      assert.equal(heights.length, 4);
+      assert.ok(heights[0] > 0 && heights.every(h => h === heights[0]), heights.join(", "));
+      const selectedMode = page.locator('.search-mode button[aria-pressed="true"]');
+      const fill = () => selectedMode.evaluate(n => getComputedStyle(n).backgroundColor);
+      const selectedFill = await fill();
+      await selectedMode.hover();
+      assert.equal(await fill(), selectedFill);
+      await page.setViewportSize(controlsViewport);
       const bombEffect = page.locator('.item-skills .effect-heading').filter({ has: page.locator('[title="Projectile_Grenade_Bomb"]') }).first();
       await bombEffect.waitFor();
       assert.doesNotMatch(await bombEffect.innerText(), /Grenade\.clc/);

@@ -54,18 +54,18 @@ watch(() => [props.entry, props.mode] as const, async ([entry, mode], _, cleanup
 </template>
 
 <style scoped>
-.damage-summary { margin-top: 16px; container-type: inline-size; border: 1px solid #dee7f4; border-radius: 10px; overflow: hidden; }
-.effect { display: grid; grid-template-columns: minmax(0, 1fr) min(21%, 170px); align-items: center; gap: 12px; padding: 0 13px; }
-.effect + .effect, .effect + .derived-damage, .more { border-top: 1px solid #e6edf8; }
-.effect:hover { background: #f9fbff; }
-.origin, .definition { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.damage-summary { margin-top: 16px; container-type: inline-size; border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; }
+.effect { display: grid; grid-template-columns: minmax(0, 1fr) min(21%, 170px); align-items: center; gap: var(--space-lg); padding: 0 13px; }
+.effect + .effect, .effect + .derived-damage, .more { border-top: 1px solid var(--row-border); }
+.effect:hover { background: var(--subtle-bg); }
+.origin, .definition { display: flex; align-items: center; gap: var(--space-md); min-width: 0; }
 .origin { padding-block: 9px; }
 small { color: var(--text-secondary); flex: none; }
 button { color: var(--text-link); background: none; padding: 0; font: inherit; }
 button:hover { text-decoration: underline; }
-.definition { text-align: left; overflow-wrap: anywhere; font-size: 13px; }
+.definition { text-align: left; overflow-wrap: anywhere; font-size: var(--font-compact); }
 .definition .icon { width: 21px; height: 21px; flex: none; border-radius: 5px; }
-.more { width: 100%; padding: 9px; font-size: 13px; }
+.more { width: 100%; padding: 9px; font-size: var(--font-compact); }
 @container (max-width: 650px) {
   .effect { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .origin { justify-content: end; padding-top: 0; }

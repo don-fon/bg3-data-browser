@@ -103,25 +103,25 @@ function showTip(event: Event) {
 </template>
 
 <style scoped>
-.places { min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
-.place, .more { padding: 12px 14px; }
+.places { min-width: 0; font-size: var(--font-compact); overflow-wrap: anywhere; }
+.place, .more { padding: var(--row-padding); }
 .location-label { color: inherit; letter-spacing: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
 .location-tip {
   width: min(280px, calc(100vw - 16px));
-  padding: 10px 12px; border: 1px solid #dbe5f5; border-radius: 8px;
+  padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 8px;
   box-shadow: 0 4px 16px #18355b20; color: #405678; text-align: left;
-  font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: normal;
+  font-size: var(--font-compact); font-weight: 400; line-height: 1.6; letter-spacing: normal;
 }
 .place + .place, .more { border-top: 1px solid var(--row-border); }
-.coords, .chain, .more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.chain { gap: 4px 7px; }
-.chain small { background: #edf3fc; color: #46618a; border-radius: 4px; padding: 2px 5px; }
+.coords, .chain, .more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); }
+.chain { gap: var(--space-xs) var(--space-md); }
+.chain small { background: var(--hover-bg); color: var(--text-label); border-radius: 4px; padding: 2px 5px; }
 .chain .unlock { background: #fff3df; color: #915112; }
-.part, .part button { display: inline-flex; gap: 6px; align-items: center; min-width: 0; }
+.part, .part button { display: inline-flex; gap: var(--space-sm); align-items: center; min-width: 0; }
 .part .icon { width: 22px; height: 22px; flex-shrink: 0; }
 .axis { align-items: center; padding-block: 8px; text-wrap: balance; }
 .place > div + .coords { margin-top: 4px; }
-.position { display: flex; flex-wrap: wrap; gap: 2px 10px; color: #52698c; font-variant-numeric: tabular-nums; }
+.position { display: flex; flex-wrap: wrap; gap: 2px var(--space-md); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .position span { white-space: nowrap; }
 button { color: var(--text-link); padding: 0; font: inherit; }
 button:hover { text-decoration: underline; }

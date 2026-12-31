@@ -146,7 +146,7 @@ function ordinal(child: TemplateNode) {
 th,
 td {
   padding: 6px 10px;
-  border-top: 1px solid #e3eaf4;
+  border-top: 1px solid var(--row-border);
   white-space: pre-wrap;
   vertical-align: top;
 }
@@ -176,8 +176,8 @@ tbody td:not(.nested) {
   background: white;
 }
 tbody th {
-  background: #f9fbfe;
-  border-right: 1px solid #e3eaf4;
+  background: var(--subtle-bg);
+  border-right: 1px solid var(--row-border);
 }
 thead th {
   width: auto;
@@ -185,7 +185,7 @@ thead th {
   background: #eaf1fb;
   color: #244b83;
   font-weight: 600;
-  border-top-color: #cedbed;
+  border-top-color: var(--input-border);
 }
 /* Only a child table supplies its own top border. */
 td.nested:has(> table) {
@@ -193,7 +193,7 @@ td.nested:has(> table) {
   border-top: 0;
 }
 [data-node="Attributes"] > tbody > tr:first-child > * {
-  border-top-color: #cedbed;
+  border-top-color: var(--input-border);
 }
 small {
   display: inline-block;
@@ -203,7 +203,7 @@ small {
   padding: 0 5px;
   border-radius: 4px;
   font:
-    11px/17px Consolas,
+    var(--font-badge)/17px Consolas,
     monospace;
 }
 .code-id { background: transparent; text-align: left; }

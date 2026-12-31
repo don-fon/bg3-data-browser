@@ -80,15 +80,15 @@ watchEffect(async onCleanup => {
 .focus-bar {
   display: flex;
   align-items: center;
-  gap: 4px 10px;
+  gap: var(--space-xs) var(--space-md);
   flex-wrap: wrap;
   padding: 8px 16px;
   background: white;
-  border-bottom: 1px solid #dfe5ee;
-  color: #425f89;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-label);
 }
 .scope-note { margin-left: auto; color: var(--text-secondary); }
-.focus-bar strong { color: #203250; overflow-wrap: anywhere; }
+.focus-bar strong { color: var(--text-primary); overflow-wrap: anywhere; }
 .focus-bar button {
   padding: 3px 0; background: transparent; color: var(--text-link); font: inherit;
   font-weight: 600; text-decoration: underline; text-decoration-color: #b8cbed;
@@ -96,15 +96,15 @@ watchEffect(async onCleanup => {
 }
 .focus-bar button:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 @media (width < 816px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse) {
-  .focus-bar { font-size: 13px; padding: 4px 12px 8px; gap: 0 8px; max-height: 32%; overflow: auto; overflow-wrap: anywhere; }
+  .focus-bar { font-size: var(--font-compact); padding: 4px 12px 8px; gap: 0 var(--space-md); max-height: 32%; overflow: auto; overflow-wrap: anywhere; }
   .focus-bar button { min-height: 36px; }
-  .scope-note { margin-left: 0; font-size: 12px; }
+  .scope-note { margin-left: 0; font-size: var(--font-caption); }
 }
 .damage-graph > span {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  color: #425f89;
+  color: var(--text-label);
 }
 </style>

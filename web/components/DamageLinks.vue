@@ -137,15 +137,15 @@ function tokens(condition: string, raw: string) {
 
 <style scoped>
 .damage-list { margin-top: 15px; container-type: inline-size; }
-.damage-group { border: 1px solid #dee7f4; border-radius: 10px; overflow: hidden; }
+.damage-group { border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; }
 .damage-group + .damage-group { margin-top: 10px; }
 .damage-group h3 {
-  margin: 0; padding: 7px 13px; font-size: 13px; line-height: 1.6;
-  background: #f3f7fc; color: #425e87; font-weight: 600;
+  margin: 0; padding: 7px 13px; font-size: var(--font-compact); line-height: 1.6;
+  background: var(--panel-bg); color: var(--text-label); font-weight: 600;
 }
 .damage-row {
   display: grid; align-items: center; padding: 8px 13px;
-  gap: 4px 16px; line-height: 1.6; font-size: 13px;
+  gap: var(--space-xs) var(--space-xl); line-height: 1.6; font-size: var(--font-compact);
 }
 .damage-row.conditional { grid-template-columns: minmax(136px, 20%) minmax(0, 1fr); }
 .damage-row.scoped { grid-template-columns: minmax(136px, 20%) minmax(0, 1fr) minmax(130px, 28%); }
@@ -165,28 +165,28 @@ function tokens(condition: string, raw: string) {
 .scope-panel button {
   display: block; width: 100%; padding: 7px 10px; text-align: left;
   background: transparent; color: #254f94; border-radius: 5px;
-  font: 13px/1.5 monospace; overflow-wrap: anywhere;
+  font: var(--font-compact)/1.5 monospace; overflow-wrap: anywhere;
 }
 .scope-panel button:is(:hover, :focus-visible) { background: var(--action-bg); }
 @container (max-width: 660px) {
   .damage-row.scoped { grid-template-columns: minmax(136px, 25%) minmax(0, 1fr); }
   .damage-scope { text-align: left; }
 }
-.damage-row + .damage-row { border-top: 1px solid #eaf0f7; }
-.damage-row:hover { background: #f9fbff; }
+.damage-row + .damage-row { border-top: 1px solid var(--row-border); }
+.damage-row:hover { background: var(--subtle-bg); }
 .damage-list h3 a {
   flex-wrap: wrap; max-width: 100%; border-radius: 6px;
-  display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;
+  display: inline-flex; align-items: center; gap: var(--space-sm); vertical-align: middle;
   padding: 0; background: none; color: var(--text-link); font: inherit;
 }
 .damage-list h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .damage-amount {
   display: flex; flex-wrap: wrap;
   justify-self: start; align-items: center; padding: 0; background: none;
-  gap: 4px 8px; min-width: 0; overflow-wrap: anywhere;
+  gap: var(--space-xs) var(--space-md); min-width: 0; overflow-wrap: anywhere;
 }
 .damage-value {
-  color: #263e60;
+  color: var(--text-heading);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
@@ -196,16 +196,16 @@ function tokens(condition: string, raw: string) {
   overflow-wrap: anywhere; line-height: 1.65; text-wrap: wrap; word-break: normal; color: #485d7a;
 }
 .condition-link {
-  display: inline-flex; align-items: center; vertical-align: middle; gap: 5px;
+  display: inline-flex; align-items: center; vertical-align: middle; gap: var(--space-sm);
   margin: 0 3px; padding: 2px 6px 2px 4px; border-radius: 5px; max-width: calc(100% - 6px);
-  background: #edf3fd; color: #254f94; font: inherit; line-height: 1.5;
+  background: var(--action-bg); color: #254f94; font: inherit; line-height: 1.5;
   overflow-wrap: anywhere; text-align: left;
 }
 .condition-link .icon { width: 18px; height: 18px; border-radius: 4px; }
 .condition-link:not(:disabled):hover { color: #153f91; background: var(--action-hover); }
 .condition-link:disabled { cursor: default; color: inherit; background: #eef2f7; }
-.damage-timing { background: #edf2f7; color: #536981; font-size: 12px; border-radius: 4px; padding: 0 5px; }
-.compact .damage-group { display: inline-flex; align-items: baseline; gap: 10px; max-width: 100%; border: 0; background: var(--action-bg); border-radius: 6px; padding: 5px 10px; }
+.damage-timing { background: #edf2f7; color: var(--text-secondary); font-size: var(--font-caption); border-radius: 4px; padding: 0 5px; }
+.compact .damage-group { display: inline-flex; align-items: baseline; gap: var(--space-md); max-width: 100%; border: 0; background: var(--action-bg); border-radius: 6px; padding: 5px 10px; }
 .compact h3 { padding: 0; background: transparent; flex: none; }
 .compact .damage-row { display: flex; flex-wrap: wrap; padding: 0; min-width: 0; }
 @container (max-width: 500px) {
@@ -214,9 +214,9 @@ function tokens(condition: string, raw: string) {
 .damage-summary .damage-list { container-type: normal; min-width: 0; margin: 0; }
 .damage-summary .damage-group {
   display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center;
-  border: 0; background: none; margin: 0; padding: 0; gap: 0 10px; border-radius: 0;
+  border: 0; background: none; margin: 0; padding: 0; gap: 0 var(--space-md); border-radius: 0;
 }
-.damage-summary .damage-group + .damage-group { border-top: 1px solid #eaf0f7; }
+.damage-summary .damage-group + .damage-group { border-top: 1px solid var(--row-border); }
 .damage-summary .damage-group h3 { grid-row: 1; background: none; padding: 9px 0; }
 .damage-summary .damage-row { grid-column: 2; display: grid; padding: 9px 0; }
 .damage-summary .damage-row.conditional { grid-template-columns: minmax(90px, 17%) minmax(0, 1fr); }
@@ -226,7 +226,7 @@ function tokens(condition: string, raw: string) {
 }
 @container (max-width: 380px) {
   .damage-summary .damage-group { grid-template-columns: max-content minmax(0, 1fr); align-items: start; }
-  .damage-summary .damage-row.conditional { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-  .compact .damage-group:has(.damage-scope) { flex-direction: column; align-items: stretch; gap: 4px; }
+  .damage-summary .damage-row.conditional { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); }
+  .compact .damage-group:has(.damage-scope) { flex-direction: column; align-items: stretch; gap: var(--space-xs); }
 }
 </style>

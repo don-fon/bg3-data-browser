@@ -32,7 +32,7 @@ async function copy() {
   min-width: 0;
   max-width: 100%;
   padding: 3px 0;
-  gap: 7px;
+  gap: var(--space-md);
 }
 code {
   color: inherit;

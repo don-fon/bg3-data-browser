@@ -18,12 +18,12 @@ const annotation = computed(() => props.localized ? annotationText(props.text) :
 .annotated-value {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-md);
 }
 .annotated-value.localized {
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-xs);
 }
 .localized > span {
   max-width: 100%;
@@ -36,8 +36,8 @@ const annotation = computed(() => props.localized ? annotationText(props.text) :
   padding: 1px 7px;
   border-radius: 5px;
   background: #eef3f9;
-  color: #506682;
-  font-size: 12px;
+  color: var(--text-secondary);
+  font-size: var(--font-caption);
   line-height: 1.5;
   user-select: none;
   white-space: pre-line;

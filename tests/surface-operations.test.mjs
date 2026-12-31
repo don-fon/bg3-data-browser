@@ -122,7 +122,7 @@ test("surface operation pages show effective calls, previews and both directions
             const icon = button.querySelector(".icon");
             return Math.round(icon.nextElementSibling.getBoundingClientRect().left - icon.getBoundingClientRect().right);
           }))]);
-        assert.deepEqual(gaps, [width <= 600 ? 4 : 7]);
+        assert.deepEqual(gaps, [width <= 600 ? 4 : 8]);
       }
       await p.setViewportSize(desktop);
       const steam = "SurfaceWaterCloud", electric = steam + "Electrified";

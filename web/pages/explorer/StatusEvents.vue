@@ -55,30 +55,30 @@ header { align-items: center; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  font-size: 12px;
-  color: var(--code-muted);
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
-  gap: 6px;
+  gap: var(--space-sm);
   padding: 10px 16px;
-  border-bottom: 1px solid #e5ebf5;
+  border-bottom: 1px solid var(--row-border);
 }
 .events button {
   padding: 5px 8px;
   border-radius: 6px;
   font: inherit;
-  color: var(--code-muted);
-  background: #f5f8fc;
+  color: var(--text-secondary);
+  background: var(--panel-bg);
   overflow-wrap: anywhere;
 }
 .events button:hover,
 .events button[aria-pressed="true"] {
-  background: #e6efff;
-  color: #214fa5;
+  background: var(--selected-bg);
+  color: var(--text-active);
 }
 pre {
   margin: 0;
   padding: 16px 20px;
-  font: 13px/1.65 monospace;
+  font: var(--font-compact)/1.65 monospace;
   tab-size: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

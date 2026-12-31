@@ -10,6 +10,8 @@
 
 ## 样式维护
 
+查询页共用的颜色、字号、间距和控件尺寸在 `web/pages/explorer/shared.css` 定义。正文、紧凑列表与辅助说明分别使用 `--font-body`、`--font-compact` 和 `--font-caption`。卡片与行内边距使用 `--card-padding` 和 `--row-padding`，窄屏统一调整。按钮继承全局交互样式，组件仅补充特殊状态。分类色、吸顶高度与图谱定位尺寸由对应组件维护。
+
 | 样式位置 | 适用范围 |
 | --- | --- |
 | `web/pages/explorer/shared.css` | 共用颜色变量、代码表头与链接、复制按钮、提示框、浮窗及弹窗外壳 |

@@ -206,7 +206,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 .tabs .source-toggle {
   width: 100%;
   padding-inline: 9px 12px;
-  gap: 8px;
+  gap: var(--space-md);
 }
 .source-toggle span:not(.icon) {
   overflow: hidden;
@@ -215,7 +215,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 }
 .tabs .source-toggle::after { margin-left: auto; }
 .tabs .source-toggle[aria-expanded="true"] {
-  color: #244e98;
+  color: var(--text-active);
   background: var(--action-bg);
 }
 .relation-list:not([hidden]) {
@@ -225,7 +225,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   /* Fill the other half of a row before the full-width preview. */
   grid-auto-flow: row dense;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 6px;
+  gap: var(--space-sm);
   align-items: stretch;
 }
 .relation-list .citation-pair button:first-child { flex: 1; }
@@ -235,11 +235,11 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 }
 .relation-list em {
   text-wrap: balance;
-  color: #607798;
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 .relation-list .citation-preview, .relation-list > small { grid-column: 1 / -1; }
-.filter-bar { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
+.filter-bar { display: flex; align-items: center; gap: var(--space-md); grid-column: 1 / -1; }
 .filter-bar .source-filter { min-width: 0; }
 .filter-bar .source-filter small { white-space: nowrap; }
 .citation-pair { display: flex; max-width: 100%; min-width: 0; }
@@ -250,13 +250,13 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   border-left-color: var(--card-border);
   color: var(--text-secondary);
 }
-.tabs .previewing > button { background: #eaf1ff; color: #214c9e; border-color: #b6ccf5; }
-.tabs .previewing .peek { background: #315fb7; color: white; border-color: #315fb7; }
+.tabs .previewing > button { background: var(--selected-bg); color: var(--text-active); border-color: #b6ccf5; }
+.tabs .previewing .peek { background: var(--primary); color: white; border-color: var(--primary); }
 .citation-preview {
   flex: 0 0 100%;
   min-width: 0;
   border-radius: 8px;
-  border: 1px solid #cdddf6;
+  border: 1px solid var(--input-border);
   overflow: hidden;
   overflow-wrap: anywhere;
   background: #fcfdff;
@@ -268,8 +268,8 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   align-items: center;
   padding: 3px 6px 3px 12px;
   color: #244a8c;
-  background: #eef4ff;
-  font: 600 13px/1.5 Consolas, monospace;
+  background: var(--action-bg);
+  font: 600 var(--font-compact)/1.5 Consolas, monospace;
 }
 .citation-preview header button {
   flex: none;
@@ -277,38 +277,38 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   min-height: 28px;
   padding: 5px;
 }
-.citation-preview header button:hover { background: #dce8fd; }
+.citation-preview header button:hover { background: var(--action-hover); }
 .preview-field {
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--space-md);
   padding: 10px 12px;
-  border-top: 1px solid #dfe8f6;
-  font: 12px/1.7 Consolas, monospace;
+  border-top: 1px solid var(--card-border);
+  font: var(--font-caption)/1.7 Consolas, monospace;
 }
 .citation-preview.compact { position: relative; }
 .compact header { position: absolute; top: 4px; right: 5px; background: transparent; padding: 0; }
 .compact header + .preview-field { border-top: 0; padding-right: 40px; }
-.preview-field b { color: #506a93; }
+.preview-field b { color: var(--text-secondary); }
 .preview-field code {
   display: block;
   font: inherit;
   white-space: pre-wrap;
-  color: #243451;
+  color: var(--text-primary);
 }
-.preview-field code + code { border-top: 1px solid #dfe8f6; margin-top: 8px; padding-top: 8px; }
-.preview-field strong { font-weight: 700; color: #154ca9; background: #e4edff; }
+.preview-field code + code { border-top: 1px solid var(--card-border); margin-top: 8px; padding-top: 8px; }
+.preview-field strong { font-weight: 700; color: var(--text-active); background: var(--selected-bg); }
 @media (max-width: 900px) {
   .compact header + .preview-field { padding-right: 10px; }
   .compact header + .preview-field b { padding-right: 32px; }
-  .preview-field { grid-template-columns: minmax(0,1fr); gap: 3px; padding: 8px 10px; }
+  .preview-field { grid-template-columns: minmax(0,1fr); gap: var(--space-xs); padding: 8px 10px; }
 }
 .origin-evidence {
   flex: 0 0 100%;
   min-width: 0;
   border-top: 1px solid var(--row-border);
   padding-top: 8px;
-  font-size: 12px;
+  font-size: var(--font-caption);
   line-height: 1.6;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
@@ -317,7 +317,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   display: block;
   margin-top: 4px;
   white-space: pre-wrap;
-  color: #243451;
+  color: var(--text-primary);
 }
 .origin-toggle::after,
 .source-toggle::after {
@@ -339,29 +339,29 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   color: var(--text-secondary);
 }
 .tabs .filter-toggle[aria-expanded="true"] {
-  background: #e3edff;
-  color: #2353ae;
+  background: var(--selected-bg);
+  color: var(--text-link);
 }
 .source-filter {
   max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-md);
 }
 input {
   min-width: 0;
   width: 155px;
   padding: 6px 10px;
-  border: 1px solid #ced9e9;
+  border: 1px solid var(--input-border);
   border-radius: 7px;
 }
 em {
   display: block;
-  font: 11px/1.5 Consolas, monospace;
+  font: var(--font-badge)/1.5 Consolas, monospace;
 }
 @media (max-width: 760px) {
   .source-toggle span:not(.icon) { white-space: normal; overflow-wrap: anywhere; text-align: left; }
   .source-toggle small { flex: none; }
-  .source-filter input { font-size: 16px; }
+  .source-filter input { font-size: var(--font-section); }
 }
 </style>

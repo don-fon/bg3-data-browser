@@ -103,16 +103,16 @@ function enlarge() {
 </template>
 
 <style scoped>
-.editor-box { border:1px solid #d8e3f4; border-radius:10px; overflow:hidden; }
+.editor-box { border:1px solid var(--card-border); border-radius:10px; overflow:hidden; }
 .editor-tools, .dialog-head { display:flex; align-items:center; justify-content:space-between; }
-.editor-tools { padding:4px 7px 4px 12px; font-size:13px; background:#f4f7fc; border-bottom:1px solid #e1e9f7; }
+.editor-tools { padding:4px 7px 4px 12px; font-size:var(--font-compact); background:var(--panel-bg); border-bottom:1px solid var(--row-border); }
 .editor-tools strong { margin-right:auto; }
 .editor-tools button { color:#365b95; padding:5px 7px; display:flex; align-items:center; }
 .group-body { container-type:inline-size; max-height: min(34dvh, 340px); overflow:auto; padding:10px; }
 textarea.expression { border:0; border-radius:0; background:white; display:block; }
 dialog { width: min(850px, 96vw); max-width: 96vw; }
 .dialog-head { padding:12px 16px; }
-.dialog-head button { background:#305cbb; color:white; padding:6px 16px; }
+.dialog-head button { background:var(--primary); color:white; padding:6px 16px; }
 dialog .editor-box { border-radius:0; border-inline:0; }
 dialog .group-body, dialog textarea { max-height:60dvh; padding:16px; }
 .feedback, .editor-box small { display:block; padding:10px 16px; color:var(--text-secondary); overflow-wrap:anywhere; }

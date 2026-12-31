@@ -83,9 +83,9 @@ const parts = computed(() => {
 </template>
 
 <style scoped>
-.config-name { display: inline-flex; align-items: center; vertical-align: middle; gap: 8px; max-width: 100%; }
+.config-name { display: inline-flex; align-items: center; vertical-align: middle; gap: var(--space-md); max-width: 100%; }
 .config-name button, header button {
-  display: grid; place-items: center; flex: none; color: #62728a; padding: 4px;
+  display: grid; place-items: center; flex: none; color: var(--text-secondary); padding: 4px;
 }
 .config-name button {
   width: 32px;
@@ -93,43 +93,42 @@ const parts = computed(() => {
   margin-block: -3px;
   border: 1px solid #b5cdf8;
   border-radius: 6px;
-  background: #edf4ff;
-  color: #2158bc;
+  background: var(--action-bg);
+  color: var(--text-link);
 }
 .config-name button:hover { background: var(--action-hover); border-color: #779fe7; }
-.config-name button:focus-visible { outline: 2px solid var(--code-link); outline-offset: 2px; }
 .config-name button:active { background: #cbdfff; }
 @media (pointer: coarse) {
   .config-name button { width: 38px; height: 34px; margin-block: -5px; }
 }
-header button:hover { color: var(--code-link); background: #e9f1ff; }
+header button:hover { color: var(--text-link); background: var(--selected-bg); }
 dialog {
   width: min(860px, 92vw); max-width: 100vw; max-height: 86dvh;
   overflow: hidden;
 }
 dialog[open] { display: flex; flex-direction: column; }
 header {
-  display: flex; justify-content: space-between; align-items: start; gap: 12px;
-  background: var(--code-header-bg); padding: 14px 18px; border-bottom: 1px solid var(--card-border);
+  display: flex; justify-content: space-between; align-items: start; gap: var(--space-lg);
+  background: var(--panel-bg); padding: 14px 18px; border-bottom: 1px solid var(--card-border);
   overflow-wrap: anywhere;
 }
-strong { font-size: 16px; }
-.path { font-size: 12px; color: #53698a; margin-top: 3px; }
+strong { font-size: var(--font-section); }
+.path { font-size: var(--font-caption); color: var(--text-secondary); margin-top: 3px; }
 p, .loading-spinner { margin: 20px; }
 pre {
   overflow: auto; overscroll-behavior: contain; margin: 0; padding: 18px;
-  font: 13px/1.65 Consolas, monospace; color: #394d6a;
+  font: var(--font-compact)/1.65 Consolas, monospace; color: #394d6a;
   white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .string { color: #116653; }
-.field { color: var(--code-link); }
+.field { color: var(--text-link); }
 .literal { color: var(--code-literal); }
 .type { color: #924712; }
 .comment { color: #63748b; }
-pre button { padding: 0; font: inherit; color: #1958be; text-decoration: underline; overflow-wrap: anywhere; }
+pre button { padding: 0; font: inherit; color: var(--text-link); text-decoration: underline; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   dialog { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
   header { padding: 12px; }
-  pre { padding: 12px; font-size: 12px; flex: 1; }
+  pre { padding: 12px; font-size: var(--font-caption); flex: 1; }
 }
 </style>

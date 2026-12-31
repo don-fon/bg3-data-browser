@@ -34,18 +34,18 @@ defineSlots<{ default(props: { group: Group }): any }>();
 </template>
 
 <style scoped>
-.match-heading { padding: 12px 10px 6px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.match-heading { padding: 12px 10px 6px; color: var(--text-secondary); font-size: var(--font-compact); font-weight: 600; }
 .category {
   --root-height: 46px;
   --sub-height: 40px;
   --row-height: var(--root-height);
   --pin-top: 0px;
-  border-bottom: 1px solid #edf0f6;
+  border-bottom: 1px solid var(--row-border);
 }
 .nested {
   --row-height: var(--sub-height);
   --pin-top: calc(var(--root-height) + (var(--depth) - 1) * var(--sub-height));
-  border-left: 1px solid #dae3f2;
+  border-left: 1px solid var(--card-border);
   margin: 3px 0 3px 6px;
   padding-left: 5px;
 }

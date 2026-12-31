@@ -19,9 +19,9 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
   </div>
 </template>
 <style scoped>
-.equations { font-size: 14px; overflow-wrap: anywhere; }
+.equations { font-size: var(--font-body); overflow-wrap: anywhere; }
 .unary > div { grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); }
-.term :deep(button:disabled) { font-weight: 700; color: #263e62; cursor: default; }
+.term :deep(button:disabled) { font-weight: 700; color: var(--text-heading); cursor: default; }
 .term :deep(button:has(.icon)) { display: inline-flex; align-items: center; gap: var(--term-gap); min-width: 0; }
 .equation:last-child {
   border-bottom: 0;
@@ -33,20 +33,20 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
       var(--result-width, 1.25fr)
     );
   align-items: center;
-  gap: 8px;
+  gap: var(--space-md);
   padding: 10px 16px;
-  border-bottom: 1px solid #edf1f8;
+  border-bottom: 1px solid var(--row-border);
 }
 .legend {
-  background: #f6f9fd;
+  background: var(--subtle-bg);
   padding-block: 7px;
-  font-size: 13px;
-  color: #546c91;
+  font-size: var(--font-compact);
+  color: var(--text-secondary);
 }
 .operator {
   text-align: center;
   color: #7191bc;
-  font-size: 18px;
+  font-size: var(--font-title);
 }
 .term :deep(.neutral) {
   color: var(--text-secondary);
@@ -54,7 +54,7 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
 .term {
   display: flex;
   align-items: center;
-  --term-gap: 7px;
+  --term-gap: var(--space-md);
   gap: var(--term-gap);
   flex-wrap: wrap;
   min-width: 0;
@@ -69,7 +69,7 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
 .term :deep(button) {
   font: inherit;
   background: none;
-  color: #2155b2;
+  color: var(--text-link);
   cursor: pointer;
   padding: 0;
   border: 0;
@@ -81,7 +81,7 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
 }
 .term :deep(small) {
   white-space: nowrap;
-  background: #edf3fc;
+  background: var(--hover-bg);
   border-radius: 5px;
   padding: 2px 6px;
 }
@@ -92,11 +92,11 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
         var(--result-width, 1.25fr)
       );
     padding: 9px 10px;
-    gap: 4px;
-    font-size: 13px;
+    gap: var(--space-xs);
+    font-size: var(--font-compact);
   }
   .term {
-    --term-gap: 4px;
+    --term-gap: var(--space-xs);
   }
   .term :deep(.icon) {
     width: 18px;
