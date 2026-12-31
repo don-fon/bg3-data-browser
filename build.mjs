@@ -23,7 +23,7 @@ const directory = await build({
   entryPoints: ["web/pages/explorer/directory.ts"],
   platform: "node", format: "esm", bundle: true, write: false,
 });
-const { directoryRows, makeCatalog } = await import("data:text/javascript;base64," +
+const { directoryRows, makeCatalog, damageDescendants } = await import("data:text/javascript;base64," +
   Buffer.from(directory.outputFiles[0].contents).toString("base64"));
 for (const mode of ["honour", "standard"]) {
   const readCatalog = async suffix => {
@@ -36,7 +36,7 @@ for (const mode of ["honour", "standard"]) {
   const { writeSearch } = await import("./packages/entities/search-index.mjs");
   writeSearch(mode, index, records, itemHandles);
   home[mode] = index.get("UND_SwordInStone")?.users?.[0] || "UND_SwordInStone";
-  await writePages(mode, index, chunks);
+  await writePages(mode, index, chunks, index.get(home[mode]), damageDescendants);
   const rows = directoryRows(index);
   await writeFile("dist/bg3-assets/" + mode + "-directory.js",
     "window.directoryRows=" + JSON.stringify(rows) + ";");
@@ -65,7 +65,7 @@ if (process.argv.includes("--serve")) {
     const { pathname } = new URL(request.url, "http://localhost");
     const url = pathname === "/" ? "/index.html" : pathname;
     if (
-      /^\/(index\.html|favicon(?:-16)?\.png|apple-touch-icon\.png|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-\d+\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|standard-directory|honour-directory)\.js|app\.css))$/.test(
+      /^\/(index\.html|favicon(?:-16)?\.png|apple-touch-icon\.png|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-(?:\d+|home)\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|standard-directory|honour-directory)\.js|app\.css))$/.test(
         url,
       )
     ) {

@@ -18,22 +18,28 @@
         const query = new URLSearchParams(location.hash.slice(1));
         const mode = query.get("mode") === "standard" ? "standard" : "honour";
         const id = query.get("id");
-        if (!id) {
+        const online = location.protocol !== "file:";
+        const overview = id === "damage-graph" && !query.has("ref") && !query.has("from") && !query.has("hit");
+        const home = !id || id === window.bg3Home[mode];
+        if (!id || (online && (home || overview))) {
           window.initialDirectory = loadScript(mode + "-directory", "high")
-            .then(() => window.directoryRows || [], () => []);
+            .then(() => window.directoryRows ?? null, () => null);
         }
-        if (location.protocol === "file:") return;
+        if (!online) return;
         if (id === "damage-graph") {
-          for (const name of [mode, mode + "-items", "graph"])
-            loadScript(name, "high").catch(() => {});
+          if (overview) window.landing = "graph";
+          loadScript("graph", "high").catch(() => {});
           return;
         }
         // On small screens the default view is the directory, not the detail pane.
-        if (!id && (query.get("view") === "directory" ||
-          matchMedia("(max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)").matches)) return;
+        if (!id && matchMedia("(max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)").matches) {
+          window.landing = "directory";
+          return;
+        }
+        if (home) window.landing = "home";
         /* pageBucket */
         const target = id || window.bg3Home[mode];
-        window.firstPage = loadScript("pages/" + mode + "-" + pageBucket(target), "high")
+        window.firstPage = loadScript("pages/" + mode + "-" + (home ? "home" : pageBucket(target)), "high")
           .then(() => {
             const data = window.initialPages;
             for (const block of data?.blocks[target] ?? [])

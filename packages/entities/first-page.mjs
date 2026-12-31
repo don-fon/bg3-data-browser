@@ -8,7 +8,7 @@ export function pageBucket(id) {
   return hash & 511;
 }
 
-export async function writePages(mode, index, chunks) {
+export async function writePages(mode, index, chunks, home, damageDescendants) {
   const parents = new Map();
   for (const records of chunks.values()) {
     for (const [path, record] of Object.entries(records)) {
@@ -27,12 +27,16 @@ export async function writePages(mode, index, chunks) {
     if (!groups.has(bucket)) groups.set(bucket, []);
     groups.get(bucket).push(row);
   }
+  // The landing page must stay usable even if no search index is requested.
+  groups.set("home", [home]);
   const dir = "dist/bg3-assets/pages";
   await mkdir(dir, { recursive: true });
   for (const [bucket, roots] of groups) {
     const related = new Map();
     const blocks = {};
-    for (const row of roots) {
+    const landing = bucket === "home";
+    const dependencies = landing ? [home, ...damageDescendants(index, home)] : roots;
+    for (const row of dependencies) {
       if (row.operation || row.surface) for (const page of surfacePages) related.set(page.id, page);
       const ids = new Set([...row.from, ...row.g, ...row.cites, ...row.citedBy,
         ...row.removes ?? [], ...row.users ?? [], row.forwardTemplate, row.family,
@@ -57,6 +61,7 @@ export async function writePages(mode, index, chunks) {
     // Neighbours supply link labels, variant choices, evidence and item effects.
     // Full damage traversal and search wait for the complete index.
     const links = Array.from(related.values(), page => {
+      if (landing) return page;
       if (page.surface) return { id: page.id, n: page.n, t: page.t, icon: page.icon,
         paths: page.paths, v: page.v, family: page.family, members: page.members,
         surface: page.surface, g: page.g, search: page.search, statements: page.statements,

@@ -150,3 +150,54 @@ test("desktop home requests the template and inherited blocks together before th
     await browser.close();
   }
 });
+
+test("online landing views defer both catalogs until search or detailed navigation", async () => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  try {
+    for (const mode of ["honour", "standard"]) {
+      for (const view of ["home", "directory", "graph"]) {
+        const page = await browser.newPage({ viewport: { width: view === "directory" ? 390 : 1360, height: 840 } });
+        page.setDefaultTimeout(10000);
+        const files = [], errors = [];
+        page.on("pageerror", error => errors.push(error.message));
+        await page.route("**/*", async route => {
+          const path = new URL(route.request().url()).pathname;
+          files.push(path);
+          await route.fulfill({ path: fileURLToPath(new URL("../dist" + path, import.meta.url)) });
+        });
+        const catalogs = () => files.filter(path => /\/(honour|standard)(-items)?\.js$/.test(path));
+        await page.goto("http://localhost/index.html#mode=" + mode + (view === "graph" ? "&id=damage-graph" : ""));
+        await page.locator(".group-heading").first().waitFor();
+        if (view === "home") {
+          await page.locator(".code-card").first().waitFor();
+          assert.equal(await page.locator(".hero h1").innerText(), "生离死别");
+          const before = await page.locator(".hero, .description, .code-card").allTextContents();
+          assert.deepEqual(catalogs(), []);
+          await page.getByRole("searchbox").fill("Throw_Throw");
+          await page.locator('.category [title="Throw_Throw"]').first().waitFor();
+          assert.deepEqual(await page.locator(".hero, .description, .code-card").allTextContents(), before);
+        } else {
+          if (view === "directory") {
+            assert.ok(!files.some(path => /\/(pages|data)\//.test(path)));
+            await page.locator(".graph-link").click();
+          }
+          await page.locator('.damage-graph[data-status="ready"]').waitFor();
+          assert.deepEqual(catalogs(), []);
+          if (view === "graph") {
+            await page.locator(".damage-graph a[data-entry]").first().click();
+            await page.locator(".hero").waitFor();
+          } else {
+            await page.locator(".directory-toggle").click();
+            await page.getByRole("searchbox").fill("Throw_Throw");
+            await page.locator('.category [title="Throw_Throw"]').first().waitFor();
+          }
+        }
+        assert.equal(catalogs().length, 2);
+        assert.deepEqual(errors, []);
+        await page.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+});

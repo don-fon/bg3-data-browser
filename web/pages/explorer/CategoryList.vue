@@ -191,7 +191,7 @@ const pageSize = 50;
       <button
         v-for="x of group.items.slice(0, limits[group.key] || pageSize)"
         :key="x.id"
-        :aria-pressed="x.directoryKey === current?.directoryKey"
+        :aria-pressed="x.directoryKey ? x.directoryKey === current?.directoryKey : x.id === current?.id"
         @click="$emit('select', x.id)"
         :title="x.code || x.id"
       >

@@ -5,7 +5,7 @@ import { catalog, normalize, typeLabel, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
-import type { DirectoryRow } from "./directory";
+import { unpackDirectory, type DirectoryRow } from "./directory";
 import { fieldSearch } from "./field-search";
 import { searchEntries } from "./search";
 import QueryEditor from "./QueryEditor.vue";
@@ -39,6 +39,10 @@ const mode = ref(""),
   expression = ref(""),
   sourcesOpen = ref(false),
   error = ref("");
+// A landing snapshot contains everything needed to render, but cannot be searched.
+const loadingIndex = ref(false);
+const limited = ref(!!window.landing);
+const fullMode = computed(() => limited.value ? "" : mode.value);
 const index = shallowRef(new Map<string, Entry>());
 const panel = ref<HTMLElement>(),
   list = ref<HTMLElement>();
@@ -117,6 +121,10 @@ async function sync(action: Navigation = "restore") {
     rule = p.get("mode") === "standard" ? "standard" : "honour";
   const sameRule = requestedMode.value === rule;
   requestedMode.value = rule;
+  loadingIndex.value = false;
+  const overview = action === "reset" && p.get("id") === graphId && !p.has("ref");
+  const landing = window.landing ?? (limited.value && sameRule && overview ? "graph" : undefined);
+  delete window.landing;
   if (!mode.value) {
     const id = p.get("id") || window.bg3Home[rule];
     // Only a shard root is a complete page. Never open one of its link summaries.
@@ -129,21 +137,24 @@ async function sync(action: Navigation = "restore") {
       if (token !== generation || mode.value || !data?.roots.some(row => row.id === selected.value)) return;
       index.value = new Map([...data.links, ...data.roots].map(row => [row.id, row]));
     });
-    // On the desktop landing page, let the two small previews share bandwidth
-    // before starting the full search indexes. A stalled directory must not block them.
-    if (first && window.initialDirectory) {
-      await Promise.race([window.initialDirectory, new Promise(resolve => setTimeout(resolve, 1300))]);
+    if (landing === "home") {
+      await first;
       if (token !== generation) return;
     }
   }
   try {
     error.value = "";
     const switching = mode.value !== rule && action === "variant";
-    if (mode.value !== rule) {
+    if (landing && (landing !== "home" || index.value.has(selected.value))) {
+      mode.value = rule;
+      if (landing === "directory") return;
+    } else if (fullMode.value !== rule) {
+      loadingIndex.value = true;
       const data = await catalog(rule);
       if (token !== generation) return;
       index.value = data;
       mode.value = rule;
+      limited.value = false;
     }
     directory.value = showDirectory(p);
     canReturn.value = directory.value && !!p.get("id");
@@ -188,6 +199,8 @@ async function sync(action: Navigation = "restore") {
     }
   } catch (e) {
     if (token === generation) error.value = String(e);
+  } finally {
+    if (token === generation) loadingIndex.value = false;
   }
 }
 window.addEventListener("hashchange", () => sync());
@@ -275,11 +288,12 @@ const lookup = (ids: string[]) =>
 const initialRule = requestedMode.value;
 const initialRows = shallowRef<DirectoryRow[]>([]);
 window.initialDirectory?.then(rows => {
-  if (!mode.value) initialRows.value = rows;
+  if (!fullMode.value && rows) initialRows.value = unpackDirectory(rows);
+  if (!rows && limited.value && !loadingIndex.value) void sync();
   delete window.directoryRows;
   delete window.initialDirectory;
 });
-watch(mode, () => { initialRows.value = []; });
+watch(fullMode, () => { initialRows.value = []; });
 const advanced = ref(false);
 const editorVersion = ref(0);
 const query = computed(() => advanced.value ? expression.value : keywords.value);
@@ -287,7 +301,8 @@ const hits = shallowRef<Awaited<ReturnType<typeof fieldSearch>>>();
 const searchError = ref("");
 const searching = ref(false);
 const fieldQuery = computed(() => advanced.value && !!expression.value.trim());
-watch([query, mode, advanced], ([text, rule], _, cleanup) => {
+watch([query, fullMode, advanced], ([text, rule], _, cleanup) => {
+  if (limited.value && !loadingIndex.value && text.trim()) void sync();
   hits.value = undefined;
   searchError.value = "";
   searching.value = !!rule && fieldQuery.value;
@@ -307,12 +322,15 @@ watch([query, mode, advanced], ([text, rule], _, cleanup) => {
 });
 const results = computed(() => {
   if (fieldQuery.value) return hits.value ? searchEntries(index.value, query.value, hits.value.result, hits.value.localized) : [];
-  if (mode.value) return searchEntries(index.value, query.value);
+  if (fullMode.value) return searchEntries(index.value, query.value);
   if (initialRule !== requestedMode.value || normalize(query.value)) return [];
   return initialRows.value.map(row => ({ row, tier: 0 }));
 });
 const mobile = ref(compact.matches);
-compact.addEventListener("change", () => { mobile.value = compact.matches; });
+compact.addEventListener("change", () => {
+  mobile.value = compact.matches;
+  if (!mobile.value && limited.value && !active.value && selected.value !== graphId) void sync();
+});
 const canFoldQuery = computed(() => mobile.value && fieldQuery.value && results.value.length > 0);
 const queryFolded = ref(false);
 watch([canFoldQuery, editorVersion, advanced], () => { queryFolded.value = false; });
@@ -384,7 +402,8 @@ const parents = computed(() =>
       </svg>返回
     </button>
     <div class="modes">
-      <span v-if="mode && requestedMode !== mode && !error" class="loading-spinner" role="status" aria-label="正在切换规则"></span>
+      <span v-if="mode && loadingIndex && !error" class="loading-spinner" role="status"
+        :aria-label="requestedMode !== mode ? '正在切换规则' : '正在加载完整索引'"></span>
       <button
         v-for="(name, key) of { honour: '荣誉', standard: '非荣誉' }"
         :aria-pressed="(mode || requestedMode) === key"
@@ -432,7 +451,7 @@ const parents = computed(() =>
                   <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
                 </svg>伤害联动图
               </a>
-              <span v-if="searching || (!mode && !results.length && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
+              <span v-if="searching || (!fullMode && !results.length && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
               <small v-else>{{ results.length.toLocaleString() }} 条结果</small>
             </div>
             <details v-if="advanced" class="query-help">
@@ -461,7 +480,7 @@ const parents = computed(() =>
           @select="choose"
         />
         <p v-if="searchError" role="alert">{{ searchError }}</p>
-        <p v-else-if="!results.length && mode && !searching">没有匹配的条目</p>
+        <p v-else-if="!results.length && fullMode && !searching">没有匹配的条目</p>
       </div>
     </aside>
     <div class="reader">
