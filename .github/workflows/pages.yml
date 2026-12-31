@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build
+      - run: npm run build:pages
       - name: Check documentation and data
         run: |
           node --test tests/docs.test.mjs
@@ -37,7 +37,7 @@ jobs:
           test -s dist/bg3-assets/standard.js
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist
+          path: .stats-cache/pages
 
   deploy:
     name: GitHub Pages
@@ -79,6 +79,7 @@ jobs:
           mkdir dist
           tar -xf artifact/artifact.tar -C dist
           test -s dist/index.html
+          test -s dist/_headers
           npm install --no-save --no-audit --no-fund wrangler@4.177.0
       - name: Publish to Cloudflare Pages
         env:

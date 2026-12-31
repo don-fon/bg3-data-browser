@@ -1,3 +1,4 @@
+import { assetUrl } from "./web/shared/asset-url.mjs";
 import sharp from "sharp";
 import { build } from "esbuild";
 import { readFile, writeFile, cp } from "node:fs/promises";
@@ -16,7 +17,7 @@ await Promise.all([
   favicon.clone().resize(180).png().toFile("dist/apple-touch-icon.png"),
 ]);
 const html = await readFile("index.html", "utf8");
-await writeFile("dist/index.html", html.replace("/* pageBucket */", pageBucket.toString()));
+await writeFile("dist/index.html", html.replace("/* assetUrl */", assetUrl.toString()).replace("/* pageBucket */", pageBucket.toString()));
 // Build a compact first view without pulling in code, relationships or description searches.
 const directory = await build({
   entryPoints: ["web/pages/explorer/directory.ts"],

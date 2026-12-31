@@ -13,7 +13,7 @@ npm ci
 npm run build
 ~~~
 
-双击 `dist/index.html` 离线使用，或运行 `npm run dev` 打开 [本地站点](http://127.0.0.1:5173/)。部署时仅发布 `dist/` 的内容。伤害联动图使用 `index.html#mode=honour&id=damage-graph`。
+双击 `dist/index.html` 离线使用，或运行 `npm run dev` 打开 [本地站点](http://127.0.0.1:5173/)。发布前运行 `npm run build:pages`，仅上传 `.stats-cache/pages/` 的内容。伤害联动图使用 `index.html#mode=honour&id=damage-graph`。
 
 - `web/` 包含数据查询和伤害联动图的页面、组件与样式。
 - `packages/` 负责解析、引用、分类和伤害规则，`scripts/` 包含提取和审计工具。
@@ -27,6 +27,6 @@ npm run build
 
 ## 自动部署
 
-推送到 `main` 后，GitHub Actions 使用 Node.js 24 安装依赖、检查类型、构建并校验数据。检查通过后，Cloudflare Pages 主站与 GitHub Pages 备用站并行发布同一份 `dist/`。一个平台发布失败不会阻塞另一个平台。也可以在 [Actions](https://github.com/don-fon/bg3-data-browser/actions/workflows/pages.yml) 手动运行。
+推送到 `main` 后，GitHub Actions 使用 Node.js 24 安装依赖、检查类型、构建并校验数据。检查通过后，Cloudflare Pages 主站与 GitHub Pages 备用站并行发布同一份带内容哈希的站点。Cloudflare Pages 通过 `_headers` 为 `/assets/*` 设置一年浏览器缓存，入口 HTML 保持每次验证。GitHub Pages 使用平台默认缓存策略。一个平台发布失败不会阻塞另一个平台。也可以在 [Actions](https://github.com/don-fon/bg3-data-browser/actions/workflows/pages.yml) 手动运行。
 
 Cloudflare Pages 只发布 `main`。仓库的 Actions 变量 `CLOUDFLARE_ACCOUNT_ID` 指定账户，密钥 `CLOUDFLARE_API_TOKEN` 需要该账户的 Cloudflare Pages 编辑权限。更新令牌后可在 Actions 中重新运行失败的发布任务。

@@ -1,9 +1,10 @@
+import { assetUrl } from "./asset-url.mjs";
 export type Sprite = [string, number, number, number, number];
 export function spriteStyle(sprite?: Sprite) {
   if (!sprite) return {};
   const [file, x, y, w, h] = sprite;
   return {
-    backgroundImage: 'url("./bg3-assets/icons/' + file + '.webp")',
+    backgroundImage: 'url("' + assetUrl("icons/" + file + ".webp") + '")',
     backgroundSize: (w / 64) * 100 + "% " + (h / 64) * 100 + "%",
     backgroundPosition:
       (x / Math.max(1, w - 64)) * 100 +

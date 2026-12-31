@@ -11,6 +11,7 @@
     "typecheck": "vue-tsc --noEmit",
     "dev": "node build.mjs --serve",
     "build": "node build.mjs",
+    "build:pages": "npm run build && node scripts/package-pages.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },
   "devDependencies": {

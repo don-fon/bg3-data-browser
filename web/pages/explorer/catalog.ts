@@ -1,3 +1,4 @@
+import { assetUrl } from "../../shared/asset-url.mjs";
 import { unpackCatalog } from "../../../packages/entities/item-columns.mjs";
 import {
   createStats,
@@ -167,7 +168,7 @@ export function load(name: string) {
       name,
       new Promise<void>((ok, fail) => {
         const s = document.createElement("script");
-        s.src = "./bg3-assets/" + name + ".js";
+        s.src = assetUrl(name + ".js");
         s.onload = () => ok();
         s.onerror = () => {
           pending.delete(name);

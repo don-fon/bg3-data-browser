@@ -8,6 +8,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <title>博德之门 3 · 数据查询</title>
     <script>
+      window.bg3Hashes = {/* asset hashes */};
+      /* assetUrl */
       (() => {
         const query = new URLSearchParams(location.hash.slice(1));
         const mode = query.get("mode") === "standard" ? "standard" : "honour";
@@ -15,7 +17,7 @@
         if (!id) {
           window.initialDirectory = new Promise(resolve => {
             const script = document.createElement("script");
-            script.src = "./bg3-assets/" + mode + "-directory.js";
+            script.src = assetUrl(mode + "-directory.js");
             script.fetchPriority = "high";
             script.onload = () => resolve(window.directoryRows || []);
             script.onerror = () => resolve([]);
@@ -29,7 +31,7 @@
             const link = document.createElement("link");
             link.rel = "preload";
             link.as = "script";
-            link.href = "./bg3-assets/" + mode + suffix;
+            link.href = assetUrl(mode + suffix);
             document.head.append(link);
           }
           return;
@@ -37,7 +39,7 @@
         /* pageBucket */
         window.firstPage = new Promise(resolve => {
           const script = document.createElement("script");
-          script.src = "./bg3-assets/pages/" + mode + "-" + pageBucket(id) + ".js";
+          script.src = assetUrl("pages/" + mode + "-" + pageBucket(id) + ".js");
           script.fetchPriority = "high";
           script.onload = () => resolve(window.initialPages);
           script.onerror = () => resolve(null);

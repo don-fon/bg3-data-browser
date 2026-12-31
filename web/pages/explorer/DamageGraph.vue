@@ -1,4 +1,5 @@
 <script lang="ts">
+import { assetUrl } from "../../shared/asset-url.mjs";
 import type { GraphSelection } from "./graph-selection";
 type GraphView = {
   mount(host: HTMLElement, honour: boolean, signal: AbortSignal, selection?: GraphSelection, legacyQuery?: string): Promise<(() => void) | undefined>;
@@ -11,7 +12,7 @@ function loadGraph() {
   if (window.BG3DamageView) return Promise.resolve(window.BG3DamageView);
   return loading ??= new Promise<GraphView>((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "./bg3-assets/graph.js";
+    script.src = assetUrl("graph.js");
     script.onload = () => window.BG3DamageView ? resolve(window.BG3DamageView) : reject();
     script.onerror = () => reject();
     document.head.append(script);
