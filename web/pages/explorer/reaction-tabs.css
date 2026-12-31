@@ -1,4 +1,5 @@
-header {
+.reaction-tabs {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -6,11 +7,13 @@ header {
   font-size: 14px;
   border-bottom: 1px solid #e1e9f5;
 }
-header strong {
+.reaction-tabs strong {
   margin-right: auto;
   font-size: 15px;
 }
-header button {
+.reaction-tabs button {
+  display: inline-flex;
+  align-items: center;
   padding: 5px 9px;
   border: 0;
   background: transparent;
@@ -19,13 +22,11 @@ header button {
   border-radius: 6px;
   font: inherit;
 }
-header button:hover,
-header button[aria-pressed="true"] {
+.reaction-tabs button:hover,
+.reaction-tabs button[aria-pressed="true"] {
   background: #eaf1ff;
   color: #2054b7;
 }
-header button[aria-pressed="true"] {
+.reaction-tabs button[aria-pressed="true"] {
   font-weight: 600;
 }
-header { flex-wrap: wrap; }
-header button { display: inline-flex; align-items: center; }

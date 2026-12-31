@@ -216,7 +216,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 .tabs .source-toggle::after { margin-left: auto; }
 .tabs .source-toggle[aria-expanded="true"] {
   color: #244e98;
-  background: #edf3ff;
+  background: var(--action-bg);
 }
 .relation-list:not([hidden]) {
   width: 100%;
@@ -234,6 +234,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
   flex: 1;
 }
 .relation-list em {
+  text-wrap: balance;
   color: #607798;
   overflow-wrap: anywhere;
 }
@@ -241,14 +242,13 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 .filter-bar { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
 .filter-bar .source-filter { min-width: 0; }
 .filter-bar .source-filter small { white-space: nowrap; }
-.relation-list em { text-wrap: balance; }
 .citation-pair { display: flex; max-width: 100%; min-width: 0; }
 .citation-pair button:first-child { border-radius: 7px 0 0 7px; }
 .citation-pair .peek {
   flex: none;
   border-radius: 0 7px 7px 0;
-  border-left-color: #dce4ef;
-  color: #526987;
+  border-left-color: var(--card-border);
+  color: var(--text-secondary);
 }
 .tabs .previewing > button { background: #eaf1ff; color: #214c9e; border-color: #b6ccf5; }
 .tabs .previewing .peek { background: #315fb7; color: white; border-color: #315fb7; }
@@ -306,11 +306,11 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 .origin-evidence {
   flex: 0 0 100%;
   min-width: 0;
-  border-top: 1px solid #e8edf4;
+  border-top: 1px solid var(--row-border);
   padding-top: 8px;
   font-size: 12px;
   line-height: 1.6;
-  color: #526987;
+  color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 .origin-evidence code {
@@ -336,7 +336,7 @@ const compactPreview = computed(() => !forward.value && selected.value &&
 }
 .tabs .filter-toggle {
   padding: 8px;
-  color: #526987;
+  color: var(--text-secondary);
 }
 .tabs .filter-toggle[aria-expanded="true"] {
   background: #e3edff;

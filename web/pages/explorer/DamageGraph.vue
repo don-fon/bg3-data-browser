@@ -87,10 +87,10 @@ watchEffect(async onCleanup => {
   border-bottom: 1px solid #dfe5ee;
   color: #425f89;
 }
-.scope-note { margin-left: auto; color: #526987; }
+.scope-note { margin-left: auto; color: var(--text-secondary); }
 .focus-bar strong { color: #203250; overflow-wrap: anywhere; }
 .focus-bar button {
-  padding: 3px 0; background: transparent; color: #2354ab; font: inherit;
+  padding: 3px 0; background: transparent; color: var(--text-link); font: inherit;
   font-weight: 600; text-decoration: underline; text-decoration-color: #b8cbed;
   text-underline-offset: 4px; flex-shrink: 0;
 }

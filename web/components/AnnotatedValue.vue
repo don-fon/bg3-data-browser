@@ -43,7 +43,4 @@ const annotation = computed(() => props.localized ? annotationText(props.text) :
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-.literal {
-  color: #7352a2;
-}
 </style>

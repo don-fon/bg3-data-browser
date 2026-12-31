@@ -202,7 +202,7 @@ function duplicate(id: number) {
     class="reactions"
     aria-label="地表转化"
   >
-    <header>
+    <header class="reaction-tabs">
       <template v-if="!operationInfo">
         <button
           v-for="(label, i) in tabs"
@@ -357,7 +357,6 @@ function duplicate(id: number) {
   <slot v-if="view === 3" name="adjacencyNotes" />
 </template>
 
-<style scoped src="./reaction-tabs.css"></style>
 <style scoped>
 .adjacency { --result-width: 1.9fr; }
 .result-note {

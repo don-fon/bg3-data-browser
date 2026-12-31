@@ -129,7 +129,7 @@ watch(
         <summary v-if="!entry.code" class="reference-row">
           <span>RootTemplate</span><span>{{ template.uuid }}</span>
         </summary>
-        <header>
+        <header class="code-heading">
           <strong>{{ template.tree.fields.Name || template.uuid }}</strong>
           <span>{{ template.path }}</span>
         </header>
@@ -162,7 +162,7 @@ watch(
             :key="parent.uuid"
             class="parent-template"
           >
-            <header>
+            <header class="code-heading">
               <button v-if="entry.surface && index.get(parent.name)?.surface"
                 class="code-id" @click="emit('select', parent.name)">{{ parent.name }}</button>
               <strong v-else>{{ parent.name || parent.uuid }}</strong>{{ parent.path }}
@@ -199,7 +199,7 @@ watch(
           :data-layer="block.position"
           tabindex="-1"
         >
-          <header>
+          <header class="code-heading">
             <button
               v-if="block.inherited || entry.statsId"
               class="code-id"
@@ -279,39 +279,21 @@ watch(
   </template>
 </template>
 <style scoped>
-.surface-note { font-size: 13px; color: #526987; }
+.surface-note { font-size: 13px; color: var(--text-secondary); }
 .root-template {
   container: template / inline-size;
   margin: 0;
   overflow-x: auto;
 }
-.code header,
-.root-template header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  padding: 9px 20px;
-  font-size: 12px;
-  background: #f4f7fc;
-  color: #516786;
-  border-top: 1px solid #dce4ef;
-  overflow-wrap: anywhere;
-}
-.code header {
-  border-top: 0;
-}
+.root-template header { border-top: 1px solid var(--card-border); }
 .code header b {
   margin-left: auto;
-  color: #516786;
+  color: var(--code-muted);
   white-space: nowrap;
   font-weight: 500;
 }
 .code header .code-id {
   font-weight: 600;
-}
-.code header strong,
-.root-template header strong {
-  color: #244b8d;
 }
 .code-card .reference-row {
   display: grid;
@@ -326,7 +308,7 @@ watch(
   color: #2857aa;
   background: #f4f8fe;
   border-radius: 0;
-  border-top: 1px solid #dce4ef;
+  border-top: 1px solid var(--card-border);
   overflow-wrap: anywhere;
   list-style: none;
 }
@@ -362,15 +344,7 @@ details[open] > summary.reference-row > span:first-child::before {
   background: #e9f1ff;
 }
 .code + .code {
-  border-top: 1px solid #dce4ef;
-}
-.code-id {
-  color: #2457ae;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 0;
-  font: inherit;
-  overflow-wrap: anywhere;
+  border-top: 1px solid var(--card-border);
 }
 .code-card .parent-row {
   grid-template-columns: max(26%, 200px) minmax(0, 1fr);

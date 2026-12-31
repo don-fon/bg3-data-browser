@@ -34,7 +34,7 @@ defineSlots<{ default(props: { group: Group }): any }>();
 </template>
 
 <style scoped>
-.match-heading { padding: 12px 10px 6px; color: #526987; font-size: 13px; font-weight: 600; }
+.match-heading { padding: 12px 10px 6px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
 .category {
   --root-height: 46px;
   --sub-height: 40px;

@@ -206,19 +206,7 @@ small {
     11px/17px Consolas,
     monospace;
 }
-.literal {
-  color: #7352a2;
-}
-.code-id {
-  padding: 0;
-  background: transparent;
-  font: inherit;
-  color: #2457ae;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
+.code-id { background: transparent; text-align: left; }
 /* Nested branches share the full row instead of reserving another key column. */
 @container template (max-width: 820px) {
   .template-node, thead, tbody, thead tr, thead th {

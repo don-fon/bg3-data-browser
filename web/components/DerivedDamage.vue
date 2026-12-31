@@ -60,8 +60,8 @@ watch(() => [props.entry, props.mode] as const, async ([entry, mode], _, cleanup
 .effect:hover { background: #f9fbff; }
 .origin, .definition { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .origin { padding-block: 9px; }
-small { color: #526987; flex: none; }
-button { color: #2354ab; background: none; padding: 0; font: inherit; }
+small { color: var(--text-secondary); flex: none; }
+button { color: var(--text-link); background: none; padding: 0; font: inherit; }
 button:hover { text-decoration: underline; }
 .definition { text-align: left; overflow-wrap: anywhere; font-size: 13px; }
 .definition .icon { width: 21px; height: 21px; flex: none; border-radius: 5px; }

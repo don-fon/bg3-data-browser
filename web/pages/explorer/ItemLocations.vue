@@ -44,7 +44,7 @@ function showTip(event: Event) {
       <div class="axis">
         <button type="button" class="location-label" :aria-describedby="tipId"
           v-on="tipEvents">获取途径</button>
-        <span :id="tipId" role="tooltip" popover="auto" class="location-tip">获取途径由游戏文件解包获得，仅供参考。实际位置可能随剧情进展而变化。任务奖励与剧情获取的坐标取首位相关角色的位置，可能与实际领取地点不同。</span>
+        <span :id="tipId" role="tooltip" popover="auto" class="location-tip floating-panel">获取途径由游戏文件解包获得，仅供参考。实际位置可能随剧情进展而变化。任务奖励与剧情获取的坐标取首位相关角色的位置，可能与实际领取地点不同。</span>
       </div>
       <div class="places">
         <div v-for="formula in formulas" :key="formula.name" class="place chain">
@@ -77,7 +77,7 @@ function showTip(event: Event) {
               <button type="button" class="location-label" :aria-describedby="tipId + '-' + i" v-on="tipEvents">
                 {{ levelLabel(row.level, row.regionName, row.region, row.mapName) }}
               </button>
-              <span :id="tipId + '-' + i" role="tooltip" popover="auto" class="location-tip">
+              <span :id="tipId + '-' + i" role="tooltip" popover="auto" class="location-tip floating-panel">
                 商人初始位置，解锁商品时可能已移动。<br>{{ [row.level, row.region].filter(Boolean).join(' · ') }}
               </span>
             </template>
@@ -107,12 +107,12 @@ function showTip(event: Event) {
 .place, .more { padding: 12px 14px; }
 .location-label { color: inherit; letter-spacing: inherit; text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
 .location-tip {
-  position: fixed; inset: auto; margin: 0; box-sizing: border-box; width: min(280px, calc(100vw - 16px));
-  padding: 10px 12px; border: 1px solid #dbe5f5; border-radius: 8px; background: white;
+  width: min(280px, calc(100vw - 16px));
+  padding: 10px 12px; border: 1px solid #dbe5f5; border-radius: 8px;
   box-shadow: 0 4px 16px #18355b20; color: #405678; text-align: left;
   font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: normal;
 }
-.place + .place, .more { border-top: 1px solid #e8edf4; }
+.place + .place, .more { border-top: 1px solid var(--row-border); }
 .coords, .chain, .more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .chain { gap: 4px 7px; }
 .chain small { background: #edf3fc; color: #46618a; border-radius: 4px; padding: 2px 5px; }
@@ -123,6 +123,6 @@ function showTip(event: Event) {
 .place > div + .coords { margin-top: 4px; }
 .position { display: flex; flex-wrap: wrap; gap: 2px 10px; color: #52698c; font-variant-numeric: tabular-nums; }
 .position span { white-space: nowrap; }
-button { color: #2354ab; padding: 0; font: inherit; }
+button { color: var(--text-link); padding: 0; font: inherit; }
 button:hover { text-decoration: underline; }
 </style>

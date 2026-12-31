@@ -31,7 +31,7 @@ const tokens = computed(() =>
     class="code-card status-script"
     aria-label="gameScript"
   >
-    <header>
+    <header class="code-heading">
       <strong>gameScript</strong>
       <span>{{ current.source }}</span>
     </header>
@@ -50,24 +50,14 @@ const tokens = computed(() =>
   </section>
 </template>
 <style scoped>
-header,
+header { align-items: center; }
 .events {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  padding: 9px 20px;
   font-size: 12px;
-  color: #516786;
+  color: var(--code-muted);
   overflow-wrap: anywhere;
-}
-header {
-  background: #f4f7fc;
-}
-strong {
-  color: #244b8d;
-}
-.events {
   gap: 6px;
   padding: 10px 16px;
   border-bottom: 1px solid #e5ebf5;
@@ -76,7 +66,7 @@ strong {
   padding: 5px 8px;
   border-radius: 6px;
   font: inherit;
-  color: #516786;
+  color: var(--code-muted);
   background: #f5f8fc;
   overflow-wrap: anywhere;
 }
@@ -91,14 +81,6 @@ pre {
   font: 13px/1.65 monospace;
   tab-size: 2;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.code-id {
-  font: inherit;
-  padding: 0;
-  color: #2457ae;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
 </style>

@@ -16,7 +16,7 @@ async function copy() {
 }
 </script>
 <template>
-  <button class="copy-text" :class="{ 'copy-id': !label }" :title="id" :aria-label="(label || '复制代码名') + ' ' + id" @click="copy">
+  <button class="copy-button copy-text" :class="{ 'copy-id': !label }" :title="id" :aria-label="(label || '复制代码名') + ' ' + id" @click="copy">
     <code>{{ id }}</code>
     <svg v-if="!message" width="15" height="15" viewBox="0 0 20 20" fill="none"
       stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -29,18 +29,10 @@ async function copy() {
 <style scoped>
 .copy-text {
   display: flex;
-  align-items: center;
   min-width: 0;
   max-width: 100%;
   padding: 3px 0;
-  font-size: 13px;
   gap: 7px;
-  color: #62728a;
-  white-space: nowrap;
-}
-.copy-text:hover, .copy-text:focus-visible {
-  color: #244e98;
-  background: #e6eefb;
 }
 code {
   color: inherit;

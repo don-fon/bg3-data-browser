@@ -63,7 +63,7 @@ function enlarge() {
 
 <template>
   <div class="query-editor">
-    <dialog ref="modal" aria-label="编辑查询" @close="wide = false">
+    <dialog class="reader-dialog" ref="modal" aria-label="编辑查询" @close="wide = false">
       <div class="dialog-head"><strong>编辑查询</strong>
         <button @click="modal?.close()">完成</button>
       </div>
@@ -110,11 +110,10 @@ function enlarge() {
 .editor-tools button { color:#365b95; padding:5px 7px; display:flex; align-items:center; }
 .group-body { container-type:inline-size; max-height: min(34dvh, 340px); overflow:auto; padding:10px; }
 textarea.expression { border:0; border-radius:0; background:white; display:block; }
-dialog { padding:0; width:min(850px,96vw); max-width:96vw; border:0; border-radius:14px; color:inherit; box-shadow:0 12px 52px #0d214438; }
-dialog::backdrop { background:#13284b55; }
+dialog { width: min(850px, 96vw); max-width: 96vw; }
 .dialog-head { padding:12px 16px; }
 .dialog-head button { background:#305cbb; color:white; padding:6px 16px; }
 dialog .editor-box { border-radius:0; border-inline:0; }
 dialog .group-body, dialog textarea { max-height:60dvh; padding:16px; }
-.feedback, .editor-box small { display:block; padding:10px 16px; color:#526987; overflow-wrap:anywhere; }
+.feedback, .editor-box small { display:block; padding:10px 16px; color:var(--text-secondary); overflow-wrap:anywhere; }
 </style>

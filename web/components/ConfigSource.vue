@@ -65,7 +65,7 @@ const parts = computed(() => {
     </svg>
   </button></span>
   <Teleport to="body">
-    <dialog ref="modal" :aria-label="filename" @click.self="modal?.close()">
+    <dialog class="reader-dialog" ref="modal" :aria-label="filename" @click.self="modal?.close()">
       <header>
         <div><strong>{{ filename }}</strong><div v-if="file" class="path">{{ file.source }}</div></div>
         <button type="button" aria-label="关闭" autofocus @click="modal?.close()">
@@ -96,23 +96,21 @@ const parts = computed(() => {
   background: #edf4ff;
   color: #2158bc;
 }
-.config-name button:hover { background: #dce9ff; border-color: #779fe7; }
-.config-name button:focus-visible { outline: 2px solid #2457ae; outline-offset: 2px; }
+.config-name button:hover { background: var(--action-hover); border-color: #779fe7; }
+.config-name button:focus-visible { outline: 2px solid var(--code-link); outline-offset: 2px; }
 .config-name button:active { background: #cbdfff; }
 @media (pointer: coarse) {
   .config-name button { width: 38px; height: 34px; margin-block: -5px; }
 }
-header button:hover { color: #2457ae; background: #e9f1ff; }
+header button:hover { color: var(--code-link); background: #e9f1ff; }
 dialog {
-  padding: 0; border: 0; border-radius: 14px; color: inherit;
   width: min(860px, 92vw); max-width: 100vw; max-height: 86dvh;
-  box-shadow: 0 12px 52px #0d214438; overflow: hidden;
+  overflow: hidden;
 }
 dialog[open] { display: flex; flex-direction: column; }
-dialog::backdrop { background: #13284b55; }
 header {
   display: flex; justify-content: space-between; align-items: start; gap: 12px;
-  background: #f4f7fc; padding: 14px 18px; border-bottom: 1px solid #dce4ef;
+  background: var(--code-header-bg); padding: 14px 18px; border-bottom: 1px solid var(--card-border);
   overflow-wrap: anywhere;
 }
 strong { font-size: 16px; }
@@ -124,8 +122,8 @@ pre {
   white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .string { color: #116653; }
-.field { color: #2457ae; }
-.literal { color: #7436a2; }
+.field { color: var(--code-link); }
+.literal { color: var(--code-literal); }
 .type { color: #924712; }
 .comment { color: #63748b; }
 pre button { padding: 0; font: inherit; color: #1958be; text-decoration: underline; overflow-wrap: anywhere; }

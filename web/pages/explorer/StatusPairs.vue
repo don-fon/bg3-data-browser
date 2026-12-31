@@ -56,7 +56,7 @@ const active = computed(
 </script>
 <template>
   <section class="status-events" aria-label="状态转化" v-if="active">
-    <header>
+    <header class="reaction-tabs">
       <strong>状态转化</strong>
       <button
         v-for="{ key, label } of tabs"
@@ -80,4 +80,3 @@ const active = computed(
     </ReactionTable>
   </section>
 </template>
-<style scoped src="./reaction-tabs.css"></style>

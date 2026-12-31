@@ -49,7 +49,7 @@ defineProps<{ rows: T[]; labels: string[]; rowTitle?: (row: T) => string }>();
   font-size: 18px;
 }
 .term :deep(.neutral) {
-  color: #526987;
+  color: var(--text-secondary);
 }
 .term {
   display: flex;

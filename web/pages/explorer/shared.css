@@ -1,0 +1,73 @@
+/* Shared reader controls. Keep component-specific geometry in scoped styles. */
+:root {
+  --text-secondary: #526987;
+  --text-link: #2354ab;
+  --action-bg: #edf3ff;
+  --action-hover: #dce9ff;
+  --row-border: #e8edf4;
+  --code-link: #2457ae;
+  --code-literal: #7352a2;
+  --code-muted: #516786;
+  --code-header-bg: #f4f7fc;
+  --card-border: #dce4ef;
+}
+
+.code-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 9px 20px;
+  font-size: 12px;
+  background: var(--code-header-bg);
+  color: var(--code-muted);
+  overflow-wrap: anywhere;
+}
+.code-heading strong { color: #244b8d; }
+button.code-id {
+  padding: 0;
+  font: inherit;
+  color: var(--code-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.code-card .literal { color: var(--code-literal); }
+
+.copy-button {
+  align-items: center;
+  font-size: 13px;
+  color: #62728a;
+  white-space: nowrap;
+}
+.copy-button:is(:hover, :focus-visible) {
+  color: #244e98;
+  background: #e6eefb;
+}
+
+.code-hint {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  width: max-content;
+  background: #203250;
+  color: #f3f7ff;
+  box-shadow: 0 3px 10px #14254026;
+  overflow-wrap: anywhere;
+}
+
+/* Positioned by the caller, unlike anchor-positioned help popovers. */
+.floating-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  background: white;
+}
+.reader-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  box-shadow: 0 12px 52px #0d214438;
+}
+.reader-dialog::backdrop { background: #13284b55; }

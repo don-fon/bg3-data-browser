@@ -133,7 +133,7 @@ const paragraphs = (x: Entry) =>
   margin-top: 4px;
 }
 .actions {
-  margin-top: 0;
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -145,10 +145,10 @@ button {
   vertical-align: middle;
   color: #2859b8;
   font-weight: 600;
-  background: #edf3ff;
+  background: var(--action-bg);
 }
 button:hover {
-  background: #dce9ff;
+  background: var(--action-hover);
 }
 .passive {
   line-height: 1.8;

@@ -44,7 +44,7 @@ async function copy() {
 </script>
 
 <template>
-  <button v-if="action" type="button" class="copy-se" :aria-label="label" @click="copy"
+  <button v-if="action" type="button" class="copy-button copy-se" :aria-label="label" @click="copy"
     :title="label + '。在 SE 服务端控制台运行，' + action.hint">
     <svg v-if="!message" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor"
       stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -58,16 +58,11 @@ async function copy() {
 <style scoped>
 .copy-se {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
   flex: none;
   min-width: 28px;
   min-height: 28px;
   padding: 4px;
-  color: #62728a;
   background: transparent;
-  white-space: nowrap;
-  font-size: 13px;
 }
-.copy-se:hover, .copy-se:focus-visible { color: #244e98; background: #e6eefb; }
 </style>

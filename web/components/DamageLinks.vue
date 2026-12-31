@@ -122,7 +122,7 @@ function tokens(condition: string, raw: string) {
               <EntityIcon v-if="icons[pages[0].icon]" :item="pages[0]" />
               <span>{{ pages[0].n }}</span> ×{{ pages.length }}
             </button>
-            <span popover="auto" class="scope-panel" :id="`${scopeId}-${g}-${r}-${i}`"
+            <span popover="auto" class="scope-panel floating-panel" :id="`${scopeId}-${g}-${r}-${i}`"
               role="group" :aria-label="pages[0].n + '变体'" @beforetoggle="placeOptions">
               <button v-for="page in pages" :key="page.id" type="button"
                 :popovertarget.attr="`${scopeId}-${g}-${r}-${i}`" popovertargetaction="hide"
@@ -136,7 +136,7 @@ function tokens(condition: string, raw: string) {
 </template>
 
 <style scoped>
-.actions.damage-list { display: block; container-type: inline-size; }
+.damage-list { margin-top: 15px; container-type: inline-size; }
 .damage-group { border: 1px solid #dee7f4; border-radius: 10px; overflow: hidden; }
 .damage-group + .damage-group { margin-top: 10px; }
 .damage-group h3 {
@@ -150,24 +150,24 @@ function tokens(condition: string, raw: string) {
 .damage-row.conditional { grid-template-columns: minmax(136px, 20%) minmax(0, 1fr); }
 .damage-row.scoped { grid-template-columns: minmax(136px, 20%) minmax(0, 1fr) minmax(130px, 28%); }
 /* Follow the last explicit column even when the summary uses fewer tracks. */
-.damage-scope { grid-column: -2 / -1; color: #526987; text-align: right; overflow-wrap: anywhere; }
+.damage-scope { grid-column: -2 / -1; color: var(--text-secondary); text-align: right; overflow-wrap: anywhere; }
 .compact .damage-scope { text-align: left; }
 .scope-options { display: inline-block; max-width: 100%; vertical-align: middle; }
 .scope-options > button::after { content: "▾"; }
-.scope-options:has(:popover-open) > button { background: #dce9ff; }
+.scope-options:has(:popover-open) > button { background: var(--action-hover); }
 .scope-options:has(:popover-open) > button::after { transform: rotate(180deg); }
 .scope-panel {
-  position: fixed; inset: auto; margin: 0; padding: 4px; box-sizing: border-box;
+  padding: 4px;
   width: max-content; max-width: min(440px, 100vw - 16px); overflow: auto;
   overscroll-behavior: contain; border: 1px solid #d9e4f5; border-radius: 9px;
-  background: white; box-shadow: 0 5px 20px #1d365526;
+  box-shadow: 0 5px 20px #1d365526;
 }
 .scope-panel button {
   display: block; width: 100%; padding: 7px 10px; text-align: left;
   background: transparent; color: #254f94; border-radius: 5px;
   font: 13px/1.5 monospace; overflow-wrap: anywhere;
 }
-.scope-panel button:is(:hover, :focus-visible) { background: #edf3ff; }
+.scope-panel button:is(:hover, :focus-visible) { background: var(--action-bg); }
 @container (max-width: 660px) {
   .damage-row.scoped { grid-template-columns: minmax(136px, 25%) minmax(0, 1fr); }
   .damage-scope { text-align: left; }
@@ -175,8 +175,9 @@ function tokens(condition: string, raw: string) {
 .damage-row + .damage-row { border-top: 1px solid #eaf0f7; }
 .damage-row:hover { background: #f9fbff; }
 .damage-list h3 a {
+  flex-wrap: wrap; max-width: 100%; border-radius: 6px;
   display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;
-  padding: 0; background: none; color: #2354ab; font: inherit;
+  padding: 0; background: none; color: var(--text-link); font: inherit;
 }
 .damage-list h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .damage-amount {
@@ -184,9 +185,15 @@ function tokens(condition: string, raw: string) {
   justify-self: start; align-items: center; padding: 0; background: none;
   gap: 4px 8px; min-width: 0; overflow-wrap: anywhere;
 }
-.damage-list .damage-value { color: #263e60; }
-.damage-list .damage-condition {
-  font-size: inherit; line-height: 1.65; text-wrap: wrap; word-break: normal; color: #485d7a;
+.damage-value {
+  color: #263e60;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.damage-condition {
+  flex-basis: 100%;
+  overflow-wrap: anywhere; line-height: 1.65; text-wrap: wrap; word-break: normal; color: #485d7a;
 }
 .condition-link {
   display: inline-flex; align-items: center; vertical-align: middle; gap: 5px;
@@ -195,17 +202,16 @@ function tokens(condition: string, raw: string) {
   overflow-wrap: anywhere; text-align: left;
 }
 .condition-link .icon { width: 18px; height: 18px; border-radius: 4px; }
-.condition-link:not(:disabled):hover { color: #153f91; background: #dce9ff; }
+.condition-link:not(:disabled):hover { color: #153f91; background: var(--action-hover); }
 .condition-link:disabled { cursor: default; color: inherit; background: #eef2f7; }
 .damage-timing { background: #edf2f7; color: #536981; font-size: 12px; border-radius: 4px; padding: 0 5px; }
-.compact .damage-group { display: inline-flex; align-items: baseline; gap: 10px; max-width: 100%; border: 0; background: #edf3ff; border-radius: 6px; padding: 5px 10px; }
+.compact .damage-group { display: inline-flex; align-items: baseline; gap: 10px; max-width: 100%; border: 0; background: var(--action-bg); border-radius: 6px; padding: 5px 10px; }
 .compact h3 { padding: 0; background: transparent; flex: none; }
 .compact .damage-row { display: flex; flex-wrap: wrap; padding: 0; min-width: 0; }
-.compact .damage-condition { flex-basis: 100%; }
 @container (max-width: 500px) {
   .damage-row.conditional, .damage-row.scoped { grid-template-columns: minmax(0, 1fr); }
 }
-.damage-summary .actions.damage-list { container-type: normal; min-width: 0; margin: 0; }
+.damage-summary .damage-list { container-type: normal; min-width: 0; margin: 0; }
 .damage-summary .damage-group {
   display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center;
   border: 0; background: none; margin: 0; padding: 0; gap: 0 10px; border-radius: 0;
@@ -214,7 +220,6 @@ function tokens(condition: string, raw: string) {
 .damage-summary .damage-group h3 { grid-row: 1; background: none; padding: 9px 0; }
 .damage-summary .damage-row { grid-column: 2; display: grid; padding: 9px 0; }
 .damage-summary .damage-row.conditional { grid-template-columns: minmax(90px, 17%) minmax(0, 1fr); }
-.damage-summary .damage-condition { overflow-wrap: anywhere; }
 .damage-summary .damage-scope { text-align: left; }
 @container (max-width: 800px) {
   .damage-summary .damage-row.conditional { grid-template-columns: minmax(0, 1fr); }

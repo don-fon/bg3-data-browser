@@ -513,7 +513,7 @@ const parents = computed(() =>
           </ol>
           <code
             v-if="hint"
-            id="visit-code"
+            id="visit-code" class="code-hint"
             role="tooltip"
             :style="{ '--hint-left': hint.left + 'px', top: hint.top + 'px' }"
             >{{ index.get(hint.id)?.code || hint.id }}</code

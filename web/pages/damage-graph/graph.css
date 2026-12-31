@@ -44,6 +44,8 @@ button[aria-pressed="true"] {
 }
 article {
   position: absolute;
+  transition: opacity 0.15s;
+  cursor: pointer;
   width: 344px;
   transform: translate(-50%, -50%);
   background: #fff;
@@ -86,17 +88,16 @@ h2 {
   text-align: center;
 }
 p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 13px;
-  padding: 10px 10px 12px;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  padding: 0;
   margin: 0;
   font-size: 14px;
   line-height: 1.45;
 }
 a {
   color: inherit;
+  cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -123,10 +124,6 @@ path.edge {
   stroke-linecap: round;
   transition: opacity 0.15s;
 }
-article {
-  transition: opacity 0.15s;
-  cursor: pointer;
-}
 article.pinned {
   outline: 3px solid var(--ink);
   outline-offset: 4px;
@@ -134,9 +131,6 @@ article.pinned {
 article.pinned section:not(.fade) h2 {
   background: var(--ink);
   color: white;
-}
-a {
-  cursor: pointer;
 }
 .fade {
   opacity: 0.2;
@@ -150,6 +144,8 @@ article h2 .toggle {
   background: transparent !important;
   color: inherit !important;
   font: inherit;
+  font-size: 13px;
+  font-weight: 500;
   padding: 0;
   width: 100%;
 }
@@ -168,17 +164,14 @@ button:focus-visible {
   }
 }
 
-.markers .type {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
 .markers {
   display: flex;
   cursor: default;
 }
 .markers .type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   color: var(--fg);
   background: var(--bg);
@@ -235,16 +228,6 @@ article section > h2 {
 }
 article .node-name + section > h2 {
   padding-top: 0;
-}
-article h2 .toggle {
-  font-size: 13px;
-  font-weight: 500;
-}
-p {
-  display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
-  gap: 0;
-  padding: 0;
 }
 article.terminal h2 .toggle {
   font:

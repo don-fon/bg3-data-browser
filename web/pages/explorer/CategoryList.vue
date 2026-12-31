@@ -219,7 +219,7 @@ const pageSize = 50;
   <Teleport to="body">
     <div
       v-if="hint"
-      id="category-basis"
+      id="category-basis" class="code-hint"
       role="tooltip"
       :style="{
         left: hint.left + 'px',
@@ -233,22 +233,14 @@ const pageSize = 50;
 </template>
 <style scoped>
 #category-basis {
-  position: fixed;
-  z-index: 10;
-  pointer-events: none;
   white-space: pre-line;
-  width: max-content;
   max-width: min(340px, calc(100vw - 24px));
   padding: 9px 13px;
   border-radius: 7px;
-  background: #203250;
-  color: #f3f7ff;
-  box-shadow: 0 3px 10px #14254026;
   font:
     13px/1.65 Consolas,
     "Microsoft YaHei",
     monospace;
-  overflow-wrap: anywhere;
 }
 .result-heading {
   display: flex;
