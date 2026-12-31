@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, computed, watch, nextTick } from "vue";
 import { vGrowth } from "../../shared/growth";
-import { catalog, preloadBlocks, normalize, typeLabel, type Entry } from "./catalog";
+import { catalog, normalize, typeLabel, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
@@ -77,7 +77,6 @@ watch(directory, async (open) => {
   await nextTick();
   if (open && list.value) list.value.scrollTop = listOffset;
 });
-const home = "UND_SwordInStone";
 const visits = shallowRef<Visit[]>([]);
 const cursor = computed(() =>
   visits.value.findIndex((x) => x.selected === selected.value),
@@ -119,7 +118,7 @@ async function sync(action: Navigation = "restore") {
   const sameRule = requestedMode.value === rule;
   requestedMode.value = rule;
   if (!mode.value) {
-    const id = p.get("id") || "";
+    const id = p.get("id") || window.bg3Home[rule];
     // Only a shard root is a complete page. Never open one of its link summaries.
     if (!sameRule || selected.value !== id) index.value = new Map();
     selected.value = id;
@@ -128,9 +127,14 @@ async function sync(action: Navigation = "restore") {
     if (first) void first.then(data => {
       delete window.initialPages;
       if (token !== generation || mode.value || !data?.roots.some(row => row.id === selected.value)) return;
-      preloadBlocks(data.blocks[selected.value] ?? []);
       index.value = new Map([...data.links, ...data.roots].map(row => [row.id, row]));
     });
+    // On the desktop landing page, let the two small previews share bandwidth
+    // before starting the full search indexes. A stalled directory must not block them.
+    if (first && window.initialDirectory) {
+      await Promise.race([window.initialDirectory, new Promise(resolve => setTimeout(resolve, 1300))]);
+      if (token !== generation) return;
+    }
   }
   try {
     error.value = "";
@@ -143,7 +147,7 @@ async function sync(action: Navigation = "restore") {
     }
     directory.value = showDirectory(p);
     canReturn.value = directory.value && !!p.get("id");
-    const key = p.get("id") || index.value.get(home)?.users?.[0] || home;
+    const key = p.get("id") || window.bg3Home[rule];
     const id = index.value.has(key) ? key : [...index.value.values()].find(x=>x.instance && x.code===key)?.id || key;
     const samePage = selected.value === id && action === "restore";
     selected.value = id;

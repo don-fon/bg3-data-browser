@@ -1,4 +1,4 @@
-import { assetUrl } from "./web/shared/asset-url.mjs";
+import { assetUrl, loadScript } from "./web/shared/asset-url.mjs";
 import sharp from "sharp";
 import { build } from "esbuild";
 import { readFile, writeFile, cp } from "node:fs/promises";
@@ -17,7 +17,7 @@ await Promise.all([
   favicon.clone().resize(180).png().toFile("dist/apple-touch-icon.png"),
 ]);
 const html = await readFile("index.html", "utf8");
-await writeFile("dist/index.html", html.replace("/* assetUrl */", assetUrl.toString()).replace("/* pageBucket */", pageBucket.toString()));
+const home = {};
 // Build a compact first view without pulling in code, relationships or description searches.
 const directory = await build({
   entryPoints: ["web/pages/explorer/directory.ts"],
@@ -35,11 +35,17 @@ for (const mode of ["honour", "standard"]) {
   // The graph modules read the rule-specific mappings generated during export.
   const { writeSearch } = await import("./packages/entities/search-index.mjs");
   writeSearch(mode, index, records, itemHandles);
+  home[mode] = index.get("UND_SwordInStone")?.users?.[0] || "UND_SwordInStone";
   await writePages(mode, index, chunks);
   const rows = directoryRows(index);
   await writeFile("dist/bg3-assets/" + mode + "-directory.js",
     "window.directoryRows=" + JSON.stringify(rows) + ";");
 }
+await writeFile("dist/index.html", html
+  .replace("/* assetUrl */", assetUrl.toString())
+  .replace("/* loadScript */", loadScript.toString())
+  .replace("{/* home entries */}", JSON.stringify(home))
+  .replace("/* pageBucket */", pageBucket.toString()));
 // A classic script also loads from file:// without a module server.
 await build({
   entryPoints: ["web/pages/damage-graph/embedded.js"],

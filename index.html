@@ -10,48 +10,42 @@
     <script>
       window.bg3Hashes = {/* asset hashes */};
       /* assetUrl */
+      /* loadScript */
+      window.bg3Home = {/* home entries */};
+      window.bg3Catalog = {};
+      window.bg3Records = {};
       (() => {
         const query = new URLSearchParams(location.hash.slice(1));
         const mode = query.get("mode") === "standard" ? "standard" : "honour";
         const id = query.get("id");
         if (!id) {
-          window.initialDirectory = new Promise(resolve => {
-            const script = document.createElement("script");
-            script.src = assetUrl(mode + "-directory.js");
-            script.fetchPriority = "high";
-            script.onload = () => resolve(window.directoryRows || []);
-            script.onerror = () => resolve([]);
-            document.head.append(script);
-          });
+          window.initialDirectory = loadScript(mode + "-directory", "high")
+            .then(() => window.directoryRows || [], () => []);
         }
-        // The local file reader already has fast access to both indexes.
-        if (!id || location.protocol === "file:") return;
+        if (location.protocol === "file:") return;
         if (id === "damage-graph") {
-          for (const suffix of [".js", "-items.js"]) {
-            const link = document.createElement("link");
-            link.rel = "preload";
-            link.as = "script";
-            link.href = assetUrl(mode + suffix);
-            document.head.append(link);
-          }
+          for (const name of [mode, mode + "-items", "graph"])
+            loadScript(name, "high").catch(() => {});
           return;
         }
+        // On small screens the default view is the directory, not the detail pane.
+        if (!id && (query.get("view") === "directory" ||
+          matchMedia("(max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)").matches)) return;
         /* pageBucket */
-        window.firstPage = new Promise(resolve => {
-          const script = document.createElement("script");
-          script.src = assetUrl("pages/" + mode + "-" + pageBucket(id) + ".js");
-          script.fetchPriority = "high";
-          script.onload = () => resolve(window.initialPages);
-          script.onerror = () => resolve(null);
-          document.head.append(script);
-        });
+        const target = id || window.bg3Home[mode];
+        window.firstPage = loadScript("pages/" + mode + "-" + pageBucket(target), "high")
+          .then(() => {
+            const data = window.initialPages;
+            for (const block of data?.blocks[target] ?? [])
+              loadScript("data/" + block, "high").catch(() => {});
+            return data;
+          }, () => null);
       })();
     </script>
     <link rel="stylesheet" href="./bg3-assets/app.css" />
   </head>
   <body>
     <div id="app"><span class="loading-spinner" role="status" aria-label="正在加载代码索引"></span></div>
-    <script>window.bg3Catalog = {}; window.bg3Records = {};</script>
     <script src="./bg3-assets/icons.js"></script>
     <script src="./bg3-assets/app.js"></script>
   </body>

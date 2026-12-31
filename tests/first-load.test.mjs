@@ -106,3 +106,47 @@ test("shared URLs render before search data, with fallback in either direction",
     await browser.close();
   }
 });
+
+test("desktop home requests the template and inherited blocks together before the full index", async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    for (const mode of ["honour", "standard"]) {
+      const page = await browser.newPage();
+      page.setDefaultTimeout(8000);
+      const blocks = [];
+      let releaseBlocks, releaseIndex;
+      const waitBlocks = new Promise(resolve => { releaseBlocks = resolve; });
+      const waitIndex = new Promise(resolve => { releaseIndex = resolve; });
+      await page.route("**/*", async route => {
+        const path = new URL(route.request().url()).pathname;
+        if (path.includes("/data/")) {
+          blocks.push(path);
+          await waitBlocks;
+        }
+        if (path.endsWith("/" + mode + "-items.js")) await waitIndex;
+        await route.fulfill({ path: fileURLToPath(new URL("../dist" + path, import.meta.url)) });
+      });
+      try {
+        await page.goto("http://localhost/index.html#mode=" + mode, { waitUntil: "domcontentloaded" });
+        await page.locator(".hero h1").waitFor();
+        assert.equal(await page.locator(".hero h1").innerText(), "生离死别");
+        // All four requests must start even though none has returned.
+        await page.waitForFunction(() => [...window.bg3Pending.keys()].filter(k => k.startsWith("data/")).length >= 4);
+        releaseBlocks();
+        await page.locator(".code-card").first().waitFor();
+        const preview = await page.locator(".hero").innerText();
+        releaseIndex();
+        await page.waitForURL(/id=template/);
+        assert.equal(await page.locator(".hero").innerText(), preview);
+        assert.ok(blocks.length >= 4);
+        assert.equal(new Set(blocks).size, blocks.length);
+      } finally {
+        releaseBlocks();
+        releaseIndex();
+        await page.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+});

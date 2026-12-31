@@ -10,6 +10,7 @@ type InitialPages = { roots: Entry[]; links: Entry[]; blocks: Record<string, num
 
 declare global {
   interface Window {
+    bg3Home: Record<string, string>;
     firstPage?: Promise<InitialPages | null>;
     initialPages?: InitialPages;
     initialDirectory?: Promise<DirectoryRow[]>;

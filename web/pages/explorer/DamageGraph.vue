@@ -1,5 +1,5 @@
 <script lang="ts">
-import { assetUrl } from "../../shared/asset-url.mjs";
+import { loadScript } from "../../shared/asset-url.mjs";
 import type { GraphSelection } from "./graph-selection";
 type GraphView = {
   mount(host: HTMLElement, honour: boolean, signal: AbortSignal, selection?: GraphSelection, legacyQuery?: string): Promise<(() => void) | undefined>;
@@ -7,19 +7,10 @@ type GraphView = {
 declare global {
   interface Window { BG3DamageView?: GraphView }
 }
-let loading: Promise<GraphView> | undefined;
-function loadGraph() {
-  if (window.BG3DamageView) return Promise.resolve(window.BG3DamageView);
-  return loading ??= new Promise<GraphView>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = assetUrl("graph.js");
-    script.onload = () => window.BG3DamageView ? resolve(window.BG3DamageView) : reject();
-    script.onerror = () => reject();
-    document.head.append(script);
-  }).catch(error => {
-    loading = undefined;
-    throw error;
-  });
+async function loadGraph() {
+  await loadScript("graph");
+  if (!window.BG3DamageView) throw Error("伤害联动图初始化失败");
+  return window.BG3DamageView;
 }
 </script>
 

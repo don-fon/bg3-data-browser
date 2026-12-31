@@ -43,7 +43,7 @@ export async function writePages(mode, index, chunks) {
         ids.add(id);
         for (const parent of parents.get(id) ?? []) chain.add(parent);
       }
-      blocks[row.id] = [...new Set([...chain].map(id => index.get(id)?.b)
+      blocks[row.id] = [...new Set([row.id, ...chain].map(id => index.get(id)?.b)
         .filter(b => Number.isInteger(b) && b >= 0))];
       for (const id of ids) {
         const page = index.get(id);

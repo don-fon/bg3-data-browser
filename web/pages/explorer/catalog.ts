@@ -1,4 +1,4 @@
-import { assetUrl } from "../../shared/asset-url.mjs";
+import { loadScript } from "../../shared/asset-url.mjs";
 import { unpackCatalog } from "../../../packages/entities/item-columns.mjs";
 import {
   createStats,
@@ -161,32 +161,7 @@ export interface Entry {
   family: string;
   search: string;
 }
-const pending = new Map<string, Promise<void>>();
-export function load(name: string) {
-  if (!pending.has(name))
-    pending.set(
-      name,
-      new Promise<void>((ok, fail) => {
-        const s = document.createElement("script");
-        s.src = assetUrl(name + ".js");
-        s.onload = () => ok();
-        s.onerror = () => {
-          pending.delete(name);
-          fail(
-            Error(
-              "无法加载 " + name + ".js，请检查同目录下的 bg3-assets 文件夹。",
-            ),
-          );
-        };
-        document.head.append(s);
-      }),
-    );
-  return pending.get(name)!;
-}
-export function preloadBlocks(ids: number[]) {
-  // definitions() reuses these requests and retries any that failed.
-  for (const id of ids) void load("data/" + id).catch(() => {});
-}
+export const load: (name: string) => Promise<void> = loadScript;
 export const normalize = (s: string) =>
   s.toLowerCase().replace(/[\s_·：:'’!-]/gu, "");
 // A click in the early directory may request the same index while it is still loading.
@@ -515,6 +490,8 @@ export async function definitions(
     roots = [{ ...root, uuid: entry.uuid, count: parents.length, warning: "",
       parents: parents.map(p => ({ ...p, name: p.tree.fields.Name, uuid: p.tree.fields.MapKey })) }];
   } else if (entry.code) {
+    const stats = entry.statsId && index.get(entry.statsId);
+    if (stats) void load("data/" + stats.b).catch(() => {});
     await load("data/" + entry.b);
     roots = window.bg3Records[entry.b][entry.uuid].templates || [];
   }
