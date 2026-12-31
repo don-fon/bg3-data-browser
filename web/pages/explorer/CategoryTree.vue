@@ -1,18 +1,5 @@
-<script lang="ts">
-import type { DirectoryRow } from "./directory";
-
-export type Group = {
-  tier: number;
-  basis: string;
-  label: string;
-  key: string;
-  items: DirectoryRow[];
-  ids: Set<string>;
-  children: Group[];
-};
-</script>
-
 <script setup lang="ts">
+import type { Group } from "./category-order";
 import { matchLabels } from "./search";
 
 defineProps<{ groups: Group[]; depth: number; open: (key: string) => boolean }>();
@@ -33,7 +20,7 @@ defineSlots<{ default(props: { group: Group }): any }>();
   </template>
 </template>
 
-<style scoped>
+<style>
 .match-heading { padding: 12px 10px 6px; color: var(--text-secondary); font-size: var(--font-compact); font-weight: 600; }
 .category {
   --root-height: 46px;
@@ -42,7 +29,7 @@ defineSlots<{ default(props: { group: Group }): any }>();
   --pin-top: 0px;
   border-bottom: 1px solid var(--row-border);
 }
-.nested {
+.category.nested {
   --row-height: var(--sub-height);
   --pin-top: calc(var(--root-height) + (var(--depth) - 1) * var(--sub-height));
   border-left: 1px solid var(--card-border);
@@ -51,7 +38,7 @@ defineSlots<{ default(props: { group: Group }): any }>();
 }
 @media (max-width: 760px) {
   .category { --sub-height: 46px; }
-  .nested { margin-left: 3px; padding-left: 2px; }
+  .category.nested { margin-left: 3px; padding-left: 2px; }
 }
 @media (max-height: 450px) {
   .category { --root-height: 34px; --sub-height: 34px; }

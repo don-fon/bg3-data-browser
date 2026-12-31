@@ -17,7 +17,7 @@ await Promise.all([
   favicon.clone().resize(180).png().toFile("dist/apple-touch-icon.png"),
 ]);
 const html = await readFile("index.html", "utf8");
-const home = {};
+const home = {}, summaries = {};
 // Build a compact first view without pulling in code, relationships or description searches.
 const directory = await build({
   entryPoints: ["web/pages/explorer/directory.ts"],
@@ -37,13 +37,34 @@ for (const mode of ["honour", "standard"]) {
   writeSearch(mode, index, records, itemHandles);
   home[mode] = index.get("UND_SwordInStone")?.users?.[0] || "UND_SwordInStone";
   await writePages(mode, index, chunks, index.get(home[mode]), damageDescendants);
-  const rows = directoryRows(index);
-  await writeFile("dist/bg3-assets/" + mode + "-directory.js",
-    "window.directoryRows=" + JSON.stringify(rows) + ";");
+  const { total, groups } = directoryRows(index);
+  summaries[mode] = { total, groups: await Promise.all(groups.map(async ({ columns, ...group }, i) => {
+    const file = mode + "-directory-" + i;
+    await writeFile("dist/bg3-assets/" + file + ".js",
+      "window.directoryChunks[" + JSON.stringify(file) + "]=" + JSON.stringify(columns) + ";");
+    return { ...group, file };
+  })) };
+  await rm("dist/bg3-assets/" + mode + "-directory.js", { force: true });
 }
+// Both modes share the markup. Counts and file names come from the active summary.
+function categoryHeadings(groups, standard, depth = 0) {
+  if (groups.length !== standard.length) throw Error("Category count mismatch");
+  return groups.map(({ key, label, children }, i) => {
+    if (standard[i].key !== key) throw Error("Category order mismatch: " + key);
+    const text = label.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+    const nested = children.length
+      ? '<template>' + categoryHeadings(children, standard[i].children, depth + 1) + '</template>' : '';
+    return '<div class="category' + (depth ? ' nested' : '') + '" style="--depth:' + depth + '">' +
+      '<div class="heading-slot"><button class="group-heading" aria-expanded="false">' +
+      '<span>' + text + '</span><em></em></button></div>' + nested + '</div>';
+  }).join("");
+}
+const headings = categoryHeadings(summaries.honour.groups, summaries.standard.groups);
 await writeFile("dist/index.html", html
+  .replace("<!-- category headings -->", headings)
   .replace("/* assetUrl */", assetUrl.toString())
   .replace("/* loadScript */", loadScript.toString())
+  .replace("{/* directory summaries */}", JSON.stringify(summaries))
   .replace("{/* home entries */}", JSON.stringify(home))
   .replace("/* pageBucket */", pageBucket.toString()));
 // A classic script also loads from file:// without a module server.
@@ -68,7 +89,7 @@ if (process.argv.includes("--serve")) {
     const { pathname } = new URL(request.url, "http://localhost");
     const url = pathname === "/" ? "/index.html" : pathname;
     if (
-      /^\/(index\.html|favicon(?:-16)?\.png|apple-touch-icon\.png|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-(?:\d+|home)\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|standard-directory|honour-directory)\.js|app\.css))$/.test(
+      /^\/(index\.html|favicon(?:-16)?\.png|apple-touch-icon\.png|bg3-assets\/(?:data\/\d+\.js|pages\/(?:honour|standard)-(?:\d+|home)\.js|icons\/[\w-]+\.webp|(?:app|graph|icons|standard|honour|standard-items|honour-items|(?:standard|honour)-directory-\d+)\.js|app\.css))$/.test(
         url,
       )
     ) {

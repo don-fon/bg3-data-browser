@@ -22,8 +22,9 @@
         const overview = id === "damage-graph" && !query.has("ref") && !query.has("from") && !query.has("hit");
         const home = !id || id === window.bg3Home[mode];
         if (!id || (online && (home || overview))) {
-          window.initialDirectory = loadScript(mode + "-directory", "high")
-            .then(() => window.directoryRows ?? null, () => null);
+          window.initialDirectory = {/* directory summaries */}[mode];
+          window.directoryChunks = {};
+          window.initialDirectory.mode = mode;
         }
         if (!online) return;
         if (id === "damage-graph") {
@@ -32,11 +33,13 @@
           return;
         }
         // On small screens the default view is the directory, not the detail pane.
-        if (!id && matchMedia("(max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)").matches) {
+        const compact = matchMedia("(max-width: 760px), (max-width: 1000px) and (max-height: 520px) and (pointer: coarse)").matches;
+        if (!id && compact) {
           window.landing = "directory";
           return;
         }
         if (home) window.landing = "home";
+        if (id && compact && home) window.initialDirectory.hidden = true;
         /* pageBucket */
         const target = id || window.bg3Home[mode];
         window.firstPage = loadScript("pages/" + mode + "-" + (home ? "home" : pageBucket(target)), "high")
@@ -52,7 +55,93 @@
   </head>
   <body>
     <div id="app"><span class="loading-spinner" role="status" aria-label="正在加载代码索引"></span></div>
-    <script src="./bg3-assets/icons.js"></script>
-    <script src="./bg3-assets/app.js"></script>
+    <template id="directory-shell">
+      <nav class="topbar" aria-label="主导航">
+        <strong><span>博德之门 3 · </span>数据查询</strong>
+        <div class="modes">
+          <button value="honour">荣誉</button><button value="standard">非荣誉</button>
+        </div>
+      </nav>
+      <main class="show-directory">
+        <aside id="directory">
+          <div class="controls">
+            <div class="search-mode" role="group" aria-label="搜索方式">
+              <button aria-pressed="true">关键词</button><button aria-pressed="false">表达式</button>
+            </div>
+            <div class="query-panel"><div>
+              <input type="search" enterkeyhint="search" placeholder="名称、代码名或描述，空格分词" aria-label="搜索名称、代码名或描述">
+              <div class="filters">
+                <a class="graph-link">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M6 9 13 5M6 11l7 4" /><circle cx="4" cy="10" r="2.5"/><circle cx="15.5" cy="4" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/>
+                  </svg>伤害联动图
+                </a>
+                <small></small>
+              </div>
+            </div></div>
+          </div>
+          <div class="results"><!-- category headings --></div>
+        </aside>
+        <div class="reader"><span class="loading-spinner" role="status" aria-label="正在加载词条"></span></div>
+      </main>
+    </template>
+    <script>
+      (() => {
+        const summary = window.initialDirectory;
+        if (!summary || summary.hidden || !["directory", "home"].includes(window.landing)) return;
+        const app = document.getElementById("app");
+        app.replaceChildren(document.getElementById("directory-shell").content);
+        const press = (button, value) => button.setAttribute("aria-pressed", String(value));
+        const modes = app.querySelectorAll(".modes button");
+        modes.forEach(button => {
+          press(button, button.value === summary.mode);
+          button.onclick = () => modes.forEach(b => press(b, b === button));
+        });
+        const tabs = app.querySelectorAll(".search-mode button");
+        tabs.forEach(button => button.onclick = () => tabs.forEach(b => press(b, b === button)));
+        const graph = app.querySelector(".graph-link");
+        graph.href = "#mode=" + summary.mode + "&id=damage-graph";
+        graph.onclick = event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          graph.setAttribute("aria-current", "page");
+          loadScript("graph", "high").catch(() => {});
+        };
+        app.querySelector(".filters small").textContent = summary.total.toLocaleString() + " 条结果";
+        const expanded = new Set();
+        function bind(container, groups) {
+          Array.from(container.children).forEach((category, i) => {
+            const group = groups[i];
+            const button = category.querySelector(".group-heading");
+            const nested = category.querySelector("template");
+            button.querySelector("em").textContent = group.count;
+            button.onclick = () => {
+              const open = !expanded.has(group.key);
+              if (open) expanded.add(group.key);
+              else expanded.delete(group.key);
+              summary.expanded = [...expanded];
+              button.setAttribute("aria-expanded", String(open));
+              if (open && group.file) loadScript(group.file, "high").catch(() => {});
+              if (nested) {
+                if (nested.content.childElementCount) {
+                  bind(nested.content, group.children);
+                  nested.replaceWith(nested.content);
+                }
+                for (const child of category.querySelectorAll(":scope > .category")) child.hidden = !open;
+              } else if (open) {
+                const spinner = document.createElement("span");
+                spinner.className = "loading-spinner";
+                spinner.setAttribute("role", "status");
+                spinner.setAttribute("aria-label", "正在加载分类");
+                button.lastElementChild.before(spinner);
+              } else button.querySelector(".loading-spinner")?.remove();
+            };
+          });
+        }
+        bind(app.querySelector(".results"), summary.groups);
+      })();
+    </script>
+    <script defer src="./bg3-assets/icons.js"></script>
+    <script defer src="./bg3-assets/app.js"></script>
   </body>
 </html>

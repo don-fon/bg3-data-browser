@@ -5,6 +5,7 @@ import { catalog, normalize, typeLabel, type Entry } from "./catalog";
 import { navigate, type Visit, type Navigation } from "./visits";
 import { pageChildren } from "./derivation";
 import { sourcePages, variantChoices } from "./source-pages";
+import { loadScript } from "../../shared/asset-url.mjs";
 import { unpackDirectory, type DirectoryRow } from "./directory";
 import { fieldSearch } from "./field-search";
 import { searchEntries } from "./search";
@@ -287,13 +288,48 @@ const lookup = (ids: string[]) =>
   ids.map((id) => index.value.get(id)).filter((x): x is Entry => !!x);
 const initialRule = requestedMode.value;
 const initialRows = shallowRef<DirectoryRow[]>([]);
-window.initialDirectory?.then(rows => {
-  if (!fullMode.value && rows) initialRows.value = unpackDirectory(rows);
-  if (!rows && limited.value && !loadingIndex.value) void sync();
-  delete window.directoryRows;
-  delete window.initialDirectory;
+const summary = window.initialDirectory;
+const loaded = new Set<string>();
+const failed = ref(new Set<string>());
+async function expandGroup(file: string) {
+  if (loaded.has(file)) return;
+  failed.value.delete(file);
+  try {
+    await loadScript(file, "high");
+    if (fullMode.value || loaded.has(file)) return;
+    const rows = unpackDirectory(window.directoryChunks[file]);
+    loaded.add(file);
+    delete window.directoryChunks[file];
+    initialRows.value = initialRows.value.concat(rows);
+  } catch {
+    failed.value.add(file);
+  }
+}
+
+// Cache columns without building the list until the user opens a category.
+function warmDirectory() {
+  const queue = summary!.groups.slice().sort((a, b) => a.count - b.count);
+  function schedule() {
+    if (!queue.length || !limited.value || loadingIndex.value) return;
+    if (window.requestIdleCallback) window.requestIdleCallback(next);
+    else window.setTimeout(next, 200);
+  }
+  async function next() {
+    if (!limited.value || loadingIndex.value) return;
+    const { file } = queue.shift()!;
+    if (!loaded.has(file) && !failed.value.has(file)) {
+      try { await loadScript(file, "low"); } catch { /* Retry on demand. */ }
+      if (!limited.value) delete window.directoryChunks[file];
+    }
+    schedule();
+  }
+  schedule();
+}
+if (summary && limited.value) window.addEventListener("load", warmDirectory, { once: true });
+watch(fullMode, () => {
+  initialRows.value = [];
+  window.directoryChunks = {};
 });
-watch(fullMode, () => { initialRows.value = []; });
 const advanced = ref(false);
 const editorVersion = ref(0);
 const query = computed(() => advanced.value ? expression.value : keywords.value);
@@ -320,12 +356,15 @@ watch([query, fullMode, advanced], ([text, rule], _, cleanup) => {
   }, 160);
   cleanup(() => { clearTimeout(timer); controller.abort(); });
 });
+const preview = computed(() => !fullMode.value && initialRule === requestedMode.value &&
+  !normalize(query.value) && !fieldQuery.value ? summary : undefined);
 const results = computed(() => {
   if (fieldQuery.value) return hits.value ? searchEntries(index.value, query.value, hits.value.result, hits.value.localized) : [];
   if (fullMode.value) return searchEntries(index.value, query.value);
-  if (initialRule !== requestedMode.value || normalize(query.value)) return [];
+  if (!preview.value) return [];
   return initialRows.value.map(row => ({ row, tier: 0 }));
 });
+const resultCount = computed(() => preview.value?.total ?? results.value.length);
 const mobile = ref(compact.matches);
 compact.addEventListener("change", () => {
   mobile.value = compact.matches;
@@ -425,13 +464,13 @@ const parents = computed(() =>
               <path :d="queryFolded ? 'm6 9 6 6 6-6' : 'm6 15 6-6 6 6'" />
             </svg>
           </button>
-          <small v-if="queryFolded">{{ results.length.toLocaleString() }} 条结果</small>
+          <small v-if="queryFolded">{{ resultCount.toLocaleString() }} 条结果</small>
           <button v-else-if="advanced" class="clear-query" @click="expression = ''; editorVersion++">清空</button>
         </div>
         <div class="query-panel" :class="{ collapsed: queryFolded }" :inert="queryFolded">
           <div>
             <QueryEditor v-if="advanced" id="expression-editor" :key="editorVersion" :mode="mode || requestedMode"
-              :text="expression" :count="results.length" :error="searchError" :pending="searching"
+              :text="expression" :count="resultCount" :error="searchError" :pending="searching"
               @change="expression = $event" />
             <input v-else
               type="search"
@@ -451,8 +490,8 @@ const parents = computed(() =>
                   <circle cx="4" cy="10" r="2.5" /><circle cx="15.5" cy="4" r="2.5" /><circle cx="15.5" cy="16" r="2.5" />
                 </svg>伤害联动图
               </a>
-              <span v-if="searching || (!fullMode && !results.length && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
-              <small v-else>{{ results.length.toLocaleString() }} 条结果</small>
+              <span v-if="searching || (!fullMode && !resultCount && !error)" class="loading-spinner" role="status" aria-label="正在加载索引"></span>
+              <small v-else>{{ resultCount.toLocaleString() }} 条结果</small>
             </div>
             <details v-if="advanced" class="query-help">
               <summary>查询语法</summary>
@@ -474,6 +513,9 @@ const parents = computed(() =>
         <CategoryList
           :directory="directory"
           :results="results"
+          :summary="preview"
+          :failed="failed"
+          @expand="expandGroup"
           :index="index"
           :current="active"
           :term="normalize(query) ? query : ''"

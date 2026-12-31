@@ -1,120 +1,41 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from "vue";
-import { bodyOrder, categoryBasis, itemOrder } from "../../../packages/entities/definition-paths.mjs";
-import type { DirectoryRow } from "./directory";
+import { groupRows, type Group, type CategorySummary } from "./category-order";
+import { categoryBasis } from "../../../packages/entities/definition-paths.mjs";
+import type { DirectoryRow, DirectorySummary } from "./directory";
 import type { Entry } from "./catalog";
-import CategoryTree, { type Group } from "./CategoryTree.vue";
+import CategoryTree from "./CategoryTree.vue";
 import EntityIcon from "../../components/EntityIcon.vue";
 const props = defineProps<{
   directory: boolean;
+  summary?: DirectorySummary;
+  failed: Set<string>;
   results: { row: DirectoryRow; tier: number }[];
   index: Map<string, Entry>;
   current?: Entry;
   term: string;
 }>();
-defineEmits<{ select: [id: string] }>();
-const order = new Map(
-  [
-    "物品",
-    "武器",
-    "防具",
-    "动作",
-    "被动",
-    "反应",
-    "状态",
-    "地表",
-    "地面",
-    "云雾",
-    "转化",
-    "角色",
-    "食物",
-    "饮品",
-    ...itemOrder,
-    "近战",
-    "远程",
-    "原材料",
-    "提取物",
-    "普通读物",
-    "配方",
-    "头部",
-    "身体",
-    ...bodyOrder,
-    "手套",
-    "靴子",
-    "披风",
-    "盾牌",
-    "项链",
-    "戒指",
-    "乐器",
-    "营地服装",
-    "营地鞋",
-    "内衣",
-    "法术",
-    "非法术",
-    "戏法",
-    "1环",
-    "2环",
-    "3环",
-    "4环",
-    "5环",
-    "6环",
-    "常驻被动",
-    "开关被动",
-    "事件触发",
-    "BOOST",
-  ].map((name, i) => [name, i]),
-);
-const sort = (a: Group, b: Group) =>
-  a.tier - b.tier ||
-  (order.get(a.label) ?? 999) - (order.get(b.label) ?? 999) ||
-  a.label.localeCompare(b.label, "zh-CN");
+const emit = defineEmits<{ expand: [file: string]; select: [id: string] }>();
 const groups = computed(() => {
-  const roots: Group[] = [],
-    byPath = new Map<string, Group>();
-  for (const { row, tier } of props.results) {
-    for (const path of row.paths) {
-      let siblings = roots,
-        key = String(tier);
-      for (const [level, label] of path.entries()) {
-        key += "/" + label;
-        let g = byPath.get(key);
-        if (!g) {
-          g = {
-            tier,
-            basis: categoryBasis(path.slice(0, level + 1)),
-            label,
-            key,
-            items: [],
-            children: [],
-            ids: new Set(),
-          };
-          byPath.set(key, g);
-          siblings.push(g);
-        }
-        g.ids.add(row.id);
-        siblings = g.children;
-      }
-      byPath.get(key)!.items.push(row);
-    }
+  const rows = groupRows(props.results, !!props.term);
+  if (!props.summary) return rows;
+  const loaded = new Map(rows.map(group => [group.key, group]));
+  function placeholder(node: CategorySummary, file: string): Group {
+    const { label, key, count, children } = node;
+    return {
+      key, label, pending: { file, count }, basis: categoryBasis(key.split("/").slice(1)),
+      tier: 0, items: [], ids: new Set(), children: children.map(child => placeholder(child, file)),
+    };
   }
-  function compact(group: Group) {
-    while (!props.term && !group.items.length && group.children.length === 1) {
-      const child = group.children[0];
-      group.items = child.items;
-      group.children = child.children;
-    }
-    group.children.sort(sort).forEach(compact);
-  }
-  roots.sort(sort).forEach(compact);
-  return roots;
+  return props.summary.groups.map(root => loaded.get(root.key) ?? placeholder(root, root.file));
 });
-const expanded = ref(new Set<string>()),
+const expanded = ref(new Set(props.summary?.expanded)),
   collapsed = ref(new Set<string>()),
   limits = ref<Record<string, number>>({});
 const filtered = computed(() => !!props.term);
 const open = (key: string) =>
   filtered.value ? !collapsed.value.has(key) : expanded.value.has(key);
-function toggle(key: string, event: MouseEvent) {
+function toggle({ key, pending }: Group, event: MouseEvent) {
   hideBasis();
   // Restore the natural position of a pinned heading before removing its rows.
   const heading = event.currentTarget as HTMLElement;
@@ -126,7 +47,10 @@ function toggle(key: string, event: MouseEvent) {
   }
   const set = filtered.value ? collapsed.value : expanded.value;
   if (set.has(key)) set.delete(key);
-  else set.add(key);
+  else {
+    set.add(key);
+    if (pending && props.summary?.groups.some(root => root.key === key)) emit("expand", pending.file);
+  }
 }
 watch(
   () => props.term,
@@ -159,6 +83,8 @@ function showBasis(event: Event, group: Group) {
 }
 watch([groups, () => props.directory], hideBasis);
 onMounted(() => {
+  for (const root of props.summary?.groups ?? [])
+    if (expanded.value.has(root.key)) emit("expand", root.file);
   window.addEventListener("scroll", hideBasis, true);
   window.addEventListener("resize", hideBasis);
 });
@@ -182,12 +108,17 @@ const pageSize = 50;
         @focus="showBasis($event, group)"
         @blur="hideBasis"
         @keydown.esc="hideBasis"
-        @click="toggle(group.key, $event)"
+        @click="toggle(group, $event)"
       >
-        <span>{{ group.label }}</span><em>{{ group.ids.size }}</em>
+        <span>{{ group.label }}</span><span v-if="group.pending && !group.children.length && open(group.key) && !failed.has(group.pending.file)"
+          class="loading-spinner" role="status" aria-label="正在加载分类"></span>
+        <em>{{ group.pending?.count ?? group.ids.size }}</em>
       </button>
     </div>
     <template v-if="open(group.key)">
+      <button v-if="group.pending && !group.children.length && failed.has(group.pending.file)" @click="emit('expand', group.pending.file)">
+        加载失败，点击重试
+      </button>
       <button
         v-for="x of group.items.slice(0, limits[group.key] || pageSize)"
         :key="x.id"
@@ -268,6 +199,12 @@ const pageSize = 50;
 .matched {
   color: var(--text-link);
 }
+button[title], .more {
+  scroll-margin-top: calc(var(--pin-top) + var(--row-height));
+}
+</style>
+
+<style>
 .heading-slot {
   position: sticky;
   top: var(--pin-top);
@@ -277,9 +214,6 @@ const pageSize = 50;
   scroll-margin-top: var(--pin-top);
 }
 
-button[title], .more {
-  scroll-margin-top: calc(var(--pin-top) + var(--row-height));
-}
 .results button.group-heading {
   font-weight: 600;
   gap: var(--space-md);
