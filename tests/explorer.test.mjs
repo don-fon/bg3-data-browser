@@ -1076,6 +1076,9 @@ test("each definition exposes only its own variants and direct grants", async ()
       };
       await open("template:278271f9-3fbc-4cf7-a5dc-b36527f521b2");
       await selected("GRN_Bomb_A");
+      const bombEffect = page.locator('.item-skills .effect-heading').filter({ has: page.locator('[title="Projectile_Grenade_Bomb"]') }).first();
+      await bombEffect.waitFor();
+      assert.doesNotMatch(await bombEffect.innerText(), /Grenade\.clc/);
       const originalSize = page.viewportSize();
       for (const width of [390, 580, 800, 1000, 1440]) {
         await page.setViewportSize({ width, height: 850 });
@@ -1093,9 +1096,39 @@ test("each definition exposes only its own variants and direct grants", async ()
       }
       await page.setViewportSize(originalSize);
       await checkConfigOrder();
+      const clc = page.locator("dialog[open]");
+      const showConfig = async (filename) => {
+        const button = page.getByRole("button", { name: "查看 " + filename, exact: true }).first();
+        assert.ok(await button.evaluate(el => {
+          const style = getComputedStyle(el);
+          return style.borderTopStyle === "solid" && style.backgroundColor !== "rgba(0, 0, 0, 0)";
+        }));
+        await button.click();
+        await clc.locator("pre").waitFor();
+        assert.equal(await clc.getAttribute("aria-label"), filename);
+        assert.ok(await clc.locator("pre").evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      };
+      await showConfig("Grenade.clc");
+      assert.match(await clc.locator("pre").textContent(), /default = \[\[ExplodeOnDamage\]\]/);
+      await clc.getByRole("button", { name: "Projectile_Grenade_Bomb", exact: true }).click();
+      await selected("Projectile_Grenade_Bomb");
+      await open("template:f06095aa-ee06-4519-af29-9582d23c194f");
+      await selected("PUZ_GEN_CONST_Lever_Wall_Wood_B");
+      await showConfig("Lever.clc");
+      assert.match(await clc.innerText(), /game\.configs\.Lever2St/);
+      await page.keyboard.press("Escape");
+      await clc.waitFor({ state: "hidden" });
+      await open("template:cb76d5b0-3eae-4fa5-af75-9bedd1215368");
+      await selected("PUZ_SHA_Shadowquake_Item");
+      await showConfig("PUZ_SHA_Shadowquake.clc");
+      assert.equal(await clc.locator("pre button").count(), 6);
+      await clc.getByRole("button", { name: "关闭" }).click();
       await open("template:10b6acda-aa4e-46b1-aa9a-e45ab914a28d");
       await selected("GRN_StrangeLoot_B");
       await checkConfigOrder();
+      await showConfig("Grenade.clc");
+      assert.equal(await clc.locator("pre button").textContent(), "Projectile_Grenade_Bomb");
+      await page.keyboard.press("Escape");
       await preview.locator('[title="Projectile_VacuumBulb"]').waitFor();
       await page.locator('.root-template tr').filter({hasText:/ConstellationConfigName\s*Grenade/}).first().waitFor();
       const projectile = page.locator('[data-node="ConstellationConfigParameter"] [data-node="Value"] [data-node="Scalar"] [data-node="Scalar"] [data-node="String"] button');

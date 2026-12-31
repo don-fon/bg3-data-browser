@@ -51,6 +51,8 @@ await build({
 });
 await cp("data/icons", "dist/bg3-assets/icons", {recursive: true});
 await tileIcons(icons);
+await writeFile("dist/bg3-assets/constellations.js",
+  "window.bg3Constellations=" + JSON.stringify(JSON.parse(await readFile("data/constellations.json", "utf8"))) + ";");
 if (process.argv.includes("--serve")) {
   createServer(async (request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");

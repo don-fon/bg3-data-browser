@@ -11,6 +11,7 @@ import { scriptBindings } from "./item-scripts.mjs";
 const questRewards = JSON.parse(readFileSync("data/quest-rewards.json"));
 const locations = JSON.parse(readFileSync("data/item-locations.json"));
 const books = JSON.parse(readFileSync("data/books.json"));
+const configs = JSON.parse(readFileSync("data/constellations.json"));
 const library = JSON.parse(readFileSync("data/item-scripts.json"));
 const { roots, overrides, texts, english, treasure, grenadeDefault } = JSON.parse(
   readFileSync("data/item-roots.json"),
@@ -46,7 +47,13 @@ export function translateTemplate(template) {
       const text = codeTranslation(tree.fields[key]?.split(";")[0]);
       if (text) translations[key] = text;
     }
-    return Object.keys(translations).length ? { ...part, tree: { ...tree, translations } } : part;
+    const name = tree.fields.ConstellationConfigName;
+    const config = Object.hasOwn(configs, name) && configs[name];
+    if (!config && !Object.keys(translations).length) return part;
+    const enriched = { ...tree };
+    if (Object.keys(translations).length) enriched.translations = translations;
+    if (config) enriched.clc = config.source.split("/").at(-1);
+    return { ...part, tree: enriched };
   }
   return { ...layer(template), parents: template.parents.map(layer) };
 }

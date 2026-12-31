@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ConfigSource from "./ConfigSource.vue";
 import AnnotatedValue from "./AnnotatedValue.vue";
 import { computed } from "vue";
 import type { Entry, TemplateNode } from "../pages/explorer/catalog";
@@ -81,8 +82,11 @@ function ordinal(child: TemplateNode) {
         <template v-if="'value' in row">
           <th scope="row">{{ row.name }}</th>
           <td>
+            <ConfigSource v-if="row.name === 'ConstellationConfigName' && node.clc"
+              :key="row.value" :name="row.value" :filename="node.clc" :index="index"
+              @select="$emit('select', $event)" />
             <AnnotatedValue
-              v-if="row.name === 'ActionType' && Object.hasOwn(actions, row.value)"
+              v-else-if="row.name === 'ActionType' && Object.hasOwn(actions, row.value)"
               :value="row.value" :text="actions[row.value]" literal
             />
             <AnnotatedValue v-else-if="node.tagName && row.name === 'Object'"

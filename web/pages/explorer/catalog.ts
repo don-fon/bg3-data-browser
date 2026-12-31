@@ -52,6 +52,7 @@ type Raw = [
   Entry["descParams"]?,
 ];
 export type TemplateNode = {
+  clc?: string;
   translations?: Record<string, string>;
   tagName?: string;
   name: string;

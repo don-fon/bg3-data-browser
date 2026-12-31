@@ -63,9 +63,6 @@ const paragraphs = (x: Entry) =>
             <EntityIcon v-if="x.t === '技能' && x.icon" :item="x" />{{ x.n }}
           </button>
           <small>{{ group.label }}</small>
-          <small v-if="item.projectileDefault?.id === x.id" :title="item.projectileDefault.source">
-            Grenade.clc 默认值
-          </small>
         </div>
         <div v-if="x.t === '状态' && x.desc.length" class="effect-text">
           <p v-for="(paragraph, i) in paragraphs(x)" :key="i" v-growth="[paragraph.text, paragraph.growth, paragraph.params]" />

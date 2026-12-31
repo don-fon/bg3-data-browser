@@ -65,6 +65,17 @@ def audit_templates(records, item_files, templates):
     return report
 
 
+def constellation_configs(packages):
+    # Use the registered key (e.g. Lever2St), not the physical filename (Lever.clc).
+    configs = {}
+    for package in packages:
+        for path, content in read_package(package, lambda p: p.lower().endswith(".clc")):
+            code = content.decode("utf-8-sig").replace("\r", "")
+            name = re.search(r'game\.configs\.(\w+)\s*=\s*Config\s*\{', code)[1]
+            configs[name] = dict(source=f"{package.name} › {path}", code=code)
+    return configs
+
+
 def collect(data_dir, scan=False, cache_only=False, locations_only=False):
     packages = [data_dir / f"{name}.pak" for name in ("Shared", "Gustav", "GustavX")]
     packages.extend(sorted(data_dir.glob("Patch*.pak"), key=lambda p: [int(n) for n in re.findall(r"\d+", p.stem)]))
@@ -172,11 +183,11 @@ def collect(data_dir, scan=False, cache_only=False, locations_only=False):
             if match:
                 handles.add(match[0].decode())
 
-    grenade_default = None
-    for package in packages:
-        for path, content in read_package(package, lambda p: p == "Mods/Shared/Scripts/constellations/config/Grenade.clc"):
-            match = re.search(rb'(?ms)^\s*Projectile\s*=\s*\{[^}]*?default\s*=\s*\[\[(\w+)\]\]', content)
-            grenade_default = {"id": match[1].decode(), "source": f"{package.name} › {path}"} if match else None
+    configs = constellation_configs(packages)
+    (PROJECT / "data/constellations.json").write_text(json.dumps(configs, ensure_ascii=False, indent=2), encoding="utf8")
+    grenade = configs.get("Grenade", {})
+    match = re.search(r'(?ms)^\s*Projectile\s*=\s*\{[^}]*?default\s*=\s*\[\[(\w+)\]\]', grenade.get("code", ""))
+    grenade_default = {"id": match[1], "source": grenade["source"]} if match else None
     treasure, trade_files, traders = {}, {}, {}
     for package in packages:
         for path, data in read_package(package, lambda p: p.endswith("/Stats/Generated/TreasureTable.txt")):
