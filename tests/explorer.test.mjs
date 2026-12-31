@@ -717,6 +717,11 @@ test("each definition exposes only its own variants and direct grants", async ()
             const [key, value] = Array.from(row.cells);
             if (key.classList.contains("nested"))
               return key.colSpan === 2 && !!key.querySelector(":scope > table");
+            if (key.matches("th.branch") && value.matches("td.nested:has(> table)") &&
+                getComputedStyle(row).display === "grid") {
+              const a = key.getBoundingClientRect(), b = value.getBoundingClientRect();
+              return a.bottom <= b.top + 1 && Math.abs(a.width - b.width) < 1;
+            }
             return (
               key?.tagName === "TH" &&
               value?.tagName === "TD" &&
@@ -1059,10 +1064,34 @@ test("each definition exposes only its own variants and direct grants", async ()
         const i = names.indexOf("ConstellationConfigName");
         assert.ok(i >= 0);
         assert.equal(names[i+1], "ConstellationConfigGlobalParameters");
+        const styles = await keys.evaluateAll(nodes => nodes.map(node => {
+          const { backgroundColor, color, fontWeight } = getComputedStyle(node);
+          return [backgroundColor, color, fontWeight];
+        }));
+        if (await keys.nth(i + 1).evaluate(key => key.nextElementSibling.querySelector(".empty-list") !== null))
+          assert.deepEqual(styles[i + 1], styles[i]);
+        else
+          assert.notDeepEqual(styles[i + 1], styles[i]);
         assert.ok(names.indexOf("DisplayName") > i+1);
       };
       await open("template:278271f9-3fbc-4cf7-a5dc-b36527f521b2");
       await selected("GRN_Bomb_A");
+      const originalSize = page.viewportSize();
+      for (const width of [390, 580, 800, 1000, 1440]) {
+        await page.setViewportSize({ width, height: 850 });
+        const sound = page.locator('[data-node="OnDestroyActions"] [data-node="Attributes"] tr')
+          .filter({ hasText: "ActivateSoundEvent" }).first().locator("td");
+        await sound.waitFor({ state: "attached" });
+        assert.ok(await sound.evaluate(cell => {
+          const root = cell.closest(".root-template");
+          const action = cell.closest('[data-node="Action"]');
+          const heading = action.querySelector(":scope > thead th");
+          return Math.abs(heading.offsetWidth - action.offsetWidth) <= 1 &&
+            cell.clientWidth >= 160 && cell.clientHeight < 100 &&
+            root.scrollWidth <= root.clientWidth + 1;
+        }), mode + " bomb at " + width);
+      }
+      await page.setViewportSize(originalSize);
       await checkConfigOrder();
       await open("template:10b6acda-aa4e-46b1-aa9a-e45ab914a28d");
       await selected("GRN_StrangeLoot_B");

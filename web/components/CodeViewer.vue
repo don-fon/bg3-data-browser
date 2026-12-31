@@ -281,6 +281,7 @@ watch(
 <style scoped>
 .surface-note { font-size: 13px; color: #526987; }
 .root-template {
+  container: template / inline-size;
   margin: 0;
   overflow-x: auto;
 }

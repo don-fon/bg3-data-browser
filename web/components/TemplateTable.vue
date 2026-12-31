@@ -163,7 +163,7 @@ td {
 [data-node="GameObjects"] > colgroup > .key-column {
   width: 175px;
 }
-tbody th.branch {
+tbody th.branch:has(+ td.nested > table) {
   background: #eff4fb;
   color: #315585;
   font-weight: 600;
@@ -214,5 +214,24 @@ small {
   text-underline-offset: 3px;
   text-align: left;
   overflow-wrap: anywhere;
+}
+/* Nested branches share the full row instead of reserving another key column. */
+@container template (max-width: 820px) {
+  .template-node, thead, tbody, thead tr, thead th {
+    display: block;
+  }
+  colgroup { display: none; }
+  tbody > tr {
+    display: grid;
+    grid-template-columns: min(40%, 200px) minmax(0, 1fr);
+  }
+  tbody th, tbody td {
+    min-width: 0;
+    width: auto;
+  }
+  th.branch:has(+ td.nested > table), td.nested:has(> table) {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
 }
 </style>
